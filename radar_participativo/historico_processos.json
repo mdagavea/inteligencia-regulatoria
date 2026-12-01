@@ -147,7 +147,13 @@
     "864": "2026-11-27",
     "867": "2026-11-27",
     "868": "2026-11-30",
-    "869": "2026-11-30"
+    "869": "2026-11-30",
+    "870": "2026-12-01",
+    "9226007": "2026-12-01",
+    "9226009": "2026-12-01",
+    "9226008": "2026-12-01",
+    "9226005": "2026-12-01",
+    "9226006": "2026-12-01"
   },
   "analises_ia": {
     "782_2026-10-21": {
@@ -3281,6 +3287,105 @@
       "relevancia": null,
       "objeto_normativo": null,
       "pontos_atencao": null
+    },
+    "v3_868": {
+      "id": "868",
+      "aprovar": false,
+      "motivo_rejeicao": "Tema educacional e administrativo sem relação com infraestrutura ou regulação econômica.",
+      "vertical": null,
+      "modalidade_exibicao": "Consultas Públicas",
+      "orgao_sigla": "IFPE",
+      "relevancia": null,
+      "objeto_normativo": null,
+      "pontos_atencao": null
+    },
+    "v3_856": {
+      "id": "856",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "carbono",
+      "modalidade_exibicao": "Consultas Públicas",
+      "orgao_sigla": "ICMBio",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Minuta de portaria que estabelece diretrizes para projetos privados de créditos de carbono e Pagamento por Serviços Ambientais (PSA) em unidades de conservação federais. O ato visa regular a implementação de mecanismos de mercado de carbono em áreas públicas protegidas.",
+      "pontos_atencao": "Regulação de ativos ambientais e governança de projetos de carbono em áreas sob gestão federal."
+    },
+    "v3_870": {
+      "id": "870",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Consultas Públicas",
+      "orgao_sigla": "MME",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Proposta de metodologia e métricas para avaliação da flexibilidade operativa do Sistema Interligado Nacional (SIN). O objetivo é aprimorar os instrumentos de planejamento da expansão e da operação do setor elétrico brasileiro.",
+      "pontos_atencao": "Aprimoramento da segurança energética e eficiência operacional do sistema elétrico nacional."
+    },
+    "v3_9226007": {
+      "id": "9226007",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "carbono",
+      "modalidade_exibicao": "Tomada de Subsídios",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Análise de Impacto Regulatório (AIR) sobre a coleta de dados para inventário de emissões de gases de efeito estufa (GEE) no sistema portuário. A medida visa padronizar a mensuração de emissões no setor de infraestrutura portuária.",
+      "pontos_atencao": "Descarbonização do setor portuário e alinhamento com metas de sustentabilidade ambiental."
+    },
+    "v3_9226009": {
+      "id": "9226009",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Tomada de Subsídios",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Avaliação de Resultado Regulatório (ARR) da Resolução ANTAQ nº 7.992/2020, que trata de normas de regulação econômica e operacional portuária. O processo inclui a revisão do normativo para adequação ao cenário atual do setor.",
+      "pontos_atencao": "Revisão de marcos regulatórios para otimização da eficiência e governança portuária."
+    },
+    "v3_9226008": {
+      "id": "9226008",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Tomada de Subsídios",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Análise de Impacto Regulatório (AIR) sobre a contabilização de TPB (Taxa de Preservação Ambiental ou similar) para fins de afretamento no Registro Especial Brasileiro (REB). O foco é o apoio marítimo e a regulação de acesso ao mercado de navegação.",
+      "pontos_atencao": "Regulação de afretamento e incentivos à navegação de apoio marítimo."
+    },
+    "v3_750": {
+      "id": "750",
+      "aprovar": false,
+      "motivo_rejeicao": "Trata-se de aquisição de equipamentos hospitalares, sem relação com infraestrutura ou regulação.",
+      "vertical": null,
+      "modalidade_exibicao": "Consultas Públicas",
+      "orgao_sigla": "CGESTI",
+      "relevancia": null,
+      "objeto_normativo": null,
+      "pontos_atencao": null
+    },
+    "v3_9226005": {
+      "id": "9226005",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Tomada de Subsídios",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Análise de Impacto Regulatório (AIR) sobre critérios de serviço adequado no transporte público aquaviário. O objetivo é definir padrões de qualidade e eficiência para a prestação do serviço concedido.",
+      "pontos_atencao": "Definição de níveis de serviço e obrigações contratuais em concessões de transporte aquaviário."
+    },
+    "v3_9226006": {
+      "id": "9226006",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Tomada de Subsídios",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Análise de Impacto Regulatório (AIR) sobre a definição de serviços e responsabilidades de terminais portuários de contêineres em operações de trânsito aduaneiro. O tema aborda a interface entre regulação portuária e logística aduaneira.",
+      "pontos_atencao": "Definição de responsabilidades contratuais e operacionais em terminais portuários."
     }
   },
   "analises_estruturacao_v2": {
