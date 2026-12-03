@@ -153,7 +153,9 @@
     "9226009": "2026-12-01",
     "9226008": "2026-12-01",
     "9226005": "2026-12-01",
-    "9226006": "2026-12-01"
+    "9226006": "2026-12-01",
+    "875": "2026-12-03",
+    "874": "2026-12-03"
   },
   "analises_ia": {
     "782_2026-10-21": {
@@ -3386,6 +3388,50 @@
       "relevancia": "ALTA",
       "objeto_normativo": "Análise de Impacto Regulatório (AIR) sobre a definição de serviços e responsabilidades de terminais portuários de contêineres em operações de trânsito aduaneiro. O tema aborda a interface entre regulação portuária e logística aduaneira.",
       "pontos_atencao": "Definição de responsabilidades contratuais e operacionais em terminais portuários."
+    },
+    "v3_749": {
+      "id": "749",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "MPor / SNHN",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Proposta do Plano Setorial Hidroviário e Navegação (PSHN 2050), instrumento de planejamento tático do setor de transportes. O plano estabelece diretrizes, objetivos e prioridades para a infraestrutura hidroviária nacional.",
+      "pontos_atencao": "Alinhamento estratégico com o Plano Nacional de Logística (PNL 2050) e carteira de projetos de infraestrutura."
+    },
+    "v3_875": {
+      "id": "875",
+      "aprovar": false,
+      "motivo_rejeicao": "Norma técnico-operacional de aeronavegabilidade sem caráter de regulação econômica ou outorga.",
+      "vertical": "",
+      "modalidade_exibicao": "",
+      "orgao_sigla": "",
+      "relevancia": "",
+      "objeto_normativo": "",
+      "pontos_atencao": ""
+    },
+    "v3_874": {
+      "id": "874",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "ANAC / SRA",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Alteração da Resolução nº 432/2017, que disciplina a cobrança e arrecadação de tarifas aeroportuárias. O normativo impacta diretamente a receita tarifária e o equilíbrio econômico-financeiro dos contratos de concessão aeroportuária.",
+      "pontos_atencao": "Impacto direto na estrutura tarifária e na receita dos concessionários de aeroportos."
+    },
+    "v3_856_2026-12-02T09:31": {
+      "id": "856",
+      "aprovar": false,
+      "motivo_rejeicao": "Rascunho duplicado, sem conteúdo técnico ou descrição clara de escopo.",
+      "vertical": "",
+      "modalidade_exibicao": "",
+      "orgao_sigla": "",
+      "relevancia": "",
+      "objeto_normativo": "",
+      "pontos_atencao": ""
     }
   },
   "analises_estruturacao_v2": {
