@@ -155,7 +155,8 @@
     "9226005": "2026-12-01",
     "9226006": "2026-12-01",
     "875": "2026-12-03",
-    "874": "2026-12-03"
+    "874": "2026-12-03",
+    "878": "2026-12-04"
   },
   "analises_ia": {
     "782_2026-10-21": {
@@ -3432,6 +3433,17 @@
       "relevancia": "",
       "objeto_normativo": "",
       "pontos_atencao": ""
+    },
+    "v3_878_2026-12-04T09:12": {
+      "id": "878",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "ANP",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Revisão da Resolução ANP nº 52/2015 para modernização dos requisitos de outorga de autorização para instalações de movimentação de produtos regulados. O ato visa atualizar o marco regulatório de acesso e operação de infraestruturas de movimentação de combustíveis e derivados.",
+      "pontos_atencao": "O foco regulatório reside na atualização dos critérios de outorga e governança de acesso a instalações de infraestrutura estratégica."
     }
   },
   "analises_estruturacao_v2": {
