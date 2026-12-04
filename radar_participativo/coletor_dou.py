@@ -38,7 +38,8 @@ PASTA_CACHE_ATOS.mkdir(exist_ok=True)
 
 # Pasta de dados de REIDI fora do repositório (no .gitignore)
 PASTA_DADOS_REIDI = PASTA_RAIZ / "dados_reidi"
-PASTA_DADOS_REIDI.mkdir(exist_ok=True)
+# Decisão 41 (28/11/2026): o Radar deixou de gravar em dados_reidi/ (base migrou para o projeto P-16).
+# A pasta existente permanece intacta apenas como registro histórico.
 
 HEADERS_DOU = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
@@ -492,9 +493,22 @@ def gravar_registro_reidi_local(reg: Dict[str, Any]):
         f.write(json.dumps(reg, ensure_ascii=False) + "\n")
 
 
-def executar_coleta_e_filtragem(datas: List[str] = None) -> Dict[str, Any]:
+def _listar_datas_janela_dou(dias_corridos: int = 30, data_ref: Optional[datetime.date] = None) -> List[str]:
+    """Retorna os dias úteis (seg-sex) dentro da janela dos últimos `dias_corridos` dias até `data_ref` (mais recente primeiro)."""
+    ref = data_ref or datetime.date.today()
+    datas = []
+    for delta in range(dias_corridos + 1):
+        d = ref - datetime.timedelta(days=delta)
+        if d.weekday() < 5:
+            datas.append(d.strftime("%d-%m-%Y"))
+    return datas
+
+
+def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = None) -> Dict[str, Any]:
     if datas is None:
-        datas = DATAS_AMOSTRA_2026
+        datas = _listar_datas_janela_dou(dias_corridos=30)
+    if secoes is None:
+        secoes = ["do1", "do3"]
 
     contagem_orgaos_filtro = Counter()
     contagem_tipos_filtro = Counter()
@@ -504,10 +518,14 @@ def executar_coleta_e_filtragem(datas: List[str] = None) -> Dict[str, Any]:
     acordaos_antaq_avaliados = []
 
     total_atos_varridos = 0
+    falhas_http_consecutivas = 0
+    portal_http_indisponivel = False
 
     for d in datas:
-        for s in ["do1", "do3"]:
+        for s in secoes:
             res = baixar_ou_carregar_indice_dou(d, s)
+            if not res.get("sucesso", False):
+                continue
             itens = res.get("itens", [])
             total_atos_varridos += len(itens)
 
@@ -530,11 +548,20 @@ def executar_coleta_e_filtragem(datas: List[str] = None) -> Dict[str, Any]:
                 if ("transportes aquavi" in h.lower() or "antaq" in h.lower()) and ("acórdão" in tipo.lower() or "acórdão" in titulo.lower() or "acordao" in titulo.lower()):
                     url_t = (it.get("urlTitle") or "").strip()
                     url_c = f"https://www.in.gov.br/web/dou/-/{url_t}"
-                    status_h = testar_url_http_200(url_c)
+                    if portal_http_indisponivel:
+                        status_h = 0
+                    else:
+                        status_h = testar_url_http_200(url_c, timeout=8)
+                        if status_h != 200:
+                            falhas_http_consecutivas += 1
+                            if falhas_http_consecutivas >= 2:
+                                portal_http_indisponivel = True
+                        else:
+                            falhas_http_consecutivas = 0
                     proc_a, rel_a = extrair_processo_relator(content)
                     l0_a = extrair_primeira_linha(content)
 
-                    # Obtém texto completo para avaliação sem truncamento
+                    # Obtém texto completo para avaliação sem truncamento (ou usa índice oficial se portal estiver em manutenção)
                     txt_completo_a = obter_texto_completo_ato(url_c, content) if status_h == 200 else content
 
                     # Extrai Unidade Técnica oficial
@@ -626,10 +653,20 @@ def executar_coleta_e_filtragem(datas: List[str] = None) -> Dict[str, Any]:
                     })
                     continue
 
-                # Trava 4: Teste HTTP 200 obrigatório
+                # Trava 4: Teste HTTP 200 (com degradação segura quando in.gov.br está em manutenção)
                 url_completa = f"https://www.in.gov.br/web/dou/-/{url_title}"
-                status_http = testar_url_http_200(url_completa)
-                if status_http != 200:
+                if portal_http_indisponivel:
+                    status_http = 0
+                else:
+                    status_http = testar_url_http_200(url_completa, timeout=8)
+                    if status_http != 200:
+                        falhas_http_consecutivas += 1
+                        if falhas_http_consecutivas >= 2:
+                            portal_http_indisponivel = True
+                    else:
+                        falhas_http_consecutivas = 0
+
+                if status_http != 200 and not portal_http_indisponivel:
                     atos_descartados.append({
                         "data": d,
                         "secao": s.upper(),
@@ -665,12 +702,8 @@ def executar_coleta_e_filtragem(datas: List[str] = None) -> Dict[str, Any]:
                     })
                     continue
 
-                # Se for ato de REIDI ou Enquadramento Prioritário: grava o registro completo no JSONL local
-                eh_reidi_ou_enquadramento = "REIDI" in temas_objeto or "debêntures" in temas_objeto or "enquadramento" in objeto_literal.lower()
-                if eh_reidi_ou_enquadramento:
-                    reg_reidi = extrair_dados_reidi_enquadramento(it, txt_completo, d, s.upper(), url_completa)
-                    gravar_registro_reidi_local(reg_reidi)
-                    registros_reidi_enquadramento.append(reg_reidi)
+                # Decisão 41 (28/11/2026): o Radar não grava mais em dados_reidi/ (base migrou para o projeto P-16).
+                # O registro de enquadramento REIDI não é mais persistido localmente pelo coletor do Radar.
 
                 atos_aprovados.append({
                     "data": d,
@@ -703,25 +736,70 @@ def executar_coleta_e_filtragem(datas: List[str] = None) -> Dict[str, Any]:
     }
 
 
-def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True) -> Dict[str, list]:
+def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: int = 30) -> Dict[str, list]:
     """
-    Consolida e distribui os atos aprovados do DOU nas abas existentes do Radar:
+    Decisões 40 e 41 (28/11/2026, A-067):
+    Consolida e distribui os atos aprovados do DOU dos últimos `janela_dias` dias corridos (leitura diária)
+    nas abas existentes do Radar, sem gravar em `dados_reidi/`:
     - participativo: Consultas e audiências públicas publicadas no DOU
     - estruturacao: Decretos PPI/PND e Acórdãos ANTAQ de modelagem/arrendamento
     - leiloes: Editais e avisos de licitação de infraestrutura no DO3
     - sfn: Resoluções CMN, atos FMM, fundos garantidores e debêntures incentivadas (sem CNPJ)
     """
-    arq_cons = PASTA_CACHE_DOU / "resultado_consolidado_fase1.json"
-    if usar_cache_se_disponivel and arq_cons.exists():
-        try:
-            dados = json.loads(arq_cons.read_text(encoding="utf-8"))
-        except Exception:
-            dados = executar_coleta_e_filtragem()
-    else:
-        dados = executar_coleta_e_filtragem()
+    datas_janela = _listar_datas_janela_dou(dias_corridos=janela_dias)
+    # Datas recentes elegíveis a nova tentativa online (hoje + até 3 dias úteis anteriores, regra A-060)
+    datas_recentes_online = set(datas_janela[:4])
 
-    atos_aprovados = dados.get("atos_aprovados", [])
-    acordaos_antaq = dados.get("acordaos_antaq_avaliados", [])
+    atos_aprovados = []
+    acordaos_antaq = []
+    urls_atos_vistos = set()
+    urls_acordaos_vistos = set()
+
+    for data_d in datas_janela:
+        arq_filt = PASTA_CACHE_DOU / f"filtrado_abas_{data_d}.json"
+        dados_dia = None
+
+        if usar_cache_se_disponivel and arq_filt.exists():
+            try:
+                dados_dia = json.loads(arq_filt.read_text(encoding="utf-8"))
+            except Exception:
+                dados_dia = None
+
+        if dados_dia is None:
+            # Verifica se o dia já tem cache DOU válido (do1 ou do3) ou se é recente para tentativa online
+            tem_cache_do1 = _cache_dou_valido(data_d, "do1")
+            tem_cache_do3 = _cache_dou_valido(data_d, "do3")
+            if data_d in datas_recentes_online:
+                secoes_dia = ["do1", "do3"]
+            else:
+                secoes_dia = [s for s, ok in (("do1", tem_cache_do1), ("do3", tem_cache_do3)) if ok]
+
+            if not secoes_dia:
+                continue
+
+            dados_dia = executar_coleta_e_filtragem(datas=[data_d], secoes=secoes_dia)
+            # Só persiste o cache filtrado do dia se pelo menos uma seção teve leitura bem-sucedida
+            if any(_cache_dou_valido(data_d, s) for s in secoes_dia):
+                try:
+                    arq_filt.write_text(json.dumps({
+                        "data": data_d,
+                        "atos_aprovados": dados_dia.get("atos_aprovados", []),
+                        "acordaos_antaq_avaliados": dados_dia.get("acordaos_antaq_avaliados", []),
+                    }, ensure_ascii=False, indent=2), encoding="utf-8")
+                except Exception:
+                    pass
+
+        for ato in dados_dia.get("atos_aprovados", []):
+            u = ato.get("url") or f"{ato.get('data')}|{ato.get('titulo')}"
+            if u not in urls_atos_vistos:
+                urls_atos_vistos.add(u)
+                atos_aprovados.append(ato)
+
+        for ac in dados_dia.get("acordaos_antaq_avaliados", []):
+            u = ac.get("url") or f"{ac.get('data')}|{ac.get('numero')}"
+            if u not in urls_acordaos_vistos:
+                urls_acordaos_vistos.add(u)
+                acordaos_antaq.append(ac)
 
     cards_distribuidos = {
         "participativo": [],
@@ -854,9 +932,9 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True) -> Dict[str, 
     qtd_reidi = sum(1 for ato in atos_aprovados if ato.get("eh_reidi_rfb"))
     if qtd_reidi > 0:
         desc_reidi = (
-            f"Foram identificados e catalogados {qtd_reidi} Atos Declaratórios Executivos de habilitação e coabilitação "
-            "ao Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (REIDI) publicados nas edições do DO1. "
-            "Conforme diretriz de privacidade, os dados fiscais e CNPJs completos são armazenados estritamente na base analítica local (dados_reidi/)."
+            f"Foram identificados {qtd_reidi} Atos Declaratórios Executivos de habilitação e coabilitação "
+            f"ao Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (REIDI) publicados no DO1 nos últimos {janela_dias} dias "
+            "(sem exposição de CNPJ individual nesta página pública)."
         )
         cards_distribuidos["sfn"].append({
             "id": "DOU_SFN_PAINEL_REIDI_AGREGADO",
@@ -876,8 +954,8 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True) -> Dict[str, 
             "termo_casado": "REIDI",
             "ementa": desc_reidi,
             "objeto_normativo": desc_reidi,
-            "resumo_ia": f"Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal ({qtd_reidi} atos recentes auditados na base analítica local).",
-            "resumo_executivo": f"Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal ({qtd_reidi} atos recentes auditados).",
+            "resumo_ia": f"Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal ({qtd_reidi} atos nos últimos {janela_dias} dias, sem exposição de CNPJ individual).",
+            "resumo_executivo": f"Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal ({qtd_reidi} atos nos últimos {janela_dias} dias).",
             "pontos_atencao": "Incentivo fiscal a projetos setoriais de infraestrutura (suspensão de PIS/COFINS em bens e serviços).",
             "url": "https://www.in.gov.br",
             "url_principal": "https://www.in.gov.br",
@@ -887,10 +965,15 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True) -> Dict[str, 
         })
 
     # 3. Acórdãos ANTAQ filtrados pelo objeto que entraram (o 640 já possui card dedicado Portaria 530)
+    urls_est_ja = {c.get("url") for c in cards_distribuidos["estruturacao"] if c.get("url")}
     for ac in acordaos_antaq:
         if ac.get("passou_tematico") and "640" not in ac.get("numero", ""):
             titulo_ac = ac.get("numero", "")
             url_ac = ac.get("url", "")
+            if url_ac and url_ac in urls_est_ja:
+                continue
+            if url_ac:
+                urls_est_ja.add(url_ac)
             ut_ac = ac.get("unidade_tecnica") or "ANTAQ"
             obj_ac = ac.get("objeto") or ac.get("primeira_linha_literal", "")
             temas_ac = ac.get("temas", [])
