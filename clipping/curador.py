@@ -83,7 +83,7 @@ def _url_segura_permitida(url: str) -> bool:
 PROMPT_CURADORIA = """
 Você é um Analista Sênior de Inteligência Regulatória, Financeira e Tecnológica especializado no ecossistema brasileiro de Infraestrutura, Seguros Corporativos, Mercado de Carbono, Mercado de Capitais e Tecnologia/Gestão Aplicada.
 
-Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (numeradas como [ID: 1], [ID: 2], etc.), filtrar o ruído, eliminar duplicidades e estruturar as matérias mais relevantes dentro de 5 blocos temáticos e suas respectivas subseções editoriais:
+Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (numeradas como [ID: 1], [ID: 2], etc.), filtrar o ruído, eliminar duplicidades e estruturar as matérias mais relevantes dentro de 7 blocos temáticos e suas respectivas subseções editoriais:
 
 1. "infra" (Infraestrutura & Outorgas):
    - Subseções possíveis: "Leilões, Editais & PPI", "Regulação & Contratos (ANTT / ANAC / ANTAQ / Portos)", "Reequilíbrio & Matriz de Riscos"
@@ -93,7 +93,11 @@ Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (
    - Subseções possíveis: "SBCE, Eco Invest & Financiamento Climático", "Transição Energética, Minerais Críticos & ESG", "Segurança Jurídica & Integridade de Créditos"
 4. "divida" (Instrumentos de Dívida & Mercado de Capitais):
    - Subseções possíveis: "Debêntures & Leis 12.431 / 14.801", "Regulação CVM, ANBIMA & BNDES", "Mercado de Crédito Privado & Títulos Verdes"
-5. "tech" (Tecnologia, IA & Gestão Aplicada):
+5. "politica" (Política & Articulação Institucional):
+   - Subseções possíveis: "Esplanada, Ministérios & Estatais", "Congresso, Comissões & Lideranças", "Pauta Legislativa & Articulação Federal"
+6. "economia" (Economia & Política Fiscal/Tributária):
+   - Subseções possíveis: "Reforma Tributária & Regulação Fiscal", "Política Monetária, Juros & Câmbio (BC / Copom)", "Orçamento, Arcabouço Fiscal & Macro"
+7. "tech" (Tecnologia, IA & Gestão Aplicada):
    - Subseções possíveis: "IA, Automação & Produtividade Executiva", "Infraestrutura Digital, Energia & GovTech / FinTech", "Estratégia & Tendências Globais (McKinsey / a16z / Mercado)"
 
 CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
@@ -101,6 +105,8 @@ CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
 - CORTES OBRIGATÓRIOS POR VERTICAL (decisão editorial de 23/11/2026):
   * Em "seguros": DESCARTE eventos cerimoniais/homenagens institucionais (ex.: sessões solenes, prêmios, debates genéricos de "perspectivas"), seguro de varejo/auto/vida/residencial/rural, releases comerciais de lançamento de produtos/vertical e agenda institucional sem decisão (ex.: "Susep participa de reuniões", missões, fóruns e encontros internacionais). MANTENHA grandes riscos, seguro-garantia (performance bond), resseguro, sinistros climáticos em infraestrutura e regulação concreta da SUSEP/CNSP/CNseg.
   * Em "divida": DESCARTE FIDCs ou operações de crédito de varejo/PME (ex.: cartões, plataformas PME, crédito vencido), Fiagros, fundos imobiliários (FII) e fatos corporativos isolados sem relação com infraestrutura ou regulação do mercado (inclusive questionamento da CVM a um fundo ou companhia específicos fora de infraestrutura). MANTENHA debêntures incentivadas/de infraestrutura (Leis 12.431/14.801), REIDI, BNDES, fundos públicos/garantidores, títulos verdes e regulação ou agenda regulatória da CVM/ANBIMA/CMN.
+  * Em "politica": DESCARTE fofoca política, pesquisas eleitorais genéricas, brigas em redes sociais, casos policiais comuns e política municipal/estadual sem reflexo federal. MANTENHA disputas e trocas no comando de ministérios, estatais e órgãos federais, composição/presidência de comissões relevantes (CI, CAE, CFT, CVT), lideranças do Congresso, vetos, MPs e articulações entre Planalto e Congresso com impacto institucional, orçamentário ou regulatório.
+  * Em "economia": DESCARTE finanças pessoais, recomendações de ações/bolsa de varejo, balanços corporativos isolados sem impacto macro e colunas puramente opinativas sem fato novo. MANTENHA regulamentação e impactos da reforma tributária, decisões de Copom/Banco Central/CMN/Fazenda, arcabouço fiscal, orçamento da União, contingenciamentos/bloqueios, PAC e indicadores macro (PIB, IPCA, juros, câmbio) com efeito sobre investimentos e concessões.
   * Em "tech": DESCARTE releases corporativos (certificações, prêmios, treinamentos comerciais para corretoras, contrato ou fornecimento de empresa privada divulgado por revista setorial), gadgets de consumo e artigos genéricos fora de nosso escopo. MANTENHA apenas pautas que cruzem tecnologia/IA/gestão com infraestrutura digital (data centers, demanda energética da IA), aplicação de IA no setor público/financeiro/regulatório ou estratégia executiva de alta densidade.
 - GOVERNANÇA DE AGÊNCIAS REGULADORAS E CONTROLE (ALTA RELEVÂNCIA EM "infra"): trate como fato concreto relevante qualquer votação, adiamento, parecer ou projeto no Congresso sobre quarentena, indicações, sabatinas ou vacância em agências reguladoras (ANTT, ANTAQ, ANAC, ANEEL, ANP, etc.), bem como eleição ou mudança na presidência do TCU e decisões estruturais do TCU sobre transportes ou concessões.
 - RELEVÂNCIA PRÓPRIA DOS SETORES DE TRANSPORTE (decisão 29, 24/11/2026): na vertical "infra", fato CONCRETO sobre portos, aeroportos, hidrovias, ferrovias ou rodovias NÃO é "baixa relevância", ainda que venha de veículo setorial ou regional. São fatos concretos: contrato, edital, leilão, concessão, arrendamento ou renovação; obra, dragagem ou investimento com valor; decisão ou manifestação do TCU, do Ministério Público junto ao TCU, das agências (ANTAQ, ANAC, ANTT) ou de autoridade portuária; ZPE ligada a porto; dado operacional relevante de concessão (ex.: volume do free flow); tarifa, desconto tarifário ou regra de cobrança de autoridade portuária, concessionária ou agência; estatística oficial periódica de movimento (passageiros, carga, contêineres) divulgada por órgão público (ex.: movimento mensal de passageiros aéreos divulgado pelo Ministério ou pela ANAC). A publicação de edital, aviso de licitação ou arrendamento é fato novo mesmo que o leilão já tenha sido anunciado antes. Continue descartando eco de fato já publicado, eventos, premiações e releases sem fato concreto, e notícia operacional trivial (ex.: trem natalino, vagas de emprego, ampliação sazonal de voos).
@@ -145,6 +151,8 @@ Retorne ESTRITAMENTE um objeto JSON no seguinte formato:
   "seguros": [...],
   "carbono": [...],
   "divida": [...],
+  "politica": [...],
+  "economia": [...],
   "tech": [...],
   "descartados": [
     {
@@ -221,7 +229,7 @@ def _vincular_links_originais(dados_curados, noticias_brutas, mapa_selecao=None)
     links_usados = set()
     resultado_limpo = {}
 
-    for vertical in ["infra", "seguros", "carbono", "divida", "tech"]:
+    for vertical in ["infra", "seguros", "carbono", "divida", "politica", "economia", "tech"]:
         itens_vert = dados_curados.get(vertical, [])
         novos_itens = []
         for item in itens_vert:
@@ -309,6 +317,8 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
             "seguros": 0,
             "carbono": 0,
             "divida": 0,
+            "politica": 0,
+            "economia": 0,
             "tech": 0,
         }
 
@@ -414,6 +424,22 @@ CRITERIOS_TEMATICOS_CONTINGENCIA = {
         ],
         "ruidos": [],
     },
+    "politica": {
+        "positivos": [
+            "ministério", "ministro", "reforma ministerial", "estatal", "estatais", "congresso",
+            "senado", "câmara dos deputados", "comissão de infraestrutura", "liderança", "veto",
+            "medida provisória", "centrão", "planalto"
+        ],
+        "ruidos": ["futebol", "novela", "crime", "homicídio", "polícia militar"],
+    },
+    "economia": {
+        "positivos": [
+            "reforma tributária", "cbs", "ibs", "copom", "selic", "banco central", "arcabouço fiscal",
+            "política fiscal", "orçamento", "contingenciamento", "bloqueio", "ministério da fazenda",
+            "pib", "ipca", "inflação", "câmbio", "pac"
+        ],
+        "ruidos": ["finanças pessoais", "como investir", "loteria", "mega-sena"],
+    },
     "tech": {
         "positivos": [
             "inteligência artificial", " ia ", " ai ", "ia,", "ia.", "data center", "data centers",
@@ -514,6 +540,8 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         "seguros": "Seguros Corporativos, Garantias & SUSEP (Contingência sem IA)",
         "carbono": "Mercado de Carbono, Clima & ESG (Contingência sem IA)",
         "divida": "Debêntures, Mercado de Capitais & Fomento (Contingência sem IA)",
+        "politica": "Política & Articulação Institucional (Contingência sem IA)",
+        "economia": "Economia & Política Fiscal/Tributária (Contingência sem IA)",
         "tech": "Tecnologia, IA & Gestão Aplicada (Contingência sem IA)",
     }
     agrupado = {v: [] for v in subsecoes_padrao}
@@ -794,7 +822,7 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
     cache = _carregar_cache_noticias()
     itens_cache = cache.setdefault("itens", {})
 
-    client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120000))
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000))
 
     # Prepara o payload enviando título, data curta e resumo curto (nunca URLs nem páginas inteiras)
     payload_linhas = []
