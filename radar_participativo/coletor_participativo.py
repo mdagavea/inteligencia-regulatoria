@@ -772,35 +772,52 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
 
         for idx_p, p_tag in enumerate(core.find_all("p"), 1):
             txt = re.sub(r"\s{2,}", " ", p_tag.get_text(" ", strip=True))
-            if "2026" not in txt or "audiência pública" not in txt.lower():
+            if not re.search(r"\b20\d{2}\b", txt) or "audiência pública" not in txt.lower():
                 continue
             a_tag = p_tag.find("a", href=True)
-            href = a_tag["href"].strip() if a_tag else ""
+            href_raw = a_tag["href"].strip() if a_tag else ""
+            href = urllib.parse.urljoin(url_antaq, href_raw) if href_raw else ""
             if not href or "gov.br/antaq" not in href:
                 continue
 
-            m_num = re.search(r"(\d{1,2}/2026)", txt)
-            num_ap = m_num.group(1) if m_num else f"{idx_p}/2026"
+            m_num = re.search(r"(\d{1,2}/20\d{2})", txt)
+            num_ap = m_num.group(1) if m_num else f"{idx_p}/{hoje.year}"
 
             # Inspeciona a subpágina para extrair datas de início/fim e anexos PDF
-            req_sub = urllib.request.Request(href, headers=headers)
-            with urllib.request.urlopen(req_sub, context=ctx, timeout=15) as r_sub:
-                sub_html = r_sub.read().decode("utf-8", errors="replace")
+            try:
+                req_sub = urllib.request.Request(href, headers=headers)
+                with urllib.request.urlopen(req_sub, context=ctx, timeout=15) as r_sub:
+                    sub_html = r_sub.read().decode("utf-8", errors="replace")
+            except Exception as e_sub:
+                print(f"   [Aviso] Subpágina ANTAQ AP {num_ap} indisponível: {e_sub}")
+                continue
             sub_soup = BeautifulSoup(sub_html, "html.parser").select_one("#content-core") or BeautifulSoup(sub_html, "html.parser")
             sub_txt = re.sub(r"\s{2,}", " ", sub_soup.get_text(" ", strip=True))
 
-            datas_br = re.findall(r"\b(\d{2}/\d{2}/2026)\b", sub_txt)
-            datas_obj = []
-            for d_s in datas_br:
+            # Tenta primeiro extrair janela explícita (ex.: "de 30/11/2026 até 14/01/2027" ou "30/11/2026 a 14/01/2027")
+            d_ini, d_fim = None, None
+            m_jan = re.search(r"\b(\d{2}/\d{2}/20\d{2})\s+(?:a|at[eé])\s+(?:às\s+\d{1,2}h\d{0,2}\s+do\s+dia\s+)?(\d{2}/\d{2}/20\d{2})\b", sub_txt, re.I)
+            if m_jan:
                 try:
-                    dd, mm, yyyy = map(int, d_s.split("/"))
-                    datas_obj.append(date(yyyy, mm, dd))
+                    d1, m1, y1 = map(int, m_jan.group(1).split("/"))
+                    d2, m2, y2 = map(int, m_jan.group(2).split("/"))
+                    d_ini, d_fim = date(y1, m1, d1), date(y2, m2, d2)
                 except Exception:
-                    pass
-            if not datas_obj:
-                continue
-            d_ini = min(datas_obj)
-            d_fim = max(datas_obj)
+                    d_ini, d_fim = None, None
+
+            if d_ini is None or d_fim is None:
+                datas_br = re.findall(r"\b(\d{2}/\d{2}/20\d{2})\b", sub_txt)
+                datas_obj = []
+                for d_s in datas_br:
+                    try:
+                        dd, mm, yyyy = map(int, d_s.split("/"))
+                        datas_obj.append(date(yyyy, mm, dd))
+                    except Exception:
+                        pass
+                if not datas_obj:
+                    continue
+                d_ini = min(datas_obj)
+                d_fim = max(datas_obj)
             dias_rest = (d_fim - hoje).days
             if dias_rest < -3:
                 continue
@@ -818,7 +835,7 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
             docs_antaq = []
             vistas_u = set()
             for a_doc in sub_soup.find_all("a", href=True):
-                u_doc = a_doc["href"].strip()
+                u_doc = urllib.parse.urljoin(href, a_doc["href"].strip())
                 t_doc = a_doc.get_text(" ", strip=True) or "Documento ANTAQ"
                 if not u_doc.startswith("http") or u_doc in vistas_u:
                     continue
