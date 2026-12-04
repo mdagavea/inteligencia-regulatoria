@@ -80,6 +80,21 @@ SOCIAL_MEDIA_BLOCKLIST = (
     "pinterest.com",
 )
 
+PUBLI_FONTES_BLOCKLIST = (
+    "estadão blue studio",
+    "estadao blue studio",
+    "estadão ri",
+    "estadao ri",
+)
+
+PUBLI_TITULOS_BLOCKLIST = (
+    "agência de comunicação -",
+    "agencia de comunicacao -",
+    "ouça a rádio",
+    "ouca a radio",
+    "📱 conectado",
+)
+
 FUSO_BRT = timezone(timedelta(hours=-3))
 ULTIMOS_DESCARTADOS_ANTIGOS = []
 ULTIMO_STATUS_FEEDS_DIRETOS = []
@@ -141,20 +156,21 @@ def _titulo_contem_termo_tema(titulo, termos):
 def _buscar_vip_em_grupos(tema_q, when, max_results, margem_horas, vertical_tag, chave_metrica=None):
     """
     Executa a busca VIP em grupos de até 3 sites sem parênteses + tema (Desenho B, A-062),
-    mantendo os 10 veículos prioritários, as mesmas palavras de tema e o mesmo teto de vagas.
+    mantendo os 10 veículos prioritários, as mesmas palavras de tema e limite ampliado por vertical.
     """
     termos = _extrair_termos_tema_query(tema_q)
+    max_por_grupo = min(max_results, 8)
     por_grupo = []
     for g_str in VIP_SITE_GROUPS:
         q_grupo = f"{g_str} {tema_q}"
-        r = fetch_google_news(q_grupo, when=when, max_results=max_results, margem_horas=margem_horas, vertical_tag=vertical_tag)
+        r = fetch_google_news(q_grupo, when=when, max_results=max_por_grupo, margem_horas=margem_horas, vertical_tag=vertical_tag)
         por_grupo.append(r)
 
     # Intercala resultados dos grupos priorizando matérias com termo do tema no título
     com_tema = []
     sem_tema = []
     vistos = set()
-    for idx in range(max_results):
+    for idx in range(max_por_grupo):
         for lista_g in por_grupo:
             if idx < len(lista_g):
                 it = lista_g[idx]
@@ -259,6 +275,13 @@ def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, verti
         if any(dom in source_href for dom in SOCIAL_MEDIA_BLOCKLIST):
             continue
         if source.strip().lower() in ("instagram", "facebook", "tiktok", "threads"):
+            continue
+        # Filtra publieditoriais, informes de RI e chamadas de rádio/newsletter sem perder vaga no lote
+        src_low = source.strip().lower()
+        tit_low = title.strip().lower()
+        if any(b in src_low for b in PUBLI_FONTES_BLOCKLIST):
+            continue
+        if any(tit_low.startswith(b) or b in tit_low for b in PUBLI_TITULOS_BLOCKLIST):
             continue
 
         link = entry.get("link", "").strip()
@@ -943,18 +966,18 @@ def fetch_all_raw_news(when="24h"):
                 it["vertical_original"] = it.get("vertical_original") or vertical_tag
                 coleta.append(it)
 
-    # 1. Via Expressa VIP + Varredura Aberta por vertical (Degrau 1: 9 VIP + 8 Abertas)
+    # 1. Via Expressa VIP + Varredura Aberta por vertical (VIP ampliado: até 24 VIP + 8 Abertas)
     for key, info in queries.items():
         # 1a. Faixa VIP (Assinaturas & Veículos Prioritários — grupos de até 3 sites sem parênteses + tema, A-062)
-        itens_vip = _buscar_vip_em_grupos(info["vip_query"], when=when, max_results=9, margem_horas=margem_dia, vertical_tag=key)
+        itens_vip = _buscar_vip_em_grupos(info["vip_query"], when=when, max_results=24, margem_horas=margem_dia, vertical_tag=key)
         if len(itens_vip) < 4:
-            itens_vip = _buscar_vip_em_grupos(info["vip_query"], when="72h", max_results=9, margem_horas=margem_dia, vertical_tag=key)
+            itens_vip = _buscar_vip_em_grupos(info["vip_query"], when="72h", max_results=24, margem_horas=margem_dia, vertical_tag=key)
         adicionar_itens(itens_vip, key)
 
         # 1a-extra. Buscas VIP complementares (ex.: governança de agências reguladoras)
         for idx_ex, q_extra in enumerate(info.get("extra_vip_queries", []), 1):
             chave_ex = f"{key}_extra" if idx_ex == 1 else f"{key}_extra_{idx_ex}"
-            itens_extra = _buscar_vip_em_grupos(q_extra, when=when, max_results=5, margem_horas=margem_dia, vertical_tag=key, chave_metrica=chave_ex)
+            itens_extra = _buscar_vip_em_grupos(q_extra, when=when, max_results=10, margem_horas=margem_dia, vertical_tag=key, chave_metrica=chave_ex)
             adicionar_itens(itens_extra, key)
 
         # 1b. Faixa Aberta (Descoberta geral)
