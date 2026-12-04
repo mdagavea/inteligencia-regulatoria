@@ -52,6 +52,23 @@ MEDALHOES_SVG = {
         <circle cx="45" cy="45" r="16"/><path d="M57 57 L73 73"/><path d="M37 48 L43 42 L48 46 L54 39"/>
       </g>
     </svg>""",
+    "politica": """<svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#6B2D46"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 70 H74"/><path d="M30 44 H70"/><path d="M28 44 L50 26 L72 44"/>
+        <path d="M36 44 V70"/><path d="M50 44 V70"/><path d="M64 44 V70"/>
+      </g>
+    </svg>""",
+    "economia": """<svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#2E6B4F"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 25 V75"/><path d="M62 36 C62 30 56 28 50 28 C42 28 38 32 38 37 C38 43 44 45 50 47 C57 49 63 52 63 58 C63 65 57 69 50 69 C43 69 38 66 37 61"/>
+      </g>
+    </svg>""",
 }
 
 TEMPLATE_HTML = """<!DOCTYPE html>
@@ -89,6 +106,14 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       --color-tech: #3B4D6B;
       --dark-tech: #28364D;
       --bg-tech: #E5E9F0;
+
+      --color-politica: #6B2D46;
+      --dark-politica: #4E1F32;
+      --bg-politica: #F4E4EB;
+
+      --color-economia: #2E6B4F;
+      --dark-economia: #1F4D38;
+      --bg-economia: #E2F0E9;
     }}
 
     * {{ box-sizing: border-box; }}
@@ -415,6 +440,16 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       background: repeating-linear-gradient(90deg, var(--color-divida) 0px, var(--color-divida) 14px, var(--dark-divida) 14px, var(--dark-divida) 16px);
     }}
     .theme-divida .item-count-badge {{ color: var(--color-divida); }}
+
+    .theme-politica .card-header {{
+      background: repeating-linear-gradient(90deg, var(--color-politica) 0px, var(--color-politica) 14px, var(--dark-politica) 14px, var(--dark-politica) 16px);
+    }}
+    .theme-politica .item-count-badge {{ color: var(--color-politica); }}
+
+    .theme-economia .card-header {{
+      background: repeating-linear-gradient(90deg, var(--color-economia) 0px, var(--color-economia) 14px, var(--dark-economia) 14px, var(--dark-economia) 16px);
+    }}
+    .theme-economia .item-count-badge {{ color: var(--color-economia); }}
 
     .theme-tech {{ grid-column: 1 / -1; }}
     .theme-tech .card-header {{
@@ -1220,6 +1255,8 @@ def gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=None
         "seguros": ("🛡️", "Seguros & Grandes Riscos"),
         "carbono": ("🍃", "Carbono & Transição Climática"),
         "divida": ("📈", "Dívida & Mercado de Capitais"),
+        "politica": ("🏛️", "Política & Articulação Institucional"),
+        "economia": ("💵", "Economia & Política Fiscal/Tributária"),
         "tech": ("🔍", "Tecnologia, IA & Gestão"),
     }
     for chave, (emoji, nome) in icones.items():
@@ -1364,6 +1401,8 @@ def gerar_html_email_resumo(dados_curados, data_formatada, processos_recentes=No
         ("seguros", "🛡️ Seguros de Grandes Riscos", "#D2694A"),
         ("carbono", "🍃 Mercado de Carbono & Transição Climática", "#2F8291"),
         ("divida", "📈 Instrumentos de Dívida & Mercado de Capitais", "#C18C24"),
+        ("politica", "🏛️ Política & Articulação Institucional", "#6B2D46"),
+        ("economia", "💵 Economia & Política Fiscal/Tributária", "#2E6B4F"),
         ("tech", "🔍 Tecnologia, IA & Gestão Aplicada", "#3B4D6B"),
     ]
 
@@ -1474,6 +1513,8 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
         ("seguros", "Seguros de Grandes Riscos"),
         ("carbono", "Mercado de Carbono & Transição Climática"),
         ("divida", "Instrumentos de Dívida & Mercado de Capitais"),
+        ("politica", "Política & Articulação Institucional"),
+        ("economia", "Economia & Política Fiscal/Tributária"),
         ("tech", "Tecnologia, IA & Gestão Aplicada"),
     ]
 
