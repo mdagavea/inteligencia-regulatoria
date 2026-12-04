@@ -100,8 +100,9 @@ CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
 - PRIORIZE SEMPRE os veículos de primeira linha e fontes especializadas: Valor Econômico, Broadcast, Reuters, Estadão, Folha de S.Paulo, O Globo, Agência iNFRA (site aberto), BE News, JOTA, Capital Reset / Reset News, CNseg, McKinsey, a16z, Environmental Finance e órgãos oficiais (Gov.br, BNDES, CVM, SUSEP, ANTT, ANTAQ, ANAC).
 - CORTES OBRIGATÓRIOS POR VERTICAL (decisão editorial de 23/11/2026):
   * Em "seguros": DESCARTE eventos cerimoniais/homenagens institucionais (ex.: sessões solenes, prêmios, debates genéricos de "perspectivas"), seguro de varejo/auto/vida/residencial/rural, releases comerciais de lançamento de produtos/vertical e agenda institucional sem decisão (ex.: "Susep participa de reuniões", missões, fóruns e encontros internacionais). MANTENHA grandes riscos, seguro-garantia (performance bond), resseguro, sinistros climáticos em infraestrutura e regulação concreta da SUSEP/CNSP/CNseg.
-  * Em "divida": DESCARTE FIDCs ou operações de crédito de varejo/PME (ex.: cartões, plataformas PME, crédito vencido), Fiagros, fundos imobiliários (FII) e fatos corporativos isolados sem relação com infraestrutura ou regulação do mercado (inclusive questionamento da CVM a um fundo ou companhia específicos fora de infraestrutura). MANTENHA debêntures incentivadas/de infraestrutura (Leis 12.431/14.801), REIDI, BNDES, fundos públicos/garantidores, títulos verdes e regulação da CVM/ANBIMA/CMN.
+  * Em "divida": DESCARTE FIDCs ou operações de crédito de varejo/PME (ex.: cartões, plataformas PME, crédito vencido), Fiagros, fundos imobiliários (FII) e fatos corporativos isolados sem relação com infraestrutura ou regulação do mercado (inclusive questionamento da CVM a um fundo ou companhia específicos fora de infraestrutura). MANTENHA debêntures incentivadas/de infraestrutura (Leis 12.431/14.801), REIDI, BNDES, fundos públicos/garantidores, títulos verdes e regulação ou agenda regulatória da CVM/ANBIMA/CMN.
   * Em "tech": DESCARTE releases corporativos (certificações, prêmios, treinamentos comerciais para corretoras, contrato ou fornecimento de empresa privada divulgado por revista setorial), gadgets de consumo e artigos genéricos fora de nosso escopo. MANTENHA apenas pautas que cruzem tecnologia/IA/gestão com infraestrutura digital (data centers, demanda energética da IA), aplicação de IA no setor público/financeiro/regulatório ou estratégia executiva de alta densidade.
+- GOVERNANÇA DE AGÊNCIAS REGULADORAS E CONTROLE (ALTA RELEVÂNCIA EM "infra"): trate como fato concreto relevante qualquer votação, adiamento, parecer ou projeto no Congresso sobre quarentena, indicações, sabatinas ou vacância em agências reguladoras (ANTT, ANTAQ, ANAC, ANEEL, ANP, etc.), bem como eleição ou mudança na presidência do TCU e decisões estruturais do TCU sobre transportes ou concessões.
 - RELEVÂNCIA PRÓPRIA DOS SETORES DE TRANSPORTE (decisão 29, 24/11/2026): na vertical "infra", fato CONCRETO sobre portos, aeroportos, hidrovias, ferrovias ou rodovias NÃO é "baixa relevância", ainda que venha de veículo setorial ou regional. São fatos concretos: contrato, edital, leilão, concessão, arrendamento ou renovação; obra, dragagem ou investimento com valor; decisão ou manifestação do TCU, do Ministério Público junto ao TCU, das agências (ANTAQ, ANAC, ANTT) ou de autoridade portuária; ZPE ligada a porto; dado operacional relevante de concessão (ex.: volume do free flow); tarifa, desconto tarifário ou regra de cobrança de autoridade portuária, concessionária ou agência; estatística oficial periódica de movimento (passageiros, carga, contêineres) divulgada por órgão público (ex.: movimento mensal de passageiros aéreos divulgado pelo Ministério ou pela ANAC). A publicação de edital, aviso de licitação ou arrendamento é fato novo mesmo que o leilão já tenha sido anunciado antes. Continue descartando eco de fato já publicado, eventos, premiações e releases sem fato concreto, e notícia operacional trivial (ex.: trem natalino, vagas de emprego, ampliação sazonal de voos).
 - Descarte blogs regionais desconhecidos, fofocas políticas genéricas e acidentes de trânsito. Se um artigo estiver em inglês (ex.: a16z ou McKinsey), traduza o título e faça o resumo executivo em português.
 - Quando uma newsletter do Gmail (ex.: Reset News, JOTA, McKinsey) abordar um tema de carbono, dívida, seguros, infra ou tech, aloque-a na vertical correspondente mantendo a indicação da fonte.
@@ -117,7 +118,7 @@ CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
   Junto com as notícias de hoje, você receberá a "MEMÓRIA DE FATOS JÁ PUBLICADOS NOS ÚLTIMOS DIAS". Aplique com rigor:
   1. REPERCUSSÃO COM ATRASO (ECO DE NOTÍCIA ANTERIOR): Se uma matéria de hoje apenas requenta ou repercute o mesmo fato já abordado na MEMÓRIA DOS ÚLTIMOS DIAS, DESCARTE-A. Nunca repita o mesmo fato em dias seguidos.
   2. DESDOBRAMENTO REAL (FATO NOVO NO PROCESSO) vs. REPETIÇÃO: Só inclua assunto de dias anteriores se houver avanço concreto novo (ex.: "TCU suspende edital", "Empresas entregam propostas"), deixando explícito o novo passo no resumo.
-  3. DEDUPLICAÇÃO NO MESMO DIA: Se vários veículos cobrirem o mesmo fato no mesmo dia, selecione APENAS A MELHOR cobertura.
+  3. DEDUPLICAÇÃO NO MESMO DIA: Se vários veículos cobrirem o mesmo fato no mesmo dia, selecione APENAS A MELHOR cobertura, dando preferência no desempate a veículos de primeira linha (Valor Econômico, Estadão, Folha de S.Paulo, O Globo, Broadcast, Agência iNFRA, BE News, JOTA, Capital Reset) sobre portais secundários.
   4. PRESERVAÇÃO DE PAUTAS HOMÔNIMAS: Não descarte matérias apenas por semelhança nominal se os objetos forem distintos (ex.: Lote 1 vs Lote 2; Acórdão 640 vs Acórdão 645).
 - REGRA DE VOLUME (decisões 28 e 29, de 23 e 24/11/2026): NÃO existe meta mínima nem número-alvo. Selecione TODOS os fatos novos e relevantes do lote, até o máximo da vertical; não descarte fato concreto e relevante só para manter a lista curta. Vertical sem fato novo pode ficar com 1, 2 ou nenhuma notícia; nunca preencha com notícia repetida, release comercial ou tema fora do escopo. Máximo: 12 em "infra" (setor central do leitor; recebe o espaço não usado pelas demais) e 7 em cada uma das outras verticais.
 
@@ -793,7 +794,7 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
     cache = _carregar_cache_noticias()
     itens_cache = cache.setdefault("itens", {})
 
-    client = genai.Client(api_key=key)
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120000))
 
     # Prepara o payload enviando título, data curta e resumo curto (nunca URLs nem páginas inteiras)
     payload_linhas = []
@@ -825,13 +826,16 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
 
     for m in modelos_candidatos:
         try:
+            cfg_kwargs = dict(
+                response_mime_type="application/json",
+                temperature=temperatura_ia,
+            )
+            if "-4-" in m or "3.8" in m:
+                cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=2048)
             response = client.models.generate_content(
                 model=m,
                 contents=prompt_final,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=temperatura_ia,
-                ),
+                config=types.GenerateContentConfig(**cfg_kwargs),
             )
             if response and response.text:
                 modelo_usado = m
