@@ -948,6 +948,16 @@ def fetch_all_raw_news(when="24h"):
             "query": '("inteligência artificial" OR "data center" OR McKinsey OR GovTech OR automação) (infraestrutura OR energia OR regulação OR governo OR financeiro OR produtividade)',
             "vip_query": '("inteligência artificial" OR "data center" OR McKinsey OR automação) (infraestrutura OR energia OR regulação OR bancos OR seguros OR gestão)',
         },
+        "politica": {
+            "nome": "Política & Articulação Institucional",
+            "query": '("reforma ministerial" OR "disputa por ministério" OR "comando de estatal" OR "liderança na Câmara" OR "liderança no Senado" OR "comissão de infraestrutura" OR "comissão de finanças") (Congresso OR governo OR Lula OR Motta OR Alcolumbre)',
+            "vip_query": '(ministério OR ministro OR estatal OR estatais OR "reforma ministerial" OR comissão OR liderança OR "Câmara" OR "Senado" OR "Congresso" OR veto OR "medida provisória") (disputa OR troca OR comando OR presidência OR indicação OR articulação OR votação OR infraestrutura OR orçamento)',
+        },
+        "economia": {
+            "nome": "Economia & Política Fiscal/Tributária",
+            "query": '("reforma tributária" OR "arcabouço fiscal" OR "meta fiscal" OR Copom OR "Banco Central" OR "Ministério da Fazenda") (regulamentação OR decisão OR impacto OR investimento OR juros OR orçamento)',
+            "vip_query": '("reforma tributária" OR Copom OR Selic OR "Banco Central" OR "arcabouço fiscal" OR "política fiscal" OR "orçamento" OR "bloqueio" OR "contingenciamento" OR "Fazenda" OR "PIB" OR "inflação" OR "IPCA" OR "câmbio" OR "PAC")',
+        },
     }
 
     ULTIMOS_DESCARTADOS_ANTIGOS.clear()
@@ -986,12 +996,22 @@ def fetch_all_raw_news(when="24h"):
             itens_abertos = fetch_google_news(info["query"], when="48h", max_results=8, margem_horas=margem_dia, vertical_tag=key)
         adicionar_itens(itens_abertos, key)
 
-    # 1c. Buscas próprias no Google Notícias para Poder360 e Portal BE News (A-054)
+    # 1c. Buscas próprias no Google Notícias para Poder360 e Portal BE News (A-054 + Política/Economia)
     buscas_dedicadas = [
         (
             'site:poder360.com.br (infraestrutura OR concessão OR leilão OR porto OR aeroporto OR ferrovia OR rodovia OR hidrovia OR aviação OR ANTT OR ANTAQ OR ANAC OR debêntures OR REIDI OR seguro OR SUSEP OR carbono OR SBCE OR "mercado de capitais")',
             8,
             "infra",
+        ),
+        (
+            'site:poder360.com.br (ministério OR estatal OR comissão OR liderança OR Congresso OR Senado OR Câmara OR "reforma ministerial" OR veto)',
+            6,
+            "politica",
+        ),
+        (
+            'site:poder360.com.br ("reforma tributária" OR Copom OR Selic OR "Banco Central" OR fiscal OR orçamento OR Fazenda OR PIB)',
+            6,
+            "economia",
         ),
         (
             'site:portalbenews.com.br (infraestrutura OR porto OR aeroporto OR hidrovia OR ferrovia OR rodovia OR transporte OR aviação OR concessão OR leilão OR arrendamento OR dragagem OR ANTAQ OR ANTT OR ANAC OR debêntures OR seguro OR carbono OR logística)',
