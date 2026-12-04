@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radar de Inteligência Regulatória (04/12 10:18)</title>
+  <title>Radar de Inteligência Regulatória (04/12 14:09)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -453,6 +453,7 @@
     .fase-ESTRUTURACAO_AUDIENCIA { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
     .fase-SUSPENSO { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .fase-REALIZADO_RECENTE { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .fase-FASE_NAO_CONFIRMADA { background: #f8fafc; color: #64748b; border: 1px dashed #94a3b8; }
 
     .dossier-card[data-status="ENCERRADO_RECENTE"] {
       background: #f1f5f9;
@@ -676,7 +677,7 @@
         <p>Monitoramento integrado do Ciclo de Outorgas: Participação Social (Brasil Participativo), Estruturação/EVTEAs (Infra S.A., BNDES, PNCP) e Leilões (ANTAQ, ANAC, ANTT, B3)</p>
       </div>
       <div class="header-meta">
-        <span class="date-badge">Atualizado em 04/12 10:18</span>
+        <span class="date-badge">Atualizado em 04/12 14:09</span>
         <a class="portal-link-btn" style="background:#f8fafc; color:#0f172a;" href="https://mdagavea.github.io/inteligencia-regulatoria/clipping.html">📰 Clipping Diário</a>
         <a class="portal-link-btn" href="https://brasilparticipativo.presidencia.gov.br/processes" target="_blank">Brasil Participativo ↗</a>
       </div>
@@ -701,7 +702,7 @@
           <span class="tab-btn-title">🏛️ 1. Consultas & Participação Social</span>
           <span class="tab-btn-sub">Brasil Participativo • Consultas, Audiências e Pré-Publicação</span>
         </div>
-        <span class="tab-count-pill">30 ativos</span>
+        <span class="tab-count-pill">32 ativos</span>
       </button>
 
       <button class="tab-btn" id="btn-tab-estruturacao" onclick="selecionarAba('estruturacao')">
@@ -709,7 +710,7 @@
           <span class="tab-btn-title">📐 2. Estruturação, EVTEAs & Contratações</span>
           <span class="tab-btn-sub">DNIT, BNDES, Infra S.A. & PNCP (Escopo, Riscos & Seguros na Fonte)</span>
         </div>
-        <span class="tab-count-pill">16 verificados</span>
+        <span class="tab-count-pill">12 verificados</span>
       </button>
 
       <button class="tab-btn" id="btn-tab-leiloes" onclick="selecionarAba('leiloes')">
@@ -725,7 +726,7 @@
           <span class="tab-btn-title">🛡️ 4. SFN, Seguros & Capitais</span>
           <span class="tab-btn-sub">SUSEP, CVM, BCB, PREVIC, SRE/MF & ANBIMA (Fora do Brasil Participativo)</span>
         </div>
-        <span class="tab-count-pill">6 no filtro</span>
+        <span class="tab-count-pill">2 no filtro</span>
       </button>
     </nav>
 
@@ -737,14 +738,14 @@
         <div class="kpi-card" onclick="filtrarStatus('TODOS')">
           <div class="kpi-info">
             <span>Total no Radar</span>
-            <strong>30</strong>
+            <strong>32</strong>
           </div>
           <div class="kpi-icon" style="background: #f1f5f9; color: #0f172a;">📋</div>
         </div>
         <div class="kpi-card" onclick="filtrarStatus('LANCADO_48H')">
           <div class="kpi-info">
             <span>Lançados (Últimas 48h)</span>
-            <strong style="color: var(--new-color);">2</strong>
+            <strong style="color: var(--new-color);">1</strong>
           </div>
           <div class="kpi-icon" style="background: var(--new-bg); color: var(--new-color);">🆕</div>
         </div>
@@ -767,10 +768,10 @@
       <div class="filter-bar">
         <div class="filter-group" id="status-filters">
           <span class="filter-label">Status:</span>
-          <button class="filter-btn active" data-status="TODOS" onclick="filtrarStatus('TODOS')">Todos (<span id="cnt-todos">30</span>)</button>
-          <button class="filter-btn" data-status="LANCADO_48H" onclick="filtrarStatus('LANCADO_48H')">🆕 Lançados 48h (<span id="cnt-48h">2</span>)</button>
+          <button class="filter-btn active" data-status="TODOS" onclick="filtrarStatus('TODOS')">Todos (<span id="cnt-todos">32</span>)</button>
+          <button class="filter-btn" data-status="LANCADO_48H" onclick="filtrarStatus('LANCADO_48H')">🆕 Lançados 48h (<span id="cnt-48h">1</span>)</button>
           <button class="filter-btn" data-status="PRAZO_URGENTE" onclick="filtrarStatus('PRAZO_URGENTE')">🚨 Prazo ≤ 7d (<span id="cnt-urg">8</span>)</button>
-          <button class="filter-btn" data-status="ABERTO" onclick="filtrarStatus('ABERTO')">🟢 Prazo Regular (<span id="cnt-abe">16</span>)</button>
+          <button class="filter-btn" data-status="ABERTO" onclick="filtrarStatus('ABERTO')">🟢 Prazo Regular (<span id="cnt-abe">19</span>)</button>
           <button class="filter-btn" data-status="PRE_PUBLICACAO" onclick="filtrarStatus('PRE_PUBLICACAO')">📡 Pré-Publicação (<span id="cnt-pre">1</span>)</button>
           <button class="filter-btn" data-status="ENCERRADO_RECENTE" onclick="filtrarStatus('ENCERRADO_RECENTE')">⏹️ Prazo Vencido 72h (<span id="cnt-enc">3</span>)</button>
         </div>
@@ -822,46 +823,6 @@
           <a class="doc-btn doc-btn-primary" href="https://participantt.antt.gov.br/Site/AudienciaPublica/ConsultarAvisoAudienciaPublica?idEvento=699" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
           <a class="doc-btn doc-btn-secondary" href="https://participantt.antt.gov.br/Site/AudienciaPublica/ConsultarAvisoAudienciaPublica?idEvento=699" target="_blank" rel="noopener noreferrer">📝 Abrir e Contribuir no ParticipANTT</a>
           <a class="doc-btn doc-btn-secondary" href="https://forms.cloud.microsoft/r/ZkgAtXW60c" target="_blank" rel="noopener noreferrer">https://forms.cloud.microsoft/r/ZkgAtXW60c</a>
-        </div>
-      </article>
-
-      <article class="dossier-card vertical-infra" data-status="LANCADO_48H" data-vertical="infra" data-deadline-iso="2027-01-18" data-pub-iso="2026-12-02T11:27:36-03:00" data-fim-br="18/01/2027">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
-            <span class="badge badge-orgao">🏛️ ANAC / SRA</span>
-            <span class="badge badge-modalidade">Consulta Pública</span>
-          </div>
-          <span class="deadline-pill status-LANCADO_48H">🆕 Lançado Agora • 45d restantes (até 18/01/2027)</span>
-        </div>
-
-        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/cp-anac-14-2026" target="_blank" rel="noopener noreferrer">Consulta Pública nº 14/2026 - Proposta de alteração da Resolução nº 432, de 19 de junho de 2017, que dispõe sobre as regras de cobrança e arrecadação das tarifas aeroportuárias de embarque, conexão, pouso e permanência</a>
-
-        <div class="dates-row">
-          <span><strong>ID:</strong> #874</span>
-          <span><strong>Publicação:</strong> 02/12/2026</span>
-          <span><strong>Janela de Contribuição:</strong> 02/12/2026 até 18/01/2027</span>
-        </div>
-
-        <div class="dossier-box">
-          <div class="dossier-section">
-            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
-            <p class="dossier-text">Alteração da Resolução nº 432/2017, que disciplina a cobrança e arrecadação de tarifas aeroportuárias. O normativo impacta diretamente a receita tarifária e o equilíbrio econômico-financeiro dos contratos de concessão aeroportuária.</p>
-          </div>
-          <div class="incidencia-box">
-            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
-            <p class="dossier-text">Impacto direto na estrutura tarifária e na receita dos concessionários de aeroportos.</p>
-          </div>
-        </div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/cp-anac-14-2026" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLScdH47zQAxTz0iBL44ouhLSEBLiWWjnZBH7o3-LiSJnYoNWkagEQ0QFDgf8_79HwhC0qdPbLvTJP2KVeE0404BMI" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
-          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_processo_exibir.php?wwaVxfLBZplmUo_e4kgh5Gmp7SKjbPe64RCrMqfDZ_NhLNY7YbezU_yOW8hxuKxDha6tHNxgiW3Gt2u3iN_xJq09z1elu7CcdjVKj94hJu-7FdcmAPqx1S7IZYmWoeFl" target="_blank" rel="noopener noreferrer">🗂️ SEI: 00058.051585/2024-46</a>
-          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLSceONebcpYAF2Knn1SLnlkWMMstPGLSgtatC1xLMj53UHA5V2XHps7b5sPfJbhpJ0dmeLnQ-7BfNE9IYqkACizJa" target="_blank" rel="noopener noreferrer">🗂️ SEI: Nota Técnica nº 51/2026/GERE/SRA</a>
-          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/documento_consulta_externa.php?id_acesso_externo=3435431&id_documento=17304242&infra_hash=759eedd908eb762e0eea727ceddd1a67" target="_blank" rel="noopener noreferrer">🗂️ SEI: Justificativa</a>
-          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLSccX9BSj_nyjaHtFI0L5m1JjOCiFkO1O4POAeZPZL5cvrkYbWY7iBwWb2J-MHZeLyagmM-oslmYASYjjbSrzUVHT" target="_blank" rel="noopener noreferrer">🗂️ SEI: Análise de Impacto Regulatório</a>
-          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLSceEb5-9QK6GU07Mo3_a6485Blv0ih2Fjs8abhjJye3w95hmooZv35jxj3Q_X9w2pH8_-yZ2WQajaqxTA362Wkoz" target="_blank" rel="noopener noreferrer">🗂️ SEI: Relatório</a>
         </div>
       </article>
 
@@ -1502,6 +1463,126 @@
         </div>
       </article>
 
+      <article class="dossier-card vertical-infra" data-status="ABERTO" data-vertical="infra" data-deadline-iso="2027-01-14" data-pub-iso="2026-11-30T09:00:00-03:00" data-fim-br="14/01/2027">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ</span>
+            <span class="badge badge-modalidade">Audiência Pública</span>
+          </div>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 41 dias restantes (até 14/01/2027)</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-10-2026-rdj10" target="_blank" rel="noopener noreferrer">ANTAQ — Audiência Pública nº 10/2026 - RDJ10 - Obter contribuições, subsídios e sugestões para o aprimoramento dos documentos técnicos e jurídicos relativos ao processo licitatório de arre</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #910010</span>
+          <span><strong>Publicação:</strong> 30/11/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 30/11/2026 até 14/01/2027</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Submete à participação social os documentos técnicos e jurídicos referentes ao processo licitatório para arrendamento da área portuária RDJ10, localizada no Porto Organizado do Rio de Janeiro/RJ. O processo visa colher subsídios para o aprimoramento da minuta de edital, contrato e estudos de viabilidade do certame.</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Modelagem econômico-financeira, regras licitatórias e condições contratuais de arrendamento portuário.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-10-2026-rdj10" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-10-2026-rdj10#view" target="_blank" rel="noopener noreferrer">Ir para o conteúdo</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-10-2026-rdj10#navigation" target="_blank" rel="noopener noreferrer">Ir para a navegação</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-10-2026-rdj10#header-search-widget" target="_blank" rel="noopener noreferrer">Ir para a busca</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-10-2026-rdj10#footer" target="_blank" rel="noopener noreferrer">Ir para o rodapé</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao" target="_blank" rel="noopener noreferrer">Acesso à Informação</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas" target="_blank" rel="noopener noreferrer">Audiências e Consultas Públicas</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-infra" data-status="ABERTO" data-vertical="infra" data-deadline-iso="2027-01-14" data-pub-iso="2026-11-30T09:00:00-03:00" data-fim-br="14/01/2027">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ</span>
+            <span class="badge badge-modalidade">Audiência Pública</span>
+          </div>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 41 dias restantes (até 14/01/2027)</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-09-2026-muc03" target="_blank" rel="noopener noreferrer">ANTAQ — Audiência Pública nº 09/2026 - MUC03 - Obter contribuições, subsídios e sugestões para o aprimoramento dos documentos técnicos e jurídicos relativos à realização de certame licitat</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #910009</span>
+          <span><strong>Publicação:</strong> 30/11/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 30/11/2026 até 14/01/2027</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Submete à consulta os documentos técnicos e jurídicos relativos à realização de certame licitatório para o arrendamento da área MUC03, situada no Porto de Fortaleza/CE. A audiência busca contribuições para aprimorar o edital, a minuta contratual e os parâmetros técnicos da licitação.</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Estruturação licitatória, investimentos previstos e obrigações contratuais de terminal portuário arrendado.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-09-2026-muc03" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-09-2026-muc03#view" target="_blank" rel="noopener noreferrer">Ir para o conteúdo</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-09-2026-muc03#navigation" target="_blank" rel="noopener noreferrer">Ir para a navegação</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-09-2026-muc03#header-search-widget" target="_blank" rel="noopener noreferrer">Ir para a busca</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-09-2026-muc03#footer" target="_blank" rel="noopener noreferrer">Ir para o rodapé</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao" target="_blank" rel="noopener noreferrer">Acesso à Informação</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas" target="_blank" rel="noopener noreferrer">Audiências e Consultas Públicas</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-infra" data-status="ABERTO" data-vertical="infra" data-deadline-iso="2027-01-18" data-pub-iso="2026-12-02T11:27:36-03:00" data-fim-br="18/01/2027">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
+            <span class="badge badge-orgao">🏛️ ANAC / SRA</span>
+            <span class="badge badge-modalidade">Consulta Pública</span>
+          </div>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 45 dias restantes (até 18/01/2027)</span>
+        </div>
+
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/cp-anac-14-2026" target="_blank" rel="noopener noreferrer">Consulta Pública nº 14/2026 - Proposta de alteração da Resolução nº 432, de 19 de junho de 2017, que dispõe sobre as regras de cobrança e arrecadação das tarifas aeroportuárias de embarque, conexão, pouso e permanência</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #874</span>
+          <span><strong>Publicação:</strong> 02/12/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 02/12/2026 até 18/01/2027</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Alteração da Resolução nº 432/2017, que disciplina a cobrança e arrecadação de tarifas aeroportuárias. O normativo impacta diretamente a receita tarifária e o equilíbrio econômico-financeiro dos contratos de concessão aeroportuária.</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Impacto direto na estrutura tarifária e na receita dos concessionários de aeroportos.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/cp-anac-14-2026" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLScdH47zQAxTz0iBL44ouhLSEBLiWWjnZBH7o3-LiSJnYoNWkagEQ0QFDgf8_79HwhC0qdPbLvTJP2KVeE0404BMI" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_processo_exibir.php?wwaVxfLBZplmUo_e4kgh5Gmp7SKjbPe64RCrMqfDZ_NhLNY7YbezU_yOW8hxuKxDha6tHNxgiW3Gt2u3iN_xJq09z1elu7CcdjVKj94hJu-7FdcmAPqx1S7IZYmWoeFl" target="_blank" rel="noopener noreferrer">🗂️ SEI: 00058.051585/2024-46</a>
+          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLSceONebcpYAF2Knn1SLnlkWMMstPGLSgtatC1xLMj53UHA5V2XHps7b5sPfJbhpJ0dmeLnQ-7BfNE9IYqkACizJa" target="_blank" rel="noopener noreferrer">🗂️ SEI: Minuta de Resolução</a>
+          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/documento_consulta_externa.php?id_acesso_externo=3435431&id_documento=17304242&infra_hash=759eedd908eb762e0eea727ceddd1a67" target="_blank" rel="noopener noreferrer">🗂️ SEI: Justificativa</a>
+          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLSccX9BSj_nyjaHtFI0L5m1JjOCiFkO1O4POAeZPZL5cvrkYbWY7iBwWb2J-MHZeLyagmM-oslmYASYjjbSrzUVHT" target="_blank" rel="noopener noreferrer">🗂️ SEI: Análise de Impacto Regulatório</a>
+          <a class="doc-btn doc-btn-sei" href="https://sei.anac.gov.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?MGXfn_rSLgk3yrq8W15NMw4XBsgIiD8wP1BZZuyLSceEb5-9QK6GU07Mo3_a6485Blv0ih2Fjs8abhjJye3w95hmooZv35jxj3Q_X9w2pH8_-yZ2WQajaqxTA362Wkoz" target="_blank" rel="noopener noreferrer">🗂️ SEI: Relatório</a>
+        </div>
+      </article>
+
       <article class="dossier-card vertical-carbono" data-status="ABERTO" data-vertical="carbono" data-deadline-iso="2026-12-16" data-pub-iso="2026-11-16T09:59:25-03:00" data-fim-br="16/12/2026">
         <div class="card-top-meta">
           <div class="badges-left">
@@ -1761,8 +1842,8 @@
         <div class="card-top-meta">
           <div class="badges-left">
             <span class="badge badge-infra">Infraestrutura & Outorgas</span>
-            <span class="badge badge-orgao">🏛️ ANP</span>
-            <span class="badge badge-modalidade">Consulta Pública</span>
+            <span class="badge badge-orgao">🏛️ ANP / SIM</span>
+            <span class="badge badge-modalidade">Minuta em Pré-Publicação</span>
           </div>
           <span class="deadline-pill status-PRE_PUBLICACAO">📡 Pré-Publicação (Rascunho na API)</span>
         </div>
@@ -1778,11 +1859,11 @@
         <div class="dossier-box">
           <div class="dossier-section">
             <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
-            <p class="dossier-text">Revisão da Resolução ANP nº 52/2015 para modernização dos requisitos de outorga de autorização para instalações de movimentação de produtos regulados. O ato visa atualizar o marco regulatório de acesso e operação de infraestruturas de movimentação de combustíveis e derivados.</p>
+            <p class="dossier-text">Propõe minuta de resolução para revisar e modernizar a Resolução ANP nº 52/2015, que disciplina a construção, ampliação e operação de instalações de movimentação de produtos regulados. O texto estabelece os requisitos regulatórios para a outorga de autorização dessas infraestruturas pela agência.</p>
           </div>
           <div class="incidencia-box">
             <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
-            <p class="dossier-text">O foco regulatório reside na atualização dos critérios de outorga e governança de acesso a instalações de infraestrutura estratégica.</p>
+            <p class="dossier-text">Requisitos de outorga de autorização e regulação de infraestrutura de movimentação de combustíveis e derivados.</p>
           </div>
         </div>
 
@@ -1919,7 +2000,7 @@
         <div class="kpi-card" onclick="filtrarCategoriaEst('TODAS')">
           <div class="kpi-info">
             <span>Total Verificado</span>
-            <strong>16</strong>
+            <strong>12</strong>
           </div>
           <div class="kpi-icon" style="background: #f1f5f9; color: #0f172a;">📐</div>
         </div>
@@ -1949,7 +2030,7 @@
       <div class="filter-bar">
         <div class="filter-group" id="est-cat-filters">
           <span class="filter-label">Recorte:</span>
-          <button class="filter-btn active" data-est-cat="TODAS" onclick="filtrarCategoriaEst('TODAS')">Todos (16)</button>
+          <button class="filter-btn active" data-est-cat="TODAS" onclick="filtrarCategoriaEst('TODAS')">Todos (12)</button>
           <button class="filter-btn" data-est-cat="PRIORIDADE_A" onclick="filtrarCategoriaEst('PRIORIDADE_A')">⚓ Prioridade A — Portos, Aeroportos & Hidrovias (3)</button>
           <button class="filter-btn" data-est-cat="PRIORIDADE_B_COMPARACAO" onclick="filtrarCategoriaEst('PRIORIDADE_B_COMPARACAO')">⚖️ Prioridade B — Comparação Federal (3)</button>
           <button class="filter-btn" data-est-cat="PROPOSTAS_ABERTAS" onclick="filtrarCategoriaEst('PROPOSTAS_ABERTAS')">⏳ Editais com Propostas Abertas (1)</button>
@@ -1960,28 +2041,53 @@
 
       <div class="dossier-list" id="est-container">
         
-      <article class="est-card cat-CONTRATACAO" data-est-cat="CONTRATACAO" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Em Vigor">
+      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Em Vigor">
         <div class="card-top-meta">
           <div class="badges-left">
-            <span class="badge badge-infra">📐 Estruturação & EVTEA</span>
-            <span class="badge badge-orgao">🏛️ PPI / Presidência da República</span>
-            <span class="badge badge-destaque">⭐ Destaque Prioritário</span>
+            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ</span>
+            
           </div>
           <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Em Vigor</span>
         </div>
 
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/decreto-n-13.142-de-29-de-outubro-de-2026-741209624" target="_blank" rel="noopener noreferrer">Decreto numerado: DECRETO Nº 13.142, DE 29 DE OUTUBRO DE 2026</a>
+        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-681/2026-antaq-744163105" target="_blank" rel="noopener noreferrer">Acórdão: ACÓRDÃO Nº 681/2026 - ANTAQ</a>
 
         <div class="dates-row">
           <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Diretriz Governamental</span></span>
-          <span><strong>Instrumento:</strong> Decreto numerado • DOU 03-11-2026</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
+          <span><strong>Instrumento:</strong> Acórdão • DOU 13-11-2026</span>
+          <span><strong>Data / Marco:</strong> 13-11-2026</span>
         </div>
 
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> Dispõe sobre a qualificação de empreendimentos públicos federais do setor aeroportuário no âmbito do Programa de Parcerias de Investimentos da Presidência da República e sobre a sua inclusão no Programa Nacional de Desestatização</p>
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> análise do Estudo de Viabilidade Técnica, Econômica e Am...</p>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/decreto-n-13.142-de-29-de-outubro-de-2026-741209624" target="_blank" rel="noopener noreferrer">📜 Publicação no DOU (Decreto numerado)</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-681/2026-antaq-744163105" target="_blank" rel="noopener noreferrer">📜 Publicação no DOU (Acórdão)</a>
+        </div>
+      </article>
+
+      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Em Vigor">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ</span>
+            
+          </div>
+          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Em Vigor</span>
+        </div>
+
+        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-685/2026-antaq-744139625" target="_blank" rel="noopener noreferrer">Acórdão: ACÓRDÃO Nº 685/2026 - ANTAQ</a>
+
+        <div class="dates-row">
+          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Diretriz Governamental</span></span>
+          <span><strong>Instrumento:</strong> Acórdão • DOU 13-11-2026</span>
+          <span><strong>Data / Marco:</strong> 13-11-2026</span>
+        </div>
+
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> aprovação do Estudo de Viabilidade Técnica, Econômica e Ambiental - EVTEA relativo ao Contrato de Arrendamento nº 04/...</p>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-685/2026-antaq-744139625" target="_blank" rel="noopener noreferrer">📜 Publicação no DOU (Acórdão)</a>
         </div>
       </article>
 
@@ -1989,24 +2095,24 @@
         <div class="card-top-meta">
           <div class="badges-left">
             <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ • Secretaria Especial de Licitação de Concessões (SELC) e Superintendência de Outorgas (SOG)</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Outorgas</span>
             
           </div>
           <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
         </div>
 
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-650/2026-antaq-741186592" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 650/2026-ANTAQ — Secretaria Especial de Licitação de Concessões (SELC) e Superintendência de Outorgas (SOG)</a>
+        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-695/2026-antaq-745284284" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 695/2026-ANTAQ — Superintendência de Outorgas</a>
 
         <div class="dates-row">
           <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
-          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Secretaria Especial de Licitação de Concessões (SELC) e Superintendência de Outorgas (SOG)</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
+          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Outorgas</span>
+          <span><strong>Data / Marco:</strong> 19-11-2026</span>
         </div>
 
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> avaliação dos documentos e modelagens referentes ao procedimento licitatório da área MUC03, no Porto de Fortaleza, para abertura à participação social</p>
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> solicitação de autorização de operação especial formulada por ATU 12 Arrendatária Portuária SPE S.A., inscrita no CNPJ nº 41.759.096/00...</p>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-650/2026-antaq-741186592" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 650/2026-ANTAQ (DOU Oficial)</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-695/2026-antaq-745284284" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 695/2026-ANTAQ (DOU Oficial)</a>
         </div>
       </article>
 
@@ -2014,124 +2120,24 @@
         <div class="card-top-meta">
           <div class="badges-left">
             <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ • Comissão Permanente de Licitação de Concessões e Arrendamentos Portuários</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Outorgas</span>
             
           </div>
           <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
         </div>
 
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-652/2026-antaq-741197019" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 652/2026-ANTAQ — Comissão Permanente de Licitação de Concessões e Arrendamentos Portuários</a>
+        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-692/2026-antaq-745257254" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 692/2026-ANTAQ — Superintendência de Outorgas</a>
 
         <div class="dates-row">
           <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
-          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Comissão Permanente de Licitação de Concessões e Arrendamentos Portuários</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
+          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Outorgas</span>
+          <span><strong>Data / Marco:</strong> 19-11-2026</span>
         </div>
 
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> processo licitatório de arrendamento portuário, em terminal dedicado à movimentação e armazenagem de carga geral não conteinerizada, em área localizada no Porto Organizado do Rio de Janeiro/RJ, denominada RDJ10</p>
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> requerimento apresentado pela ATU12 Arrendatária Portuária SPE S.A. (SEI nº 1943266), relacionado ao Contrato de Arrendamento nº 02/2021...</p>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-652/2026-antaq-741197019" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 652/2026-ANTAQ (DOU Oficial)</a>
-        </div>
-      </article>
-
-      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Outorgas (SOG) e Superintendência de Fiscalização e Coordenação das Unidades Regionais (SFC)</span>
-            
-          </div>
-          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-646/2026-antaq-741201275" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 646/2026-ANTAQ — Superintendência de Outorgas (SOG) e Superintendência de Fiscalização e Coordenação das Unidades Regionais (SFC)</a>
-
-        <div class="dates-row">
-          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
-          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Outorgas (SOG) e Superintendência de Fiscalização e Coordenação das Unidades Regionais (SFC)</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
-        </div>
-
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> adaptação do Contrato nº 59/2008, referente à concessão de direito real de uso do Terminal Aquaviário de Barra do Riacho (TABR), ao regime de concessão do Porto Organizado de Barra do Riacho</p>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-646/2026-antaq-741201275" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 646/2026-ANTAQ (DOU Oficial)</a>
-        </div>
-      </article>
-
-      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Outorgas - SOG</span>
-            
-          </div>
-          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-637/2026-antaq-741191592" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 637/2026-ANTAQ — Superintendência de Outorgas - SOG</a>
-
-        <div class="dates-row">
-          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
-          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Outorgas - SOG</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
-        </div>
-
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> proposta apresentada pela Administração dos Portos de Paranaguá e Antonina - APPA para celebração de Termo Aditivo ao Contrato de Arrendamento nº 115/2002-APPA, firmado com a empresa Rocha Terminais Portuários e Logística S.A., com o objetivo de converter a obrigação de instalação de oito espaçadores fixos metálicos no Berço 209 do Porto de Paranaguá em obrigação pecuniária</p>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-637/2026-antaq-741191592" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 637/2026-ANTAQ (DOU Oficial)</a>
-        </div>
-      </article>
-
-      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Outorgas (SOG)</span>
-            
-          </div>
-          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-654/2026-antaq-741221623" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 654/2026-ANTAQ — Superintendência de Outorgas (SOG)</a>
-
-        <div class="dates-row">
-          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
-          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Outorgas (SOG)</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
-        </div>
-
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> consulta apresentada pela Autoridade Portuária de Santos (APS) quanto ao prazo de vigência do Contrato de Transição DIPRE-DINEG nº 17/2025, celebrado com a empresa Reliance Agenciamento e Serviços Portuários Ltda.</p>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-654/2026-antaq-741221623" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 654/2026-ANTAQ (DOU Oficial)</a>
-        </div>
-      </article>
-
-      <article class="est-card cat-DELIBERACAO_TARIFARIA" data-est-cat="DELIBERACAO_TARIFARIA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-seguros">💰 Deliberação Tarifária</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Regulação - SRG</span>
-            
-          </div>
-          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-633/2026-antaq-741189269" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 633/2026-ANTAQ — Superintendência de Regulação - SRG</a>
-
-        <div class="dates-row">
-          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
-          <span><strong>Instrumento:</strong> Acórdão Tarifário • Superintendência de Regulação - SRG</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
-        </div>
-
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> solicitação de reestruturação e reajuste tarifário do Porto Organizado de São Sebastião - SP</p>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-633/2026-antaq-741189269" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 633/2026-ANTAQ (DOU Oficial)</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-692/2026-antaq-745257254" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 692/2026-ANTAQ (DOU Oficial)</a>
         </div>
       </article>
 
@@ -2145,43 +2151,18 @@
           <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
         </div>
 
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-644/2026-antaq-741191513" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 644/2026-ANTAQ — Superintendência de Regulação - SRG</a>
+        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-675/2026-antaq-743571166" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 675/2026 - ANTAQ — Superintendência de Regulação - SRG</a>
 
         <div class="dates-row">
           <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
           <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Regulação - SRG</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
+          <span><strong>Data / Marco:</strong> 11-11-2026</span>
         </div>
 
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> Análise da petição encaminhada pela ABRATEC relacionada à condução da revisão normativa da disciplina dos serviços portuários aplicáveis ao segmento de carga conteinerizada, objeto do Tema 3.10 da Agenda Regulatória da Antaq 2025-2028</p>
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> consulta quanto à regularidade e legitimidade da cobrança de Taxa de Ocupação, no âmbito do Contrato de Arrendamento...</p>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-644/2026-antaq-741191513" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 644/2026-ANTAQ (DOU Oficial)</a>
-        </div>
-      </article>
-
-      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Outorgas - SOG</span>
-            
-          </div>
-          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/acordao-n-634/2026-antaq-741218837" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 634/2026-ANTAQ — Superintendência de Outorgas - SOG</a>
-
-        <div class="dates-row">
-          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
-          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Outorgas - SOG</span>
-          <span><strong>Data / Marco:</strong> 03-11-2026</span>
-        </div>
-
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> alteração do cronograma para conclusão das obras de implantação da área BEL08, referente ao Contrato de Arrendamento nº 13/2019, de titularidade da Vibra Energia S.A., no Porto Organizado de Belém/PA</p>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-634/2026-antaq-741218837" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 634/2026-ANTAQ (DOU Oficial)</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-675/2026-antaq-743571166" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 675/2026 - ANTAQ (DOU Oficial)</a>
         </div>
       </article>
 
@@ -2290,7 +2271,7 @@
           <span><strong>Data / Marco:</strong> 17/05/2024 (Contrato)</span>
         </div>
 
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> Objeto: Contratação de serviços técnicos de apoio (Serviço B) necessários à estruturação de projeto de concessão de serviços portuários no Porto Organizado de Santos (incluindo canal de acesso aquaviário, dragagem e infraestrutura associada, aproveitando insumos da Etapa 1 da RFP 01/2020) | Valor contratado: R$ 4.083.000,00 | Contrato OCS nº 157/2024 assinado em 17/05/2024 (Consórcio EY / Rhein Schirato Meireles / Planave) | Situação: Contrato assinado em 17/05/2024 | Onde está o escopo: Anexo I – Termo de Especificações Técnicas (30 páginas).</p>
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> Objeto: Contratação de serviços técnicos de apoio (Serviço B) necessários à estruturação de projeto de concessão de serviços portuários no Porto Organizado de Santos (incluindo canal de acesso aquaviário, dragagem e infraestrutura associada, aproveitando insumos da Etapa 1 da RFP 01/2020) | Valor contratado: R$ 4.083.000,00 | Contrato OCS nº 157/2024 assinado em 17/05/2024 (Consórcio EY / Rhein Schirato Meireles / Planave) | Situação: Contrato assinado em 17/05/2024 | Onde está o escopo: Anexo I – Termo de Especificações Técnicas (30 páginas) | Fonte dos dados: BNDES — RFP nº 17/2023 e Contrato OCS nº 157/2024 (catálogo de referência, conferido em 04/12/2026).</p>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.bndes.gov.br/wps/portal/site/home/transparencia/desestatizacao/processos-em-andamento?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ftransparencia%2Fdesestatizacao%2Fprojetos-em-andamento%2Fporto-organizado-de-santos" target="_blank" rel="noopener noreferrer">🏦 Página do Projeto no BNDES</a>
@@ -2355,7 +2336,7 @@
           <span><strong>Data / Marco:</strong> 30/07/2025 (Contrato)</span>
         </div>
 
-        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> Objeto: Contratação de serviços técnicos necessários para a estruturação de projetos de concessão rodoviária de até 2.530 km de trechos existentes (BR-101/BA/RN/PE/PB/SE, BR-116/304/CE/RN, BR-230/PB, BR-232/PE, BR-235/SE, acessos ao Porto do Pecém/CE) e 184,8 km de contornos/variantes na Região Nordeste, observando a Portaria MT nº 995/2023 | Valor contratado: R$ 11.501.251,47 (valor estimado na RFP: R$ 24.528.219,73) | Contrato OCS nº 270/2025 assinado em 30/07/2025 (Consórcio Rodoviário Nordeste — Dynatest / Estratégica / Ambiente Brasil / Infraconsult / Manesco) | Situação: Contrato assinado em 30/07/2025 | Onde está o escopo: Anexo I – Termo de Especificações Técnicas (135 páginas).</p>
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> Objeto: Contratação de serviços técnicos necessários para a estruturação de projetos de concessão rodoviária de até 2.530 km de trechos existentes (BR-101/BA/RN/PE/PB/SE, BR-116/304/CE/RN, BR-230/PB, BR-232/PE, BR-235/SE, acessos ao Porto do Pecém/CE) e 184,8 km de contornos/variantes na Região Nordeste, observando a Portaria MT nº 995/2023 | Valor contratado: R$ 11.501.251,47 (valor estimado na RFP: R$ 24.528.219,73) | Contrato OCS nº 270/2025 assinado em 30/07/2025 (Consórcio Rodoviário Nordeste — Dynatest / Estratégica / Ambiente Brasil / Infraconsult / Manesco) | Situação: Contrato assinado em 30/07/2025 | Onde está o escopo: Anexo I – Termo de Especificações Técnicas (135 páginas) | Fonte dos dados: BNDES — RFP nº 014/2024 e Contrato OCS nº 270/2025 (catálogo de referência, conferido em 04/12/2026).</p>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.bndes.gov.br/wps/portal/site/home/transparencia/desestatizacao/processos-em-andamento?1dmy&urile=wcm%3apath%3a%2Fbndes_institucional%2Fhome%2Ftransparencia%2Fdesestatizacao%2Fprojetos-em-andamento%2Frodovias-ne" target="_blank" rel="noopener noreferrer">🏦 Página do Projeto no BNDES (Rodovias NE)</a>
@@ -2408,6 +2389,9 @@
     <!-- ABA 3: RADAR DE LEILÕES & OUTORGAS (ANTAQ, ANAC, ANTT, B3 & NACIONAIS) -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="panel-leiloes">
+      <div class="context-banner" style="margin-bottom:14px;">
+        <strong>📋 Carteira de referência, conferida em 04/12/2026</strong> — Investimento, prazo e cronograma compõem um catálogo de referência com fonte e data de conferência indicadas em cada projeto (Decisão nº 37). Projetos da ANTAQ têm a fase verificada automaticamente na fonte oficial; em caso de falha na leitura, exibem <em>"Fase não confirmada"</em>.
+      </div>
       <div class="kpi-grid">
         <div class="kpi-card" onclick="filtrarSetorLeilao('TODOS'); filtrarFaseLeilao('TODAS');">
           <div class="kpi-info">
@@ -2480,6 +2464,7 @@
           <span><strong>Prazo Concessão:</strong> 25 anos</span>
           <span><strong>Cronograma:</strong> Edital Publicado (Ciclo 4T/2026) (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ — Painel de Leilões (Edital nº 05/2026-ANTAQ)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Painel de Leilões ANTAQ</a>
@@ -2504,6 +2489,7 @@
           <span><strong>Prazo Concessão:</strong> 25 anos</span>
           <span><strong>Cronograma:</strong> Edital em Andamento (4T/2026) (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ — Painel de Leilões (Edital nº 04/2026-ANTAQ)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Painel de Leilões ANTAQ</a>
@@ -2527,6 +2513,7 @@
           <span><strong>Prazo Concessão:</strong> 25 anos</span>
           <span><strong>Cronograma:</strong> Pós-Aprovação TCU • Publicação do Edital (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ / TCU e cobertura Agência iNFRA (28/10/2026)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://agenciainfra.com/blog/tecon-10-e-canal-de-itajai-devem-ganhar-ritmo-no-governo-apos-eleicoes/" target="_blank" rel="noopener noreferrer">📰 Bastidores Agência iNFRA (28/10)</a>
@@ -2551,6 +2538,7 @@
           <span><strong>Prazo Concessão:</strong> 25 anos</span>
           <span><strong>Cronograma:</strong> Deliberação TCU / Edital Previsto (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ / MPOR — Painel de Leilões (STS10)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Leilões ANTAQ</a>
@@ -2574,6 +2562,7 @@
           <span><strong>Prazo Concessão:</strong> 15 anos (+15)</span>
           <span><strong>Cronograma:</strong> Fase Final TCU / Edital (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ / MPOR — Painel de Leilões (Hidrovia do Paraguai)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Painel ANTAQ</a>
@@ -2597,6 +2586,7 @@
           <span><strong>Prazo Concessão:</strong> Aditivo Contratual / 30 anos</span>
           <span><strong>Cronograma:</strong> Ciclo de Ofertas B3 (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> MPOR / ANAC — Programa AmpliAR</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/portos-e-aeroportos/pt-br" target="_blank" rel="noopener noreferrer">✈️ Portal Governamental</a>
@@ -2620,6 +2610,7 @@
           <span><strong>Prazo Concessão:</strong> Até 2039</span>
           <span><strong>Cronograma:</strong> Solução Consensual TCU / Certame B3 (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> MPOR / ANAC / SecexConsenso TCU — Repactuação Galeão</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/portos-e-aeroportos/pt-br" target="_blank" rel="noopener noreferrer">✈️ Portal Governamental</a>
@@ -2643,6 +2634,7 @@
           <span><strong>Prazo Concessão:</strong> 30 anos</span>
           <span><strong>Cronograma:</strong> Pipeline Prioritário ANTT (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT — Ficha Oficial do Projeto CN3 (Rota Agro Central)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/copy_of_rodovias2013contratacao-bndes-6-700m-2013lotes-centro-oeste-e-norte" target="_blank" rel="noopener noreferrer">🛣️ Ficha do Projeto na ANTT</a>
@@ -2666,6 +2658,7 @@
           <span><strong>Prazo Concessão:</strong> 30 anos</span>
           <span><strong>Cronograma:</strong> Pipeline Prioritário ANTT (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT — Ficha Oficial do Projeto BR-116/392/RS</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116_392_RS%20-%20Rota%20Portuaria%20do%20Sul" target="_blank" rel="noopener noreferrer">🛣️ Ficha do Projeto na ANTT</a>
@@ -2689,6 +2682,7 @@
           <span><strong>Prazo Concessão:</strong> 30 anos</span>
           <span><strong>Cronograma:</strong> Edital Previsto após TCU (B3 — São Paulo)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT — Ficha Oficial do Projeto BR-116/324/BA</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA" target="_blank" rel="noopener noreferrer">🛣️ Ficha do Projeto na ANTT</a>
@@ -2712,6 +2706,7 @@
           <span><strong>Prazo Concessão:</strong> 10 a 15 anos (Suprimento)</span>
           <span><strong>Cronograma:</strong> Dezembro de 2026 (CCEE / B3)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANEEL / MME e cobertura Agência iNFRA (27/10/2026)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-primary" href="https://agenciainfra.com/blog/aneel-aprova-editais-dos-leiloes-de-baterias-marcados-para-dezembro/" target="_blank" rel="noopener noreferrer">📰 Aprovação dos Editais ANEEL (27/10)</a>
@@ -2728,16 +2723,17 @@
           <span class="deadline-pill fase-EDITAL_PUBLICADO">📢 Edital Publicado / Em Andamento</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/fazenda/pt-br/assuntos/novo-brasil-ecologico/eco-invest" target="_blank" rel="noopener noreferrer">5º Leilão do Programa Eco Invest Brasil — Mobilização de Capital Privado e Hedge Cambial para Transição Ecológica</a>
+        <a class="process-title" href="https://www.gov.br/tesouronacional/pt-br/fomento-ao-investimento/eco-invest-brasil" target="_blank" rel="noopener noreferrer">5º Leilão do Programa Eco Invest Brasil — Mobilização de Capital Privado e Hedge Cambial para Transição Ecológica</a>
 
         <div class="dates-row">
           <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">Alavancagem Multibilionária</span></span>
           <span><strong>Prazo Concessão:</strong> Linhas de Financiamento / Blending</span>
           <span><strong>Cronograma:</strong> Ciclo 4T/2026 (Ministério da Fazenda / STN)</span>
         </div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> Ministério da Fazenda / Secretaria do Tesouro Nacional — Programa Eco Invest Brasil</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/fazenda/pt-br/assuntos/novo-brasil-ecologico/eco-invest" target="_blank" rel="noopener noreferrer">🍃 Portal Eco Invest (Ministério da Fazenda)</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/tesouronacional/pt-br/fomento-ao-investimento/eco-invest-brasil" target="_blank" rel="noopener noreferrer">🍃 Portal Eco Invest (Tesouro Nacional / MF)</a>
         </div>
       </article>
       </div>
@@ -2757,14 +2753,14 @@
         <div class="kpi-card">
           <div class="kpi-info">
             <span>No Filtro Temático</span>
-            <strong style="color: #0284c7;">6</strong>
+            <strong style="color: #0284c7;">2</strong>
           </div>
           <div class="kpi-icon" style="background: #e0f2fe; color: #0284c7;">🛡️</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-info">
             <span>Prazo Aberto / Ativos</span>
-            <strong style="color: #059669;">6</strong>
+            <strong style="color: #059669;">2</strong>
           </div>
           <div class="kpi-icon" style="background: #d1fae5; color: #059669;">🟢</div>
         </div>
@@ -2804,158 +2800,26 @@
           <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
         </div>
 
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/despacho-de-28-de-outubro-de-2026-741170224" target="_blank" rel="noopener noreferrer">Despacho • DESPACHO DE 28 DE OUTUBRO DE 2026 — Ministério da Fazenda</a>
+        <a class="process-title" href="https://www.in.gov.br/web/dou/-/despacho-de-19-de-novembro-de-2026-745582639" target="_blank" rel="noopener noreferrer">Despacho • DESPACHO DE 19 DE NOVEMBRO DE 2026 — Ministério da Fazenda</a>
 
         <div class="dates-row">
           <span><strong>Entidade:</strong> MF / STN</span>
-          <span><strong>Abertura:</strong> 29-10-2026</span>
+          <span><strong>Abertura:</strong> 23-11-2026</span>
           <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
         </div>
 
         <div class="dossier-box">
           <div class="dossier-section">
             <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
-            <p class="dossier-text">Contrato da Sexagésima Novação de Dívidas do Fundo de Compensação de Variações Salariais - FCVS, a ser celebrado entre a União e o Fundo Garantidor de Créditos - FGC, no valor de R$ 5.272.108,14 (cinco milhões duzentos e setenta e dois mil cento e oito reais e quatorze centavos), posicionado em 1º de fevereiro de 2025, o qual será, ao final do procedimento, convertido em títulos públicos destinados à instituição credora. Considerando que compete à Caixa Econômica Federal manifestar-se quanto à titularidade, ao montante, à liquidez e à certeza da dívida junto ao Fundo de Compensação de Variações Salariais - FCVS, e tendo em vista as manifestações da Secretaria do Tesouro Nacional e da Procuradoria-Geral da Fazenda Nacional quanto ao cumprimento dos requisitos legais aplicáveis, reconheço a oportunidade e conveniência da novação e autorizo a contratação, nos termos e nos limites do disposto no art. 3º-A, § 2º, da Lei nº 10.150, de 21 de dezembro de 2000, observadas as demais normas e formalidades legais e regulamentares pertinentes. DARIO CARNEVALLI DURIGAN Ministro</p>
+            <p class="dossier-text">Contrato da Sexagésima Segunda Novação de Dívidas do Fundo de Compensação de Variações Salariais - FCVS, a ser celebrado entre a União e Fundo Garantidor de Créditos - FGC, no valor de R$ 15.141,79 (quinze mil cento e quarenta e um reais e setenta e nove centavos), na posiç...</p>
           </div>
           
           
         </div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.in.gov.br/web/dou/-/despacho-de-28-de-outubro-de-2026-741170224" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/despacho-de-28-de-outubro-de-2026-741170224" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Despacho)</a>
-        </div>
-      </article>
-
-      <article class="dossier-card vertical-mercado_capitais" data-deadline-iso="" data-fim-br="Vigente">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-mercado_capitais">Seguros & Garantias</span>
-            <span class="badge badge-orgao">🏛️ MCID</span>
-            <span class="badge badge-modalidade">🎯 Filtro: debêntures</span>
-          </div>
-          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/portaria-mcid-n-1.483-de-29-de-outubro-de-2026-741214479" target="_blank" rel="noopener noreferrer">Portaria • PORTARIA MCID Nº 1.483, DE 29 DE OUTUBRO DE 2026 — Ministério das Cidades</a>
-
-        <div class="dates-row">
-          <span><strong>Entidade:</strong> MCID</span>
-          <span><strong>Abertura:</strong> 03-11-2026</span>
-          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
-        </div>
-
-        <div class="dossier-box">
-          <div class="dossier-section">
-            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
-            <p class="dossier-text">Aprova o enquadramento, como prioritário, do Projeto de Investimento em Infraestrutura de Mobilidade Urbana proposto pela Socicam Administração, Projetos e Representação S.A. (Emissor/Controladora)</p>
-          </div>
-          
-          
-        </div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.in.gov.br/web/dou/-/portaria-mcid-n-1.483-de-29-de-outubro-de-2026-741214479" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/portaria-mcid-n-1.483-de-29-de-outubro-de-2026-741214479" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Portaria)</a>
-        </div>
-      </article>
-
-      <article class="dossier-card vertical-seguros" data-deadline-iso="" data-fim-br="Vigente">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-seguros">Seguros & Garantias</span>
-            <span class="badge badge-orgao">🏛️ CDFMM</span>
-            <span class="badge badge-modalidade">🎯 Filtro: FMM</span>
-          </div>
-          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/portaria-gm-mpor-n-60-de-29-de-outubro-de-2026-741218703" target="_blank" rel="noopener noreferrer">Portaria • Portaria GM Nº 60, DE 29 DE outubro DE 2026 — Ministério de Portos e Aeroportos / CDFMM</a>
-
-        <div class="dates-row">
-          <span><strong>Entidade:</strong> CDFMM</span>
-          <span><strong>Abertura:</strong> 03-11-2026</span>
-          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
-        </div>
-
-        <div class="dossier-box">
-          <div class="dossier-section">
-            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
-            <p class="dossier-text">Altera a Portaria GM (Portos e Aeroportos) nº 6, de 10 de fevereiro de 2026, e consolida os membros titulares e suplentes para comporem o Conselho Diretor do Fundo da Marinha Mercante - CDFMM</p>
-          </div>
-          
-          
-        </div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.in.gov.br/web/dou/-/portaria-gm-mpor-n-60-de-29-de-outubro-de-2026-741218703" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/portaria-gm-mpor-n-60-de-29-de-outubro-de-2026-741218703" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Portaria)</a>
-        </div>
-      </article>
-
-      <article class="dossier-card vertical-mercado_capitais" data-deadline-iso="" data-fim-br="Vigente">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-mercado_capitais">Seguros & Garantias</span>
-            <span class="badge badge-orgao">🏛️ CMN</span>
-            <span class="badge badge-modalidade">🎯 Filtro: CMN</span>
-          </div>
-          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/resolucao-cmn-n-5.344-de-29-de-outubro-de-2026-741197764" target="_blank" rel="noopener noreferrer">Resolução • RESOLUÇÃO CMN Nº 5.344, DE 29 DE OUTUBRO DE 2026 — Conselho Monetário Nacional</a>
-
-        <div class="dates-row">
-          <span><strong>Entidade:</strong> CMN</span>
-          <span><strong>Abertura:</strong> 03-11-2026</span>
-          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
-        </div>
-
-        <div class="dossier-box">
-          <div class="dossier-section">
-            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
-            <p class="dossier-text">Altera o anexo à Resolução CMN nº 4.995, de 24 de março de 2022</p>
-          </div>
-          
-          
-        </div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.in.gov.br/web/dou/-/resolucao-cmn-n-5.344-de-29-de-outubro-de-2026-741197764" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/resolucao-cmn-n-5.344-de-29-de-outubro-de-2026-741197764" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Resolução)</a>
-        </div>
-      </article>
-
-      <article class="dossier-card vertical-mercado_capitais" data-deadline-iso="" data-fim-br="Vigente">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-mercado_capitais">Seguros & Garantias</span>
-            <span class="badge badge-orgao">🏛️ MCID</span>
-            <span class="badge badge-modalidade">🎯 Filtro: debêntures</span>
-          </div>
-          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
-        </div>
-
-        <a class="process-title" href="https://www.in.gov.br/web/dou/-/portaria-mcid-n-1.484-de-29-de-outubro-de-2026-741214609" target="_blank" rel="noopener noreferrer">Portaria • PORTARIA MCID Nº 1.484, DE 29 DE OUTUBRO DE 2026 — Ministério das Cidades</a>
-
-        <div class="dates-row">
-          <span><strong>Entidade:</strong> MCID</span>
-          <span><strong>Abertura:</strong> 03-11-2026</span>
-          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
-        </div>
-
-        <div class="dossier-box">
-          <div class="dossier-section">
-            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
-            <p class="dossier-text">Aprova o enquadramento, como prioritário, do Projeto de Investimento em Infraestrutura de Mobilidade Urbana proposto pela Trivia Trens S.A. (Emissor/Controladora)</p>
-          </div>
-          
-          
-        </div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.in.gov.br/web/dou/-/portaria-mcid-n-1.484-de-29-de-outubro-de-2026-741214609" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/portaria-mcid-n-1.484-de-29-de-outubro-de-2026-741214609" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Portaria)</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.in.gov.br/web/dou/-/despacho-de-19-de-novembro-de-2026-745582639" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/despacho-de-19-de-novembro-de-2026-745582639" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Despacho)</a>
         </div>
       </article>
 
@@ -2969,7 +2833,7 @@
           <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Ativo</span>
         </div>
 
-        <a class="process-title" href="https://www.in.gov.br" target="_blank" rel="noopener noreferrer">Painel de Monitoramento Fiscal • 8 Habilitações — Receita Federal do Brasil</a>
+        <a class="process-title" href="https://www.in.gov.br" target="_blank" rel="noopener noreferrer">Painel de Monitoramento Fiscal • 26 Habilitações — Receita Federal do Brasil</a>
 
         <div class="dates-row">
           <span><strong>Entidade:</strong> RFB / REIDI</span>
@@ -2980,9 +2844,9 @@
         <div class="dossier-box">
           <div class="dossier-section">
             <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
-            <p class="dossier-text">Foram identificados e catalogados 8 Atos Declaratórios Executivos de habilitação e coabilitação ao Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (REIDI) publicados nas edições do DO1. Conforme diretriz de privacidade, os dados fiscais e CNPJs completos são armazenados estritamente na base analítica local (dados_reidi/).</p>
+            <p class="dossier-text">Foram identificados 26 Atos Declaratórios Executivos de habilitação e coabilitação ao Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (REIDI) publicados no DO1 nos últimos 30 dias (sem exposição de CNPJ individual nesta página pública).</p>
           </div>
-          <div class="dossier-section"><div class="dossier-label">🤖 Resumo Factual Sintético</div><p class="dossier-text">Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal (8 atos recentes auditados na base analítica local).</p></div>
+          <div class="dossier-section"><div class="dossier-label">🤖 Resumo Factual Sintético</div><p class="dossier-text">Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal (26 atos nos últimos 30 dias, sem exposição de CNPJ individual).</p></div>
           
         </div>
 
