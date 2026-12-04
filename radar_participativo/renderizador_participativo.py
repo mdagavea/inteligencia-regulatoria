@@ -471,6 +471,7 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
     .fase-ESTRUTURACAO_AUDIENCIA {{ background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }}
     .fase-SUSPENSO {{ background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }}
     .fase-REALIZADO_RECENTE {{ background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }}
+    .fase-FASE_NAO_CONFIRMADA {{ background: #f8fafc; color: #64748b; border: 1px dashed #94a3b8; }}
 
     .dossier-card[data-status="ENCERRADO_RECENTE"] {{
       background: #f1f5f9;
@@ -860,6 +861,9 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
     <!-- ABA 3: RADAR DE LEILÕES & OUTORGAS (ANTAQ, ANAC, ANTT, B3 & NACIONAIS) -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="panel-leiloes">
+      <div class="context-banner" style="margin-bottom:14px;">
+        <strong>📋 Carteira de referência, conferida em {leil_data_conferencia}</strong> — Investimento, prazo e cronograma compõem um catálogo de referência com fonte e data de conferência indicadas em cada projeto (Decisão nº 37). Projetos da ANTAQ têm a fase verificada automaticamente na fonte oficial; em caso de falha na leitura, exibem <em>"Fase não confirmada"</em>.
+      </div>
       <div class="kpi-grid">
         <div class="kpi-card" onclick="filtrarSetorLeilao('TODOS'); filtrarFaseLeilao('TODAS');">
           <div class="kpi-info">
@@ -1230,6 +1234,7 @@ NOMES_FASES_LEILAO = {
     "ESTRUTURACAO_AUDIENCIA": "📐 Em Estruturação / Pós-Audiência",
     "SUSPENSO": "⏸️ Certame Suspenso",
     "REALIZADO_RECENTE": "✅ Realizado Recentemente",
+    "FASE_NAO_CONFIRMADA": "⚠️ Fase não confirmada",
 }
 
 
@@ -1383,7 +1388,7 @@ def _renderizar_cards_leiloes(itens_leiloes: list) -> str:
     blocos = []
     for l in itens_leiloes:
         setor = l.get("setor", "portos_hidrovias")
-        fase = l.get("fase_leilao", "EDITAL_PUBLICADO")
+        fase = l.get("fase_leilao", "FASE_NAO_CONFIRMADA")
         rotulo_fase = NOMES_FASES_LEILAO.get(fase, fase)
 
         if setor in ("portos_hidrovias", "aeroportos"):
@@ -1398,6 +1403,15 @@ def _renderizar_cards_leiloes(itens_leiloes: list) -> str:
             cls = "doc-btn-primary" if idx == 0 else "doc-btn-secondary"
             botoes.append(f'<a class="doc-btn {cls}" href="{doc["url"]}" target="_blank" rel="noopener noreferrer">{doc["rotulo"]}</a>')
         botoes_html = "\n          ".join(botoes)
+
+        fonte_ref = l.get("fonte_referencia", "")
+        data_conf = l.get("data_conferencia", "")
+        linha_fonte_html = (
+            f'<div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;">'
+            f'<span><strong>Fonte de referência:</strong> {fonte_ref or l.get("orgao_sigla", "Portal Oficial")}</span>'
+            f'<span><strong>Conferido em:</strong> {data_conf or "—"}</span>'
+            f'</div>'
+        ) if (fonte_ref or data_conf) else ""
 
         blocos.append(f"""
       <article class="leilao-card setor-{setor}" data-setor="{setor}" data-fase="{fase}">
@@ -1417,6 +1431,7 @@ def _renderizar_cards_leiloes(itens_leiloes: list) -> str:
           <span><strong>Prazo Concessão:</strong> {l.get('prazo_concessao', '—')}</span>
           <span><strong>Cronograma:</strong> {l.get('data_evento_br', '—')} ({l.get('local_certame', 'B3')})</span>
         </div>
+        {linha_fonte_html}
 
         <div class="docs-area">
           {botoes_html}
@@ -1583,6 +1598,7 @@ def gerar_painel_radar_html(
     leil_kpi_edital = sum(1 for l in itens_leiloes if l.get("fase_leilao") == "EDITAL_PUBLICADO")
     leil_kpi_tcu = sum(1 for l in itens_leiloes if l.get("fase_leilao") == "AVALIACAO_TCU_AJUSTES")
     leil_kpi_mpor = sum(1 for l in itens_leiloes if l.get("setor") in ("portos_hidrovias", "aeroportos"))
+    leil_data_conferencia = next((l.get("data_conferencia") for l in itens_leiloes if l.get("data_conferencia")), "04/12/2026")
 
     cards_html_list = []
     if not dossies:
@@ -1679,6 +1695,7 @@ def gerar_painel_radar_html(
         leil_kpi_edital=leil_kpi_edital,
         leil_kpi_tcu=leil_kpi_tcu,
         leil_kpi_mpor=leil_kpi_mpor,
+        leil_data_conferencia=leil_data_conferencia,
         cards_leiloes_html=cards_leiloes_html,
         sfn_total_aprovados=sfn_total_aprovados,
         sfn_total_fora=sfn_total_fora,
