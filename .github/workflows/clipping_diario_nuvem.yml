@@ -100,8 +100,12 @@ jobs:
             echo "Nenhuma alteracao nos arquivos para commit."
           else
             git commit -m "Publicacao automatica na nuvem — Clipping (${HOJE_BR})"
-            git pull --rebase origin main || true
-            git push origin main
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin main && break
+              echo "Tentativa ${i} de sincronizacao/push falhou; aguardando para tentar novamente..."
+              sleep 3
+              if [ "$i" -eq 3 ]; then exit 1; fi
+            done
           fi
 
       - name: Disparar Boletim por E-mail via Gmail SMTP
@@ -165,7 +169,11 @@ jobs:
               echo "Marcador ja comitado."
             else
               git commit -m "Registra envio de e-mail do Clipping (${HOJE})"
-              git pull --rebase origin main || true
-              git push origin main
+              for i in 1 2 3; do
+                git pull --rebase --autostash origin main && git push origin main && break
+                echo "Tentativa ${i} de sincronizacao/push do marcador falhou; aguardando para tentar novamente..."
+                sleep 3
+                if [ "$i" -eq 3 ]; then exit 1; fi
+              done
             fi
           fi
