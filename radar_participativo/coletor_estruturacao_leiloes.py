@@ -537,7 +537,8 @@ def coletar_carteira_bndes_estruturadores() -> list:
                 "portuários no Porto Organizado de Santos (incluindo canal de acesso aquaviário, dragagem e infraestrutura associada, aproveitando "
                 "insumos da Etapa 1 da RFP 01/2020) | Valor contratado: R$ 4.083.000,00 | Contrato OCS nº 157/2024 assinado em 17/05/2024 "
                 "(Consórcio EY / Rhein Schirato Meireles / Planave) | Situação: Contrato assinado em 17/05/2024 | "
-                "Onde está o escopo: Anexo I – Termo de Especificações Técnicas (30 páginas)."
+                "Onde está o escopo: Anexo I – Termo de Especificações Técnicas (30 páginas) | "
+                "Fonte dos dados: BNDES — RFP nº 17/2023 e Contrato OCS nº 157/2024 (catálogo de referência, conferido em 04/12/2026)."
             ),
             "analise_riscos_segurabilidade": (
                 "• O Anexo VI – Matriz de Riscos (PDF) refere-se à matriz de riscos do contrato de consultoria celebrado com o BNDES, "
@@ -584,7 +585,8 @@ def coletar_carteira_bndes_estruturadores() -> list:
                 "e 184,8 km de contornos/variantes na Região Nordeste, observando a Portaria MT nº 995/2023 | "
                 "Valor contratado: R$ 11.501.251,47 (valor estimado na RFP: R$ 24.528.219,73) | "
                 "Contrato OCS nº 270/2025 assinado em 30/07/2025 (Consórcio Rodoviário Nordeste — Dynatest / Estratégica / Ambiente Brasil / Infraconsult / Manesco) | "
-                "Situação: Contrato assinado em 30/07/2025 | Onde está o escopo: Anexo I – Termo de Especificações Técnicas (135 páginas)."
+                "Situação: Contrato assinado em 30/07/2025 | Onde está o escopo: Anexo I – Termo de Especificações Técnicas (135 páginas) | "
+                "Fonte dos dados: BNDES — RFP nº 014/2024 e Contrato OCS nº 270/2025 (catálogo de referência, conferido em 04/12/2026)."
             ),
             "analise_riscos_segurabilidade": (
                 "• O Anexo VI – Matriz de Riscos (PDF) refere-se à matriz de riscos do contrato de consultoria celebrado com o BNDES, "
@@ -800,11 +802,16 @@ def _coletar_noticias_recentes_leiloes() -> list:
     return manchetes
 
 
+DATA_CONFERENCIA_CARTEIRA = "04/12/2026"
+
+
 def coletar_radar_leiloes() -> list:
     """
-    Retorna a carteira estruturada e atualizada dos Leilões de Infraestrutura, Transporte,
+    Decisão nº 37 (A-064):
+    Retorna a carteira de referência dos Leilões de Infraestrutura, Transporte,
     Logística (ANTAQ, ANAC, MT, ANTT) e Grandes Leilões Nacionais (ANEEL, Eco Invest, B3),
-    sincronizada com a página oficial da ANTAQ, ANTT e noticiário regulatório.
+    com fonte e data de conferência explícitas em cada projeto.
+    Quando a leitura da fase na página oficial da ANTAQ falha, exibe FASE_NAO_CONFIRMADA.
     """
     status_antaq = _coletar_status_antaq_oficial()
     manchetes_recentes = _coletar_noticias_recentes_leiloes()
@@ -818,12 +825,14 @@ def coletar_radar_leiloes() -> list:
             "orgao_sigla": "ANTAQ",
             "codigo_ativo": "MUC04",
             "titulo": "Leilão nº 05/2026-ANTAQ — Terminal Portuário MUC04 (Porto de Fortaleza/CE)",
-            "fase_leilao": status_antaq.get("MUC04", {}).get("status_antaq", "EDITAL_PUBLICADO"),
+            "fase_leilao": status_antaq.get("MUC04", {}).get("status_antaq", "FASE_NAO_CONFIRMADA"),
             "capex_estimado": "R$ 429,0 milhões",
             "prazo_concessao": "25 anos",
             "data_evento_br": "Edital Publicado (Ciclo 4T/2026)",
             "data_evento_iso": "2026-12-10",
             "local_certame": "B3 — São Paulo",
+            "fonte_referencia": "ANTAQ — Painel de Leilões (Edital nº 05/2026-ANTAQ)",
+            "data_conferencia": DATA_CONFERENCIA_CARTEIRA,
             "resumo_executivo": (
                 "Arrendamento de terminal dedicado à movimentação e armazenagem de cargas conteinerizadas e gerais "
                 "no Porto Organizado de Fortaleza (CE), com previsão de R$ 429 milhões em investimentos."
@@ -842,12 +851,14 @@ def coletar_radar_leiloes() -> list:
             "orgao_sigla": "ANTAQ",
             "codigo_ativo": "IQI16",
             "titulo": "Leilão nº 04/2026-ANTAQ — Terminal IQI16 de Granéis Minerais e Fertilizantes (Porto do Itaqui/MA)",
-            "fase_leilao": status_antaq.get("IQI16", {}).get("status_antaq", "EDITAL_PUBLICADO"),
+            "fase_leilao": status_antaq.get("IQI16", {}).get("status_antaq", "FASE_NAO_CONFIRMADA"),
             "capex_estimado": "R$ 218,5 milhões",
             "prazo_concessao": "25 anos",
             "data_evento_br": "Edital em Andamento (4T/2026)",
             "data_evento_iso": "2026-11-27",
             "local_certame": "B3 — São Paulo",
+            "fonte_referencia": "ANTAQ — Painel de Leilões (Edital nº 04/2026-ANTAQ)",
+            "data_conferencia": DATA_CONFERENCIA_CARTEIRA,
             "resumo_executivo": (
                 "Arrendamento portuário estratégico no Arco Norte dedicado à movimentação e armazenagem de granéis sólidos minerais, "
                 "especialmente fertilizantes (IQI16), localizado no Porto Organizado do Itaqui (MA)."
@@ -1090,15 +1101,33 @@ def coletar_radar_leiloes() -> list:
                 "para projetos de infraestrutura sustentável, armazenamento de energia (baterias) e descarbonização."
             ),
             "destaque_regulatorio_seguros": "",
-            "url": "https://www.gov.br/fazenda/pt-br/assuntos/novo-brasil-ecologico/eco-invest",
+            "url": "https://www.gov.br/tesouronacional/pt-br/fomento-ao-investimento/eco-invest-brasil",
+            "fonte_referencia": "Ministério da Fazenda / Secretaria do Tesouro Nacional — Programa Eco Invest Brasil",
+            "data_conferencia": DATA_CONFERENCIA_CARTEIRA,
             "documentos": [
-                {"rotulo": "🍃 Portal Eco Invest (Ministério da Fazenda)", "url": "https://www.gov.br/fazenda/pt-br/assuntos/novo-brasil-ecologico/eco-invest", "categoria": "EDITAL"},
+                {"rotulo": "🍃 Portal Eco Invest (Tesouro Nacional / MF)", "url": "https://www.gov.br/tesouronacional/pt-br/fomento-ao-investimento/eco-invest-brasil", "categoria": "EDITAL"},
             ],
         },
     ]
 
+    fontes_padrao_leilao = {
+        "LEILAO_CANAL_ITAJAI": "ANTAQ / TCU e cobertura Agência iNFRA (28/10/2026)",
+        "LEILAO_TECON_SANTOS_10": "ANTAQ / MPOR — Painel de Leilões (STS10)",
+        "LEILAO_HIDROVIA_PARAGUAI": "ANTAQ / MPOR — Painel de Leilões (Hidrovia do Paraguai)",
+        "LEILAO_ANAC_AMPLIAR": "MPOR / ANAC — Programa AmpliAR",
+        "LEILAO_ANAC_GALEAO": "MPOR / ANAC / SecexConsenso TCU — Repactuação Galeão",
+        "LEILAO_ANTT_ROTA_AGRO_CENTRAL": "ANTT — Ficha Oficial do Projeto CN3 (Rota Agro Central)",
+        "LEILAO_ANTT_ROTA_PORTUARIA_SUL": "ANTT — Ficha Oficial do Projeto BR-116/392/RS",
+        "LEILAO_ANTT_ROTA_2_DE_JULHO": "ANTT — Ficha Oficial do Projeto BR-116/324/BA",
+        "LEILAO_ANEEL_BATERIAS_2026": "ANEEL / MME e cobertura Agência iNFRA (27/10/2026)",
+    }
+
     hoje = date.today()
     for l in leiloes:
+        if not l.get("fonte_referencia"):
+            l["fonte_referencia"] = fontes_padrao_leilao.get(l.get("id", ""), f"{l.get('orgao_sigla', 'Órgão Oficial')} — Portal Oficial")
+        if not l.get("data_conferencia"):
+            l["data_conferencia"] = DATA_CONFERENCIA_CARTEIRA
         iso = l.get("data_evento_iso")
         if iso:
             dt_ev = _parse_data_iso_flex(iso)
