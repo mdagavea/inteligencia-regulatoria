@@ -310,14 +310,19 @@ def verificar_sanidade_radar(conteudo: str, nome_arquivo: str) -> List[Dict]:
         for aba, qtd_ref in contagens_ref.items():
             if qtd_ref > 0:
                 qtd_atual = contagens.get(aba, 0)
-                # Se cair mais de 50% em relação à versão publicada
-                if qtd_atual < (qtd_ref * 0.5):
+                # Bloqueia se a aba zerar (quando tinha >= 2) ou se cair mais de 50% a partir de >= 8 cards
+                if (qtd_ref >= 2 and qtd_atual == 0) or (qtd_ref >= 8 and qtd_atual < (qtd_ref * 0.5)):
+                    motivo_q = (
+                        f"Aba '{aba}' zerou (antes tinha {qtd_ref} cards publicados). Publicação reprovada."
+                        if qtd_atual == 0
+                        else f"Queda anômala superior a 50% detectada na aba '{aba}'. Publicação reprovada."
+                    )
                     violacoes.append({
                         "arquivo": nome_arquivo,
                         "termo": f"[SANIDADE_QUEDA_ABRUPTA_{aba.upper()}]",
                         "posicao": 0,
                         "trecho": f"Aba '{aba}': caiu de {qtd_ref} cards publicados para {qtd_atual} cards no HTML atual.",
-                        "detalhe": f"Queda anômala superior a 50% detectada na aba '{aba}'. Publicação reprovada."
+                        "detalhe": motivo_q
                     })
     except Exception:
         pass
