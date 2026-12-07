@@ -319,7 +319,7 @@ def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, verti
 
 
 def fetch_direct_rss_feeds(max_per_feed=10):
-    """Lê feeds RSS diretos de veículos estratégicos (Agência iNFRA, Capital Reset, JOTA, a16z) — Degrau 1."""
+    """Lê feeds RSS diretos de veículos estratégicos (Agência iNFRA, BE News, Abdib, Capital Reset, JOTA, a16z) — Degrau 1."""
     direct_feeds = [
         {
             "source": "Agência iNFRA",
@@ -334,6 +334,13 @@ def fetch_direct_rss_feeds(max_per_feed=10):
             "vertical": "infra",
             "verify_ssl": True,
             "max": 12,
+        },
+        {
+            "source": "Abdib",
+            "url": "https://www.abdib.org.br/feed/",
+            "vertical": "infra",
+            "verify_ssl": True,
+            "max": 10,
         },
         {
             "source": "Capital Reset",
@@ -926,6 +933,10 @@ def fetch_all_raw_news(when="24h"):
             "vip_query": '(concessão OR leilão OR outorga OR PPI OR arrendamento OR "free flow" OR "contas vinculadas" OR TCU OR ANTT OR ANAC OR ANTAQ OR ferrovia OR rodovia OR porto OR aeroporto OR hidrovia OR dragagem)',
             "extra_vip_queries": [
                 '("agência reguladora" OR ANTT OR ANTAQ OR ANAC OR ANP OR ANEEL) (diretoria OR sabatina OR vacância)',
+                '(Abdib OR "Associação Brasileira da Infraestrutura")',
+                # Decisao 47 (07/12/2026), ajuste de Marcos: plurais e "infraestrutura" em busca separada,
+                # para somar matérias sem tirar espaço da busca principal (que ficou como antes).
+                '(infraestrutura OR concessões OR leilões OR outorgas OR arrendamentos OR rodovias OR ferrovias OR portos OR aeroportos OR hidrovias)',
             ],
         },
         "seguros": {
