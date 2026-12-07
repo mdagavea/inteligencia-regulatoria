@@ -28,6 +28,12 @@ on:
 permissions:
   contents: write
 
+# A-063 (07/12/2026): uma execucao por vez. A segunda espera a primeira terminar,
+# encontra o marcador do dia e encerra sem enviar e-mail em dobro.
+concurrency:
+  group: clipping-diario
+  cancel-in-progress: false
+
 jobs:
   gerar_e_publicar:
     runs-on: ubuntu-latest
