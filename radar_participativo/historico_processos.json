@@ -156,7 +156,10 @@
     "9226006": "2026-12-01",
     "875": "2026-12-03",
     "874": "2026-12-03",
-    "878": "2026-12-04"
+    "878": "2026-12-04",
+    "910010": "2026-12-07",
+    "910009": "2026-12-07",
+    "873": "2026-12-07"
   },
   "analises_ia": {
     "782_2026-10-21": {
@@ -3444,6 +3447,39 @@
       "relevancia": "ALTA",
       "objeto_normativo": "Revisão da Resolução ANP nº 52/2015 para modernização dos requisitos de outorga de autorização para instalações de movimentação de produtos regulados. O ato visa atualizar o marco regulatório de acesso e operação de infraestruturas de movimentação de combustíveis e derivados.",
       "pontos_atencao": "O foco regulatório reside na atualização dos critérios de outorga e governança de acesso a instalações de infraestrutura estratégica."
+    },
+    "v3_910010": {
+      "id": "910010",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Audiência Pública",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Submete à audiência pública os documentos técnicos e jurídicos referentes ao processo licitatório para o arrendamento portuário da área denominada RDJ10. O terminal está localizado no Porto Organizado do Rio de Janeiro/RJ.",
+      "pontos_atencao": "Modelagem econômico-financeira, edital e minuta contratual para leilão de arrendamento portuário no Porto do Rio de Janeiro."
+    },
+    "v3_910009": {
+      "id": "910009",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Audiência Pública",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Submete à audiência pública os documentos técnicos e jurídicos relativos à realização de certame licitatório para o arrendamento portuário da área MUC03. O empreendimento está situado no Porto Organizado de Fortaleza/CE.",
+      "pontos_atencao": "Estruturação contratual, investimentos previstos e regras licitatórias para arrendamento portuário no Porto de Fortaleza."
+    },
+    "v3_873": {
+      "id": "873",
+      "aprovar": false,
+      "motivo_rejeicao": "Integração administrativa de dados e transparência sem nexo com infraestrutura.",
+      "vertical": "",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "MMA / CONAMA",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "",
+      "pontos_atencao": ""
     }
   },
   "analises_estruturacao_v2": {
