@@ -38,6 +38,8 @@ ALLOWED_FEED_HOSTS = {
     "www.jota.info",
     "a16z.news",
     "www.a16z.news",
+    "abdib.org.br",
+    "www.abdib.org.br",
     "mail.google.com",
 }
 
@@ -101,7 +103,7 @@ Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (
    - Subseções possíveis: "IA, Automação & Produtividade Executiva", "Infraestrutura Digital, Energia & GovTech / FinTech", "Estratégia & Tendências Globais (McKinsey / a16z / Mercado)"
 
 CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
-- PRIORIZE SEMPRE os veículos de primeira linha e fontes especializadas: Valor Econômico, Broadcast, Reuters, Estadão, Folha de S.Paulo, O Globo, Agência iNFRA (site aberto), BE News, JOTA, Capital Reset / Reset News, CNseg, McKinsey, a16z, Environmental Finance e órgãos oficiais (Gov.br, BNDES, CVM, SUSEP, ANTT, ANTAQ, ANAC).
+- PRIORIZE SEMPRE os veículos de primeira linha e fontes especializadas: Valor Econômico, Broadcast, Reuters, Estadão, Folha de S.Paulo, O Globo, Agência iNFRA (site aberto), BE News, Abdib, JOTA, Capital Reset / Reset News, CNseg, McKinsey, a16z, Environmental Finance e órgãos oficiais (Gov.br, BNDES, CVM, SUSEP, ANTT, ANTAQ, ANAC).
 - CORTES OBRIGATÓRIOS POR VERTICAL (decisão editorial de 23/11/2026):
   * Em "seguros": DESCARTE eventos cerimoniais/homenagens institucionais (ex.: sessões solenes, prêmios, debates genéricos de "perspectivas"), seguro de varejo/auto/vida/residencial/rural, releases comerciais de lançamento de produtos/vertical e agenda institucional sem decisão (ex.: "Susep participa de reuniões", missões, fóruns e encontros internacionais). MANTENHA grandes riscos, seguro-garantia (performance bond), resseguro, sinistros climáticos em infraestrutura e regulação concreta da SUSEP/CNSP/CNseg.
   * Em "divida": DESCARTE FIDCs ou operações de crédito de varejo/PME (ex.: cartões, plataformas PME, crédito vencido), Fiagros, fundos imobiliários (FII) e fatos corporativos isolados sem relação com infraestrutura ou regulação do mercado (inclusive questionamento da CVM a um fundo ou companhia específicos fora de infraestrutura). MANTENHA debêntures incentivadas/de infraestrutura (Leis 12.431/14.801), REIDI, BNDES, fundos públicos/garantidores, títulos verdes e regulação ou agenda regulatória da CVM/ANBIMA/CMN.
@@ -110,6 +112,7 @@ CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
   * Em "tech": DESCARTE releases corporativos (certificações, prêmios, treinamentos comerciais para corretoras, contrato ou fornecimento de empresa privada divulgado por revista setorial), gadgets de consumo e artigos genéricos fora de nosso escopo. MANTENHA apenas pautas que cruzem tecnologia/IA/gestão com infraestrutura digital (data centers, demanda energética da IA), aplicação de IA no setor público/financeiro/regulatório ou estratégia executiva de alta densidade.
 - GOVERNANÇA DE AGÊNCIAS REGULADORAS E CONTROLE (ALTA RELEVÂNCIA EM "infra"): trate como fato concreto relevante qualquer votação, adiamento, parecer ou projeto no Congresso sobre quarentena, indicações, sabatinas ou vacância em agências reguladoras (ANTT, ANTAQ, ANAC, ANEEL, ANP, etc.), bem como eleição ou mudança na presidência do TCU e decisões estruturais do TCU sobre transportes ou concessões.
 - RELEVÂNCIA PRÓPRIA DOS SETORES DE TRANSPORTE (decisão 29, 24/11/2026): na vertical "infra", fato CONCRETO sobre portos, aeroportos, hidrovias, ferrovias ou rodovias NÃO é "baixa relevância", ainda que venha de veículo setorial ou regional. São fatos concretos: contrato, edital, leilão, concessão, arrendamento ou renovação; obra, dragagem ou investimento com valor; decisão ou manifestação do TCU, do Ministério Público junto ao TCU, das agências (ANTAQ, ANAC, ANTT) ou de autoridade portuária; ZPE ligada a porto; dado operacional relevante de concessão (ex.: volume do free flow); tarifa, desconto tarifário ou regra de cobrança de autoridade portuária, concessionária ou agência; estatística oficial periódica de movimento (passageiros, carga, contêineres) divulgada por órgão público (ex.: movimento mensal de passageiros aéreos divulgado pelo Ministério ou pela ANAC). A publicação de edital, aviso de licitação ou arrendamento é fato novo mesmo que o leilão já tenha sido anunciado antes. Continue descartando eco de fato já publicado, eventos, premiações e releases sem fato concreto, e notícia operacional trivial (ex.: trem natalino, vagas de emprego, ampliação sazonal de voos).
+- OPINIÃO E ANÁLISE SOBRE CARBONO E SBCE (decisão 45, 07/12/2026): artigos de opinião e análises sobre mercado de carbono, SBCE (regulação do mercado regulado) e integridade de créditos ENTRAM na vertical "carbono", na camada "complementar" (Radar Complementar), em vez de serem descartados por "baixa_relevancia".
 - Descarte blogs regionais desconhecidos, fofocas políticas genéricas e acidentes de trânsito. Se um artigo estiver em inglês (ex.: a16z ou McKinsey), traduza o título e faça o resumo executivo em português.
 - Quando uma newsletter do Gmail (ex.: Reset News, JOTA, McKinsey) abordar um tema de carbono, dívida, seguros, infra ou tech, aloque-a na vertical correspondente mantendo a indicação da fonte.
 - Para cada notícia selecionada:
@@ -124,9 +127,9 @@ CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
   Junto com as notícias de hoje, você receberá a "MEMÓRIA DE FATOS JÁ PUBLICADOS NOS ÚLTIMOS DIAS". Aplique com rigor:
   1. REPERCUSSÃO COM ATRASO (ECO DE NOTÍCIA ANTERIOR): Se uma matéria de hoje apenas requenta ou repercute o mesmo fato já abordado na MEMÓRIA DOS ÚLTIMOS DIAS, DESCARTE-A. Nunca repita o mesmo fato em dias seguidos.
   2. DESDOBRAMENTO REAL (FATO NOVO NO PROCESSO) vs. REPETIÇÃO: Só inclua assunto de dias anteriores se houver avanço concreto novo (ex.: "TCU suspende edital", "Empresas entregam propostas"), deixando explícito o novo passo no resumo.
-  3. DEDUPLICAÇÃO NO MESMO DIA: Se vários veículos cobrirem o mesmo fato no mesmo dia, selecione APENAS A MELHOR cobertura, dando preferência no desempate a veículos de primeira linha (Valor Econômico, Estadão, Folha de S.Paulo, O Globo, Broadcast, Agência iNFRA, BE News, JOTA, Capital Reset) sobre portais secundários.
+  3. DEDUPLICAÇÃO NO MESMO DIA (decisão 46, 07/12/2026): "duplicada_mesmo_dia" aplica-se SOMENTE à mesma notícia (mesmo fato e mesma origem). Se vários veículos reproduzirem ou cobrirem exatamente o mesmo fato no mesmo dia, selecione APENAS A MELHOR cobertura, dando preferência no desempate a veículos de primeira linha (Valor Econômico, Estadão, Folha de S.Paulo, O Globo, Broadcast, Agência iNFRA, BE News, Abdib, JOTA, Capital Reset) sobre portais secundários. Matéria diferente sobre tema próximo ou correlato — ainda que do mesmo veículo e na mesma vertical (ex.: duas reportagens distintas sobre aspectos diferentes de projetos de carbono) — NÃO é "duplicada_mesmo_dia"; deve ser selecionada em "destaque" ou "complementar" (Radar Complementar).
   4. PRESERVAÇÃO DE PAUTAS HOMÔNIMAS: Não descarte matérias apenas por semelhança nominal se os objetos forem distintos (ex.: Lote 1 vs Lote 2; Acórdão 640 vs Acórdão 645).
-- REGRA DE VOLUME (decisões 28 e 29, de 23 e 24/11/2026): NÃO existe meta mínima nem número-alvo. Selecione TODOS os fatos novos e relevantes do lote, até o máximo da vertical; não descarte fato concreto e relevante só para manter a lista curta. Vertical sem fato novo pode ficar com 1, 2 ou nenhuma notícia; nunca preencha com notícia repetida, release comercial ou tema fora do escopo. Máximo: 12 em "infra" (setor central do leitor; recebe o espaço não usado pelas demais) e 7 em cada uma das outras verticais.
+- REGRA DE VOLUME (decisões 28 e 29, de 23 e 24/11/2026): NÃO existe meta mínima nem número-alvo. Selecione TODOS os fatos novos e relevantes do lote; não descarte fato concreto e relevante só para manter a lista curta. Vertical sem fato novo pode ficar com 1, 2 ou nenhuma notícia; nunca preencha com notícia repetida, release comercial ou tema fora do escopo. LIMITE SÓ NO DESTAQUE (decisão 48, 07/12/2026, que substitui os máximos por vertical das decisões 28 e 29): o limite vale apenas para a camada "destaque" (até 4 por vertical). A camada "complementar" (Radar Complementar) NÃO tem limite: todo fato novo e relevante que não couber no destaque vai para ela. Não use "corte_da_vertical" para descartar notícia relevante.
 
 Retorne ESTRITAMENTE um objeto JSON no seguinte formato:
 {
@@ -545,8 +548,28 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         "tech": "Tecnologia, IA & Gestão Aplicada (Contingência sem IA)",
     }
     agrupado = {v: [] for v in subsecoes_padrao}
-    titulos_vistos = []
+    itens_vistos = []  # lista de (link_norm, fonte_norm, titulo_base_norm)
     motivos_contingencia = {}
+
+    def _titulo_base_norm(t: str) -> str:
+        base = re.sub(r"\s+-\s+[^-]+$", "", (t or "").strip())
+        return re.sub(r"\s+", " ", base).strip().lower()
+
+    def _eh_duplicada_mesmo_dia_contingencia(noticia: dict) -> bool:
+        """Decisão 46 (07/12/2026): duplicata é só a mesma notícia (mesmo fato e mesma origem)."""
+        link_n = (noticia.get("link") or "").strip().lower()
+        fonte_n = (noticia.get("source") or "").strip().lower()
+        tit_n = _titulo_base_norm(noticia.get("title") or "")
+        for lk_v, fnt_v, tit_v in itens_vistos:
+            if link_n and lk_v and link_n == lk_v:
+                return True
+            sim = SequenceMatcher(None, tit_n, tit_v).ratio()
+            # Mesma origem e mesmo título/fato quase idêntico (ou reprodução literal)
+            if sim >= 0.95:
+                return True
+            if fonte_n and fnt_v and fonte_n == fnt_v and sim >= 0.92:
+                return True
+        return False
 
     fatos_recentes = _obter_memoria_recente_fatos(dias_retroativos=4)
     titulos_recentes = [
@@ -559,8 +582,8 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         if not titulo:
             motivos_contingencia[id(n)] = "baixa_relevancia"
             continue
-        # Deduplicação simples por similaridade de título no mesmo dia
-        if any(SequenceMatcher(None, titulo.lower(), tv).ratio() > 0.78 for tv in titulos_vistos):
+        # Deduplicação no mesmo dia (decisão 46): somente mesma notícia (mesmo fato e mesma origem)
+        if _eh_duplicada_mesmo_dia_contingencia(n):
             motivos_contingencia[id(n)] = "duplicada_mesmo_dia"
             continue
 
@@ -602,7 +625,11 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         else:
             camada = "destaque" if len(agrupado[vert]) < 4 else "complementar"
 
-        titulos_vistos.append(titulo.lower())
+        itens_vistos.append((
+            (n.get("link") or "").strip().lower(),
+            (n.get("source") or "").strip().lower(),
+            _titulo_base_norm(titulo),
+        ))
         resumo = (n.get("summary") or "").strip()
         if not resumo or resumo.lower() == titulo.lower():
             resumo = "Matéria selecionada automaticamente pelo motor de contingência (consulte o link original)."
