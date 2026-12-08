@@ -104,7 +104,8 @@ REGEX_TEMAS_INTERESSE = re.compile(
     r"free\s*flow|ped[aá]gio|reequil[ií]brio|modelagem|estrutura[cç][aã]o\s+de\s+projetos|"
     r"seguro|susep|garantia|performance\s+bond|resseguro|apolice|ap[oó]lice|sinistro|"
     r"deb[eê]nture|cvm|anbima|cr[eé]dito|financiamento|fomento|bndes|mercado\s+de\s+capitais|fidc|securitiza|"
-    r"carbono|sbce|clima|clim[aá]tic|sustent[aá]vel|sustentabilidade|transi[cç][aã]o\s+ecol[oó]gica|tsb|taxonomia|"
+    r"carbono|sbce|emiss[oõ]es|gases\s+de\s+efeito\s+estufa|\bgee\b|pb-?mrv|pbce|semc|probioqav|corsia|"
+    r"clima|clim[aá]tic|sustent[aá]vel|sustentabilidade|transi[cç][aã]o\s+ecol[oó]gica|tsb|taxonomia|"
     r"licenciamento\s+ambiental|ibama|icmbio|energia|combust[ií]vel|descarboniza|log[ií]stic|"
     r"minist[eé]rio\s+dos\s+transportes|minist[eé]rio\s+de\s+portos|fazenda|planejamento)",
     re.IGNORECASE
