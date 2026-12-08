@@ -40,19 +40,23 @@ def obter_novos_processos_participativos_48h(api_key, em_github_actions=False):
         return [], "https://mdagavea.github.io/inteligencia-regulatoria/radar.html"
 
 
-def coletar_atos_dou_do_dia():
-    """Coleta os atos da seção 1 do DOU conforme lista fechada (A-055, Fase 1), sem IA."""
+def coletar_atos_dou_do_dia(aguardar_disponibilidade=True):
+    """Coleta os atos da seção 1 do DOU conforme lista fechada (A-055, Fase 1), sem IA, via INLABS."""
     hoje_dou = coletor.datetime.now().strftime("%d-%m-%Y")
     try:
         if not PASTA_RADAR.exists():
-            return {"disponivel": False, "data": hoje_dou, "data_br": hoje_dou.replace("-", "/"), "erro": "Pasta do coletor DOU não encontrada", "atos": []}
+            return {"disponivel": False, "data": hoje_dou, "data_br": hoje_dou.replace("-", "/"), "erro": "Pasta do coletor DOU não encontrada", "aviso": "Diário Oficial indisponível hoje.", "atos": []}
         if str(PASTA_RADAR) not in sys.path:
             sys.path.insert(0, str(PASTA_RADAR))
         import coletor_dou
-        return coletor_dou.coletar_atos_do_dia(data_str=hoje_dou, secao="do1")
+        return coletor_dou.coletar_atos_do_dia(
+            data_str=hoje_dou,
+            secao="do1",
+            aguardar_disponibilidade=aguardar_disponibilidade,
+        )
     except Exception as e:
         print(f"   [Aviso] Falha ao coletar Atos do dia no DOU: {e}")
-        return {"disponivel": False, "data": hoje_dou, "data_br": hoje_dou.replace("-", "/"), "erro": str(e), "atos": []}
+        return {"disponivel": False, "data": hoje_dou, "data_br": hoje_dou.replace("-", "/"), "erro": str(e), "aviso": "Diário Oficial ainda não disponível", "atos": []}
 
 
 def edicao_de_hoje_ja_existe(hoje_iso: str) -> bool:
@@ -113,9 +117,9 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     print("\n[3.5/5] Coletando Atos do dia no Diário Oficial da União (Seção 1, lista fechada)...")
     atos_do_dia = coletar_atos_dou_do_dia()
     if atos_do_dia.get("disponivel"):
-        print(f"   -> {len(atos_do_dia.get('atos', []))} ato(s) da lista fechada encontrados no DOU.")
+        print(f"   -> {len(atos_do_dia.get('atos', []))} ato(s) da lista fechada encontrados no DOU (fonte: {atos_do_dia.get('fonte', 'desconhecida')}).")
     else:
-        print(f"   [Aviso DOU] Diário Oficial indisponível hoje: {atos_do_dia.get('erro', '')}")
+        print(f"   [Aviso DOU] {atos_do_dia.get('aviso') or 'Diário Oficial indisponível hoje'}: {atos_do_dia.get('erro', '')}")
 
     print("\n[4/5] Gerando Dashboard HTML 2x2...")
     caminho_data, caminho_atual = renderizador.gerar_html_dashboard(

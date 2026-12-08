@@ -85,6 +85,8 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_DESTINATARIOS: ${{ (github.event.inputs.modo_teste == 'true' || github.event.inputs.modo_teste == true) && secrets.EMAIL_TESTE || secrets.EMAIL_DESTINATARIOS }}
+          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
+          INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
         run: |
           python clipping/gerar_clipping.py --headless --force
 

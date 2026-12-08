@@ -1,0 +1,10 @@
+{
+  "ordem_fontes": [
+    "inlabs",
+    "leiturajornal"
+  ],
+  "clipping_retentativas": 3,
+  "clipping_intervalo_segundos": 600,
+  "timeout_login_segundos": 60,
+  "timeout_download_segundos": 180
+}

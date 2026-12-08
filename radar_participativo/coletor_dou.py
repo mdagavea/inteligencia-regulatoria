@@ -35,6 +35,73 @@ PASTA_CACHE_DOU = PASTA_ATUAL / "cache_dou"
 PASTA_CACHE_DOU.mkdir(exist_ok=True)
 PASTA_CACHE_ATOS = PASTA_CACHE_DOU / "atos_completos"
 PASTA_CACHE_ATOS.mkdir(exist_ok=True)
+ARQ_PARAMETROS_DOU = PASTA_ATUAL / "parametros_dou.json"
+
+if str(PASTA_ATUAL) not in sys.path:
+    sys.path.insert(0, str(PASTA_ATUAL))
+try:
+    import fonte_inlabs
+except Exception:
+    fonte_inlabs = None
+
+
+def _carregar_parametros_dou() -> Dict[str, Any]:
+    """Lê a ordem das fontes e os tempos de nova tentativa do arquivo de parâmetros."""
+    padrao = {
+        "ordem_fontes": ["inlabs", "leiturajornal"],
+        "clipping_retentativas": 3,
+        "clipping_intervalo_segundos": 600,
+        "timeout_login_segundos": 60,
+        "timeout_download_segundos": 180,
+    }
+    if not ARQ_PARAMETROS_DOU.exists():
+        return padrao
+    try:
+        dados = json.loads(ARQ_PARAMETROS_DOU.read_text(encoding="utf-8"))
+        if isinstance(dados, dict):
+            ordem = dados.get("ordem_fontes")
+            if isinstance(ordem, list) and ordem:
+                padrao["ordem_fontes"] = [str(f).strip().lower() for f in ordem if str(f).strip()]
+            for chave in (
+                "clipping_retentativas",
+                "clipping_intervalo_segundos",
+                "timeout_login_segundos",
+                "timeout_download_segundos",
+            ):
+                if chave in dados:
+                    padrao[chave] = int(dados[chave])
+    except Exception as e:
+        print(f"[AVISO] Falha ao ler parametros_dou.json ({e}). Usando parâmetros padrão.")
+    return padrao
+
+
+def _obter_url_oficial_ato(it: Dict[str, Any]) -> str:
+    """Retorna o link oficial do ato: pdfPage (INLABS) ou slug antigo (leiturajornal)."""
+    url_oficial = (it.get("url_oficial") or "").strip()
+    if url_oficial:
+        return url_oficial
+    url_title = (it.get("urlTitle") or "").strip()
+    if url_title and not url_title.startswith("inlabs-"):
+        return f"https://www.in.gov.br/web/dou/-/{url_title}"
+    return ""
+
+
+def _eh_item_xml_inlabs(it: Dict[str, Any], fonte_dia: str = "") -> bool:
+    """Indica se o ato veio do XML do INLABS (nunca testar pesquisa.in.gov.br por HTTP)."""
+    if (fonte_dia or "").lower() == "inlabs":
+        return True
+    if it.get("origem_xml") is True:
+        return True
+    if "pesquisa.in.gov.br" in (it.get("url_oficial") or "").lower():
+        return True
+    return False
+
+
+def _confirmar_ato_no_xml(it: Dict[str, Any]) -> bool:
+    """Substituto da Trava 4 para itens do INLABS: confirma presença do ato no XML do dia."""
+    tem_id_ou_link = bool((it.get("url_oficial") or "").strip() or (it.get("idMateria") or "").strip())
+    tem_texto = bool((it.get("texto_integral") or "").strip() or (it.get("content") or "").strip())
+    return tem_id_ou_link and tem_texto
 
 # Pasta de dados de REIDI fora do repositório (no .gitignore)
 PASTA_DADOS_REIDI = PASTA_RAIZ / "dados_reidi"
@@ -148,6 +215,8 @@ def eh_orgao_filtro(hierarchy_str: str, hierarchy_list: List[str]) -> bool:
 
 def testar_url_http_200(url: str, timeout: int = 15) -> int:
     """Trava obrigatória: testa se o link existe e responde HTTP 200 na fonte oficial com retry."""
+    if not url or "pesquisa.in.gov.br" in url.lower():
+        return -1
     req = urllib.request.Request(url, headers=HEADERS_DOU, method="GET")
     for tentativa in range(2):
         try:
@@ -216,29 +285,8 @@ def listar_datas_pendentes_dou(
     return list(dict.fromkeys(anteriores_pendentes))
 
 
-def baixar_ou_carregar_indice_dou(data_str: str, secao: str, max_tentativas: int = 4, timeout: int = 35) -> Dict[str, Any]:
-    secao_lower = secao.lower()
-    arq_cache = PASTA_CACHE_DOU / f"dou_{data_str}_{secao_lower}.json"
-
-    if arq_cache.exists():
-        try:
-            dados = json.loads(arq_cache.read_text(encoding="utf-8"))
-            if isinstance(dados, dict) and "itens" in dados:
-                if dados.get("sucesso") is True:
-                    dados["de_cache"] = True
-                    return dados
-            elif isinstance(dados, list):
-                return {
-                    "sucesso": True,
-                    "de_cache": True,
-                    "tentativas": 0,
-                    "erro": None,
-                    "itens": dados,
-                    "typeNormDay": {},
-                }
-        except Exception:
-            pass
-
+def _baixar_indice_leiturajornal(data_str: str, secao_lower: str, max_tentativas: int = 4, timeout: int = 35) -> Dict[str, Any]:
+    """Leitura pela página antiga leiturajornal (segunda fonte na ordem configurável)."""
     url = f"https://www.in.gov.br/leiturajornal?data={data_str}&secao={secao_lower}"
     req = urllib.request.Request(url, headers=HEADERS_DOU)
 
@@ -257,16 +305,15 @@ def baixar_ou_carregar_indice_dou(data_str: str, secao: str, max_tentativas: int
                 ultimo_type_norm = payload.get("typeNormDay", {})
 
                 if len(itens) > 0:
-                    resultado = {
+                    return {
                         "sucesso": True,
                         "de_cache": False,
+                        "fonte": "leiturajornal",
                         "tentativas": tentativa,
                         "erro": None,
                         "itens": itens,
                         "typeNormDay": ultimo_type_norm,
                     }
-                    arq_cache.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
-                    return resultado
                 else:
                     ultimo_erro = f"jsonArray vazio (0 atos). typeNormDay: {ultimo_type_norm}"
             else:
@@ -277,20 +324,114 @@ def baixar_ou_carregar_indice_dou(data_str: str, secao: str, max_tentativas: int
         if tentativa < max_tentativas:
             time.sleep(2 * tentativa)
 
-    resultado = {
+    return {
         "sucesso": True if ultimo_type_norm else False,
         "de_cache": False,
+        "fonte": "leiturajornal" if ultimo_type_norm else None,
         "tentativas": max_tentativas,
-        "erro": ultimo_erro if not ultimo_type_norm else f"Sem atos na edição ordinária ({secao.upper()}). Extras indicadas: {ultimo_type_norm}",
+        "erro": ultimo_erro if not ultimo_type_norm else f"Sem atos na edição ordinária ({secao_lower.upper()}). Extras indicadas: {ultimo_type_norm}",
         "itens": [],
         "typeNormDay": ultimo_type_norm,
+    }
+
+
+def baixar_ou_carregar_indice_dou(
+    data_str: str,
+    secao: str,
+    max_tentativas: int = 4,
+    timeout: int = 35,
+    forcar_atualizacao: bool = False,
+    ordem_fontes_override: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    secao_lower = secao.lower()
+    arq_cache = PASTA_CACHE_DOU / f"dou_{data_str}_{secao_lower}.json"
+
+    if not forcar_atualizacao and arq_cache.exists():
+        try:
+            dados = json.loads(arq_cache.read_text(encoding="utf-8"))
+            if isinstance(dados, dict) and "itens" in dados:
+                if dados.get("sucesso") is True:
+                    dados["de_cache"] = True
+                    dados.setdefault("fonte", "leiturajornal")
+                    return dados
+            elif isinstance(dados, list):
+                return {
+                    "sucesso": True,
+                    "de_cache": True,
+                    "fonte": "leiturajornal",
+                    "tentativas": 0,
+                    "erro": None,
+                    "itens": dados,
+                    "typeNormDay": {},
+                }
+        except Exception:
+            pass
+
+    params = _carregar_parametros_dou()
+    ordem = ordem_fontes_override or params.get("ordem_fontes", ["inlabs", "leiturajornal"])
+    erros_fontes: List[str] = []
+    credencial_ausente = False
+
+    for fonte_nome in ordem:
+        f_norm = (fonte_nome or "").strip().lower()
+        if f_norm == "inlabs":
+            if fonte_inlabs is None:
+                erros_fontes.append("inlabs: módulo fonte_inlabs indisponível")
+                continue
+            res_inlabs = fonte_inlabs.coletar_secao_inlabs(
+                data_str=data_str,
+                secao=secao_lower,
+                timeout_login=int(params.get("timeout_login_segundos", 60)),
+                timeout_download=int(params.get("timeout_download_segundos", 180)),
+            )
+            if res_inlabs.get("sucesso"):
+                resultado = {
+                    "sucesso": True,
+                    "de_cache": False,
+                    "fonte": "inlabs",
+                    "tentativas": 1,
+                    "erro": None,
+                    "itens": res_inlabs.get("itens", []),
+                    "typeNormDay": {},
+                    "arquivos_xml": res_inlabs.get("arquivos_xml", 0),
+                    "continuacoes_juntadas": res_inlabs.get("continuacoes_juntadas", 0),
+                }
+                arq_cache.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
+                return resultado
+            if res_inlabs.get("credencial_ausente"):
+                credencial_ausente = True
+            erros_fontes.append(f"inlabs: {res_inlabs.get('erro', 'falha desconhecida')}")
+
+        elif f_norm == "leiturajornal":
+            res_lj = _baixar_indice_leiturajornal(data_str, secao_lower, max_tentativas=max_tentativas, timeout=timeout)
+            if res_lj.get("sucesso"):
+                arq_cache.write_text(json.dumps(res_lj, ensure_ascii=False, indent=2), encoding="utf-8")
+                return res_lj
+            erros_fontes.append(f"leiturajornal: {res_lj.get('erro', 'falha desconhecida')}")
+
+    resultado = {
+        "sucesso": False,
+        "de_cache": False,
+        "fonte": None,
+        "credencial_ausente": credencial_ausente,
+        "tentativas": max_tentativas,
+        "erro": " | ".join(erros_fontes) if erros_fontes else "Nenhuma fonte do DOU disponível",
+        "itens": [],
+        "typeNormDay": {},
     }
     arq_cache.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
     return resultado
 
 
-def obter_texto_completo_ato(url: str, content_indice: str) -> str:
-    """Obtém o texto integral do ato da página oficial para extração precisa (com cache em disco)."""
+def obter_texto_completo_ato(url: str, content_indice: str, item: Optional[Dict[str, Any]] = None) -> str:
+    """Obtém o texto integral do ato: direto do XML (INLABS) ou do cache/página oficial (índice antigo)."""
+    if isinstance(item, dict):
+        txt_xml = (item.get("texto_integral") or "").strip()
+        if txt_xml:
+            return txt_xml
+    if not url or "pesquisa.in.gov.br" in url.lower():
+        return content_indice
+
     slug = url.rstrip("/").split("/")[-1]
     arq_cache_ato = PASTA_CACHE_ATOS / f"{slug}.txt"
     if arq_cache_ato.exists():
@@ -526,6 +667,7 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
             res = baixar_ou_carregar_indice_dou(d, s)
             if not res.get("sucesso", False):
                 continue
+            fonte_dia = res.get("fonte", "")
             itens = res.get("itens", [])
             total_atos_varridos += len(itens)
 
@@ -546,9 +688,10 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
 
                 # Avaliação de acórdãos da ANTAQ com filtro estrito no objeto e Unidade Técnica
                 if ("transportes aquavi" in h.lower() or "antaq" in h.lower()) and ("acórdão" in tipo.lower() or "acórdão" in titulo.lower() or "acordao" in titulo.lower()):
-                    url_t = (it.get("urlTitle") or "").strip()
-                    url_c = f"https://www.in.gov.br/web/dou/-/{url_t}"
-                    if portal_http_indisponivel:
+                    url_c = _obter_url_oficial_ato(it)
+                    if _eh_item_xml_inlabs(it, fonte_dia):
+                        status_h = 200 if _confirmar_ato_no_xml(it) else 0
+                    elif portal_http_indisponivel:
                         status_h = 0
                     else:
                         status_h = testar_url_http_200(url_c, timeout=8)
@@ -561,8 +704,12 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
                     proc_a, rel_a = extrair_processo_relator(content)
                     l0_a = extrair_primeira_linha(content)
 
-                    # Obtém texto completo para avaliação sem truncamento (ou usa índice oficial se portal estiver em manutenção)
-                    txt_completo_a = obter_texto_completo_ato(url_c, content) if status_h == 200 else content
+                    # Obtém texto completo para avaliação sem truncamento (direto do XML no INLABS, ou índice oficial)
+                    txt_completo_a = obter_texto_completo_ato(url_c, content, item=it) if status_h == 200 else content
+                    if not proc_a or not rel_a:
+                        p2, r2 = extrair_processo_relator(txt_completo_a)
+                        proc_a = proc_a or p2
+                        rel_a = rel_a or r2
 
                     # Extrai Unidade Técnica oficial
                     m_ut = re.search(r"Unidade(?:s)?\s+T[eé]cnica(?:s)?:\s*([^\d\n\r;]+?)(?=\s*\d+\.|\s*Acórdão|\s*$|[;\.])", txt_completo_a, re.I)
@@ -639,9 +786,10 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
                     })
                     continue
 
-                # Trava 3: urlTitle obrigatório
+                # Trava 3: link oficial / urlTitle obrigatório
                 url_title = (it.get("urlTitle") or "").strip()
-                if not url_title:
+                url_completa = _obter_url_oficial_ato(it)
+                if not url_completa:
                     atos_descartados.append({
                         "data": d,
                         "secao": s.upper(),
@@ -649,38 +797,56 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
                         "tipo": tipo,
                         "orgao": h,
                         "temas": temas_casados,
-                        "motivo": "urlTitle ausente no índice do DOU",
+                        "motivo": "urlTitle/pdfPage ausente no índice do DOU",
                     })
                     continue
 
-                # Trava 4: Teste HTTP 200 (com degradação segura quando in.gov.br está em manutenção)
-                url_completa = f"https://www.in.gov.br/web/dou/-/{url_title}"
-                if portal_http_indisponivel:
-                    status_http = 0
+                # Trava 4: No INLABS, confirma presença do ato no XML do dia (sem testar pesquisa.in.gov.br por HTTP).
+                # Na fonte antiga, testa HTTP 200 com degradação segura.
+                if _eh_item_xml_inlabs(it, fonte_dia):
+                    if not _confirmar_ato_no_xml(it):
+                        atos_descartados.append({
+                            "data": d,
+                            "secao": s.upper(),
+                            "titulo": titulo,
+                            "tipo": tipo,
+                            "orgao": h,
+                            "temas": temas_casados,
+                            "motivo": "Ato não confirmado no XML do dia (INLABS)",
+                        })
+                        continue
+                    status_http = 200
                 else:
-                    status_http = testar_url_http_200(url_completa, timeout=8)
-                    if status_http != 200:
-                        falhas_http_consecutivas += 1
-                        if falhas_http_consecutivas >= 2:
-                            portal_http_indisponivel = True
+                    if portal_http_indisponivel:
+                        status_http = 0
                     else:
-                        falhas_http_consecutivas = 0
+                        status_http = testar_url_http_200(url_completa, timeout=8)
+                        if status_http != 200:
+                            falhas_http_consecutivas += 1
+                            if falhas_http_consecutivas >= 2:
+                                portal_http_indisponivel = True
+                        else:
+                            falhas_http_consecutivas = 0
 
-                if status_http != 200 and not portal_http_indisponivel:
-                    atos_descartados.append({
-                        "data": d,
-                        "secao": s.upper(),
-                        "titulo": titulo,
-                        "tipo": tipo,
-                        "orgao": h,
-                        "temas": temas_casados,
-                        "motivo": f"Falha no teste HTTP do link na fonte (status {status_http})",
-                    })
-                    continue
+                    if status_http != 200 and not portal_http_indisponivel:
+                        atos_descartados.append({
+                            "data": d,
+                            "secao": s.upper(),
+                            "titulo": titulo,
+                            "tipo": tipo,
+                            "orgao": h,
+                            "temas": temas_casados,
+                            "motivo": f"Falha no teste HTTP do link na fonte (status {status_http})",
+                        })
+                        continue
 
                 proc, rel = extrair_processo_relator(content)
                 l0 = extrair_primeira_linha(content)
-                txt_completo = obter_texto_completo_ato(url_completa, content) if status_http == 200 else content
+                txt_completo = obter_texto_completo_ato(url_completa, content, item=it) if status_http == 200 else content
+                if not proc or not rel:
+                    p2, r2 = extrair_processo_relator(txt_completo)
+                    proc = proc or p2
+                    rel = rel or r2
                 objeto_literal = extrair_objeto_ementa_literal(txt_completo)
 
                 # Avaliação estrita dos temas do Radar sobre a frase de objeto/ementa e título (nunca sobre corpo inteiro)
@@ -790,13 +956,13 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
                     pass
 
         for ato in dados_dia.get("atos_aprovados", []):
-            u = ato.get("url") or f"{ato.get('data')}|{ato.get('titulo')}"
+            u = f"{ato.get('data')}|{ato.get('titulo')}|{ato.get('url')}"
             if u not in urls_atos_vistos:
                 urls_atos_vistos.add(u)
                 atos_aprovados.append(ato)
 
         for ac in dados_dia.get("acordaos_antaq_avaliados", []):
-            u = ac.get("url") or f"{ac.get('data')}|{ac.get('numero')}"
+            u = f"{ac.get('data')}|{ac.get('numero')}|{ac.get('url')}"
             if u not in urls_acordaos_vistos:
                 urls_acordaos_vistos.add(u)
                 acordaos_antaq.append(ac)
@@ -965,15 +1131,16 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
         })
 
     # 3. Acórdãos ANTAQ filtrados pelo objeto que entraram (o 640 já possui card dedicado Portaria 530)
-    urls_est_ja = {c.get("url") for c in cards_distribuidos["estruturacao"] if c.get("url")}
+    urls_est_ja = {(c.get("titulo"), c.get("url")) for c in cards_distribuidos["estruturacao"] if c.get("url")}
     for ac in acordaos_antaq:
         if ac.get("passou_tematico") and "640" not in ac.get("numero", ""):
             titulo_ac = ac.get("numero", "")
             url_ac = ac.get("url", "")
-            if url_ac and url_ac in urls_est_ja:
+            chave_ac = (titulo_ac, url_ac)
+            if url_ac and chave_ac in urls_est_ja:
                 continue
             if url_ac:
-                urls_est_ja.add(url_ac)
+                urls_est_ja.add(chave_ac)
             ut_ac = ac.get("unidade_tecnica") or "ANTAQ"
             obj_ac = ac.get("objeto") or ac.get("primeira_linha_literal", "")
             temas_ac = ac.get("temas", [])
@@ -1322,6 +1489,7 @@ def executar_varredura_consultas_modo_sombra(datas: List[str] = None, gravar_acu
             })
             print(f"   [Aviso DOU] Falha na leitura do DOU ({d}, DO1): {erro_msg}")
             continue
+        fonte_dia = res.get("fonte", "")
         itens = res.get("itens", [])
 
         for it in itens:
@@ -1368,11 +1536,14 @@ def executar_varredura_consultas_modo_sombra(datas: List[str] = None, gravar_acu
                     descartados_ppb.append((h.strip().lower(), num_pre))
                 continue
 
-            url_completa = f"https://www.in.gov.br/web/dou/-/{url_title}" if url_title else ""
-            status_http = testar_url_http_200(url_completa) if url_completa else 0
+            url_completa = _obter_url_oficial_ato(it)
+            if _eh_item_xml_inlabs(it, fonte_dia):
+                status_http = 200 if _confirmar_ato_no_xml(it) else 0
+            else:
+                status_http = testar_url_http_200(url_completa) if url_completa else 0
 
-            # Obtém texto completo para extração literal
-            txt_completo = obter_texto_completo_ato(url_completa, content) if status_http == 200 else content
+            # Obtém texto completo para extração literal (direto do XML no INLABS)
+            txt_completo = obter_texto_completo_ato(url_completa, content, item=it) if status_http == 200 else content
 
             # Confirma número do ato no texto aberto (só True se houver número e constar do texto)
             num_match = re.search(r"n[ºo°]?\s*(\d+[\.\d]*)", titulo, re.I)
@@ -1597,22 +1768,60 @@ def _sanitizar_ementa_ato_dia(titulo: str, content: str) -> Tuple[str, bool]:
     return ementa, teve_sensivel
 
 
-def coletar_atos_do_dia(data_str: Optional[str] = None, secao: str = "do1") -> Dict[str, Any]:
+def coletar_atos_do_dia(
+    data_str: Optional[str] = None,
+    secao: str = "do1",
+    aguardar_disponibilidade: bool = False,
+    sleep_fn=None,
+) -> Dict[str, Any]:
     """
     Coleta os atos da seção 1 do DOU para a data informada (padrão: hoje) seguindo
     estritamente LISTA_FECHADA_ATOS_DO_DIA (A-055, Fase 1, Decisão nº 35).
     Não passa pela IA e não expõe CNPJ, CPF ou número/menção SEI.
+    Quando aguardar_disponibilidade=True (usado pelo clipping), tenta novamente conforme
+    parametros_dou.json (padrão: até 3 novas tentativas, de 10 em 10 minutos).
     """
     if not data_str:
         data_str = datetime.date.today().strftime("%d-%m-%Y")
 
-    res = baixar_ou_carregar_indice_dou(data_str, secao)
+    params = _carregar_parametros_dou()
+    max_retentativas = int(params.get("clipping_retentativas", 3)) if aguardar_disponibilidade else 0
+    intervalo_seg = int(params.get("clipping_intervalo_segundos", 600))
+    dormir = sleep_fn or time.sleep
+
+    res: Dict[str, Any] = {}
+    tentativas_feitas = 0
+    for tentativa in range(max_retentativas + 1):
+        tentativas_feitas = tentativa + 1
+        res = baixar_ou_carregar_indice_dou(data_str, secao, forcar_atualizacao=(tentativa > 0))
+        if res.get("sucesso"):
+            break
+        if res.get("credencial_ausente"):
+            break
+        if tentativa < max_retentativas:
+            minutos = max(1, intervalo_seg // 60)
+            print(
+                f"   [DOU] Edição {data_str} ({secao.upper()}) ainda não disponível "
+                f"(tentativa {tentativa + 1}/{max_retentativas + 1}); aguardando {minutos} min..."
+            )
+            dormir(intervalo_seg)
+
     if not res.get("sucesso"):
+        cred_ausente = bool(res.get("credencial_ausente"))
+        aviso = (
+            "Diário Oficial indisponível (credencial do INLABS ausente)"
+            if cred_ausente
+            else "Diário Oficial ainda não disponível"
+        )
         return {
             "disponivel": False,
             "data": data_str,
             "data_br": data_str.replace("-", "/"),
-            "erro": res.get("erro") or "Diário Oficial indisponível hoje",
+            "erro": res.get("erro") or aviso,
+            "aviso": aviso,
+            "credencial_ausente": cred_ausente,
+            "fonte": res.get("fonte"),
+            "tentativas": tentativas_feitas,
             "atos": [],
             "descartados_por_orgao_motivo": {},
             "total_varridos": 0,
@@ -1628,7 +1837,7 @@ def coletar_atos_do_dia(data_str: Optional[str] = None, secao: str = "do1") -> D
 
     atos: List[Dict[str, Any]] = []
     descartados = Counter()
-    urls_vistas = set()
+    chaves_vistas = set()
 
     for it in itens:
         h = (it.get("hierarchyStr") or "").strip()
@@ -1704,14 +1913,15 @@ def coletar_atos_do_dia(data_str: Optional[str] = None, secao: str = "do1") -> D
                 descartados[(orgao_rastreio, motivo_fora)] += 1
             continue
 
-        if not url_title:
+        url_oficial = _obter_url_oficial_ato(it)
+        if not url_oficial:
             descartados[(orgao_escolhido, "sem_urlTitle")] += 1
             continue
 
-        url_oficial = f"https://www.in.gov.br/web/dou/-/{url_title}"
-        if url_oficial in urls_vistas:
+        chave_dedup = url_title if url_title else f"{url_oficial}|{tit_l}"
+        if chave_dedup in chaves_vistas:
             continue
-        urls_vistas.add(url_oficial)
+        chaves_vistas.add(chave_dedup)
 
         # Garante que título também não exponha CNPJ/CPF/SEI
         titulo_limpo = _REGEX_CNPJ_ATO.sub("", titulo)
@@ -1719,7 +1929,8 @@ def coletar_atos_do_dia(data_str: Optional[str] = None, secao: str = "do1") -> D
         titulo_limpo = _REGEX_SEI_ATO.sub("", titulo_limpo)
         titulo_limpo = re.sub(r"\s{2,}", " ", titulo_limpo).strip()
 
-        ementa_limpa, teve_sensivel = _sanitizar_ementa_ato_dia(titulo_limpo, content)
+        texto_para_ementa = (it.get("texto_integral") or content)
+        ementa_limpa, teve_sensivel = _sanitizar_ementa_ato_dia(titulo_limpo, texto_para_ementa)
         atos.append({
             "orgao": orgao_escolhido,
             "orgao_detalhe": h,
@@ -1737,6 +1948,9 @@ def coletar_atos_do_dia(data_str: Optional[str] = None, secao: str = "do1") -> D
         "data": data_str,
         "data_br": data_str.replace("-", "/"),
         "erro": None,
+        "aviso": None,
+        "fonte": res.get("fonte"),
+        "tentativas": tentativas_feitas,
         "atos": atos,
         "descartados_por_orgao_motivo": descartados_fmt,
         "total_varridos": len(itens),

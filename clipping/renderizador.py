@@ -1301,7 +1301,8 @@ def render_secao_atos_do_dia(atos_do_dia):
     data_br = _esc_html_ato(atos_do_dia.get("data_br") or "")
 
     if not disponivel:
-        corpo = '<div class="empty-note" style="padding:12px 16px;color:#8A5A12;background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ Diário Oficial indisponível hoje.</div>'
+        aviso_txt = _esc_html_ato(atos_do_dia.get("aviso") or "Diário Oficial indisponível hoje.")
+        corpo = f'<div class="empty-note" style="padding:12px 16px;color:#8A5A12;background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ {aviso_txt}</div>'
         badge = "DOU indisponível"
     elif not atos:
         corpo = '<div class="empty-note" style="padding:12px 16px;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
@@ -1361,7 +1362,8 @@ def render_secao_atos_do_dia_email(atos_do_dia):
     disponivel = bool(atos_do_dia.get("disponivel", False))
     atos = atos_do_dia.get("atos") or []
     if not disponivel:
-        conteudo = '<div style="font-size:13px;color:#8A5A12;">⚠️ Diário Oficial indisponível hoje.</div>'
+        aviso_txt = _esc_html_ato(atos_do_dia.get("aviso") or "Diário Oficial indisponível hoje.")
+        conteudo = f'<div style="font-size:13px;color:#8A5A12;">⚠️ {aviso_txt}</div>'
     elif not atos:
         conteudo = '<div style="font-size:13px;color:#6B6457;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
     else:
