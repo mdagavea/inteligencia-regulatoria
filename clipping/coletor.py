@@ -948,6 +948,9 @@ def fetch_all_raw_news(when="24h"):
             "nome": "Mercado de Carbono & Transição Climática",
             "query": '("crédito de carbono" OR "mercado de carbono" OR SBCE OR "Fundo Clima" OR "transição ecológica" OR "finanças verdes" OR "Eco Invest")',
             "vip_query": '("mercado de carbono" OR "crédito de carbono" OR SBCE OR "Fundo Clima" OR "transição energética" OR descarbonização)',
+            "extra_vip_queries": [
+                '(ProBioQAV OR "combustível sustentável de aviação" OR "Combustível do Futuro" OR CORSIA OR "combustível marítimo" OR "descarbonização portuária" OR "corredor verde" OR "SAF aviação" OR "SAF combustível")',
+            ],
         },
         "divida": {
             "nome": "Instrumentos de Dívida & Mercado de Capitais",

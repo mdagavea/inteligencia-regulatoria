@@ -1282,6 +1282,8 @@ def gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=None
 ORDEM_ORGAOS_ATOS_DIA = [
     "ANTT",
     "ANTAQ",
+    "ANAC",
+    "ANP",
     "Ministério de Portos e Aeroportos",
     "Ministério dos Transportes",
     "Programa de Parcerias de Investimentos (PPI)",

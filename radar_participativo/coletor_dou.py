@@ -1686,10 +1686,50 @@ LISTA_FECHADA_ATOS_DO_DIA = {
             },
             {
                 "subunidade": "diretoria colegiada",
-                "tipos": ["deliberação"],
-                "titulo_contem": ["deliberação"],
+                "tipos": ["deliberação", "deliberacao", "resolução", "resolucao"],
+                "titulo_contem": ["deliberação", "deliberacao", "resolução", "resolucao"],
             },
         ],
+    },
+    "ANAC": {
+        "orgao_exibicao": "ANAC",
+        "hierarquia_contem": [
+            "agência nacional de aviação civil",
+            "agencia nacional de aviacao civil",
+        ],
+        "excluir_hierarquia": [
+            "superintendência",
+            "superintendencia",
+            "gerência",
+            "gerencia",
+            "coordenadoria",
+        ],
+        "tipos_permitidos": ["resolução", "resolucao", "decisão", "decisao"],
+        "termos_obrigatorios_regex": (
+            r"\bconcess[aã]o\b|\bconcess[oõ]es\b|\baeroporto\w*\b|\btarif[aá]\w*\b|"
+            r"\breequil[ií]brio\b|revis[aã]o\s+(?:extra)?ordin[aá]ria|\boutorga\w*\b|"
+            r"\bprobioqav\b|\bsaf\b|combust[ií]vel\s+sustent[aá]vel|\bcorsia\b|"
+            r"descarboniza[cç][aã]o|combust[ií]vel\s+do\s+futuro"
+        ),
+    },
+    "ANP": {
+        "orgao_exibicao": "ANP",
+        "hierarquia_contem": [
+            "agência nacional do petróleo",
+            "agencia nacional do petroleo",
+        ],
+        "excluir_hierarquia": [
+            "superintendência",
+            "superintendencia",
+            "coordenadoria",
+            "centro de pesquisas",
+        ],
+        "tipos_permitidos": ["resolução", "resolucao"],
+        "termos_obrigatorios_regex": (
+            r"\bprobioqav\b|\bsaf\b|combust[ií]vel\s+sustent[aá]vel\s+de\s+avia[cç][aã]o|"
+            r"combust[ií]vel\s+do\s+futuro|combust[ií]ve(?:l|is)\s+mar[ií]tim\w*|"
+            r"\bbunker\b.*sustent[aá]vel|descarboniza[cç][aã]o"
+        ),
     },
     "MPOR_MT": {
         "orgaos_mapa": [
@@ -1830,8 +1870,12 @@ def coletar_atos_do_dia(
     itens = res.get("itens") or []
     cfg_antt = LISTA_FECHADA_ATOS_DO_DIA["ANTT"]
     cfg_antaq = LISTA_FECHADA_ATOS_DO_DIA["ANTAQ"]
+    cfg_anac = LISTA_FECHADA_ATOS_DO_DIA["ANAC"]
+    cfg_anp = LISTA_FECHADA_ATOS_DO_DIA["ANP"]
     cfg_min = LISTA_FECHADA_ATOS_DO_DIA["MPOR_MT"]
     cfg_ppi = LISTA_FECHADA_ATOS_DO_DIA["PPI"]
+    rgx_anac_termos = re.compile(cfg_anac["termos_obrigatorios_regex"], re.I)
+    rgx_anp_termos = re.compile(cfg_anp["termos_obrigatorios_regex"], re.I)
     rgx_min_termos = re.compile(cfg_min["termos_obrigatorios_regex"], re.I)
     rgx_ppi_qual = re.compile(cfg_ppi["regex_qualificacao_ppi"], re.I)
 
@@ -1883,7 +1927,37 @@ def coletar_atos_do_dia(
                 else:
                     motivo_fora = "outro_tipo_ou_subunidade"
 
-        # 3. Ministério de Portos e Aeroportos e Ministério dos Transportes
+        # 3. ANAC (Diretoria — Resoluções e Decisões de infra e carbono; antes de MPOR_MT)
+        elif any(k in hl for k in cfg_anac["hierarquia_contem"]):
+            orgao_rastreio = "ANAC"
+            if any(ex in hl for ex in cfg_anac["excluir_hierarquia"]):
+                motivo_fora = "superintendencia_ou_gerencia"
+            elif not (
+                any(tp in tl for tp in cfg_anac["tipos_permitidos"])
+                or any(tp in tit_l for tp in cfg_anac["tipos_permitidos"])
+            ):
+                motivo_fora = "tipo_fora_da_lista"
+            elif not rgx_anac_termos.search(f"{titulo} {content}"):
+                motivo_fora = "sem_termo_da_lista"
+            else:
+                orgao_escolhido = cfg_anac["orgao_exibicao"]
+
+        # 4. ANP (Diretoria — Resoluções de ProBioQAV/SAF/transição em transportes)
+        elif any(k in hl for k in cfg_anp["hierarquia_contem"]):
+            orgao_rastreio = "ANP"
+            if any(ex in hl for ex in cfg_anp["excluir_hierarquia"]):
+                motivo_fora = "superintendencia_ou_coordenadoria"
+            elif not (
+                any(tp in tl for tp in cfg_anp["tipos_permitidos"])
+                or any(tp in tit_l for tp in cfg_anp["tipos_permitidos"])
+            ):
+                motivo_fora = "tipo_fora_da_lista"
+            elif not rgx_anp_termos.search(f"{titulo} {content}"):
+                motivo_fora = "sem_termo_da_lista"
+            else:
+                orgao_escolhido = cfg_anp["orgao_exibicao"]
+
+        # 5. Ministério de Portos e Aeroportos e Ministério dos Transportes
         elif any(k in hl for k, _ in cfg_min["orgaos_mapa"]):
             nome_min = next(nome for k, nome in cfg_min["orgaos_mapa"] if k in hl)
             orgao_rastreio = nome_min
