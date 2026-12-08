@@ -1,0 +1,101 @@
+name: Alerta de Retencao do Clipping (09:33 BRT)
+
+on:
+  schedule:
+    # Roda de Segunda a Sexta-feira às 09:33 BRT (12:33 UTC)
+    - cron: "33 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar_envio:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - name: Checkout raso do repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Verificar se o e-mail de hoje ja foi enviado
+        id: checagem
+        run: |
+          HOJE=$(date +%Y-%m-%d)
+          # Trava de horario (08/12/2026): agendamento do GitHub ja atrasou 14 horas. Execucao
+          # agendada que comece antes das 09:00 (Brasilia) e sobra do dia anterior: encerra sem alerta.
+          HM=$(date +%H%M)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $((10#$HM)) -lt 900 ]; then
+            echo "enviado=true" >> $GITHUB_OUTPUT
+            echo "Execucao agendada antes das 09:00 (agora ${HM}): sobra de dia anterior. Encerrando sem alerta."
+          elif [ -f "historico/.email_enviado_${HOJE}" ]; then
+            echo "enviado=true" >> $GITHUB_OUTPUT
+            echo "E-mail de hoje (${HOJE}) já foi enviado com sucesso. Nenhum alerta necessário."
+          else
+            echo "enviado=false" >> $GITHUB_OUTPUT
+            echo "ATENÇÃO: Marcador de e-mail de hoje (${HOJE}) não encontrado às 09:33 BRT."
+          fi
+
+      - name: Disparar E-mail de Alerta Preventivo via Gmail SMTP
+        if: steps.checagem.outputs.enviado == 'false'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_DESTINATARIO_ALERTA: ${{ secrets.EMAIL_TESTE }}
+        run: |
+          python3 - << 'EOF'
+          import os, smtplib
+          from datetime import datetime
+          from email.mime.multipart import MIMEMultipart
+          from email.mime.text import MIMEText
+
+          dest = os.environ.get('EMAIL_DESTINATARIO_ALERTA')
+          user = os.environ.get('GMAIL_USER')
+          pwd = os.environ.get('GMAIL_APP_PASSWORD')
+
+          if not dest or not user or not pwd:
+              print("Credenciais ou destinatário de alerta ausentes.")
+              exit(0)
+
+          hoje_br = datetime.now().strftime('%d/%m/%Y')
+          assunto = f"⚠️ [Alerta Operacional] Clipping DECON/MPOR não disparado até as 09:30 — {hoje_br}"
+
+          corpo_html = f"""
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #fed7aa; border-radius: 8px; background-color: #fffbeb;">
+              <h2 style="color: #c2410c; margin-top: 0;">⚠️ Aviso Operacional: Retenção no Envio do Clipping</h2>
+              <p style="font-size: 15px; color: #374151; line-height: 1.5;">
+                  Olá. Até as <strong>09:33 BRT</strong> de hoje (<strong>{hoje_br}</strong>), o registro de confirmação de envio do boletim diário (<code>.email_enviado_{datetime.now().strftime('%Y-%m-%d')}</code>) <strong>não foi detectado</strong> no repositório oficial.
+              </p>
+              <div style="background-color: #ffffff; border-left: 4px solid #f97316; padding: 12px 16px; margin: 16px 0; border-radius: 0 4px 4px 0;">
+                  <strong style="color: #9a3412;">Status das Tentativas Automáticas:</strong>
+                  <ul style="margin: 8px 0 0 0; padding-left: 20px; color: #4b5563; font-size: 14px;">
+                      <li>Tentativa 1 (07:17 BRT): Não concluiu ou retida na fila da nuvem.</li>
+                      <li>Tentativa 2 (08:43 BRT): Não concluiu ou retida na fila da nuvem.</li>
+                      <li><strong>Próxima Ação Automática:</strong> Haverá uma <u>nova tentativa agendada às 10:18 BRT</u>.</li>
+                  </ul>
+              </div>
+              <p style="font-size: 14px; color: #4b5563; line-height: 1.5;">
+                  <strong>Motivos prováveis:</strong> Congestionamento atípico na fila de runners do GitHub Actions ou instabilidade temporária na coleta de notícias.
+              </p>
+              <p style="font-size: 13px; color: #6b7280; margin-top: 24px; border-top: 1px solid #fde68a; padding-top: 12px;">
+                  Caso deseje forçar a execução imediata pelo navegador: <a href="https://github.com/mdagavea/inteligencia-regulatoria/actions/workflows/clipping_diario_nuvem.yml" style="color: #2563eb;">Acessar GitHub Actions > Clipping Diário > Run workflow</a>.
+              </p>
+          </div>
+          """
+
+          msg = MIMEMultipart('alternative')
+          msg['Subject'] = assunto
+          msg['From'] = f'Monitor Operacional DECON/MPOR <{user}>'
+          msg['To'] = dest
+          msg.attach(MIMEText(corpo_html, 'html', 'utf-8'))
+
+          try:
+              with smtplib.SMTP_SSL('smtp.gmail.com', 465) as s:
+                  s.login(user, pwd)
+                  s.sendmail(user, [dest], msg.as_string())
+              print(f"Alerta de retenção enviado com sucesso para {dest}.")
+          except Exception as e:
+              print(f"Erro ao enviar alerta SMTP: {e}")
+          EOF
