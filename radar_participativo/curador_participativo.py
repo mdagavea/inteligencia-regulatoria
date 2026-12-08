@@ -1,5 +1,7 @@
 import json
 import os
+import re
+import time
 from datetime import datetime
 from pathlib import Path
 from dotenv import load_dotenv
@@ -136,22 +138,108 @@ def chamar_gemini_lote(lote_processos: list, api_key: str) -> dict:
     resposta_json = None
     ultimo_erro = None
 
-    for modelo in modelos_candidatos:
-        try:
-            resp = client.models.generate_content(
-                model=modelo,
-                contents=prompt_completo,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=temperatura_ia,
+    max_tentativas_modelo = 3
+    esperas_seg = (30, 60, 120)
+    tempo_max_total_seg = 360.0
+    inicio_laco = time.monotonic()
+
+    def _classificar_erro_ia(exc: Exception):
+        """Retorna (codigo_str, eh_passageiro, ir_direto_contingencia)."""
+        code = getattr(exc, "code", None)
+        if code is None:
+            code = getattr(exc, "status_code", None)
+        msg_low = str(exc).lower()
+        if code is None:
+            m_cod = re.search(r"\b(400|402|403|429|500|503|504)\b", msg_low)
+            if m_cod:
+                code = int(m_cod.group(1))
+
+        if code == 402 or "prepayment credits" in msg_low or "payment required" in msg_low:
+            return ("402", False, True)
+        if code in (400, 403):
+            return (str(code), False, False)
+        if code == 429:
+            eh_cota_diaria = any(
+                k in msg_low
+                for k in (
+                    "per day", "per_day", "perday", "daily", "rpd",
+                    "limit: 0", "limit:0", "free_tier_requests",
+                    "generate_requests_per_model_per_day",
                 )
             )
-            if resp and resp.text:
-                resposta_json = json.loads(resp.text)
-                break
-        except Exception as e:
-            ultimo_erro = e
-            continue
+            if eh_cota_diaria:
+                return ("429-cota-diaria", False, False)
+            return ("429-limite-minuto", True, False)
+        if code in (500, 503, 504):
+            return (str(code), True, False)
+        if isinstance(exc, TimeoutError) or any(
+            k in msg_low for k in ("timed out", "timeout", "deadline exceeded", "deadline_exceeded")
+        ):
+            return ("timeout", True, False)
+        return (str(code) if code is not None else type(exc).__name__, False, False)
+
+    abortar_modelos = False
+    for modelo in modelos_candidatos:
+        if abortar_modelos:
+            break
+        if time.monotonic() - inicio_laco >= tempo_max_total_seg:
+            print(f"   [IA] Tempo-limite total ({int(tempo_max_total_seg)}s) atingido antes do modelo {modelo}; indo para contingência.")
+            break
+
+        for tentativa in range(1, max_tentativas_modelo + 1):
+            try:
+                resp = client.models.generate_content(
+                    model=modelo,
+                    contents=prompt_completo,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=temperatura_ia,
+                    )
+                )
+                if resp and resp.text:
+                    resposta_json = json.loads(resp.text)
+                    break
+            except Exception as e:
+                ultimo_erro = e
+                codigo_erro, eh_passageiro, direto_contingencia = _classificar_erro_ia(e)
+                if direto_contingencia:
+                    print(
+                        f"   [IA] Modelo {modelo} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — sem crédito; indo direto à contingência (espera 0s)."
+                    )
+                    abortar_modelos = True
+                    break
+                if not eh_passageiro:
+                    print(
+                        f"   [IA] Modelo {modelo} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — não passageiro; trocando de modelo (espera 0s)."
+                    )
+                    break
+                if tentativa >= max_tentativas_modelo:
+                    print(
+                        f"   [IA] Modelo {modelo} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — limite de tentativas do modelo atingido (espera 0s)."
+                    )
+                    break
+                espera = esperas_seg[min(tentativa - 1, len(esperas_seg) - 1)]
+                decorrido = time.monotonic() - inicio_laco
+                restante = tempo_max_total_seg - decorrido
+                if restante <= 0 or espera > restante:
+                    print(
+                        f"   [IA] Modelo {modelo} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — tempo-limite total ({int(tempo_max_total_seg)}s) "
+                        f"impede espera de {espera}s (restam {max(0, int(restante))}s); indo para contingência."
+                    )
+                    abortar_modelos = True
+                    break
+                print(
+                    f"   [IA] Modelo {modelo} tentativa {tentativa}/{max_tentativas_modelo}: "
+                    f"erro {codigo_erro} — aguardando {espera}s antes de nova tentativa."
+                )
+                time.sleep(espera)
+
+        if resposta_json:
+            break
 
     if not resposta_json:
         print(f"   [Aviso] Modelos Gemini indisponíveis em chamar_gemini_lote ({ultimo_erro}). Prosseguindo sem cache para tentar na próxima rodada.")

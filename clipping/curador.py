@@ -1,7 +1,9 @@
 import os
 import re
 import json
+import time
 import hashlib
+import unicodedata
 import urllib.parse
 from datetime import date, timedelta
 from pathlib import Path
@@ -536,7 +538,8 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
     """
     Modo de contingência determinístico (sem IA): acionado automaticamente caso a API Gemini
     esteja indisponível ou sem créditos/cota, garantindo que o Clipping e o e-mail nunca falhem,
-    mantendo 100% de aderência aos 5 pilares temáticos e evitando repetições de fatos dos últimos dias.
+    mantendo 100% de aderência aos pilares temáticos, agrupando versões do mesmo fato no dia
+    e evitando repetições de fatos dos últimos dias.
     """
     subsecoes_padrao = {
         "infra": "Regulação, Leilões & Contratos (Contingência sem IA)",
@@ -547,89 +550,251 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         "economia": "Economia & Política Fiscal/Tributária (Contingência sem IA)",
         "tech": "Tecnologia, IA & Gestão Aplicada (Contingência sem IA)",
     }
-    agrupado = {v: [] for v in subsecoes_padrao}
-    itens_vistos = []  # lista de (link_norm, fonte_norm, titulo_base_norm)
-    motivos_contingencia = {}
+    fontes_prioritarias = (
+        "valor econômico", "valor economico", "broadcast", "reuters", "estadão", "estadao",
+        "folha de s.paulo", "folha", "o globo", "agência infra", "agencia infra",
+        "be news", "portal be news", "abdib", "jota", "capital reset", "reset news",
+        "cnseg", "mckinsey", "a16z", "environmental finance",
+        "gov.br", "bndes", "cvm", "susep", "antt", "antaq", "anac",
+    )
+    stopwords_kw = {
+        "para", "como", "sobre", "entre", "apos", "pelo", "pela", "pelos", "pelas",
+        "governo", "brasil", "brasileiro", "brasileira", "mercado", "setor",
+        "novo", "nova", "novos", "novas", "mais", "menos", "pode", "podem",
+        "deve", "devem", "afirma", "aponta", "mostra", "veja", "hoje", "agora",
+        "contra", "ainda", "tambem", "dizer", "fazer", "entra", "entram",
+        "pais", "nacional", "federal", "publico", "publica", "anos", "meses",
+        "dias", "semana", "parte", "meio", "alta", "queda", "maior", "menor",
+        "primeiro", "primeira", "segundo", "segunda", "ultimo", "ultima",
+        "todos", "todas", "outro", "outra", "outros", "outras", "nesse", "nesta",
+        "neste", "nessa", "deste", "desta", "desse", "dessa", "quais", "qual",
+        "quando", "onde", "porque", "enquanto", "durante", "desde", "ate",
+        "sem", "com", "por", "que", "dos", "das", "nos", "nas", "uma", "uns",
+        "opiniao", "principal", "estudo", "relatorio", "pesquisa", "analise",
+        "especial", "coluna", "artigo", "entrevista", "debate", "webinar",
+        "estabelece", "atualiza", "apresenta", "preve", "define", "anuncia",
+        "lanca", "cria", "abre", "aprova", "amplia", "reduz", "mantem", "sobe",
+        "regras", "normas", "medidas", "acoes",
+    }
+    stopwords_ent = stopwords_kw | {
+        "reforma", "pacote", "ajuste", "fiscal", "economia", "politica", "projeto",
+        "projetos", "comissao", "empresas", "empresa", "seguro", "seguros",
+        "carbono", "energia", "transporte", "transportes", "infraestrutura",
+        "credito", "creditos", "titulo", "titulos", "fundo", "fundos", "banco",
+        "bancos", "congresso", "senado", "camara", "ministro", "ministerio",
+        "presidente", "agencia", "agencias", "inteligencia", "artificial",
+        "tributaria", "orcamento", "divida", "juros", "inflacao", "cambio",
+        "leilao", "leiloes", "concessao", "concessoes", "edital", "contrato",
+        "contratos", "porto", "portos", "aeroporto", "aeroportos", "rodovia",
+        "rodovias", "ferrovia", "ferrovias", "hidrovia", "hidrovias",
+        "debenture", "debentures", "sustentabilidade", "transicao", "energetica",
+        "climatica", "clima", "regulacao", "regulado", "voluntario", "oferta",
+        "liquidacao", "operacoes", "mudanca", "tributacao", "isentos", "proposta",
+        "resolucao", "cadastro", "unico", "direito", "justica", "processo",
+        "reclamacoes", "seguradoras", "previdencia", "negocios", "fusoes",
+        "aquisicoes", "trocar", "oleo", "fora", "concessionaria", "garantia",
+        "chuvas", "ventania", "apagao", "arquivos", "pagina", "ciberataques",
+        "mundo", "comercializacao", "disponiveis", "disponibiliza", "estreia",
+        "ingressa", "promete", "recorre", "derruba", "estimula", "afeta",
+        "capta", "vota", "libera", "resiste", "vende",
+    }
+    siglas_curtas = {
+        "b3", "bc", "ia", "ai", "stf", "tcu", "cvm", "esg", "pib", "iof",
+        "lci", "lca", "cri", "cra", "pac", "ppi", "tup", "fmm", "saf", "eua",
+        "brb", "bmp", "bid", "cnt", "cbs", "ibs", "sfn", "cmn", "mme", "mpor",
+        "antt", "anac", "antaq", "susep", "bndes", "cnseg", "sbce", "copom",
+        "selic", "anbima", "abdib", "jota", "cqcs", "cnn", "ipo", "pme", "pmes",
+        "spe", "semc", "careg", "kptl", "acx", "bce", "lg", "sp", "rj", "mg", "ba",
+    }
 
-    def _titulo_base_norm(t: str) -> str:
+    def _sem_acento(texto: str) -> str:
+        return "".join(c for c in unicodedata.normalize("NFKD", texto or "") if not unicodedata.combining(c))
+
+    def _titulo_base(t: str) -> str:
         base = re.sub(r"\s+-\s+[^-]+$", "", (t or "").strip())
-        return re.sub(r"\s+", " ", base).strip().lower()
+        base = re.sub(r"\s+\|\s+SEGS.*$", "", base, flags=re.IGNORECASE)
+        return re.sub(r"\s+", " ", base).strip()
 
-    def _eh_duplicada_mesmo_dia_contingencia(noticia: dict) -> bool:
-        """Decisão 46 (07/12/2026): duplicata é só a mesma notícia (mesmo fato e mesma origem)."""
-        link_n = (noticia.get("link") or "").strip().lower()
-        fonte_n = (noticia.get("source") or "").strip().lower()
-        tit_n = _titulo_base_norm(noticia.get("title") or "")
-        for lk_v, fnt_v, tit_v in itens_vistos:
-            if link_n and lk_v and link_n == lk_v:
+    def _extrair_assinatura_fato(titulo_raw: str) -> dict:
+        base = _titulo_base(titulo_raw)
+        base_low = _sem_acento(base).lower()
+
+        kws = set()
+        for tok in re.findall(r"[a-z0-9]+", base_low):
+            if tok.isdigit():
+                continue
+            if (len(tok) >= 4 and tok not in stopwords_kw) or tok in siglas_curtas:
+                kws.add(tok)
+
+        ents = set()
+        for w in re.findall(r"[A-Za-zÀ-ÿ0-9]+", base):
+            w_norm = _sem_acento(w).lower()
+            if w_norm in stopwords_ent or w_norm.isdigit():
+                continue
+            eh_sigla = len(w) >= 2 and w.isupper() and any(c.isalpha() for c in w)
+            eh_prop = len(w) >= 3 and w[0].isupper() and any(c.islower() for c in w[1:])
+            if eh_sigla or w_norm in siglas_curtas or eh_prop:
+                ents.add(w_norm)
+
+        nums = set()
+        for m in re.finditer(
+            r"(?:r\$\s*)?(\d+(?:[.,]\d+)?)\s*(%|(?:milhoes|milhao|bilhoes|bilhao|mil|mi|bi|anos|ano)\b)?",
+            base_low,
+        ):
+            val = m.group(1).replace(".", "").replace(",", ".")
+            unit = m.group(2) or ""
+            if not unit and re.fullmatch(r"20[123]\d", m.group(1)):
+                continue
+            resto = base_low[m.end():m.end() + 15]
+            antes = base_low[max(0, m.start() - 3):m.start()]
+            if not unit and (
+                re.match(r"\s+de\s+(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)", resto)
+                or "(" in antes
+            ):
+                continue
+            if unit in ("milhoes", "milhao", "mi"):
+                unit = "mi"
+            elif unit in ("bilhoes", "bilhao", "bi"):
+                unit = "bi"
+            elif unit in ("anos", "ano"):
+                unit = "anos"
+            if unit or (val.replace(".", "").isdigit() and int(float(val)) >= 10):
+                nums.add(f"{val}_{unit}".strip("_"))
+
+        return {"base_low": base_low, "kws": kws, "ents": ents, "nums": nums}
+
+    entidades_macro_recorrentes = {
+        "copom", "selic", "bc", "ipca", "pib", "ibge", "focus", "cmn", "fazenda", "tesouro",
+    }
+
+    def _eh_mesmo_fato(sig_a: dict, sig_b: dict, contra_memoria: bool = False) -> bool:
+        if not sig_a["base_low"] or not sig_b["base_low"]:
+            return False
+        if SequenceMatcher(None, sig_a["base_low"], sig_b["base_low"]).ratio() >= 0.82:
+            return True
+        ents_com = sig_a["ents"] & sig_b["ents"]
+        nums_com = sig_a["nums"] & sig_b["nums"]
+        kws_com = sig_a["kws"] & sig_b["kws"]
+        min_kw = min(len(sig_a["kws"]), len(sig_b["kws"]))
+        if ents_com and nums_com:
+            # Taxas/índices percentuais recorrentes (ex.: Selic 13,75%, IPCA) não identificam
+            # fato sozinhos contra dias anteriores (nem no mesmo dia para entidades macro).
+            nums_nao_pct = {x for x in nums_com if not x.endswith("_%")}
+            so_ent_macro = ents_com.issubset(entidades_macro_recorrentes)
+            if nums_nao_pct and not (contra_memoria and so_ent_macro):
                 return True
-            sim = SequenceMatcher(None, tit_n, tit_v).ratio()
-            # Mesma origem e mesmo título/fato quase idêntico (ou reprodução literal)
-            if sim >= 0.95:
+            if not contra_memoria and not so_ent_macro:
                 return True
-            if fonte_n and fnt_v and fonte_n == fnt_v and sim >= 0.92:
+            if min_kw >= 3 and len(kws_com) >= 3 and (len(kws_com) / min_kw) >= 0.60:
+                return True
+        if min_kw >= 4 and len(kws_com) >= 4:
+            overlap = len(kws_com) / min_kw
+            jaccard = len(kws_com) / len(sig_a["kws"] | sig_b["kws"])
+            conflito_num = bool(sig_a["nums"] and sig_b["nums"] and not nums_com)
+            if not conflito_num and overlap >= 0.65 and jaccard >= 0.40:
+                return True
+            if len(ents_com) >= 2 and overlap >= 0.60:
                 return True
         return False
 
+    def _eh_fonte_prioritaria(noticia: dict) -> bool:
+        fonte_low = _sem_acento((noticia.get("source") or "").strip()).lower()
+        return any(fp in fonte_low for fp in fontes_prioritarias)
+
+    def _chave_prioridade_grupo(cand: dict) -> tuple:
+        """Prefere veículo da lista prioritária; no empate, a matéria mais antiga; por fim, ordem original."""
+        n = cand["noticia"]
+        pri = 0 if _eh_fonte_prioritaria(n) else 1
+        dt_pub = _parsear_data_noticia_curador(n.get("published", ""))
+        if dt_pub is not None:
+            ts = dt_pub.timestamp()
+        else:
+            dp = (n.get("data_publicacao") or "").strip()
+            ts = float("inf")
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", dp):
+                try:
+                    from datetime import datetime, timezone
+                    ts = datetime.strptime(dp, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
+                except Exception:
+                    pass
+        return (pri, ts, cand["idx"])
+
+    agrupado = {v: [] for v in subsecoes_padrao}
+    motivos_contingencia = {}
+
     fatos_recentes = _obter_memoria_recente_fatos(dias_retroativos=4)
-    titulos_recentes = [
-        re.sub(r"^-\s*\[\d{4}-\d{2}-\d{2}\]\s*\[[^\]]+\]\s*", "", f).strip().lower()
+    assinaturas_recentes = [
+        _extrair_assinatura_fato(re.sub(r"^-\s*\[\d{4}-\d{2}-\d{2}\]\s*\[[^\]]+\]\s*", "", f).strip())
         for f in fatos_recentes
     ]
 
+    # 1. Validação temática e bloqueio de eco contra edições anteriores
+    candidatos_dia = []
     for idx, n in enumerate(noticias_brutas, 1):
         titulo = (n.get("title") or "").strip()
         if not titulo:
             motivos_contingencia[id(n)] = "baixa_relevancia"
             continue
-        # Deduplicação no mesmo dia (decisão 46): somente mesma notícia (mesmo fato e mesma origem)
-        if _eh_duplicada_mesmo_dia_contingencia(n):
-            motivos_contingencia[id(n)] = "duplicada_mesmo_dia"
-            continue
 
-        # Blindagem temática: valida e classifica com base nas regras do pilar temático
         vert = _validar_e_ajustar_vertical_contingencia(n)
         if not vert or vert not in agrupado:
             motivos_contingencia[id(n)] = "fora_do_escopo"
             continue
 
+        sig = _extrair_assinatura_fato(titulo)
+        if any(_eh_mesmo_fato(sig, sig_ant, contra_memoria=True) for sig_ant in assinaturas_recentes):
+            motivos_contingencia[id(n)] = "eco_dias_anteriores"
+            continue
+
+        candidatos_dia.append({
+            "idx": idx,
+            "noticia": n,
+            "titulo": titulo,
+            "link_norm": (n.get("link") or "").strip().lower(),
+            "vert": vert,
+            "sig": sig,
+        })
+
+    # 2. Agrupamento de versões do mesmo fato no lote do dia (mantém 1 por fato)
+    grupos_fato = []
+    for cand in candidatos_dia:
+        grupo_alvo = None
+        for grp in grupos_fato:
+            if any(
+                (cand["link_norm"] and m["link_norm"] and cand["link_norm"] == m["link_norm"])
+                or _eh_mesmo_fato(cand["sig"], m["sig"])
+                for m in grp
+            ):
+                grupo_alvo = grp
+                break
+        if grupo_alvo is not None:
+            grupo_alvo.append(cand)
+        else:
+            grupos_fato.append([cand])
+
+    vencedores = []
+    for grp in grupos_fato:
+        if len(grp) == 1:
+            vencedores.append(grp[0])
+            continue
+        melhor = min(grp, key=_chave_prioridade_grupo)
+        vencedores.append(melhor)
+        for m in grp:
+            if m is not melhor:
+                motivos_contingencia[id(m["noticia"])] = "duplicada_mesmo_dia"
+
+    vencedores.sort(key=lambda c: c["idx"])
+
+    # 3. Seleção final respeitando teto de 8 por vertical (4 destaque + 4 complementar)
+    for cand in vencedores:
+        vert = cand["vert"]
+        n = cand["noticia"]
+        titulo = cand["titulo"]
         if len(agrupado[vert]) >= 8:
             motivos_contingencia[id(n)] = "baixa_relevancia"
             continue
 
-        # Identifica se é repetição com atraso de notícia já publicada nos últimos dias
-        eh_eco_recente = False
-        palavras_hoje = set(
-            w for w in re.findall(r"\w{4,}", titulo.lower())
-            if w not in {"para", "como", "sobre", "entre", "após", "pelo", "pela", "governo", "brasil"}
-        )
-        for tr in titulos_recentes:
-            if SequenceMatcher(None, titulo.lower(), tr).ratio() > 0.65:
-                eh_eco_recente = True
-                break
-            palavras_ant = set(
-                w for w in re.findall(r"\w{4,}", tr)
-                if w not in {"para", "como", "sobre", "entre", "após", "pelo", "pela", "governo", "brasil"}
-            )
-            if len(palavras_hoje & palavras_ant) >= 4:
-                eh_eco_recente = True
-                break
-
-        # Se é eco recente, não pode assumir as 4 vagas de destaque (vitrine)
-        if eh_eco_recente:
-            if len(agrupado[vert]) < 4:
-                # Não queima vaga de destaque com eco recente; reserva para a gaveta se houver vaga
-                motivos_contingencia[id(n)] = "eco_dias_anteriores"
-                continue
-            camada = "complementar"
-        else:
-            camada = "destaque" if len(agrupado[vert]) < 4 else "complementar"
-
-        itens_vistos.append((
-            (n.get("link") or "").strip().lower(),
-            (n.get("source") or "").strip().lower(),
-            _titulo_base_norm(titulo),
-        ))
+        camada = "destaque" if len(agrupado[vert]) < 4 else "complementar"
         resumo = (n.get("summary") or "").strip()
         if not resumo or resumo.lower() == titulo.lower():
             resumo = "Matéria selecionada automaticamente pelo motor de contingência (consulte o link original)."
@@ -637,7 +802,7 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
             resumo = resumo[:257] + "..."
 
         agrupado[vert].append({
-            "id": idx,
+            "id": cand["idx"],
             "camada": camada,
             "subsecao": subsecoes_padrao[vert],
             "fonte": n.get("source") or "Fonte Web",
@@ -879,25 +1044,111 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
     modelo_usado = None
     ultimo_erro = None
 
+    max_tentativas_modelo = 3
+    esperas_seg = (30, 60, 120)
+    tempo_max_total_seg = 360.0
+    inicio_laco = time.monotonic()
+
+    def _classificar_erro_ia(exc: Exception):
+        """Retorna (codigo_str, eh_passageiro, ir_direto_contingencia)."""
+        code = getattr(exc, "code", None)
+        if code is None:
+            code = getattr(exc, "status_code", None)
+        msg_low = str(exc).lower()
+        if code is None:
+            m_cod = re.search(r"\b(400|402|403|429|500|503|504)\b", msg_low)
+            if m_cod:
+                code = int(m_cod.group(1))
+
+        if code == 402 or "prepayment credits" in msg_low or "payment required" in msg_low:
+            return ("402", False, True)
+        if code in (400, 403):
+            return (str(code), False, False)
+        if code == 429:
+            eh_cota_diaria = any(
+                k in msg_low
+                for k in (
+                    "per day", "per_day", "perday", "daily", "rpd",
+                    "limit: 0", "limit:0", "free_tier_requests",
+                    "generate_requests_per_model_per_day",
+                )
+            )
+            if eh_cota_diaria:
+                return ("429-cota-diaria", False, False)
+            return ("429-limite-minuto", True, False)
+        if code in (500, 503, 504):
+            return (str(code), True, False)
+        if isinstance(exc, TimeoutError) or any(
+            k in msg_low for k in ("timed out", "timeout", "deadline exceeded", "deadline_exceeded")
+        ):
+            return ("timeout", True, False)
+        return (str(code) if code is not None else type(exc).__name__, False, False)
+
+    abortar_modelos = False
     for m in modelos_candidatos:
-        try:
-            cfg_kwargs = dict(
-                response_mime_type="application/json",
-                temperature=temperatura_ia,
-            )
-            if "-4-" in m or "3.8" in m:
-                cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=2048)
-            response = client.models.generate_content(
-                model=m,
-                contents=prompt_final,
-                config=types.GenerateContentConfig(**cfg_kwargs),
-            )
-            if response and response.text:
-                modelo_usado = m
-                break
-        except Exception as e:
-            ultimo_erro = e
-            continue
+        if abortar_modelos:
+            break
+        if time.monotonic() - inicio_laco >= tempo_max_total_seg:
+            print(f"   [IA] Tempo-limite total ({int(tempo_max_total_seg)}s) atingido antes do modelo {m}; indo para contingência.")
+            break
+
+        for tentativa in range(1, max_tentativas_modelo + 1):
+            try:
+                cfg_kwargs = dict(
+                    response_mime_type="application/json",
+                    temperature=temperatura_ia,
+                )
+                if "-4-" in m or "3.8" in m:
+                    cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=2048)
+                response = client.models.generate_content(
+                    model=m,
+                    contents=prompt_final,
+                    config=types.GenerateContentConfig(**cfg_kwargs),
+                )
+                if response and response.text:
+                    modelo_usado = m
+                    break
+            except Exception as e:
+                ultimo_erro = e
+                codigo_erro, eh_passageiro, direto_contingencia = _classificar_erro_ia(e)
+                if direto_contingencia:
+                    print(
+                        f"   [IA] Modelo {m} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — sem crédito; indo direto à contingência (espera 0s)."
+                    )
+                    abortar_modelos = True
+                    break
+                if not eh_passageiro:
+                    print(
+                        f"   [IA] Modelo {m} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — não passageiro; trocando de modelo (espera 0s)."
+                    )
+                    break
+                if tentativa >= max_tentativas_modelo:
+                    print(
+                        f"   [IA] Modelo {m} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — limite de tentativas do modelo atingido (espera 0s)."
+                    )
+                    break
+                espera = esperas_seg[min(tentativa - 1, len(esperas_seg) - 1)]
+                decorrido = time.monotonic() - inicio_laco
+                restante = tempo_max_total_seg - decorrido
+                if restante <= 0 or espera > restante:
+                    print(
+                        f"   [IA] Modelo {m} tentativa {tentativa}/{max_tentativas_modelo}: "
+                        f"erro {codigo_erro} — tempo-limite total ({int(tempo_max_total_seg)}s) "
+                        f"impede espera de {espera}s (restam {max(0, int(restante))}s); indo para contingência."
+                    )
+                    abortar_modelos = True
+                    break
+                print(
+                    f"   [IA] Modelo {m} tentativa {tentativa}/{max_tentativas_modelo}: "
+                    f"erro {codigo_erro} — aguardando {espera}s antes de nova tentativa."
+                )
+                time.sleep(espera)
+
+        if modelo_usado:
+            break
 
     if not response or not response.text:
         print(f"   [Aviso] Modelos Gemini indisponíveis ({ultimo_erro}). Acionando modo de contingência sem IA.")
