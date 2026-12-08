@@ -3481,6 +3481,17 @@
       "relevancia": "MEDIA",
       "objeto_normativo": "",
       "pontos_atencao": ""
+    },
+    "v3_871_2026-12-08T10:34": {
+      "id": "871",
+      "aprovar": false,
+      "motivo_rejeicao": "Tema administrativo referente a contratações de TIC e estações de trabalho.",
+      "vertical": "",
+      "modalidade_exibicao": "Minuta em Pré-Publicação",
+      "orgao_sigla": "MGI / SGD",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Proposta de modelo padronizado de Termo de Referência para contratação de estações de trabalho na administração pública federal. O documento baseia-se na Instrução Normativa SGD/ME nº 94/2022 e na Portaria SGD/MGI nº 2.715/2023.",
+      "pontos_atencao": "Abrange diretrizes administrativas para planejamento de contratações de tecnologia da informação e comunicação."
     }
   },
   "analises_estruturacao_v2": {
