@@ -160,7 +160,12 @@
     "910010": "2026-12-07",
     "910009": "2026-12-07",
     "873": "2026-12-07",
-    "871": "2026-12-08"
+    "871": "2026-12-08",
+    "882": "2026-12-09",
+    "877": "2026-12-09",
+    "880": "2026-12-09",
+    "819": "2026-12-09",
+    "559": "2026-12-09"
   },
   "analises_ia": {
     "782_2026-10-21": {
@@ -3492,6 +3497,83 @@
       "relevancia": "MEDIA",
       "objeto_normativo": "Proposta de modelo padronizado de Termo de Referência para contratação de estações de trabalho na administração pública federal. O documento baseia-se na Instrução Normativa SGD/ME nº 94/2022 e na Portaria SGD/MGI nº 2.715/2023.",
       "pontos_atencao": "Abrange diretrizes administrativas para planejamento de contratações de tecnologia da informação e comunicação."
+    },
+    "v3_882": {
+      "id": "882",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "ANP / SDL",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Minuta de resolução que altera a Resolução ANP nº 948/2023 quanto às regras de fidelidade à bandeira por revendedores varejistas de combustíveis. O processo visa colher subsídios sobre o tratamento regulatório aplicável aos vínculos comerciais na distribuição e revenda.",
+      "pontos_atencao": "Abrange a regulação econômica e concorrencial das relações contratuais na comercialização varejista de combustíveis."
+    },
+    "v3_878": {
+      "id": "878",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "ANP / SIM",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Minuta de resolução voltada à modernização da Resolução ANP nº 52/2015 aplicável às infraestruturas de logística do setor de petróleo, gás e biocombustíveis. O texto estabelece os requisitos regulatórios para a outorga de autorização de instalações de movimentação de produtos regulados pela agência.",
+      "pontos_atencao": "Trata das regras de outorga de autorização para operação e implantação de terminais e instalações de movimentação logística de combustíveis."
+    },
+    "v3_877": {
+      "id": "877",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "seguros",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "ANP / SPL",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Proposta de atualização dos modelos de seguro-garantia constantes nos editais de licitações da Oferta Permanente de Concessão e da Oferta Permanente de Partilha de Produção. A revisão adequa as minutas de apólice às disposições do novo Marco Legal dos Seguros (Lei nº 15.040/2024).",
+      "pontos_atencao": "Impacta diretamente as condições de emissão e cobertura de seguro-garantia (performance bond) em leilões de concessão e partilha de óleo e gás."
+    },
+    "v3_880": {
+      "id": "880",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "carbono",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "ANP / SDP",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Minuta de resolução que revisa a Resolução ANP nº 806/2020, em cumprimento à Ação Regulatória nº 1.6 da Agenda Regulatória 2025-2026 da agência. O normativo disciplina os limites, autorizações e procedimentos para o controle de queima e perda de petróleo e de gás natural na fase de produção.",
+      "pontos_atencao": "Envolve restrições regulatórias à queima e ventilação de gás natural, com reflexos na mitigação de emissões de gases de efeito estufa em contratos de exploração e produção."
+    },
+    "v3_819": {
+      "id": "819",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "carbono",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "MF / Subsecretaria de Implementação",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Minuta de decreto que regulamenta o Programa Brasileiro de Mensuração, Relato e Verificação de Emissões e Remoções de Gases de Efeito Estufa (PB-MRV). O ato compõe a regulamentação infralegal do Sistema Brasileiro de Comércio de Emissões de Gases de Efeito Estufa (SBCE).",
+      "pontos_atencao": "Estabelece os critérios técnicos e obrigações de monitoramento, relato e verificação de emissões aplicáveis aos operadores regulados pelo mercado de carbono."
+    },
+    "v3_559": {
+      "id": "559",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "carbono",
+      "modalidade_exibicao": "Consulta Pública",
+      "orgao_sigla": "MF / Subsecretaria de Regulação e Metodologias",
+      "relevancia": "MEDIA",
+      "objeto_normativo": "Minuta de decreto que institui e disciplina o Programa Brasileiro de Compensação de Emissões (PBCE) no âmbito do mercado regulado de carbono. A proposta define diretrizes para metodologias, registro e elegibilidade de créditos de carbono destinados à compensação de emissões.",
+      "pontos_atencao": "Regulamenta a integração de créditos do mercado voluntário e mecanismos de compensação de emissões ao Sistema Brasileiro de Comércio de Emissões (SBCE)."
+    },
+    "v3_871_2026-12-09T08:08": {
+      "id": "871",
+      "aprovar": false,
+      "motivo_rejeicao": "Contratação administrativa de equipamentos de TI, fora do escopo regulatório.",
+      "vertical": "",
+      "modalidade_exibicao": "Minuta em Pré-Publicação",
+      "orgao_sigla": "MGI / SGD",
+      "relevancia": "",
+      "objeto_normativo": "",
+      "pontos_atencao": ""
     }
   },
   "analises_estruturacao_v2": {
