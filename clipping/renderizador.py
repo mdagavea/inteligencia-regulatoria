@@ -1325,13 +1325,21 @@ def render_secao_atos_do_dia(atos_do_dia):
                 em = _esc_html_ato(a.get("ementa", ""))
                 lk = _esc_html_ato(a.get("link", "#"))
                 tp = _esc_html_ato(a.get("tipo", ""))
+                marca = _esc_html_ato(a.get("marca", ""))
+                id_ato = _esc_html_ato(a.get("id_ato", ""))
+                attr_id = f' data-ato-id="{id_ato}"' if id_ato else ""
+                marca_html = (
+                    f' <span style="font-size:11.5px;font-weight:600;color:#8A5A12;">{marca}</span>'
+                    if marca
+                    else ""
+                )
                 em_html = f'<p class="news-desc" style="margin-top:3px;">{em}</p>' if em else ""
                 itens_org.append(f"""
-              <div class="news-item" style="margin-bottom:8px;">
+              <div class="news-item" style="margin-bottom:8px;"{attr_id}>
                 <div class="news-meta">
                   <span class="source-tag">{tp or 'Ato DOU'}</span>
                 </div>
-                <a class="news-link" href="{lk}" target="_blank" rel="noopener noreferrer">{tit}</a>
+                <a class="news-link" href="{lk}" target="_blank" rel="noopener noreferrer">{tit}</a>{marca_html}
                 {em_html}
               </div>""")
             blocos_org.append(f"""
@@ -1382,10 +1390,16 @@ def render_secao_atos_do_dia_email(atos_do_dia):
                 tit = _esc_html_ato(a.get("titulo", ""))
                 em = _esc_html_ato(a.get("ementa", ""))
                 lk = _esc_html_ato(a.get("link", "#"))
+                marca = _esc_html_ato(a.get("marca", ""))
+                marca_span = (
+                    f' <span style="font-size:12px;color:#8A5A12;font-weight:normal;">{marca}</span>'
+                    if marca
+                    else ""
+                )
                 em_div = f'<div style="font-size:12.5px;color:#3B3A36;margin-top:2px;line-height:1.4;">{em}</div>' if em else ""
                 linhas_a.append(f"""
                 <div style="margin-bottom:8px;padding-left:10px;border-left:3px solid #1F3A5F;">
-                  <a href="{lk}" style="font-size:13.5px;font-weight:bold;color:#1F3A5F;text-decoration:none;">{tit}</a>
+                  <a href="{lk}" style="font-size:13.5px;font-weight:bold;color:#1F3A5F;text-decoration:none;">{tit}</a>{marca_span}
                   {em_div}
                 </div>""")
             partes.append(f'<div style="font-size:12px;font-weight:bold;color:#8A7350;text-transform:uppercase;margin:10px 0 6px 0;">{_esc_html_ato(org)}</div>' + "".join(linhas_a))

@@ -1655,8 +1655,8 @@ def executar_varredura_consultas_modo_sombra(datas: List[str] = None, gravar_acu
 
 
 # ==============================================================================
-# A-055 (FASE 1): LISTA FECHADA DE ATOS DO DIA NO DOU (SEÇÃO 1) PARA O CLIPPING
-# Aprovada por Marcos em 27/11/2026 (Registro de Decisões nº 35).
+# A-055 / DECISÃO 54 / A-077 (DECISÃO 59): LISTA FECHADA DE ATOS DO DIA NO DOU
+# Aprovada por Marcos em 27/11/2026 (nº 35), 08/12/2026 (nº 54) e 09/12/2026 (nº 59).
 # Editar somente aqui ao ajustar órgãos ou tipos de ato.
 # ==============================================================================
 LISTA_FECHADA_ATOS_DO_DIA = {
@@ -1667,6 +1667,18 @@ LISTA_FECHADA_ATOS_DO_DIA = {
         "tipos_permitidos": ["deliberação"],
         "exige_diretoria_colegiada": True,
         "excluir_hierarquia": ["surod", "supas", "suroc", "superintendência"],
+        # A-077 (Decisão 59): decisões de superintendências só com termos estruturais
+        "tipos_superintendencia_permitidos": ["decisão", "decisao"],
+        "termos_superintendencia_regex": (
+            r"\breequil[ií]brio\b|"
+            r"(?<!sem direito a )(?<!sem direito à )recomposi[cç][aã]o\s+do\s+equil[ií]brio(?:\s+econ[oô]mico[- ]financeiro)?|"
+            r"revis[aã]o\s+(?:quinquenal|ordin[aá]ria|extraordin[aá]ria)\b|"
+            r"antecipa(?:[cç][aã]o|r)\s+(?:a\s+execu[cç][aã]o\s+)?(?:d[aeo]s?\s+)?(?:obras?|investimentos?)|"
+            r"(?:celebr\w+|assin\w+|aprov\w+|autoriz\w+|formaliz\w+|subscrev\w+)\s+(?:o\s+|a\s+|d[eo]\s+)?(?:\d+[ºo°]?\s+)?termo\s+aditivo|"
+            r"\bcaducidade\b|"
+            r"\brelicita[cç][aã]o\b|"
+            r"prorroga[cç][aã]o\s+antecipada"
+        ),
     },
     "ANTAQ": {
         "orgao_exibicao": "ANTAQ",
@@ -1678,6 +1690,17 @@ LISTA_FECHADA_ATOS_DO_DIA = {
             "administração e finanças",
         ],
         "excluir_tipos": ["acórdão", "acordao"],
+        # A-077 Rodadas 2 e 3 (Decisão 66): excluir deliberações da SOG de autorização de EBN / Termo de Autorização sem termo portuário
+        "excluir_sog_ebn_regex": (
+            r"empresa\s+brasileira\s+de\s+navega[cç][aã]o|\bebn\b|"
+            r"navega[cç][aã]o\s+de\s+apoio\s+(?:mar[ií]timo|portu[aá]rio)|"
+            r"navega[cç][aã]o\s+(?:de\s+)?(?:cabotagem|longo\s+curso|interior)|"
+            r"\btermo\s+de\s+autoriza[cç][aã]o\b"
+        ),
+        "proteger_sog_portuario_regex": (
+            r"terminal\s+de\s+uso\s+privado|\btup\b|esta[cç][aã]o\s+de\s+transbordo|"
+            r"instala[cç][aã]o\s+portu[aá]ria|arrendamento|porto\s+organizado"
+        ),
         "regras_subunidade": [
             {
                 "subunidade": "superintendência de outorgas",
@@ -1710,6 +1733,19 @@ LISTA_FECHADA_ATOS_DO_DIA = {
             r"\breequil[ií]brio\b|revis[aã]o\s+(?:extra)?ordin[aá]ria|\boutorga\w*\b|"
             r"\bprobioqav\b|\bsaf\b|combust[ií]vel\s+sustent[aá]vel|\bcorsia\b|"
             r"descarboniza[cç][aã]o|combust[ií]vel\s+do\s+futuro"
+        ),
+        # A-077 (Decisão 59): Portarias da Superintendência de Serviços Aéreos sobre aviação regional / LC 214/2025
+        "subunidade_aviacao_regional": [
+            "superintendência de serviços aéreos",
+            "superintendencia de servicos aereos",
+        ],
+        "tipos_aviacao_regional": ["portaria"],
+        "termos_aviacao_regional_regex": (
+            r"rotas?\s+(?:a[eé]reas?\s+)?regiona(?:l|is)|"
+            r"avia[cç][aã]o\s+regional|"
+            r"lei\s+complementar\s+n[ºo°]?\s*214(?:[/,]|\s+de\b)|"
+            r"\blc\s*n?[ºo°]?\s*214/2025\b|"
+            r"reforma\s+tribut[aá]ria"
         ),
     },
     "ANP": {
@@ -1756,6 +1792,52 @@ LISTA_FECHADA_ATOS_DO_DIA = {
         "hierarquia_decreto": ["atos do poder executivo", "presidência da república"],
         "regex_qualificacao_ppi": r"qualific\w*.*(?:ppi|parcerias\s+de\s+investimentos)|(?:ppi|parcerias\s+de\s+investimentos).*qualific\w*",
     },
+    # A-077 (Decisão 59): Seção 3 — extratos de acordos dos próprios ministérios (MT e MPOR)
+    "MPOR_MT_SECAO3": {
+        "orgaos_mapa": [
+            ("ministério de portos e aeroportos", "Ministério de Portos e Aeroportos"),
+            ("ministério dos transportes", "Ministério dos Transportes"),
+        ],
+        "excluir_hierarquia": [
+            "agência nacional",
+            "agencia nacional",
+            "senatran",
+            "secretaria nacional de trânsito",
+            "secretaria nacional de transito",
+            "dnit",
+            "departamento nacional de infraestrutura de transportes",
+            "infra s.a",
+            "valec",
+            "empresa de planejamento e logística",
+            "empresa de planejamento e logistica",
+            "infraero",
+            "empresa brasileira de infraestrutura aeroportuária",
+            "empresa brasileira de infraestrutura aeroportuaria",
+            "nav brasil",
+            "autoridade portuária de santos",
+            "autoridade portuaria de santos",
+            "santos port authority",
+            "companhia docas",
+            "portosrio",
+            "codeba",
+            "codesp",
+            "codesa",
+            "cdrj",
+            "cdp",
+            "cdc",
+        ],
+        "tipos_permitidos": ["extrato"],
+        "excluir_titulo_ou_tipo_regex": (
+            r"\b(?:contrato|licita[cç][aã]o|aviso|dispensa|inexigibilidade|"
+            r"preg[aã]o|edital|ata\s+de\s+registro)\b"
+        ),
+        "termos_obrigatorios_regex": (
+            r"acordo\s+de\s+coopera[cç][aã]o(?:\s+t[eé]cnica)?|"
+            r"protocolo\s+de\s+inten[cç][oõ]es|"
+            r"memorando\s+de\s+entendimento|"
+            r"termo\s+de\s+execu[cç][aã]o\s+descentralizada"
+        ),
+    },
 }
 
 _REGEX_CNPJ_ATO = re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b|\b\d{14}\b|\bCNPJ\b", re.I)
@@ -1772,7 +1854,31 @@ def _sanitizar_ementa_ato_dia(titulo: str, content: str) -> Tuple[str, bool]:
     if titulo and txt.lower().startswith(titulo.lower()):
         txt = txt[len(titulo):].strip(" -–:.")
 
-    ementa = extrair_objeto_ementa_literal(txt) if txt else ""
+    ementa = ""
+    # A-077 Rodada 2: prioriza ementa explícita antes do preâmbulo ou o Art. 1º após delibera:/resolve:/decide:
+    # (evita que extrair_objeto_ementa_literal capture datas citadas no meio de atos longos sem 'resolve:', como a Deliberação ANTT 341/2026)
+    m_pre = re.search(
+        r"\b(?:[OA]\s+(?:SUPERINTENDENTE|DIRETORIA|DIRETOR|MINISTR[OA]|SECRET[ÁA]RI[OA]|PRESIDENTE)|"
+        r"A\s+Diretoria\s+Colegiada)\b",
+        txt,
+        re.I,
+    )
+    if m_pre and m_pre.start() >= 15:
+        cand_em = txt[:m_pre.start()].strip(" -–:.")
+        if len(cand_em) >= 15 and not re.match(r"^(?:Processo|No\s+uso)\b", cand_em, re.I):
+            ementa = cand_em
+
+    if not ementa:
+        m_disp = re.search(r"\b(?:delibera|resolve|decide)\s*:\s*(.+)", txt, re.I)
+        if m_disp:
+            resto = m_disp.group(1).strip()
+            m_fim = re.search(r"(?:\.?\s*Art\.\s*2[ºo°]|\.?\s*Par[áa]grafo\s+[úu]nico)", resto, re.I)
+            cand_art = resto[:m_fim.start()].strip() if m_fim else resto[:320].strip()
+            if len(cand_art) >= 15:
+                ementa = cand_art
+
+    if not ementa or len(ementa.strip(" .")) < 12:
+        ementa = extrair_objeto_ementa_literal(txt) if txt else ""
     if not ementa or len(ementa.strip(" .")) < 12:
         ementa = extrair_primeira_linha(txt) if txt else ""
 
@@ -1808,80 +1914,219 @@ def _sanitizar_ementa_ato_dia(titulo: str, content: str) -> Tuple[str, bool]:
     return ementa, teve_sensivel
 
 
-def coletar_atos_do_dia(
-    data_str: Optional[str] = None,
-    secao: str = "do1",
-    aguardar_disponibilidade: bool = False,
-    sleep_fn=None,
-) -> Dict[str, Any]:
+def _extrair_nucleo_decisao_antt(titulo: str, texto: str) -> str:
     """
-    Coleta os atos da seção 1 do DOU para a data informada (padrão: hoje) seguindo
-    estritamente LISTA_FECHADA_ATOS_DO_DIA (A-055, Fase 1, Decisão nº 35).
-    Não passa pela IA e não expõe CNPJ, CPF ou número/menção SEI.
-    Quando aguardar_disponibilidade=True (usado pelo clipping), tenta novamente conforme
-    parametros_dou.json (padrão: até 3 novas tentativas, de 10 em 10 minutos).
+    Extrai o núcleo decisório de uma Decisão de superintendência da ANTT
+    (título + ementa antes do preâmbulo + caput do Art. 1º), evitando falsos positivos
+    em parágrafos acessórios padrão (ex.: CPEU/PIT 'ressalvada eventual prorrogação
+    mediante termo aditivo' ou 'sem direito à recomposição do equilíbrio').
     """
-    if not data_str:
-        data_str = datetime.date.today().strftime("%d-%m-%Y")
+    txt = re.sub(r"\s+", " ", (texto or "").strip())
+    if titulo and txt.lower().startswith(titulo.lower()):
+        txt = txt[len(titulo):].strip(" -–:.")
+    m_pre = re.search(r"\b[OA]\s+SUPERINTENDENTE\b", txt, re.I)
+    ementa = txt[:m_pre.start()].strip() if m_pre else ""
+    caput = ""
+    m_dec = re.search(r"\bdecide\s*:\s*(.+)", txt, re.I)
+    if m_dec:
+        resto = m_dec.group(1)
+        m_fim = re.search(r"(?:§\s*1[ºo°]?|Art\.\s*2[ºo°]?|Par[áa]grafo\s+[úu]nico|ANEXO\b)", resto, re.I)
+        caput = resto[:m_fim.start()].strip() if m_fim else resto[:600].strip()
+    elif not ementa:
+        caput = txt[:600]
+    return f"{titulo} {ementa} {caput}".strip()
 
-    params = _carregar_parametros_dou()
-    max_retentativas = int(params.get("clipping_retentativas", 3)) if aguardar_disponibilidade else 0
-    intervalo_seg = int(params.get("clipping_intervalo_segundos", 600))
-    dormir = sleep_fn or time.sleep
 
-    res: Dict[str, Any] = {}
-    tentativas_feitas = 0
-    for tentativa in range(max_retentativas + 1):
-        tentativas_feitas = tentativa + 1
-        res = baixar_ou_carregar_indice_dou(data_str, secao, forcar_atualizacao=(tentativa > 0))
-        if res.get("sucesso"):
-            break
-        if res.get("credencial_ausente"):
-            break
-        if tentativa < max_retentativas:
-            minutos = max(1, intervalo_seg // 60)
-            print(
-                f"   [DOU] Edição {data_str} ({secao.upper()}) ainda não disponível "
-                f"(tentativa {tentativa + 1}/{max_retentativas + 1}); aguardando {minutos} min..."
-            )
-            dormir(intervalo_seg)
+def _extrair_nucleo_decisao_sog_antaq(titulo: str, texto: str) -> str:
+    """
+    Extrai o núcleo decisório de uma Deliberação da Superintendência de Outorgas da ANTAQ
+    (título + ementa antes do preâmbulo + caput do Art. 1º após delibera:/resolve:/decide:).
+    """
+    txt = re.sub(r"\s+", " ", (texto or "").strip())
+    if titulo and txt.lower().startswith(titulo.lower()):
+        txt = txt[len(titulo):].strip(" -–:.")
+    m_pre = re.search(r"\b[OA]\s+SUPERINTENDENTE\b", txt, re.I)
+    ementa = txt[:m_pre.start()].strip() if m_pre else ""
+    caput = ""
+    m_disp = re.search(r"\b(?:delibera|resolve|decide)\s*:\s*(.+)", txt, re.I)
+    if m_disp:
+        resto = m_disp.group(1)
+        m_fim = re.search(r"(?:§\s*1[ºo°]?|Art\.\s*2[ºo°]?|Par[áa]grafo\s+[úu]nico|ANEXO\b)", resto, re.I)
+        caput = resto[:m_fim.start()].strip() if m_fim else resto[:600].strip()
+    elif not ementa:
+        caput = txt[:600]
+    return f"{titulo} {ementa} {caput}".strip()
 
-    if not res.get("sucesso"):
-        cred_ausente = bool(res.get("credencial_ausente"))
-        aviso = (
-            "Diário Oficial indisponível (credencial do INLABS ausente)"
-            if cred_ausente
-            else "Diário Oficial ainda não disponível"
-        )
-        return {
-            "disponivel": False,
-            "data": data_str,
-            "data_br": data_str.replace("-", "/"),
-            "erro": res.get("erro") or aviso,
-            "aviso": aviso,
-            "credencial_ausente": cred_ausente,
-            "fonte": res.get("fonte"),
-            "tentativas": tentativas_feitas,
-            "atos": [],
-            "descartados_por_orgao_motivo": {},
-            "total_varridos": 0,
-        }
 
-    itens = res.get("itens") or []
+def _calcular_datas_edicao_extra(
+    data_ref: datetime.date,
+    pastas_historico: Optional[List[Path]] = None,
+    max_recuo_dias: int = 10,
+) -> List[str]:
+    """
+    Retorna, em ordem cronológica (DD-MM-AAAA), as datas de DO1E a consultar:
+    desde a data da última edição do clipping publicada antes de data_ref
+    (cobrindo véspera e dias sem edição, como fim de semana ou feriado) até data_ref.
+    """
+    limite_min = data_ref - datetime.timedelta(days=max_recuo_dias)
+    datas_hist: List[datetime.date] = []
+    for pasta in (pastas_historico or []):
+        try:
+            p = Path(pasta)
+            if not p.exists():
+                continue
+            for arq in p.glob("clipping_????-??-??.html"):
+                m = re.match(r"clipping_(\d{4}-\d{2}-\d{2})\.html$", arq.name)
+                if not m:
+                    continue
+                d = datetime.date.fromisoformat(m.group(1))
+                if limite_min <= d < data_ref:
+                    datas_hist.append(d)
+        except Exception:
+            continue
+
+    if datas_hist:
+        inicio = max(datas_hist)
+    elif data_ref.weekday() == 0:
+        # Segunda-feira sem histórico local: sexta, sábado, domingo e segunda
+        inicio = data_ref - datetime.timedelta(days=3)
+    else:
+        # Dia útil comum: véspera e o próprio dia
+        inicio = data_ref - datetime.timedelta(days=1)
+
+    datas: List[str] = []
+    cursor = inicio
+    while cursor <= data_ref:
+        datas.append(cursor.strftime("%d-%m-%Y"))
+        cursor += datetime.timedelta(days=1)
+    return datas
+
+
+def _carregar_ids_atos_publicados(
+    pastas_historico: Optional[List[Path]],
+    data_ref: datetime.date,
+    dias_recuo: int = 10,
+) -> Tuple[set, set]:
+    """
+    Lê edições anteriores do clipping (estritamente < data_ref) e retorna:
+      - ids_atos: conjunto de identificadores `data-ato-id` (urlTitle / INLABS id)
+      - chaves_fallback: conjunto de pares `(href, titulo_lower)` dentro de `#atos-do-dia`
+    """
+    import html as _html_lib
+
+    ids_atos = set()
+    chaves_fallback = set()
+    limite_min = data_ref - datetime.timedelta(days=dias_recuo)
+
+    for pasta in (pastas_historico or []):
+        try:
+            p = Path(pasta)
+            if not p.exists():
+                continue
+            for arq in p.glob("clipping_????-??-??.html"):
+                m = re.match(r"clipping_(\d{4}-\d{2}-\d{2})\.html$", arq.name)
+                if not m:
+                    continue
+                d = datetime.date.fromisoformat(m.group(1))
+                if not (limite_min <= d < data_ref):
+                    continue
+                conteudo = arq.read_text(encoding="utf-8", errors="replace")
+                for aid in re.findall(r'data-ato-id="([^"]+)"', conteudo):
+                    if aid.strip():
+                        ids_atos.add(_html_lib.unescape(aid.strip()))
+                m_sec = re.search(r'<section\s+id="atos-do-dia".*?</section>', conteudo, re.S | re.I)
+                if m_sec:
+                    for href, tit in re.findall(
+                        r'<a\s+class="news-link"\s+href="([^"]+)"[^>]*>(.*?)</a>',
+                        m_sec.group(0),
+                        re.S | re.I,
+                    ):
+                        lk_limpo = _html_lib.unescape(href.strip())
+                        tit_limpo = re.sub(r"<[^>]+>", "", _html_lib.unescape(tit)).strip().lower()
+                        if lk_limpo and tit_limpo:
+                            chaves_fallback.add((lk_limpo, tit_limpo))
+        except Exception:
+            continue
+
+    return ids_atos, chaves_fallback
+
+
+def _obter_indice_secao_opcional_inlabs(data_str: str, secao: str) -> Dict[str, Any]:
+    """
+    Lê uma seção adicional (DO1E ou DO3) exclusivamente via INLABS (ou cache válido),
+    sem cair no leiturajornal e sem retentativas longas. Se não existir, retorna sucesso=False.
+    """
+    return baixar_ou_carregar_indice_dou(
+        data_str,
+        secao,
+        max_tentativas=1,
+        forcar_atualizacao=False,
+        ordem_fontes_override=["inlabs"],
+    )
+
+
+def _montar_ato_dia(
+    it: Dict[str, Any],
+    orgao_escolhido: str,
+    data_str: str,
+    marca: str = "",
+) -> Optional[Dict[str, Any]]:
+    """Monta o dicionário padronizado de um ato aprovado, sanitizando CNPJ/CPF/SEI."""
+    url_oficial = _obter_url_oficial_ato(it)
+    if not url_oficial:
+        return None
+    titulo = (it.get("title") or "").strip()
+    titulo_limpo = _REGEX_CNPJ_ATO.sub("", titulo)
+    titulo_limpo = _REGEX_CPF_ATO.sub("", titulo_limpo)
+    titulo_limpo = _REGEX_SEI_ATO.sub("", titulo_limpo)
+    titulo_limpo = re.sub(r"\s{2,}", " ", titulo_limpo).strip()
+
+    texto_para_ementa = it.get("texto_integral") or (it.get("content") or "")
+    ementa_limpa, teve_sensivel = _sanitizar_ementa_ato_dia(titulo_limpo, texto_para_ementa)
+    return {
+        "orgao": orgao_escolhido,
+        "orgao_detalhe": (it.get("hierarchyStr") or "").strip(),
+        "tipo": (it.get("artType") or "").strip(),
+        "titulo": titulo_limpo,
+        "ementa": ementa_limpa,
+        "link": url_oficial,
+        "data_publicacao": data_str.replace("-", "/"),
+        "dado_sensivel_ocultado": teve_sensivel,
+        "id_ato": (it.get("urlTitle") or "").strip(),
+        "marca": marca,
+    }
+
+
+def _filtrar_itens_secao1_atos_do_dia(
+    itens: List[Dict[str, Any]],
+    data_str: str,
+    marca: str = "",
+    chaves_vistas: Optional[set] = None,
+    ids_ja_publicados: Optional[set] = None,
+    chaves_fallback_publicadas: Optional[set] = None,
+) -> Tuple[List[Dict[str, Any]], Counter]:
+    """Aplica LISTA_FECHADA_ATOS_DO_DIA (Seção 1 / DO1E) sobre uma lista de itens do DOU."""
     cfg_antt = LISTA_FECHADA_ATOS_DO_DIA["ANTT"]
     cfg_antaq = LISTA_FECHADA_ATOS_DO_DIA["ANTAQ"]
     cfg_anac = LISTA_FECHADA_ATOS_DO_DIA["ANAC"]
     cfg_anp = LISTA_FECHADA_ATOS_DO_DIA["ANP"]
     cfg_min = LISTA_FECHADA_ATOS_DO_DIA["MPOR_MT"]
     cfg_ppi = LISTA_FECHADA_ATOS_DO_DIA["PPI"]
+
+    rgx_antt_sup = re.compile(cfg_antt["termos_superintendencia_regex"], re.I)
+    rgx_antaq_ebn = re.compile(cfg_antaq["excluir_sog_ebn_regex"], re.I)
+    rgx_antaq_port = re.compile(cfg_antaq["proteger_sog_portuario_regex"], re.I)
     rgx_anac_termos = re.compile(cfg_anac["termos_obrigatorios_regex"], re.I)
+    rgx_anac_reg = re.compile(cfg_anac["termos_aviacao_regional_regex"], re.I)
     rgx_anp_termos = re.compile(cfg_anp["termos_obrigatorios_regex"], re.I)
     rgx_min_termos = re.compile(cfg_min["termos_obrigatorios_regex"], re.I)
     rgx_ppi_qual = re.compile(cfg_ppi["regex_qualificacao_ppi"], re.I)
 
     atos: List[Dict[str, Any]] = []
     descartados = Counter()
-    chaves_vistas = set()
+    vistas = chaves_vistas if chaves_vistas is not None else set()
+    ids_pub = ids_ja_publicados or set()
+    fb_pub = chaves_fallback_publicadas or set()
 
     for it in itens:
         h = (it.get("hierarchyStr") or "").strip()
@@ -1891,19 +2136,29 @@ def coletar_atos_do_dia(
         titulo = (it.get("title") or "").strip()
         tit_l = titulo.lower()
         content = (it.get("content") or "").strip()
+        texto_completo = (it.get("texto_integral") or content).strip()
         url_title = (it.get("urlTitle") or "").strip()
 
         orgao_escolhido = None
         motivo_fora = None
         orgao_rastreio = None
 
-        # 1. ANTT
+        # 1. ANTT (Diretoria Colegiada + A-077: Decisões de superintendências com termos estruturais)
         if any(k in hl for k in cfg_antt["hierarquia_contem"]):
             orgao_rastreio = "ANTT"
             eh_delib_antt = any(tit_l.startswith(pref) for pref in cfg_antt["titulo_prefixos"])
             eh_sub = any(ex in hl for ex in cfg_antt["excluir_hierarquia"])
             if eh_delib_antt and not eh_sub and any(tp in tl for tp in cfg_antt["tipos_permitidos"]):
                 orgao_escolhido = cfg_antt["orgao_exibicao"]
+            elif eh_sub and (
+                any(tp in tl for tp in cfg_antt["tipos_superintendencia_permitidos"])
+                or any(tit_l.startswith(f"{tp} ") for tp in cfg_antt["tipos_superintendencia_permitidos"])
+            ):
+                nucleo = _extrair_nucleo_decisao_antt(titulo, texto_completo)
+                if rgx_antt_sup.search(nucleo):
+                    orgao_escolhido = cfg_antt["orgao_exibicao"]
+                else:
+                    motivo_fora = "superintendencia_sem_termo_relevante"
             else:
                 motivo_fora = "superintendencia_ou_outro_tipo"
 
@@ -1923,14 +2178,35 @@ def coletar_atos_do_dia(
                             casou_antaq = True
                             break
                 if casou_antaq:
-                    orgao_escolhido = cfg_antaq["orgao_exibicao"]
+                    eh_sog_delib = (
+                        "superintendência de outorgas" in hl
+                        and ("deliberação" in tl or "deliberacao" in tl or "deliberação-sog" in tit_l)
+                    )
+                    if eh_sog_delib:
+                        nucleo_sog = _extrair_nucleo_decisao_sog_antaq(titulo, texto_completo)
+                        if rgx_antaq_ebn.search(nucleo_sog) and not rgx_antaq_port.search(nucleo_sog):
+                            motivo_fora = "sog_autorizacao_ebn"
+                        else:
+                            orgao_escolhido = cfg_antaq["orgao_exibicao"]
+                    else:
+                        orgao_escolhido = cfg_antaq["orgao_exibicao"]
                 else:
                     motivo_fora = "outro_tipo_ou_subunidade"
 
-        # 3. ANAC (Diretoria — Resoluções e Decisões de infra e carbono; antes de MPOR_MT)
+        # 3. ANAC (Diretoria + A-077: Portaria da Superintendência de Serviços Aéreos sobre aviação regional / LC 214)
         elif any(k in hl for k in cfg_anac["hierarquia_contem"]):
             orgao_rastreio = "ANAC"
-            if any(ex in hl for ex in cfg_anac["excluir_hierarquia"]):
+            eh_ssa = any(sub in hl for sub in cfg_anac["subunidade_aviacao_regional"])
+            eh_portaria = (
+                any(tp in tl for tp in cfg_anac["tipos_aviacao_regional"])
+                or any(tit_l.startswith(tp) for tp in cfg_anac["tipos_aviacao_regional"])
+            )
+            if eh_ssa and eh_portaria:
+                if rgx_anac_reg.search(f"{titulo} {texto_completo}"):
+                    orgao_escolhido = cfg_anac["orgao_exibicao"]
+                else:
+                    motivo_fora = "superintendencia_sem_termo_regional"
+            elif any(ex in hl for ex in cfg_anac["excluir_hierarquia"]):
                 motivo_fora = "superintendencia_ou_gerencia"
             elif not (
                 any(tp in tl for tp in cfg_anac["tipos_permitidos"])
@@ -1970,7 +2246,7 @@ def coletar_atos_do_dia(
             else:
                 orgao_escolhido = nome_min
 
-        # 4. Programa de Parcerias de Investimentos (CPPI e Decreto de qualificação no PPI)
+        # 6. Programa de Parcerias de Investimentos (CPPI e Decreto de qualificação no PPI)
         elif any(k in hl for k in cfg_ppi["hierarquia_conselho"]):
             orgao_rastreio = cfg_ppi["orgao_exibicao"]
             if "resolução" in tl or "resolucao" in tl or "resolução" in tit_l:
@@ -1993,28 +2269,273 @@ def coletar_atos_do_dia(
             continue
 
         chave_dedup = url_title if url_title else f"{url_oficial}|{tit_l}"
-        if chave_dedup in chaves_vistas:
+        if (url_title and url_title in ids_pub) or ((url_oficial, tit_l) in fb_pub):
+            descartados[(orgao_escolhido, "ja_publicado_edicao_anterior")] += 1
             continue
-        chaves_vistas.add(chave_dedup)
+        if chave_dedup in vistas:
+            continue
+        vistas.add(chave_dedup)
 
-        # Garante que título também não exponha CNPJ/CPF/SEI
-        titulo_limpo = _REGEX_CNPJ_ATO.sub("", titulo)
-        titulo_limpo = _REGEX_CPF_ATO.sub("", titulo_limpo)
-        titulo_limpo = _REGEX_SEI_ATO.sub("", titulo_limpo)
-        titulo_limpo = re.sub(r"\s{2,}", " ", titulo_limpo).strip()
+        ato = _montar_ato_dia(it, orgao_escolhido, data_str, marca=marca)
+        if ato is not None:
+            atos.append(ato)
 
-        texto_para_ementa = (it.get("texto_integral") or content)
-        ementa_limpa, teve_sensivel = _sanitizar_ementa_ato_dia(titulo_limpo, texto_para_ementa)
-        atos.append({
-            "orgao": orgao_escolhido,
-            "orgao_detalhe": h,
-            "tipo": tipo,
-            "titulo": titulo_limpo,
-            "ementa": ementa_limpa,
-            "link": url_oficial,
-            "data_publicacao": data_str.replace("-", "/"),
-            "dado_sensivel_ocultado": teve_sensivel,
-        })
+    return atos, descartados
+
+
+def _filtrar_itens_secao3_atos_do_dia(
+    itens: List[Dict[str, Any]],
+    data_str: str,
+    chaves_vistas: Optional[set] = None,
+    ids_ja_publicados: Optional[set] = None,
+    chaves_fallback_publicadas: Optional[set] = None,
+) -> Tuple[List[Dict[str, Any]], Counter]:
+    """Aplica LISTA_FECHADA_ATOS_DO_DIA['MPOR_MT_SECAO3'] sobre itens da Seção 3 (DO3)."""
+    cfg_s3 = LISTA_FECHADA_ATOS_DO_DIA["MPOR_MT_SECAO3"]
+    rgx_excluir = re.compile(cfg_s3["excluir_titulo_ou_tipo_regex"], re.I)
+    rgx_termos = re.compile(cfg_s3["termos_obrigatorios_regex"], re.I)
+
+    atos: List[Dict[str, Any]] = []
+    descartados = Counter()
+    vistas = chaves_vistas if chaves_vistas is not None else set()
+    ids_pub = ids_ja_publicados or set()
+    fb_pub = chaves_fallback_publicadas or set()
+
+    for it in itens:
+        h = (it.get("hierarchyStr") or "").strip()
+        hl = h.lower()
+        if not any(k in hl for k, _ in cfg_s3["orgaos_mapa"]):
+            continue
+
+        nome_min = next(nome for k, nome in cfg_s3["orgaos_mapa"] if k in hl)
+        tipo = (it.get("artType") or "").strip()
+        tl = tipo.lower()
+        titulo = (it.get("title") or "").strip()
+        tit_l = titulo.lower()
+        texto_completo = (it.get("texto_integral") or it.get("content") or "").strip()
+        url_title = (it.get("urlTitle") or "").strip()
+
+        if any(ex in hl for ex in cfg_s3["excluir_hierarquia"]):
+            descartados[(nome_min, "secao3_vinculada_ou_estatal")] += 1
+            continue
+        if not (any(tp in tl for tp in cfg_s3["tipos_permitidos"]) or tit_l.startswith("extrato")):
+            descartados[(nome_min, "secao3_nao_extrato")] += 1
+            continue
+        if rgx_excluir.search(f"{tipo} {titulo}"):
+            descartados[(nome_min, "secao3_contrato_licitacao_ou_aviso")] += 1
+            continue
+        if not rgx_termos.search(f"{titulo} {texto_completo}"):
+            descartados[(nome_min, "secao3_sem_termo_acordo")] += 1
+            continue
+
+        url_oficial = _obter_url_oficial_ato(it)
+        if not url_oficial:
+            descartados[(nome_min, "sem_urlTitle")] += 1
+            continue
+
+        chave_dedup = url_title if url_title else f"{url_oficial}|{tit_l}"
+        if (url_title and url_title in ids_pub) or ((url_oficial, tit_l) in fb_pub):
+            descartados[(nome_min, "ja_publicado_edicao_anterior")] += 1
+            continue
+        if chave_dedup in vistas:
+            continue
+        vistas.add(chave_dedup)
+
+        ato = _montar_ato_dia(it, nome_min, data_str, marca="(Seção 3)")
+        if ato is not None:
+            atos.append(ato)
+
+    return atos, descartados
+
+
+def coletar_atos_do_dia(
+    data_str: Optional[str] = None,
+    secao: str = "do1",
+    aguardar_disponibilidade: bool = False,
+    sleep_fn=None,
+    incluir_edicao_extra: bool = False,
+    incluir_secao3: bool = False,
+    pastas_historico: Optional[List[Path]] = None,
+    ids_ja_publicados: Optional[set] = None,
+    datas_edicao_extra_override: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    """
+    Coleta os atos do DOU para a data informada (padrão: hoje) seguindo estritamente
+    LISTA_FECHADA_ATOS_DO_DIA (Decisões nº 35, 54 e 59 / A-077).
+    Não passa pela IA e não expõe CNPJ, CPF ou número/menção SEI.
+    Quando aguardar_disponibilidade=True (usado pelo clipping), tenta novamente conforme
+    parametros_dou.json (padrão: até 3 novas tentativas, de 10 em 10 minutos).
+    Com incluir_edicao_extra=True, lê também DO1E da véspera, dias sem edição e hoje.
+    Com incluir_secao3=True, lê também DO3 do dia (acordos dos próprios ministérios).
+    """
+    if not data_str:
+        data_str = datetime.date.today().strftime("%d-%m-%Y")
+
+    sec_lower = (secao or "do1").strip().lower()
+    data_ref = datetime.datetime.strptime(data_str, "%d-%m-%Y").date()
+
+    ids_pub, fb_pub = _carregar_ids_atos_publicados(pastas_historico, data_ref)
+    if ids_ja_publicados:
+        ids_pub |= set(ids_ja_publicados)
+
+    # Modo isolado para DO1E ou DO3 (usado em ensaios ou consultas diretas por seção)
+    if sec_lower in ("do1e", "do3"):
+        res_opc = _obter_indice_secao_opcional_inlabs(data_str, sec_lower)
+        if not res_opc.get("sucesso"):
+            if sec_lower == "do1e":
+                return {
+                    "disponivel": True,
+                    "edicao_extra_inexistente": True,
+                    "data": data_str,
+                    "data_br": data_str.replace("-", "/"),
+                    "erro": None,
+                    "aviso": None,
+                    "fonte": res_opc.get("fonte") or "inlabs",
+                    "tentativas": 1,
+                    "atos": [],
+                    "descartados_por_orgao_motivo": {},
+                    "total_varridos": 0,
+                }
+            return {
+                "disponivel": False,
+                "data": data_str,
+                "data_br": data_str.replace("-", "/"),
+                "erro": res_opc.get("erro") or f"Seção {sec_lower.upper()} indisponível",
+                "aviso": f"Diário Oficial ({sec_lower.upper()}) ainda não disponível",
+                "credencial_ausente": bool(res_opc.get("credencial_ausente")),
+                "fonte": res_opc.get("fonte"),
+                "tentativas": 1,
+                "atos": [],
+                "descartados_por_orgao_motivo": {},
+                "total_varridos": 0,
+            }
+        itens_opc = res_opc.get("itens") or []
+        if sec_lower == "do3":
+            atos_opc, desc_opc = _filtrar_itens_secao3_atos_do_dia(
+                itens_opc, data_str, ids_ja_publicados=ids_pub, chaves_fallback_publicadas=fb_pub
+            )
+        else:
+            marca_extra = f"(edição extra de {data_str[:2]}/{data_str[3:5]})"
+            atos_opc, desc_opc = _filtrar_itens_secao1_atos_do_dia(
+                itens_opc,
+                data_str,
+                marca=marca_extra,
+                ids_ja_publicados=ids_pub,
+                chaves_fallback_publicadas=fb_pub,
+            )
+        descartados_fmt = {f"{org} | {mot}": qtd for (org, mot), qtd in sorted(desc_opc.items())}
+        return {
+            "disponivel": True,
+            "data": data_str,
+            "data_br": data_str.replace("-", "/"),
+            "erro": None,
+            "aviso": None,
+            "fonte": res_opc.get("fonte"),
+            "tentativas": 1,
+            "atos": atos_opc,
+            "descartados_por_orgao_motivo": descartados_fmt,
+            "total_varridos": len(itens_opc),
+        }
+
+    params = _carregar_parametros_dou()
+    max_retentativas = int(params.get("clipping_retentativas", 3)) if aguardar_disponibilidade else 0
+    intervalo_seg = int(params.get("clipping_intervalo_segundos", 600))
+    dormir = sleep_fn or time.sleep
+
+    res: Dict[str, Any] = {}
+    tentativas_feitas = 0
+    for tentativa in range(max_retentativas + 1):
+        tentativas_feitas = tentativa + 1
+        res = baixar_ou_carregar_indice_dou(data_str, sec_lower, forcar_atualizacao=(tentativa > 0))
+        if res.get("sucesso"):
+            break
+        if res.get("credencial_ausente"):
+            break
+        if tentativa < max_retentativas:
+            minutos = max(1, intervalo_seg // 60)
+            print(
+                f"   [DOU] Edição {data_str} ({sec_lower.upper()}) ainda não disponível "
+                f"(tentativa {tentativa + 1}/{max_retentativas + 1}); aguardando {minutos} min..."
+            )
+            dormir(intervalo_seg)
+
+    if not res.get("sucesso"):
+        cred_ausente = bool(res.get("credencial_ausente"))
+        aviso = (
+            "Diário Oficial indisponível (credencial do INLABS ausente)"
+            if cred_ausente
+            else "Diário Oficial ainda não disponível"
+        )
+        return {
+            "disponivel": False,
+            "data": data_str,
+            "data_br": data_str.replace("-", "/"),
+            "erro": res.get("erro") or aviso,
+            "aviso": aviso,
+            "credencial_ausente": cred_ausente,
+            "fonte": res.get("fonte"),
+            "tentativas": tentativas_feitas,
+            "atos": [],
+            "descartados_por_orgao_motivo": {},
+            "total_varridos": 0,
+        }
+
+    chaves_vistas = set()
+    itens = res.get("itens") or []
+    atos, descartados = _filtrar_itens_secao1_atos_do_dia(
+        itens,
+        data_str,
+        marca="",
+        chaves_vistas=chaves_vistas,
+        ids_ja_publicados=ids_pub,
+        chaves_fallback_publicadas=fb_pub,
+    )
+    total_varridos = len(itens)
+    secoes_lidas = [f"DO1 {data_str}"]
+
+    # A-077 Regra 1: Edição extra (DO1E) da véspera, dias sem edição do clipping e hoje
+    if incluir_edicao_extra:
+        datas_extra = (
+            list(datas_edicao_extra_override)
+            if datas_edicao_extra_override is not None
+            else _calcular_datas_edicao_extra(data_ref, pastas_historico)
+        )
+        for d_extra in datas_extra:
+            res_ex = _obter_indice_secao_opcional_inlabs(d_extra, "do1e")
+            if not res_ex.get("sucesso"):
+                # Edição extra inexistente é situação normal: não gera erro nem aviso
+                continue
+            itens_ex = res_ex.get("itens") or []
+            total_varridos += len(itens_ex)
+            secoes_lidas.append(f"DO1E {d_extra}")
+            marca_ex = f"(edição extra de {d_extra[:2]}/{d_extra[3:5]})"
+            atos_ex, desc_ex = _filtrar_itens_secao1_atos_do_dia(
+                itens_ex,
+                d_extra,
+                marca=marca_ex,
+                chaves_vistas=chaves_vistas,
+                ids_ja_publicados=ids_pub,
+                chaves_fallback_publicadas=fb_pub,
+            )
+            atos.extend(atos_ex)
+            descartados.update(desc_ex)
+
+    # A-077 Regra 4: Seção 3 (DO3) do dia — extratos de acordos dos próprios ministérios
+    if incluir_secao3:
+        res_s3 = _obter_indice_secao_opcional_inlabs(data_str, "do3")
+        if res_s3.get("sucesso"):
+            itens_s3 = res_s3.get("itens") or []
+            total_varridos += len(itens_s3)
+            secoes_lidas.append(f"DO3 {data_str}")
+            atos_s3, desc_s3 = _filtrar_itens_secao3_atos_do_dia(
+                itens_s3,
+                data_str,
+                chaves_vistas=chaves_vistas,
+                ids_ja_publicados=ids_pub,
+                chaves_fallback_publicadas=fb_pub,
+            )
+            atos.extend(atos_s3)
+            descartados.update(desc_s3)
 
     descartados_fmt = {f"{org} | {mot}": qtd for (org, mot), qtd in sorted(descartados.items())}
     return {
@@ -2025,9 +2546,10 @@ def coletar_atos_do_dia(
         "aviso": None,
         "fonte": res.get("fonte"),
         "tentativas": tentativas_feitas,
+        "secoes_lidas": secoes_lidas,
         "atos": atos,
         "descartados_por_orgao_motivo": descartados_fmt,
-        "total_varridos": len(itens),
+        "total_varridos": total_varridos,
     }
 
 

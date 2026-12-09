@@ -40,9 +40,9 @@ def obter_novos_processos_participativos_48h(api_key, em_github_actions=False):
         return [], "https://mdagavea.github.io/inteligencia-regulatoria/radar.html"
 
 
-def coletar_atos_dou_do_dia(aguardar_disponibilidade=True):
-    """Coleta os atos da seção 1 do DOU conforme lista fechada (A-055, Fase 1), sem IA, via INLABS."""
-    hoje_dou = coletor.datetime.now().strftime("%d-%m-%Y")
+def coletar_atos_dou_do_dia(aguardar_disponibilidade=True, data_str=None):
+    """Coleta os atos do DOU (Seção 1, edição extra DO1E e Seção 3) conforme lista fechada (A-077), sem IA, via INLABS."""
+    hoje_dou = data_str or coletor.datetime.now().strftime("%d-%m-%Y")
     try:
         if not PASTA_RADAR.exists():
             return {"disponivel": False, "data": hoje_dou, "data_br": hoje_dou.replace("-", "/"), "erro": "Pasta do coletor DOU não encontrada", "aviso": "Diário Oficial indisponível hoje.", "atos": []}
@@ -53,6 +53,9 @@ def coletar_atos_dou_do_dia(aguardar_disponibilidade=True):
             data_str=hoje_dou,
             secao="do1",
             aguardar_disponibilidade=aguardar_disponibilidade,
+            incluir_edicao_extra=True,
+            incluir_secao3=True,
+            pastas_historico=[PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"],
         )
     except Exception as e:
         print(f"   [Aviso] Falha ao coletar Atos do dia no DOU: {e}")
@@ -114,7 +117,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     processos_48h, caminho_radar_uri = obter_novos_processos_participativos_48h(api_key, em_github_actions=em_github_actions)
     print(f"   -> {len(processos_48h)} processo(s) participativo(s) relevante(s) nas últimas 48h.")
 
-    print("\n[3.5/5] Coletando Atos do dia no Diário Oficial da União (Seção 1, lista fechada)...")
+    print("\n[3.5/5] Coletando Atos do dia no Diário Oficial da União (Seção 1, edição extra e Seção 3, lista fechada)...")
     atos_do_dia = coletar_atos_dou_do_dia()
     if atos_do_dia.get("disponivel"):
         print(f"   -> {len(atos_do_dia.get('atos', []))} ato(s) da lista fechada encontrados no DOU (fonte: {atos_do_dia.get('fonte', 'desconhecida')}).")
