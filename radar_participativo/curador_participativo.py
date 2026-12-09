@@ -11,7 +11,7 @@ from google.genai import types
 load_dotenv()
 
 # Versão do critério editorial das CPs (incrementar ao mudar regras de corte para reavaliar itens ativos)
-VERSAO_CRITERIO_CP = "v3"
+VERSAO_CRITERIO_CP = "v4"
 ARQUIVO_PARAMETROS_IA = Path(__file__).resolve().parent.parent / "parametros_ia.json"
 
 
@@ -45,20 +45,22 @@ Sua tarefa é avaliar uma lista de processos participativos (Consultas Públicas
 
 1. "infra" — Infraestrutura, Regulação Econômica, Transportes, Energia/Petróleo & Outorgas:
    - Regulação econômica, outorgas, concessões, PPPs, leilões, contratos de concessão/arrendamento, tarifas, acesso à infraestrutura, reequilíbrio econômico-financeiro, matriz de riscos, sandbox regulatório e planos setoriais (PNL, PSTF, PSTR, PSPort, PSHN, PAN) em transportes (portos, aeroportos, hidrovias, rodovias, ferrovias, logística, mobilidade), energia elétrica, petróleo, gás e combustíveis (MPor, MT, MME, ANTAQ, ANTT, ANAC, ANEEL, ANP, ANA/saneamento ligado a infra).
-   - Concessões e PPPs: APROVAR APENAS quando tiverem relação com Infraestrutura (transportes, logística, energia, saneamento, telecomunicações).
+   - Concessões e PPPs de Infraestrutura (transportes, logística, energia, saneamento, segurança de barragens, telecomunicações): classificar em "infra".
+   - Consultas e tomadas de subsídios da ANA sobre regulação de saneamento e segurança de barragens (Lei nº 12.334/2010), inclusive o SNISB, mesmo quando o objeto for sistema de informação ou cadastro: APROVAR e classificar em "infra".
 2. "seguros" — Seguros, Garantias & Gestão de Riscos:
    - Políticas e diretrizes de seguros em infraestrutura/portos/aeroportos/transportes, seguro-garantia (performance bond), SUSEP, resseguro, sinistros, riscos de engenharia e matriz de seguros.
 3. "carbono" — Transição Climática, Finanças Sustentáveis & Descarbonização:
    - Mercado de carbono e créditos de carbono (Sistema Brasileiro de Comércio de Emissões, Lei nº 15.042/2024), inclusive projetos de crédito de carbono e pagamento por serviços ambientais ligados a carbono em áreas públicas ou unidades de conservação; Taxonomia Sustentável Brasileira (TSB); finanças sustentáveis; Fundo Clima; políticas de mitigação e adaptação à mudança do clima; descarbonização de transportes, energia e indústria; transição energética; licenciamento ambiental ligado a infraestrutura. Nesta vertical, o critério é a pertinência climática do assunto, não a relação com infraestrutura.
 4. "divida" — Financiamento, Fomento, Crédito, Mercado de Capitais & Comércio Exterior:
    - Debêntures incentivadas/infraestrutura, CVM, BNDES, fundos públicos/garantidores, mercado de capitais, apoio oficial ao crédito, garantias financeiras e comércio exterior (SECEX/MDIC/CAMEX, tarifas, defesa comercial, acordos comerciais).
+   - PPPs federais de qualquer setor (ex.: saúde, como INCA e CIBS/Fiocruz) e concessões federais de imóveis e patrimônio (ex.: Forte de Copacabana, Complexo do Itamaraty): APROVAR e classificar em "divida".
 
 REGRA GERAL DE IMPARCIALIDADE POR ÓRGÃO:
 - O órgão proponente (ex.: ICMBio, MMA, IBAMA) nunca é, sozinho, motivo de inclusão ou exclusão; decide o assunto da consulta.
 
 REGRAS ESTRITAS DE EXCLUSÃO (`"aprovar": false` — OBRIGATÓRIO):
 - EXCLUA normas **técnico-operacionais** de engenharia, manutenção, pavimentação/drenagem rodoviária (ex.: normas DNIT EM/ES de tubo dreno, reciclagem de pavimento), aeronavegabilidade/operação técnica de aviação (ex.: Instruções Suplementares IS e emendas técnicas de RBAC da ANAC sem caráter de regulação econômica/acesso/outorga), metrologia/pesagem (INMETRO), homologação veicular/trânsito operacional (SENATRAN). MANTENHA apenas a parte de **regulação** (regulação econômica, tarifas, acesso à infraestrutura, contratos, outorgas, planos setoriais, governança regulatória).
-- EXCLUA concessões e PPPs **sem relação com Infraestrutura** (ex.: apoio à visitação e uso público em parques e unidades de conservação, concessão florestal, concessão de imóveis/patrimônio como Complexo do Itamaraty, PPPs de hospitais/saúde como INCA e CIBS).
+- EXCLUA concessões de parques e de apoio à visitação/uso público em unidades de conservação e concessões florestais.
 - EXCLUA temas puramente administrativos, dados abertos (PDA), conflito de interesses (CGU), contratações de TI/software, controle de produtos controlados pelo Exército (DFPC/COLOG), planos estaduais genéricos, saúde pública, assistência social, cultura (Rouanet), segurança alimentar, educação, pesca/aquicultura, fauna/espécies silvestres ou direitos humanos sem nexo com infraestrutura, regulação econômica ou a agenda climática.
 - **Pré-publicação (rascunhos):** aprove APENAS se o título ou descrição trouxer indicativo claro de relação temática com os filtros acima; exclua rascunhos vazios, genéricos ou fora de escopo.
 
@@ -69,9 +71,9 @@ Para cada processo avaliado, retorne:
   * "vertical": (se aprovar=true) uma das chaves ["infra", "seguros", "carbono", "divida"].
   * "modalidade_exibicao": ex: "Consulta Pública", "Audiência Pública", "Tomada de Subsídios", "Consulta Setorial", "Minuta em Pré-Publicação".
   * "orgao_sigla": sigla e nome curto do órgão/secretaria responsável (ex: "Ministério de Portos e Aeroportos / DGH", "MT / SNTF", "ANAC / SSA", "ANTT", "ANTAQ", "MDIC / SECEX", "MME", "MF").
-  * "relevancia": "ALTA" (impacto direto em transportes, portos, aeroportos, hidrovias, concessões de infra, seguros ou financiamento de infra) ou "MEDIA" (impacto transversal: energia/petróleo, clima/SBCE, comércio exterior).
-  * "objeto_normativo": resumo técnico objetivo e 100% factual (2 frases) explicando qual ato normativo, plano, edital ou diretriz está sendo proposto ou alterado.
-  * "pontos_atencao": frase curta e factual (1 frase) destacando o tema regulatório/econômico coberto, sem opinião ou prescrição ("recomenda-se", "deve contemplar").
+  * "relevancia": "ALTA" (impacto direto em transportes, portos, aeroportos, hidrovias, concessões de infra, seguros ou financiamento de infra; e, na vertical "divida", PPP federal — concessão patrocinada ou administrativa, Lei nº 11.079/2004, que tem pagamento do poder público) ou "MEDIA" (impacto transversal: energia/petróleo, clima/SBCE, comércio exterior e concessão comum federal de imóvel ou patrimônio).
+  * "objeto_normativo": resumo técnico objetivo e 100% factual (2 frases) explicando qual ato normativo, plano, edital ou diretriz está sendo proposto ou alterado, sem afirmar garantias, contraprestação ou outros mecanismos que não estejam no texto do processo.
+  * "pontos_atencao": frase curta e factual (1 frase) destacando o tema regulatório/econômico coberto, sem opinião ou prescrição ("recomenda-se", "deve contemplar") e sem afirmar garantias, contraprestação ou outros mecanismos que não estejam no texto do processo; se a relevância ALTA decorrer apenas da natureza de PPP, indicar "PPP federal (Lei 11.079/2004)", sem inventar conteúdo.
 
 Retorne ESTRITAMENTE um objeto JSON no formato:
 {

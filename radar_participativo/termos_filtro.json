@@ -96,18 +96,6 @@
     {
       "termo": "concessão florestal",
       "motivo": "Concessão florestal (ICMBio) sem vínculo com infraestrutura — decisão de 23/11/2026"
-    },
-    {
-      "termo": "complexo do itamaraty",
-      "motivo": "Concessão imobiliária/patrimonial sem vínculo com infraestrutura — decisão de 23/11/2026"
-    },
-    {
-      "termo": "instituto nacional do câncer",
-      "motivo": "PPP de saúde (INCA) sem vínculo com infraestrutura — decisão de 23/11/2026"
-    },
-    {
-      "termo": "biotecnologia em saúde",
-      "motivo": "PPP de saúde (CIBS) sem vínculo com infraestrutura — decisão de 23/11/2026"
     }
   ],
   "exclusoes_sfn": [
