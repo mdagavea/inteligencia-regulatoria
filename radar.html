@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radar de Inteligência Regulatória (08/12 08:03)</title>
+  <title>Radar de Inteligência Regulatória (09/12 08:01)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -677,23 +677,11 @@
         <p>Monitoramento integrado do Ciclo de Outorgas: Participação Social (Brasil Participativo), Estruturação/EVTEAs (Infra S.A., BNDES, PNCP) e Leilões (ANTAQ, ANAC, ANTT, B3)</p>
       </div>
       <div class="header-meta">
-        <span class="date-badge">Atualizado em 08/12 08:03</span>
+        <span class="date-badge">Atualizado em 09/12 08:01</span>
         <a class="portal-link-btn" style="background:#f8fafc; color:#0f172a;" href="https://mdagavea.github.io/inteligencia-regulatoria/clipping.html">📰 Clipping Diário</a>
         <a class="portal-link-btn" href="https://brasilparticipativo.presidencia.gov.br/processes" target="_blank">Brasil Participativo ↗</a>
       </div>
     </header>
-    <div class="context-banner" id="aviso-falha-dou" role="alert" style="background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;margin-bottom:14px;">
-      <div class="context-banner-text" style="color:#7f1d1d;">
-        <strong>⚠️ Aviso de Leitura do Diário Oficial (DOU):</strong> Não foi possível ler a edição oficial do DOU na última tentativa:
-        <ul style="margin:6px 0 0 18px;padding:0;">
-          <li><strong>03/12/2026 (DO1):</strong> Tentativa 4 falhou: HTTP Error 404: Not Found</li>
-          <li><strong>04/12/2026 (DO1):</strong> Tentativa 4 falhou: HTTP Error 404: Not Found</li>
-          <li><strong>07/12/2026 (DO1):</strong> Tentativa 4 falhou: HTTP Error 404: Not Found</li>
-          <li><strong>08/12/2026 (DO1):</strong> Tentativa 4 falhou: HTTP Error 404: Not Found</li>
-        </ul>
-        <div style="margin-top:4px;font-size:0.8rem;">O radar voltará a tentar ler automaticamente esses dias nas próximas execuções. Os demais painéis e atos já coletados seguem exibidos normalmente.</div>
-      </div>
-    </div>
 
     <!-- Navegação Principal em 3 Abas Executivas -->
     <nav class="tabs-nav" aria-label="Seções do Radar">
@@ -702,7 +690,7 @@
           <span class="tab-btn-title">🏛️ 1. Consultas & Participação Social</span>
           <span class="tab-btn-sub">Brasil Participativo • Consultas, Audiências e Pré-Publicação</span>
         </div>
-        <span class="tab-count-pill">29 ativos</span>
+        <span class="tab-count-pill">33 ativos</span>
       </button>
 
       <button class="tab-btn" id="btn-tab-estruturacao" onclick="selecionarAba('estruturacao')">
@@ -710,7 +698,7 @@
           <span class="tab-btn-title">📐 2. Estruturação, EVTEAs & Contratações</span>
           <span class="tab-btn-sub">DNIT, BNDES, Infra S.A. & PNCP (Escopo, Riscos & Seguros na Fonte)</span>
         </div>
-        <span class="tab-count-pill">12 verificados</span>
+        <span class="tab-count-pill">17 verificados</span>
       </button>
 
       <button class="tab-btn" id="btn-tab-leiloes" onclick="selecionarAba('leiloes')">
@@ -726,7 +714,7 @@
           <span class="tab-btn-title">🛡️ 4. SFN, Seguros & Capitais</span>
           <span class="tab-btn-sub">SUSEP, CVM, BCB, PREVIC, SRE/MF & ANBIMA (Fora do Brasil Participativo)</span>
         </div>
-        <span class="tab-count-pill">2 no filtro</span>
+        <span class="tab-count-pill">6 no filtro</span>
       </button>
     </nav>
 
@@ -738,14 +726,14 @@
         <div class="kpi-card" onclick="filtrarStatus('TODOS')">
           <div class="kpi-info">
             <span>Total no Radar</span>
-            <strong>29</strong>
+            <strong>33</strong>
           </div>
           <div class="kpi-icon" style="background: #f1f5f9; color: #0f172a;">📋</div>
         </div>
         <div class="kpi-card" onclick="filtrarStatus('LANCADO_48H')">
           <div class="kpi-info">
             <span>Lançados (Últimas 48h)</span>
-            <strong style="color: var(--new-color);">0</strong>
+            <strong style="color: var(--new-color);">4</strong>
           </div>
           <div class="kpi-icon" style="background: var(--new-bg); color: var(--new-color);">🆕</div>
         </div>
@@ -759,7 +747,7 @@
         <div class="kpi-card" onclick="filtrarStatus('PRE_PUBLICACAO')">
           <div class="kpi-info">
             <span>Radar Pré-Publicação</span>
-            <strong style="color: var(--pre-color);">1</strong>
+            <strong style="color: var(--pre-color);">0</strong>
           </div>
           <div class="kpi-icon" style="background: var(--pre-bg); color: var(--pre-color);">📡</div>
         </div>
@@ -768,12 +756,12 @@
       <div class="filter-bar">
         <div class="filter-group" id="status-filters">
           <span class="filter-label">Status:</span>
-          <button class="filter-btn active" data-status="TODOS" onclick="filtrarStatus('TODOS')">Todos (<span id="cnt-todos">29</span>)</button>
-          <button class="filter-btn" data-status="LANCADO_48H" onclick="filtrarStatus('LANCADO_48H')">🆕 Lançados 48h (<span id="cnt-48h">0</span>)</button>
+          <button class="filter-btn active" data-status="TODOS" onclick="filtrarStatus('TODOS')">Todos (<span id="cnt-todos">33</span>)</button>
+          <button class="filter-btn" data-status="LANCADO_48H" onclick="filtrarStatus('LANCADO_48H')">🆕 Lançados 48h (<span id="cnt-48h">4</span>)</button>
           <button class="filter-btn" data-status="PRAZO_URGENTE" onclick="filtrarStatus('PRAZO_URGENTE')">🚨 Prazo ≤ 7d (<span id="cnt-urg">7</span>)</button>
-          <button class="filter-btn" data-status="ABERTO" onclick="filtrarStatus('ABERTO')">🟢 Prazo Regular (<span id="cnt-abe">19</span>)</button>
-          <button class="filter-btn" data-status="PRE_PUBLICACAO" onclick="filtrarStatus('PRE_PUBLICACAO')">📡 Pré-Publicação (<span id="cnt-pre">1</span>)</button>
-          <button class="filter-btn" data-status="ENCERRADO_RECENTE" onclick="filtrarStatus('ENCERRADO_RECENTE')">⏹️ Prazo Vencido 72h (<span id="cnt-enc">2</span>)</button>
+          <button class="filter-btn" data-status="ABERTO" onclick="filtrarStatus('ABERTO')">🟢 Prazo Regular (<span id="cnt-abe">21</span>)</button>
+          <button class="filter-btn" data-status="PRE_PUBLICACAO" onclick="filtrarStatus('PRE_PUBLICACAO')">📡 Pré-Publicação (<span id="cnt-pre">0</span>)</button>
+          <button class="filter-btn" data-status="ENCERRADO_RECENTE" onclick="filtrarStatus('ENCERRADO_RECENTE')">⏹️ Prazo Vencido 72h (<span id="cnt-enc">1</span>)</button>
         </div>
 
         <div class="filter-group" id="vertical-filters">
@@ -790,6 +778,146 @@
 
       <div class="dossier-list" id="dossier-container">
         
+      <article class="dossier-card vertical-infra" data-status="LANCADO_48H" data-vertical="infra" data-deadline-iso="2027-01-17" data-pub-iso="2026-12-08T13:41:55-03:00" data-fim-br="17/01/2027">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
+            <span class="badge badge-orgao">🏛️ ANP / SIM</span>
+            <span class="badge badge-modalidade">Consulta e Audiência Pública</span>
+          </div>
+          <span class="deadline-pill status-LANCADO_48H">🆕 Lançado Agora • 39d restantes (até 17/01/2027)</span>
+        </div>
+
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-28-2026" target="_blank" rel="noopener noreferrer">Consulta e Audiência Públicas ANP nº 28/2026</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #878</span>
+          <span><strong>Cadastro no Portal:</strong> 08/12/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 04/12/2026 até 17/01/2027</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Minuta de resolução voltada à modernização e substituição da Resolução ANP nº 52/2015. A norma define os novos requisitos regulatórios para outorga de autorização de construção e operação de instalações de movimentação de produtos regulados.</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Requisitos de outorga de autorização para infraestruturas logísticas e de movimentação de combustíveis, petróleo e derivados.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-28-2026" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2026/arquivos/cp-ap-28-2026/aviso-cp-ap-28-2026.pdf" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-seguros" data-status="LANCADO_48H" data-vertical="seguros" data-deadline-iso="2027-01-18" data-pub-iso="2026-12-08T13:40:47-03:00" data-fim-br="18/01/2027">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-seguros">Seguros & Garantias</span>
+            <span class="badge badge-orgao">🏛️ ANP / SPL</span>
+            <span class="badge badge-modalidade">Consulta e Audiência Pública</span>
+          </div>
+          <span class="deadline-pill status-LANCADO_48H">🆕 Lançado Agora • 40d restantes (até 18/01/2027)</span>
+        </div>
+
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-27-2026" target="_blank" rel="noopener noreferrer">Consulta e Audiência Públicas ANP nº 27/2026</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #877</span>
+          <span><strong>Cadastro no Portal:</strong> 08/12/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 04/12/2026 até 18/01/2027</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Revisão e atualização das minutas-padrão de apólices de seguro-garantia integrantes dos editais da Oferta Permanente de Concessão e de Partilha de Produção. A adequação decorre da entrada em vigor do novo Marco Legal dos Seguros (Lei nº 15.040/2024).</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Adequação contratual de seguro-garantia (performance bond) em leilões de concessão e partilha de óleo e gás à Lei nº 15.040/2024.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-27-2026" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2026/arquivos/cp-ap-27-2026/aviso.pdf" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-infra" data-status="LANCADO_48H" data-vertical="infra" data-deadline-iso="2026-12-21" data-pub-iso="2026-12-08T14:15:00-03:00" data-fim-br="21/12/2026">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
+            <span class="badge badge-orgao">🏛️ ANP / SDL</span>
+            <span class="badge badge-modalidade">Consulta e Audiência Pública</span>
+          </div>
+          <span class="deadline-pill status-LANCADO_48H">🆕 Lançado Agora • 12d restantes (até 21/12/2026)</span>
+        </div>
+
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-31-2026" target="_blank" rel="noopener noreferrer">Consulta e Audiência Públicas ANP nº 31/2026</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #882</span>
+          <span><strong>Cadastro no Portal:</strong> 08/12/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 07/12/2026 até 21/12/2026</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Proposta de alteração da Resolução ANP nº 948/2023 referente às regras de comercialização no mercado de combustíveis. O texto normativo trata especificamente do regime regulatório de fidelidade à bandeira aplicável aos revendedores varejistas.</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Regulação econômica e concorrencial na distribuição e revenda de combustíveis.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-31-2026" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2026/arquivos/cp-ap-31-2026/aviso.pdf" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-carbono" data-status="LANCADO_48H" data-vertical="carbono" data-deadline-iso="2027-02-01" data-pub-iso="2026-12-08T14:06:41-03:00" data-fim-br="01/02/2027">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-carbono">Clima & Sustentabilidade</span>
+            <span class="badge badge-orgao">🏛️ ANP / SDP</span>
+            <span class="badge badge-modalidade">Consulta e Audiência Pública</span>
+          </div>
+          <span class="deadline-pill status-LANCADO_48H">🆕 Lançado Agora • 54d restantes (até 01/02/2027)</span>
+        </div>
+
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-30-2026" target="_blank" rel="noopener noreferrer">Consulta e Audiência Públicas ANP nº 30/2026</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #880</span>
+          <span><strong>Cadastro no Portal:</strong> 08/12/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 04/12/2026 até 01/02/2027</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Minuta de resolução que revisa a Resolução ANP nº 806/2020, prevista na Ação Regulatória nº 1.6 da Agenda Regulatória 2025-2026. O normativo atualiza os procedimentos e limites regulatórios para controle de queima (flaring) e perda de petróleo e gás natural nas atividades de exploração e produção.</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Regulação de controle de emissões fugidias, queima e perda de gás natural na produção de óleo e gás.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-30-2026" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2026/arquivos/cp-ap-30-2026/aviso.pdf" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+        </div>
+      </article>
+
       <article class="dossier-card vertical-infra" data-status="PRAZO_URGENTE" data-vertical="infra" data-deadline-iso="2026-12-10" data-pub-iso="2026-11-11T09:00:00-03:00" data-fim-br="10/12/2026">
         <div class="card-top-meta">
           <div class="badges-left">
@@ -797,7 +925,7 @@
             <span class="badge badge-orgao">🏛️ ANTAQ</span>
             <span class="badge badge-modalidade">Tomada de Subsídios</span>
           </div>
-          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 2 dias (10/12/2026)</span>
+          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Encerra AMANHÃ (10/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/copy2_of_tomada-de-subsidios-no-07-2026-srg" target="_blank" rel="noopener noreferrer">ANTAQ — Tomada de Subsídios nº 09/2026-SRG: Obter contribuições, subsídios e sugestões acerca do relatório de Avaliação de Resultado Regulatório (ARR) da Resolução Antaq nº 7.992, de 31 de agosto de 2020, constante da Agenda</a>
@@ -828,43 +956,6 @@
         </div>
       </article>
 
-      <article class="dossier-card vertical-infra" data-status="PRAZO_URGENTE" data-vertical="infra" data-deadline-iso="2026-12-10" data-pub-iso="2026-11-11T09:00:00-03:00" data-fim-br="10/12/2026">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ</span>
-            <span class="badge badge-modalidade">Tomada de Subsídios</span>
-          </div>
-          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 2 dias (10/12/2026)</span>
-        </div>
-
-        <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/copy_of_tomada-de-subsidios-no-07-2026-srg" target="_blank" rel="noopener noreferrer">ANTAQ — Tomada de Subsídios nº 08/2026-SRG: Obter contribuições, subsídios e sugestões referentes ao relatório de Análise de Impacto Regulatório (AIR) Preliminar sobre o Tema 2.7 “Contabilização de TPB para fins de afretamen</a>
-
-        <div class="dates-row">
-          <span><strong>ID:</strong> #9226008</span>
-          <span><strong>Publicação:</strong> 11/11/2026</span>
-          <span><strong>Janela de Contribuição:</strong> 11/11/2026 até 10/12/2026</span>
-        </div>
-
-        <div class="dossier-box">
-          <div class="dossier-section">
-            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
-            <p class="dossier-text">Análise de Impacto Regulatório (AIR) sobre a contabilização de TPB (Taxa de Preservação Ambiental ou similar) para fins de afretamento no Registro Especial Brasileiro (REB). O foco é o apoio marítimo e a regulação de acesso ao mercado de navegação.</p>
-          </div>
-          <div class="incidencia-box">
-            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
-            <p class="dossier-text">Regulação de afretamento e incentivos à navegação de apoio marítimo.</p>
-          </div>
-        </div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/copy_of_tomada-de-subsidios-no-07-2026-srg" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-sei" href="https://sei.antaq.gov.br/sei/controlador.php?acao=protocolo_visualizar&id_protocolo=3175168&id_procedimento_atual=3175168&infra_sistema=100000100&infra_unidade_atual=110000261&infra_hash=43b4727f23507c4fc499c267e421b1643fbc9b8142e4e7992666e0658cfbe9686defc2c2a64d70259a1203769ff648b2d1abd8cd3d83d5815a9eb225f49bcb9212ae5a95b488ab996231760abb011f72c84fe6d17240052cd3720fa8546495b5" target="_blank" rel="noopener noreferrer">🗂️ Processo SEI 50300.012209/2026-57</a>
-          <a class="doc-btn doc-btn-secondary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=J_dXjl4OMEGOJC1ffIw49s1-VexLWyZFkr-a3Sgj0F9UN1hLWllOSFBUQ1dOOTcxV1lQOEpNTTNNRC4u" target="_blank" rel="noopener noreferrer">📝 Enviar Contribuição (Formulário ANTAQ)</a>
-          <a class="doc-btn doc-btn-pdf" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/air-preliminar-tema-2-7.pdf/@@display-file/file" target="_blank" rel="noopener noreferrer">Relatório de AIR Preliminar</a>
-        </div>
-      </article>
-
       <article class="dossier-card vertical-infra" data-status="PRAZO_URGENTE" data-vertical="infra" data-deadline-iso="2026-12-10" data-pub-iso="2026-11-12T16:44:07-03:00" data-fim-br="10/12/2026">
         <div class="card-top-meta">
           <div class="badges-left">
@@ -872,7 +963,7 @@
             <span class="badge badge-orgao">🏛️ MME / DUPS</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 2 dias (10/12/2026)</span>
+          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Encerra AMANHÃ (10/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/consulta-publica-242-2026-manual-luz-para-todos" target="_blank" rel="noopener noreferrer">Proposta de revisão do Manual de Operacionalização do Programa Nacional de Universalização do Acesso e Uso da Energia Elétrica – Luz para Todos</a>
@@ -908,7 +999,7 @@
             <span class="badge badge-orgao">🏛️ MME</span>
             <span class="badge badge-modalidade">Consultas Públicas</span>
           </div>
-          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 2 dias (10/12/2026)</span>
+          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Encerra AMANHÃ (10/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/mme239" target="_blank" rel="noopener noreferrer">Consulta Pública nº 239, de 29/10/2026 (Diretrizes para elaboração do POTEE do MME)</a>
@@ -944,7 +1035,7 @@
             <span class="badge badge-orgao">🏛️ Ministério de Portos e Aeroportos / DGH</span>
             <span class="badge badge-modalidade">Consultas Públicas</span>
           </div>
-          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 2 dias (10/12/2026)</span>
+          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Encerra AMANHÃ (10/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/portaria-dos-niveis-operacionais-de-hidrovias" target="_blank" rel="noopener noreferrer">Portaria dos Níveis Operacionais de Hidrovias</a>
@@ -984,7 +1075,7 @@
             <span class="badge badge-orgao">🏛️ ANTAQ</span>
             <span class="badge badge-modalidade">Tomada de Subsídios</span>
           </div>
-          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 3 dias (11/12/2026)</span>
+          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 2 dias (11/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/aviso-de-tomada-de-subsidios-srg-no-05-2026" target="_blank" rel="noopener noreferrer">ANTAQ — Tomada de Subsídios nº 05/2026-SRG: Obter contribuições, subsídios e sugestões referentes ao relatório de Análise de Impacto Regulatório (AIR) Preliminar sobre o Tema 1.4 "Critérios de serviço adequado no serviço de </a>
@@ -1020,7 +1111,7 @@
             <span class="badge badge-orgao">🏛️ Ministério de Portos e Aeroportos / SAC</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 5 dias (13/12/2026)</span>
+          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 4 dias (13/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/plano-aeroviario-nacional-2026" target="_blank" rel="noopener noreferrer">Plano Aeroviário Nacional 2026</a>
@@ -1053,6 +1144,45 @@
         </div>
       </article>
 
+      <article class="dossier-card vertical-carbono" data-status="PRAZO_URGENTE" data-vertical="carbono" data-deadline-iso="2026-12-16" data-pub-iso="2026-11-16T09:59:25-03:00" data-fim-br="16/12/2026">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-carbono">Clima & Sustentabilidade</span>
+            <span class="badge badge-orgao">🏛️ MF / SBCE</span>
+            <span class="badge badge-modalidade">Consulta Pública</span>
+          </div>
+          <span class="deadline-pill status-PRAZO_URGENTE">🚨 Vence em 7 dias (16/12/2026)</span>
+        </div>
+
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/PAFG" target="_blank" rel="noopener noreferrer">Portaria de Atividades, Fontes e Gases Regulados - SBCE</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #836</span>
+          <span><strong>Publicação:</strong> 16/11/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 16/11/2026 até 16/12/2026</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Regulamentação das Atividades, Fontes e Gases Regulados para a Etapa 1 do Sistema Brasileiro de Comércio de Emissões (SBCE). Estabelece obrigações de mensuração, relato e verificação (MRV).</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Implementação do mercado regulado de carbono com impacto transversal em diversos setores da economia.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/PAFG" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/aviso-de-consulta-publica-n-1/2026-744605417" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNDd2QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--874a20fdd5e2236429a3d429aa2d99df101678e8/2.png" target="_blank" rel="noopener noreferrer">📎 2.png</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNWp3QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--1219765a42d8e96fc7098e99477f13a0d4d53eed/SEI_65850771_Nota_Tecnica_7848.pdf" target="_blank" rel="noopener noreferrer">📎 SEI_65850771_Nota_Tecnica_7848.pdf</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBK1h2QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--edab9854efe288f26164994aeb56f7754cf8117f/SEI_65824588_Minuta_de_Portaria%20(2).pdf" target="_blank" rel="noopener noreferrer">📎 SEI_65824588_Minuta_de_Portaria (2).pdf</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBOGp2QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--e8b56d5dca5619b4f72011be6cfd4df1f10e736a/IMAGEM%203.png" target="_blank" rel="noopener noreferrer">📎 IMAGEM 3.png</a>
+        </div>
+      </article>
+
       <article class="dossier-card vertical-infra" data-status="ABERTO" data-vertical="infra" data-deadline-iso="2026-12-20" data-pub-iso="2026-11-23T09:00:00-03:00" data-fim-br="20/12/2026">
         <div class="card-top-meta">
           <div class="badges-left">
@@ -1060,7 +1190,7 @@
             <span class="badge badge-orgao">🏛️ ANTT</span>
             <span class="badge badge-modalidade">Tomada de Subsídios</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 12 dias restantes (até 20/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 11 dias restantes (até 20/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://participantt.antt.gov.br/Site/AudienciaPublica/ConsultarAvisoAudienciaPublica?idEvento=698" target="_blank" rel="noopener noreferrer">ANTT — Tomada de Subsídios nº 8/2026: Tomada de Subsídios com o objetivo de submeter à participação e ao controle social o Relatório de Análise de Impacto Regulatório (AIR) do Pr</a>
@@ -1096,7 +1226,7 @@
             <span class="badge badge-orgao">🏛️ ANTAQ</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 16 dias restantes (até 24/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 15 dias restantes (até 24/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/Consulta82026" target="_blank" rel="noopener noreferrer">ANTAQ - Consulta Pública nº 08/2026 - Obter contribuições, subsídios e sugestões para o aprimoramento da proposta de norma que aperfeiçoa os critérios, prazos, procedimentos e infrações de circularização, bloqueio e afretamento de embarcações nas navegações de cabotagem e apoio marítimo, promovendo alterações nas Resoluções Antaq nº 129/2025 e nº 62/2021.</a>
@@ -1132,7 +1262,7 @@
             <span class="badge badge-orgao">🏛️ Ministério de Portos e Aeroportos / SNP</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 18 dias restantes (até 26/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 17 dias restantes (até 26/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/portos-aeroportos-portaria574" target="_blank" rel="noopener noreferrer">Consulta pública relativa à revisão da Portaria nº 574, de 26 de dezembro de 2018.</a>
@@ -1171,7 +1301,7 @@
             <span class="badge badge-orgao">🏛️ ANM</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 21 dias restantes (até 29/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 20 dias restantes (até 29/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/fechamentodemina" target="_blank" rel="noopener noreferrer">Consulta Pública nº 4/2026 - Revisão da Resolução ANM nº 68/2020 - Plano de Fechamento de Mina</a>
@@ -1211,7 +1341,7 @@
             <span class="badge badge-orgao">🏛️ ANAC / SSA</span>
             <span class="badge badge-modalidade">Tomada de Subsídios</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 21 dias restantes (até 29/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 20 dias restantes (até 29/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/ts-01-ssa-2026" target="_blank" rel="noopener noreferrer">Tomada de Subsídios nº 01/SSA/2026 - Condições de acesso à infraestrutura aeroportuária e os critérios aplicáveis à alocação de slots no Aeroporto de São Paulo/Congonhas - Deputado Freitas Nobre (SBSP)</a>
@@ -1249,7 +1379,7 @@
             <span class="badge badge-orgao">🏛️ Ministério de Portos e Aeroportos / SNHN</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 24 dias restantes (até 01/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 23 dias restantes (até 01/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/portos-aeroportos-PSHN2050" target="_blank" rel="noopener noreferrer">Consulta Pública sobre a proposta do Plano Setorial Hidroviário e Navegação – PSHN 2050.</a>
@@ -1288,7 +1418,7 @@
             <span class="badge badge-orgao">🏛️ ANTT</span>
             <span class="badge badge-modalidade">Audiência Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 29 dias restantes (até 06/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 28 dias restantes (até 06/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://participantt.antt.gov.br/Site/AudienciaPublica/ConsultarAvisoAudienciaPublica?idEvento=697" target="_blank" rel="noopener noreferrer">ANTT — Audiência Pública nº 16/2026: Audiência Pública, com o objetivo de se colherem subsídios e informações adicionais para o aprimoramento da proposta de alteração da Resoluç</a>
@@ -1324,7 +1454,7 @@
             <span class="badge badge-orgao">🏛️ ANTAQ</span>
             <span class="badge badge-modalidade">Tomada de Subsídios</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 31 dias restantes (até 08/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 30 dias restantes (até 08/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/tomada-de-subsidios-no-06-2026-srg" target="_blank" rel="noopener noreferrer">ANTAQ — Tomada de Subsídios nº 06/2026-SRG: Obter contribuições, subsídios e sugestões referentes ao relatório de Análise de Impacto Regulatório (AIR) Preliminar sobre o Tema 3.10 "Definição dos serviços e das responsabilida</a>
@@ -1363,7 +1493,7 @@
             <span class="badge badge-orgao">🏛️ ANTAQ</span>
             <span class="badge badge-modalidade">Audiência Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 37 dias restantes (até 14/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 36 dias restantes (até 14/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-10-2026-rdj10" target="_blank" rel="noopener noreferrer">ANTAQ — Audiência Pública nº 10/2026 - RDJ10 - Obter contribuições, subsídios e sugestões para o aprimoramento dos documentos técnicos e jurídicos relativos ao processo licitatório de arre</a>
@@ -1403,7 +1533,7 @@
             <span class="badge badge-orgao">🏛️ ANTAQ</span>
             <span class="badge badge-modalidade">Audiência Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 37 dias restantes (até 14/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 36 dias restantes (até 14/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento/audiencia-publica-n-09-2026-muc03" target="_blank" rel="noopener noreferrer">ANTAQ — Audiência Pública nº 09/2026 - MUC03 - Obter contribuições, subsídios e sugestões para o aprimoramento dos documentos técnicos e jurídicos relativos à realização de certame licitat</a>
@@ -1436,6 +1566,43 @@
         </div>
       </article>
 
+      <article class="dossier-card vertical-infra" data-status="ABERTO" data-vertical="infra" data-deadline-iso="2027-01-15" data-pub-iso="2026-11-11T09:00:00-03:00" data-fim-br="15/01/2027">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ</span>
+            <span class="badge badge-modalidade">Tomada de Subsídios</span>
+          </div>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 37 dias restantes (até 15/01/2027)</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/copy_of_tomada-de-subsidios-no-07-2026-srg" target="_blank" rel="noopener noreferrer">ANTAQ — Tomada de Subsídios nº 08/2026-SRG: Obter contribuições, subsídios e sugestões referentes ao relatório de Análise de Impacto Regulatório (AIR) Preliminar sobre o Tema 2.7 “Contabilização de TPB para fins de afretamen</a>
+
+        <div class="dates-row">
+          <span><strong>ID:</strong> #9226008</span>
+          <span><strong>Publicação:</strong> 11/11/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 11/11/2026 até 15/01/2027</span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
+            <p class="dossier-text">Análise de Impacto Regulatório (AIR) sobre a contabilização de TPB (Taxa de Preservação Ambiental ou similar) para fins de afretamento no Registro Especial Brasileiro (REB). O foco é o apoio marítimo e a regulação de acesso ao mercado de navegação.</p>
+          </div>
+          <div class="incidencia-box">
+            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
+            <p class="dossier-text">Regulação de afretamento e incentivos à navegação de apoio marítimo.</p>
+          </div>
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/copy_of_tomada-de-subsidios-no-07-2026-srg" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-sei" href="https://sei.antaq.gov.br/sei/controlador.php?acao=protocolo_visualizar&id_protocolo=3175168&id_procedimento_atual=3175168&infra_sistema=100000100&infra_unidade_atual=110000261&infra_hash=3605b713b14ba97cfe71c57ceddc772cf84e2177cf3961198508c05c807d907db21d3943f895fc3deb927d3d7b33fde921874e73b084ed86393e326c52b4a1738604e2caac75520e57d7f62b1608708ca54dc9aaaad448a0d40811e21580bb14" target="_blank" rel="noopener noreferrer">🗂️ Processo SEI 50300.012209/2026-57</a>
+          <a class="doc-btn doc-btn-secondary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=J_dXjl4OMEGOJC1ffIw49s1-VexLWyZFkr-a3Sgj0F9UN1hLWllOSFBUQ1dOOTcxV1lQOEpNTTNNRC4u" target="_blank" rel="noopener noreferrer">📝 Enviar Contribuição (Formulário ANTAQ)</a>
+          <a class="doc-btn doc-btn-pdf" href="https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/tomada-de-subsidio-1/arquivos-tomada/air-preliminar-tema-2-7.pdf/@@display-file/file" target="_blank" rel="noopener noreferrer">Relatório de AIR Preliminar</a>
+        </div>
+      </article>
+
       <article class="dossier-card vertical-infra" data-status="ABERTO" data-vertical="infra" data-deadline-iso="2027-01-15" data-pub-iso="2026-12-02T09:00:00-03:00" data-fim-br="15/01/2027">
         <div class="card-top-meta">
           <div class="badges-left">
@@ -1443,7 +1610,7 @@
             <span class="badge badge-orgao">🏛️ ANTT</span>
             <span class="badge badge-modalidade">Audiência Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 38 dias restantes (até 15/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 37 dias restantes (até 15/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://participantt.antt.gov.br/Site/AudienciaPublica/ConsultarAvisoAudienciaPublica?idEvento=699" target="_blank" rel="noopener noreferrer">ANTT — Audiência Pública nº 17/2026: Audiência Pública, franqueada aos interessados, com o objetivo de tornar pública e colher sugestões e contribuições acerca da minuta de Term</a>
@@ -1479,7 +1646,7 @@
             <span class="badge badge-orgao">🏛️ ANAC / SRA</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 41 dias restantes (até 18/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 40 dias restantes (até 18/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/cp-anac-14-2026" target="_blank" rel="noopener noreferrer">Consulta Pública nº 14/2026 - Proposta de alteração da Resolução nº 432, de 19 de junho de 2017, que dispõe sobre as regras de cobrança e arrecadação das tarifas aeroportuárias de embarque, conexão, pouso e permanência</a>
@@ -1512,45 +1679,6 @@
         </div>
       </article>
 
-      <article class="dossier-card vertical-carbono" data-status="ABERTO" data-vertical="carbono" data-deadline-iso="2026-12-16" data-pub-iso="2026-11-16T09:59:25-03:00" data-fim-br="16/12/2026">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-carbono">Clima & Sustentabilidade</span>
-            <span class="badge badge-orgao">🏛️ MF / SBCE</span>
-            <span class="badge badge-modalidade">Consulta Pública</span>
-          </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 8 dias restantes (até 16/12/2026)</span>
-        </div>
-
-        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/PAFG" target="_blank" rel="noopener noreferrer">Portaria de Atividades, Fontes e Gases Regulados - SBCE</a>
-
-        <div class="dates-row">
-          <span><strong>ID:</strong> #836</span>
-          <span><strong>Publicação:</strong> 16/11/2026</span>
-          <span><strong>Janela de Contribuição:</strong> 16/11/2026 até 16/12/2026</span>
-        </div>
-
-        <div class="dossier-box">
-          <div class="dossier-section">
-            <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
-            <p class="dossier-text">Regulamentação das Atividades, Fontes e Gases Regulados para a Etapa 1 do Sistema Brasileiro de Comércio de Emissões (SBCE). Estabelece obrigações de mensuração, relato e verificação (MRV).</p>
-          </div>
-          <div class="incidencia-box">
-            <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
-            <p class="dossier-text">Implementação do mercado regulado de carbono com impacto transversal em diversos setores da economia.</p>
-          </div>
-        </div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/PAFG" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/aviso-de-consulta-publica-n-1/2026-744605417" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
-          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNDd2QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--874a20fdd5e2236429a3d429aa2d99df101678e8/2.png" target="_blank" rel="noopener noreferrer">📎 2.png</a>
-          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNWp3QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--1219765a42d8e96fc7098e99477f13a0d4d53eed/SEI_65850771_Nota_Tecnica_7848.pdf" target="_blank" rel="noopener noreferrer">📎 SEI_65850771_Nota_Tecnica_7848.pdf</a>
-          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBK1h2QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--edab9854efe288f26164994aeb56f7754cf8117f/SEI_65824588_Minuta_de_Portaria%20(2).pdf" target="_blank" rel="noopener noreferrer">📎 SEI_65824588_Minuta_de_Portaria (2).pdf</a>
-          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBOGp2QWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--e8b56d5dca5619b4f72011be6cfd4df1f10e736a/IMAGEM%203.png" target="_blank" rel="noopener noreferrer">📎 IMAGEM 3.png</a>
-        </div>
-      </article>
-
       <article class="dossier-card vertical-infra" data-status="ABERTO" data-vertical="infra" data-deadline-iso="2026-12-18" data-pub-iso="2026-11-04T15:40:11-03:00" data-fim-br="18/12/2026">
         <div class="card-top-meta">
           <div class="badges-left">
@@ -1558,7 +1686,7 @@
             <span class="badge badge-orgao">🏛️ MME / SNTEP</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 10 dias restantes (até 18/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 9 dias restantes (até 18/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/cpmme241" target="_blank" rel="noopener noreferrer">Consulta Pública SNTEP/MME n° 241 de 04/11/2026 - Proposta de Metodologias e procedimentos de Cálculo e Revisão da Garantia Física de Energia de Usinas Eólicas e Usinas Solares Fotovoltaicas</a>
@@ -1594,7 +1722,7 @@
             <span class="badge badge-orgao">🏛️ MF / SEAE</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 10 dias restantes (até 18/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 9 dias restantes (até 18/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/TSB2edicao" target="_blank" rel="noopener noreferrer">Consulta Pública da Segunda Edição da TSB</a>
@@ -1634,7 +1762,7 @@
             <span class="badge badge-orgao">🏛️ MDIC / SECEX</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 12 dias restantes (até 20/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 11 dias restantes (até 20/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/acordomercosulindonesia" target="_blank" rel="noopener noreferrer">Consulta Pública sobre a negociação de um Acordo de Preferências Comerciais entre Mercosul - Indonésia</a>
@@ -1669,7 +1797,7 @@
             <span class="badge badge-orgao">🏛️ ICMBio</span>
             <span class="badge badge-modalidade">Consultas Públicas</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 15 dias restantes (até 23/12/2026)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 14 dias restantes (até 23/12/2026)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/portaria-projetosprivadoscreditosdecarbono-psa-ucsfederais" target="_blank" rel="noopener noreferrer">Consulta Pública: Portaria ICMBio que estabelece orientações e procedimentos relativos a projetos privados de créditos de carbono e iniciativas de PSA decorrentes de atividades coletivas realizadas por povos e comunidades tradicionais. no interior de unidades de conservação federais.</a>
@@ -1704,7 +1832,7 @@
             <span class="badge badge-orgao">🏛️ MME</span>
             <span class="badge badge-modalidade">Consultas Públicas</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 34 dias restantes (até 11/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 33 dias restantes (até 11/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/cpmme243" target="_blank" rel="noopener noreferrer">Consulta Pública SNTEP/MME n° 243 de 27/11/2026 - Proposta de metodologia e métricas para avaliação da flexibilidade operativa do Sistema Interligado Nacional</a>
@@ -1739,7 +1867,7 @@
             <span class="badge badge-orgao">🏛️ MMA / DQA</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ABERTO">🟢 Aberto • 53 dias restantes (até 30/01/2027)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 52 dias restantes (até 30/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/planoinspecaoveicular" target="_blank" rel="noopener noreferrer">Plano de Ação para a construção do Programa Nacional de Inspeção Veicular Ambiental - Versão preliminar</a>
@@ -1767,72 +1895,83 @@
         </div>
       </article>
 
-      <article class="dossier-card vertical-infra" data-status="PRE_PUBLICACAO" data-vertical="infra" data-deadline-iso="2027-01-17" data-pub-iso="2026-12-04T09:08:30-03:00" data-fim-br="17/01/2027">
+      <article class="dossier-card vertical-carbono" data-status="ABERTO" data-vertical="carbono" data-deadline-iso="2027-02-05" data-pub-iso="2026-12-07T06:28:13-03:00" data-fim-br="05/02/2027">
         <div class="card-top-meta">
           <div class="badges-left">
-            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
-            <span class="badge badge-orgao">🏛️ ANP</span>
+            <span class="badge badge-carbono">Clima & Sustentabilidade</span>
+            <span class="badge badge-orgao">🏛️ MF / SBCE</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-PRE_PUBLICACAO">📡 Pré-Publicação (Rascunho na API)</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 58 dias restantes (até 05/02/2027)</span>
         </div>
 
-        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-28-2026" target="_blank" rel="noopener noreferrer">Consulta e Audiência Públicas ANP nº 28/2026</a>
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/PBMRV" target="_blank" rel="noopener noreferrer">Decreto do Programa Brasileiro de Mensuração, Relato e Verificação de Emissões e Remoções de Gases de Efeito Estufa (PBMRV)</a>
 
         <div class="dates-row">
-          <span><strong>ID:</strong> #878</span>
-          <span><strong>Publicação:</strong> 04/12/2026</span>
-          <span><strong>Janela de Contribuição:</strong> 04/12/2026 até 17/01/2027</span>
+          <span><strong>ID:</strong> #819</span>
+          <span><strong>Publicação:</strong> 07/12/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 07/12/2026 até 05/02/2027</span>
         </div>
 
         <div class="dossier-box">
           <div class="dossier-section">
             <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
-            <p class="dossier-text">Revisão da Resolução ANP nº 52/2015 para modernização dos requisitos de outorga de autorização para instalações de movimentação de produtos regulados. O ato visa atualizar o marco regulatório de acesso e operação de infraestruturas de movimentação de combustíveis e derivados.</p>
+            <p class="dossier-text">Minuta de Decreto que regulamenta o Programa Brasileiro de Mensuração, Relato e Verificação de Emissões e Remoções de Gases de Efeito Estufa (PB-MRV). O ato normativo estrutura as obrigações de monitoramento e relato de emissões no âmbito da governança climática e do mercado regulado de carbono.</p>
           </div>
           <div class="incidencia-box">
             <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
-            <p class="dossier-text">O foco regulatório reside na atualização dos critérios de outorga e governança de acesso a instalações de infraestrutura estratégica.</p>
+            <p class="dossier-text">Regras e metodologias de mensuração, relato e verificação (MRV) de emissões de gases de efeito estufa no âmbito do SBCE.</p>
           </div>
         </div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/ANP-28-2026" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
-          <a class="doc-btn doc-btn-dou" href="https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2026/arquivos/cp-ap-28-2026/aviso-cp-ap-28-2026.pdf" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/PBMRV" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNG9JQXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--4c4a7f4d960b972b5482b59984e6e2fc2529345b/dou%202.jpeg" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeFBwQWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--fc41f7820cd3a96b196257d172b14fda4966a2a4/MINUTA%20DE%20DECRETO.jfif" target="_blank" rel="noopener noreferrer">📎 MINUTA DE DECRETO.jfif</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeGpwQWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--a4bd7800619ad2c939549134a692f1ab6950fd4e/PDF%2012177.000376_2026-29.pdf" target="_blank" rel="noopener noreferrer">📎 PDF 12177.000376_2026-29.pdf</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeXJwQWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--46fad084064aac13a99c4c5753ec313c80d65a6c/CONSULTA%20P%C3%9ABLICA%20SOBRE%20O%20DECRETO%20DO%20PBMRV.png" target="_blank" rel="noopener noreferrer">📎 CONSULTA PÚBLICA SOBRE O DECRETO DO PBMRV.png</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNGNFQXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--ec17d4fdc2458819ba582e43796e05ec1a9da16a/SEI_66197232_Nota_Tecnica_8199.pdf" target="_blank" rel="noopener noreferrer">📎 SEI_66197232_Nota_Tecnica_8199.pdf</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBOGdIQXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--d18e3fc9ef5d377b5a3b53d0978a2e61210bacde/WhatsApp%20Image%202026-11-30%20at%2013.52.38.jpeg" target="_blank" rel="noopener noreferrer">📎 WhatsApp Image 2026-11-30 at 13.52.38.jpeg</a>
         </div>
       </article>
 
-      <article class="dossier-card vertical-infra" data-status="ENCERRADO_RECENTE" data-vertical="infra" data-deadline-iso="2026-12-05" data-pub-iso="2026-11-06T17:01:23-03:00" data-fim-br="05/12/2026">
+      <article class="dossier-card vertical-carbono" data-status="ABERTO" data-vertical="carbono" data-deadline-iso="2027-02-05" data-pub-iso="2026-12-07T06:40:37-03:00" data-fim-br="05/02/2027">
         <div class="card-top-meta">
           <div class="badges-left">
-            <span class="badge badge-infra">Infraestrutura & Outorgas</span>
-            <span class="badge badge-orgao">🏛️ MT / SNTR</span>
+            <span class="badge badge-carbono">Clima & Sustentabilidade</span>
+            <span class="badge badge-orgao">🏛️ MF / SBCE</span>
             <span class="badge badge-modalidade">Consulta Pública</span>
           </div>
-          <span class="deadline-pill status-ENCERRADO_RECENTE">⏹️ Encerrado em 05/12/2026</span>
+          <span class="deadline-pill status-ABERTO">🟢 Aberto • 58 dias restantes (até 05/02/2027)</span>
         </div>
 
-        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/consulta-publica-publicacao-portaria-diretrizes-politica-publica-aplicacao-recursos-desenvolvimento-tecnologico-rdt-concessoes-rodoviarias-federais" target="_blank" rel="noopener noreferrer">Consulta Pública - Publicação de Portaria que estabelece diretrizes de política pública para aplicação dos Recursos para Desenvolvimento Tecnológico (RDT) no âmbito das concessões rodoviárias federais.</a>
+        <a class="process-title" href="https://brasilparticipativo.presidencia.gov.br/processes/PBCE" target="_blank" rel="noopener noreferrer">Decreto do Programa Brasileiro de Compensação de Emissões (PBCE)</a>
 
         <div class="dates-row">
-          <span><strong>ID:</strong> #823</span>
-          <span><strong>Publicação:</strong> 06/11/2026</span>
-          <span><strong>Janela de Contribuição:</strong> 06/11/2026 até 05/12/2026</span>
+          <span><strong>ID:</strong> #559</span>
+          <span><strong>Publicação:</strong> 07/12/2026</span>
+          <span><strong>Janela de Contribuição:</strong> 07/12/2026 até 05/02/2027</span>
         </div>
 
         <div class="dossier-box">
           <div class="dossier-section">
             <div class="dossier-label">📌 Objeto Normativo / O que está em discussão</div>
-            <p class="dossier-text">Estabelecimento de diretrizes de política pública para a aplicação dos Recursos para Desenvolvimento Tecnológico (RDT) em concessões rodoviárias federais. A norma visa alinhar investimentos em tecnologia às prioridades do setor.</p>
+            <p class="dossier-text">Minuta de Decreto que institui e regulamenta o Programa Brasileiro de Compensação de Emissões (PBCE). O texto define diretrizes, governança e critérios para geração, certificação e uso de créditos de carbono e mecanismos de compensação de emissões.</p>
           </div>
           <div class="incidencia-box">
             <div class="dossier-label">🎯 Ponto de Atenção & Oportunidade de Incidência</div>
-            <p class="dossier-text">Regulação sobre a alocação de recursos obrigatórios em contratos de concessão de rodovias.</p>
+            <p class="dossier-text">Regulamentação de mecanismos de compensação de emissões (offsets) e integração de créditos de carbono ao mercado regulado.</p>
           </div>
         </div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/consulta-publica-publicacao-portaria-diretrizes-politica-publica-aplicacao-recursos-desenvolvimento-tecnologico-rdt-concessoes-rodoviarias-federais" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-primary" href="https://brasilparticipativo.presidencia.gov.br/processes/PBCE" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=530&pagina=95&data=08/12/2026" target="_blank" rel="noopener noreferrer">📜 Ato Oficial no DOU</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNUhuQWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--9542f4a645a6e9836533bcda616749b274155bc1/CONSULTA%20P%C3%9ABLICA%20SOBRE%20O%20DECRETO%20DO%20PROGRAMA%20BRASILEIRO%20DE%20COMPENSA%C3%87%C3%83O%20DE%20EMISS%C3%95ES%20(PBCE)%20(3).png" target="_blank" rel="noopener noreferrer">📎 CONSULTA PÚBLICA SOBRE O DECRETO DO PROGRAMA BRASILEIRO DE COMPENSAÇÃO D...</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNmpvQWc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--d47f33401347160417bf11cd43e028ee0b43a3a9/CONSULTA%20P%C3%9ABLICA%20SOBRE%20O%20DECRETO%20DO%20PROGRAMA%20BRASILEIRO%20DE%20COMPENSA%C3%87%C3%83O%20DE%20EMISS%C3%95ES%20(PBCE).png" target="_blank" rel="noopener noreferrer">📎 CONSULTA PÚBLICA SOBRE O DECRETO DO PROGRAMA BRASILEIRO DE COMPENSAÇÃO D...</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBelVJQXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--8e0a72698e6e70a063b32c6b74c1ba78732f8ee1/SEI_65485712_Minuta_de_Proposta_de_Decreto.pdf" target="_blank" rel="noopener noreferrer">📎 SEI_65485712_Minuta_de_Proposta_de_Decreto.pdf</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNEFCQXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--4e4459600d8a5996362898e68fbb59e4cec35604/SEI_MGI%20-%2064899362%20-%20Nota%20T%C3%A9cnica.pdf" target="_blank" rel="noopener noreferrer">📎 SEI_MGI - 64899362 - Nota Técnica.pdf</a>
+          <a class="doc-btn doc-btn-pdf" href="https://brasilparticipativo.presidencia.gov.br/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNEVCQXc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--2933df153396d377e3a600f9b14a5f56f0087f91/Anexo_a_Nota_Tecnica.pdf" target="_blank" rel="noopener noreferrer">📎 Anexo_a_Nota_Tecnica.pdf</a>
         </div>
       </article>
 
@@ -1890,7 +2029,7 @@
         <div class="kpi-card" onclick="filtrarCategoriaEst('TODAS')">
           <div class="kpi-info">
             <span>Total Verificado</span>
-            <strong>12</strong>
+            <strong>17</strong>
           </div>
           <div class="kpi-icon" style="background: #f1f5f9; color: #0f172a;">📐</div>
         </div>
@@ -1920,7 +2059,7 @@
       <div class="filter-bar">
         <div class="filter-group" id="est-cat-filters">
           <span class="filter-label">Recorte:</span>
-          <button class="filter-btn active" data-est-cat="TODAS" onclick="filtrarCategoriaEst('TODAS')">Todos (12)</button>
+          <button class="filter-btn active" data-est-cat="TODAS" onclick="filtrarCategoriaEst('TODAS')">Todos (17)</button>
           <button class="filter-btn" data-est-cat="PRIORIDADE_A" onclick="filtrarCategoriaEst('PRIORIDADE_A')">⚓ Prioridade A — Portos, Aeroportos & Hidrovias (3)</button>
           <button class="filter-btn" data-est-cat="PRIORIDADE_B_COMPARACAO" onclick="filtrarCategoriaEst('PRIORIDADE_B_COMPARACAO')">⚖️ Prioridade B — Comparação Federal (3)</button>
           <button class="filter-btn" data-est-cat="PROPOSTAS_ABERTAS" onclick="filtrarCategoriaEst('PROPOSTAS_ABERTAS')">⏳ Editais com Propostas Abertas (1)</button>
@@ -1978,6 +2117,131 @@
 
         <div class="docs-area">
           <a class="doc-btn doc-btn-dou" href="https://www.in.gov.br/web/dou/-/acordao-n-685/2026-antaq-744139625" target="_blank" rel="noopener noreferrer">📜 Publicação no DOU (Acórdão)</a>
+        </div>
+      </article>
+
+      <article class="est-card cat-DELIBERACAO_TARIFARIA" data-est-cat="DELIBERACAO_TARIFARIA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-seguros">💰 Deliberação Tarifária</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Regulação</span>
+            
+          </div>
+          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=156" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 712/2026-ANTAQ — Superintendência de Regulação</a>
+
+        <div class="dates-row">
+          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
+          <span><strong>Instrumento:</strong> Acórdão Tarifário • Superintendência de Regulação</span>
+          <span><strong>Data / Marco:</strong> 02-12-2026</span>
+        </div>
+
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> cumprimento, pela Portos RS - Autoridade Portuária dos Portos do Rio Grande do Sul S.A., da determinação contida no Acórdão nº 591-2026-Antaq, relativa à atualização da página de tarifas de seu sítio eletrônico</p>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=156" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 712/2026-ANTAQ (DOU Oficial)</a>
+        </div>
+      </article>
+
+      <article class="est-card cat-DELIBERACAO_TARIFARIA" data-est-cat="DELIBERACAO_TARIFARIA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-seguros">💰 Deliberação Tarifária</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Regulação</span>
+            
+          </div>
+          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=156" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 715/2026-ANTAQ — Superintendência de Regulação</a>
+
+        <div class="dates-row">
+          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
+          <span><strong>Instrumento:</strong> Acórdão Tarifário • Superintendência de Regulação</span>
+          <span><strong>Data / Marco:</strong> 02-12-2026</span>
+        </div>
+
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> cumprimento, pela Portos RS - Autoridade Portuária dos Portos do Rio Grande do Sul S.A., da determinação contida no Acórdão nº 592-2026-Antaq, relativa à atualização da página de tarifas de seu sítio eletrônico</p>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=156" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 715/2026-ANTAQ (DOU Oficial)</a>
+        </div>
+      </article>
+
+      <article class="est-card cat-DELIBERACAO_TARIFARIA" data-est-cat="DELIBERACAO_TARIFARIA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-seguros">💰 Deliberação Tarifária</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Regulação (SRG)</span>
+            
+          </div>
+          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=158" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 727/2026-ANTAQ — Superintendência de Regulação (SRG)</a>
+
+        <div class="dates-row">
+          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
+          <span><strong>Instrumento:</strong> Acórdão Tarifário • Superintendência de Regulação (SRG)</span>
+          <span><strong>Data / Marco:</strong> 02-12-2026</span>
+        </div>
+
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> reajuste tarifário do Porto Organizado de Natal/RN, relacionado ao período de 1º/01/2022 a 31/10/2025</p>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=158" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 727/2026-ANTAQ (DOU Oficial)</a>
+        </div>
+      </article>
+
+      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Regulação (SRG)</span>
+            
+          </div>
+          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=160" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 737/2026-ANTAQ — Superintendência de Regulação (SRG)</a>
+
+        <div class="dates-row">
+          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
+          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Regulação (SRG)</span>
+          <span><strong>Data / Marco:</strong> 02-12-2026</span>
+        </div>
+
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> pedido cautelar formulado pela Termap Fortaleza S.A., arrendatária do Terminal Marítimo de Passageiros do Porto Organizado de Fortaleza, em razão de divergência instaurada com o OGMO Fortaleza e entidades sindicais acerca da necessidade de utilização de trabalhadores portuários avulsos (TPAs) para a movimentação de bagagens de passageiros de navios de cruzeiro</p>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=160" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 737/2026-ANTAQ (DOU Oficial)</a>
+        </div>
+      </article>
+
+      <article class="est-card cat-ESTUDO_EVTEA" data-est-cat="ESTUDO_EVTEA" data-proposta-aberta="0" data-deadline-iso="" data-fim-br="Deliberado">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">📐 Deliberação & Modelagem</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ • Superintendência de Fiscalização e Coordenação das Unidades Regionais - SFC</span>
+            
+          </div>
+          <span class="deadline-pill est-deadline-pill status-CONTRATO_ASSINADO">📅 Deliberado</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=155" target="_blank" rel="noopener noreferrer">ACÓRDÃO Nº 710/2026-ANTAQ — Superintendência de Fiscalização e Coordenação das Unidades Regionais - SFC</a>
+
+        <div class="dates-row">
+          <span><strong>Valor Estimado / Contratado:</strong> <span class="val-highlight">Deliberação Regulatória</span></span>
+          <span><strong>Instrumento:</strong> Acórdão ANTAQ • Superintendência de Fiscalização e Coordenação das Unidades Regionais - SFC</span>
+          <span><strong>Data / Marco:</strong> 02-12-2026</span>
+        </div>
+
+        <p style="margin:8px 0;font-size:0.875rem;color:#334155;line-height:1.45;background:#f8fafc;padding:8px 12px;border-radius:6px;border-left:3px solid #0284c7;"><strong>Objeto Oficial:</strong> análise da minuta do Primeiro Termo Aditivo ao Termo de Compromisso de Ajustamento de Conduta nº 3/2025/GREST/SFC, celebrado entre a Antaq e a TEAG, arrendatária no Porto de Santos, com a interveniência da Cesportos/SP</p>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=02/12/2026&jornal=515&pagina=155" target="_blank" rel="noopener noreferrer">📜 ACÓRDÃO Nº 710/2026-ANTAQ (DOU Oficial)</a>
         </div>
       </article>
 
@@ -2182,7 +2446,7 @@
             <span class="badge badge-orgao">🏛️ Infra S.A. (MT)</span>
             
           </div>
-          <span class="deadline-pill est-deadline-pill status-ABERTO">⏳ Propostas: 29d restantes (até 06/01/2027)</span>
+          <span class="deadline-pill est-deadline-pill status-ABERTO">⏳ Propostas: 28d restantes (até 06/01/2027)</span>
         </div>
 
         <a class="process-title" href="https://www.infrasa.gov.br/licitacoes/rle-edital-no-016-2026/" target="_blank" rel="noopener noreferrer">Infra S.A. — RLE Edital nº 016/2026 (Edital PNCP nº 61/2026) — Elaboração de EVTEA de Rodovias Federais (Lote 1: BR-158/070/364/MT | Lote 2: BR-116/285/RS e SC)</a>
@@ -2643,14 +2907,14 @@
         <div class="kpi-card">
           <div class="kpi-info">
             <span>No Filtro Temático</span>
-            <strong style="color: #0284c7;">2</strong>
+            <strong style="color: #0284c7;">6</strong>
           </div>
           <div class="kpi-icon" style="background: #e0f2fe; color: #0284c7;">🛡️</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-info">
             <span>Prazo Aberto / Ativos</span>
-            <strong style="color: #059669;">2</strong>
+            <strong style="color: #059669;">6</strong>
           </div>
           <div class="kpi-icon" style="background: #d1fae5; color: #059669;">🟢</div>
         </div>
@@ -2680,6 +2944,138 @@
 
       <div class="dossier-list" id="sfn-container">
         
+      <article class="dossier-card vertical-mercado_capitais" data-deadline-iso="" data-fim-br="Vigente">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-mercado_capitais">Seguros & Garantias</span>
+            <span class="badge badge-orgao">🏛️ CMN</span>
+            <span class="badge badge-modalidade">🎯 Filtro: CMN</span>
+          </div>
+          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=09/12/2026&jornal=515&pagina=104" target="_blank" rel="noopener noreferrer">Despacho • DESPACHO DE 7 DE DEZEMBRO DE 2026 — Conselho Monetário Nacional</a>
+
+        <div class="dates-row">
+          <span><strong>Entidade:</strong> CMN</span>
+          <span><strong>Abertura:</strong> 09-12-2026</span>
+          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
+            <p class="dossier-text">Contratos de garantia e de contragarantia, ambos referentes a Contrato de Financiamento a ser celebrado entre o Município de Passo Fundo - RS e a Caixa Econômica Federal, no valor de R$ 52.000.000,00 (cinquenta e dois milhões de reais), que se destinam a investimentos em despesas de capital, no âmbito do Programa de Financiamento à Infraestrutura e ao Saneamento - FINISA, nos termos da Resolução do Conselho Monetário Nacional - CMN nº 4.995, de 24 de março de 2022. Tendo em vista as manifestações da Secretaria do Tesouro Nacional e da Procuradoria-Geral da Fazenda Nacional, nos termos do art. 97, do Decreto nº 93.872, de 23 de dezembro de 1986, e com fundamento no art. 1º, inciso II, da Lei nº 10.552, de 13 de novembro de 2002, autorizo a concessão da garantia da União, ressalvada a necessidade de verificação, pela Procuradoria-Geral da Fazenda Nacional, do disposto no art. 2º, § 6º, incisos II e III, da Portaria Normativa MF nº 500, de 2 de junho de 2023, além da formalização do respectivo contrato de contragarantia. DARIO CARNEVALLI DURIGAN Ministro</p>
+          </div>
+          
+          
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=09/12/2026&jornal=515&pagina=104" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=09/12/2026&jornal=515&pagina=104" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Despacho)</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-mercado_capitais" data-deadline-iso="" data-fim-br="Vigente">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-mercado_capitais">Seguros & Garantias</span>
+            <span class="badge badge-orgao">🏛️ CMN</span>
+            <span class="badge badge-modalidade">🎯 Filtro: CMN</span>
+          </div>
+          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=165" target="_blank" rel="noopener noreferrer">Resolução • RESOLUÇÃO CMN Nº 5.349, DE 25 DE NOVEMBRO DE 2026 — Conselho Monetário Nacional</a>
+
+        <div class="dates-row">
+          <span><strong>Entidade:</strong> CMN</span>
+          <span><strong>Abertura:</strong> 27-11-2026</span>
+          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
+            <p class="dossier-text">Altera a Resolução nº 4.557, de 23 de fevereiro de 2017, que dispõe sobre a estrutura de gerenciamento de riscos, a estrutura de gerenciamento de capital e a política de divulgação de informações, e a Resolução nº 4.606, de 19 de outubro de 2017, que dispõe sobre a metodologia facultativa simplificada para apuração do requerimento mínimo de Patrimônio de Referência Simplificado - PR S5 , os requisitos para opção por essa metodologia e os requisitos adicionais para a estrutura simplificada de gerenciamento contínuo de riscos</p>
+          </div>
+          
+          
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=165" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=165" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Resolução)</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-mercado_capitais" data-deadline-iso="" data-fim-br="Vigente">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-mercado_capitais">Seguros & Garantias</span>
+            <span class="badge badge-orgao">🏛️ CMN</span>
+            <span class="badge badge-modalidade">🎯 Filtro: CMN</span>
+          </div>
+          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=166" target="_blank" rel="noopener noreferrer">Resolução • RESOLUÇÃO CMN Nº 5.350, DE 25 DE NOVEMBRO DE 2026 — Conselho Monetário Nacional</a>
+
+        <div class="dates-row">
+          <span><strong>Entidade:</strong> CMN</span>
+          <span><strong>Abertura:</strong> 27-11-2026</span>
+          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
+            <p class="dossier-text">Altera a Resolução CMN nº 5.004, de 24 de março de 2022, que dispõe sobre os requisitos a serem observados na oferta, na contratação e na prestação de serviços de operações de crédito e de arrendamento mercantil financeiro</p>
+          </div>
+          
+          
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=166" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=166" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Resolução)</a>
+        </div>
+      </article>
+
+      <article class="dossier-card vertical-mercado_capitais" data-deadline-iso="" data-fim-br="Vigente">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-mercado_capitais">Seguros & Garantias</span>
+            <span class="badge badge-orgao">🏛️ CMN</span>
+            <span class="badge badge-modalidade">🎯 Filtro: CMN</span>
+          </div>
+          <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Vigente</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=164" target="_blank" rel="noopener noreferrer">Resolução Conjunta • RESOLUÇÃO CONJUNTA Nº 22, DE 25 DE NOVEMBRO DE 2026 — Conselho Monetário Nacional</a>
+
+        <div class="dates-row">
+          <span><strong>Entidade:</strong> CMN</span>
+          <span><strong>Abertura:</strong> 27-11-2026</span>
+          <span><strong>Prazo Final:</strong> <strong>Vigente</strong></span>
+        </div>
+
+        <div class="dossier-box">
+          <div class="dossier-section">
+            <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
+            <p class="dossier-text">Estabelece condições para a negociação de direitos creditórios por instituições financeiras, sociedades de arrendamento mercantil e instituições autorizadas a funcionar pelo Banco Central do Brasil e dispõe sobre as obrigações relativas à prestação de informações ao Banco Central do Brasil e ao atendimento do devedor</p>
+          </div>
+          
+          
+        </div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=164" target="_blank" rel="noopener noreferrer">🌐 Abrir Processo no Portal ↗</a>
+          <a class="doc-btn doc-btn-dou" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=27/11/2026&jornal=515&pagina=164" target="_blank" rel="noopener noreferrer">📜 Publicação Oficial no DOU (Resolução Conjunta)</a>
+        </div>
+      </article>
+
       <article class="dossier-card vertical-seguros" data-deadline-iso="" data-fim-br="Vigente">
         <div class="card-top-meta">
           <div class="badges-left">
@@ -2723,7 +3119,7 @@
           <span class="deadline-pill status-VIGENTE">📜 Publicação Oficial • Ativo</span>
         </div>
 
-        <a class="process-title" href="https://www.in.gov.br" target="_blank" rel="noopener noreferrer">Painel de Monitoramento Fiscal • 22 Habilitações — Receita Federal do Brasil</a>
+        <a class="process-title" href="https://www.in.gov.br" target="_blank" rel="noopener noreferrer">Painel de Monitoramento Fiscal • 51 Habilitações — Receita Federal do Brasil</a>
 
         <div class="dates-row">
           <span><strong>Entidade:</strong> RFB / REIDI</span>
@@ -2734,9 +3130,9 @@
         <div class="dossier-box">
           <div class="dossier-section">
             <div class="dossier-label">📌 Ementa / Objeto Literal (Texto Oficial da Fonte)</div>
-            <p class="dossier-text">Foram identificados 22 Atos Declaratórios Executivos de habilitação e coabilitação ao Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (REIDI) publicados no DO1 nos últimos 30 dias (sem exposição de CNPJ individual nesta página pública).</p>
+            <p class="dossier-text">Foram identificados 51 Atos Declaratórios Executivos de habilitação e coabilitação ao Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (REIDI) publicados no DO1 nos últimos 30 dias (sem exposição de CNPJ individual nesta página pública).</p>
           </div>
-          <div class="dossier-section"><div class="dossier-label">🤖 Resumo Factual Sintético</div><p class="dossier-text">Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal (22 atos nos últimos 30 dias, sem exposição de CNPJ individual).</p></div>
+          <div class="dossier-section"><div class="dossier-label">🤖 Resumo Factual Sintético</div><p class="dossier-text">Monitoramento contínuo das habilitações do REIDI publicadas pela Receita Federal (51 atos nos últimos 30 dias, sem exposição de CNPJ individual).</p></div>
           
         </div>
 
