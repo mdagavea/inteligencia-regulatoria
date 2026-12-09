@@ -107,7 +107,8 @@ REGEX_TEMAS_INTERESSE = re.compile(
     r"carbono|sbce|emiss[oõ]es|gases\s+de\s+efeito\s+estufa|\bgee\b|pb-?mrv|pbce|semc|probioqav|corsia|"
     r"clima|clim[aá]tic|sustent[aá]vel|sustentabilidade|transi[cç][aã]o\s+ecol[oó]gica|tsb|taxonomia|"
     r"licenciamento\s+ambiental|ibama|icmbio|energia|combust[ií]vel|descarboniza|log[ií]stic|"
-    r"minist[eé]rio\s+dos\s+transportes|minist[eé]rio\s+de\s+portos|fazenda|planejamento)",
+    r"minist[eé]rio\s+dos\s+transportes|minist[eé]rio\s+de\s+portos|fazenda|planejamento|"
+    r"(?-i:\bANA\b)|ag[eê]ncia\s+nacional\s+de\s+[aá]guas|\bsnisb\b|seguran[cç]a\s+de\s+barrag\w*)",
     re.IGNORECASE
 )
 
