@@ -120,6 +120,11 @@ def executar_radar(abrir_navegador=True, publicar=True):
     dados_sfn = coletor_sfn.coletar_tudo_aba_sfn()
     dados_sfn = curador_participativo.enriquecer_sfn_com_ia_lote(dados_sfn, PASTA_PROJETO, api_key=api_key)
     print(f"   -> {len(dados_sfn['aprovados'])} processos no filtro temático (+ {len(dados_sfn['fora_do_filtro'])} retidos fora do filtro e gravados em log).")
+    try:
+        import registro_uso_ia
+        registro_uso_ia.imprimir_resumo_uso_ia()
+    except Exception:
+        pass
 
     print("\n[4.5/6] Integrando Atos Oficiais do DOU (PPI, CMN, Debêntures, FMM & Deliberações ANTAQ)...")
     falhas_dou = []

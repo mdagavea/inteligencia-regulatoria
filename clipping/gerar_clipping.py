@@ -127,6 +127,14 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     print("\n[3/5] Verificando lançamentos de hoje/véspera no Brasil Participativo...")
     processos_48h, caminho_radar_uri = obter_novos_processos_participativos_48h(api_key, em_github_actions=em_github_actions)
     print(f"   -> {len(processos_48h)} processo(s) participativo(s) relevante(s) nas últimas 48h.")
+    try:
+        if str(PASTA_RADAR) not in sys.path:
+            sys.path.insert(0, str(PASTA_RADAR))
+        import registro_uso_ia
+        registro_uso_ia.anexar_uso_ia_no_diagnostico(PASTA_PROJETO / "diagnostico" / f"diagnostico_{hoje_iso}.json")
+        registro_uso_ia.imprimir_resumo_uso_ia()
+    except Exception:
+        pass
 
     print("\n[3.5/5] Coletando Atos do dia no Diário Oficial da União (Seção 1, edição extra e Seção 3, lista fechada)...")
     atos_do_dia = coletar_atos_dou_do_dia()

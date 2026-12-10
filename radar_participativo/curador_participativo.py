@@ -94,6 +94,22 @@ Retorne ESTRITAMENTE um objeto JSON no formato:
 """
 
 
+def _registrar_uso_ia_seguro(rotina: str, modelo: str, tentativa: int, resposta_ou_erro, n_itens: int, tam_prompt: int):
+    try:
+        import registro_uso_ia
+        registro_uso_ia.registrar_uso(rotina, modelo, tentativa, resposta_ou_erro, n_itens, tam_prompt)
+    except Exception:
+        pass
+
+
+def _rotina_participativo_segura() -> str:
+    try:
+        import registro_uso_ia
+        return registro_uso_ia.rotina_participativo()
+    except Exception:
+        return "participativo_nuvem" if os.getenv("GITHUB_ACTIONS", "").lower() == "true" else "participativo_pc"
+
+
 def carregar_historico(caminho_json: Path) -> dict:
     if caminho_json.exists():
         try:
@@ -198,10 +214,16 @@ def chamar_gemini_lote(lote_processos: list, api_key: str) -> dict:
                         temperature=temperatura_ia,
                     )
                 )
+                _registrar_uso_ia_seguro(
+                    _rotina_participativo_segura(), modelo, tentativa, resp, len(lote_processos), len(prompt_completo)
+                )
                 if resp and resp.text:
                     resposta_json = json.loads(resp.text)
                     break
             except Exception as e:
+                _registrar_uso_ia_seguro(
+                    _rotina_participativo_segura(), modelo, tentativa, e, len(lote_processos), len(prompt_completo)
+                )
                 ultimo_erro = e
                 codigo_erro, eh_passageiro, direto_contingencia = _classificar_erro_ia(e)
                 if direto_contingencia:
@@ -503,6 +525,7 @@ def curar_estruturacao_e_licitacoes(itens_brutos: list, pasta_projeto: Path, api
                         temperature=temperatura_ia,
                     )
                 )
+                _registrar_uso_ia_seguro("estruturacao", modelo, 1, resp, len(pendentes), len(prompt_full))
                 if resp and resp.text:
                     dados_ia = json.loads(resp.text)
                     for aval in dados_ia.get("itens", []):
@@ -512,6 +535,7 @@ def curar_estruturacao_e_licitacoes(itens_brutos: list, pasta_projeto: Path, api
                     salvar_historico(caminho_hist, historico)
                     break
             except Exception as e:
+                _registrar_uso_ia_seguro("estruturacao", modelo, 1, e, len(pendentes), len(prompt_full))
                 print(f"   [Aviso] Tentativa de curadoria de estruturação com {modelo}: {e}")
                 continue
 
@@ -582,6 +606,7 @@ def enriquecer_sfn_com_ia_lote(dados_sfn: dict, pasta_projeto: Path, api_key: st
                             temperature=temperatura_ia,
                         ),
                     )
+                    _registrar_uso_ia_seguro("sfn", modelo, 1, resp, len(novos_para_ia), len(prompt))
                     if resp and resp.text:
                         parsed = json.loads(resp.text)
                         mapa = {str(r.get("id", "")): (r.get("resumo_ia") or "").strip() for r in parsed.get("resumos", [])}
@@ -593,6 +618,7 @@ def enriquecer_sfn_com_ia_lote(dados_sfn: dict, pasta_projeto: Path, api_key: st
                         salvar_historico(caminho_hist, historico)
                         break
                 except Exception as e:
+                    _registrar_uso_ia_seguro("sfn", modelo, 1, e, len(novos_para_ia), len(prompt))
                     print(f"   [Aviso SFN IA] Tentativa com {modelo}: {e}")
                     continue
         except Exception as e:

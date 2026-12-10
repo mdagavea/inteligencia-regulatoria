@@ -370,6 +370,17 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
         except Exception:
             pass
 
+        uso_ia_payload = {"registros": [], "totais_por_rotina": {}}
+        try:
+            import sys
+            pasta_radar = str(PASTA_CLIPPING.parent / "radar_participativo")
+            if pasta_radar not in sys.path:
+                sys.path.insert(0, pasta_radar)
+            import registro_uso_ia
+            uso_ia_payload = registro_uso_ia.obter_payload_diagnostico()
+        except Exception:
+            pass
+
         payload = {
             "data": hoje_iso,
             "modelo_ia": _sanitizar_texto_diagnostico(modelo_ia) if modelo_ia else None,
@@ -380,6 +391,7 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
             "busca_vip_por_vertical": busca_vip_por_vertical,
             "contagens_por_destino": contagens_destino,
             "contagens_por_vertical": contagens_vertical,
+            "uso_ia": uso_ia_payload,
             "itens": itens_diagnostico,
         }
 
@@ -1172,10 +1184,32 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
                     contents=prompt_final,
                     config=types.GenerateContentConfig(**cfg_kwargs),
                 )
+                try:
+                    import sys
+                    pasta_radar = str(PASTA_CLIPPING.parent / "radar_participativo")
+                    if pasta_radar not in sys.path:
+                        sys.path.insert(0, pasta_radar)
+                    import registro_uso_ia
+                    registro_uso_ia.registrar_uso(
+                        "clipping_curadoria", m, tentativa, response, len(noticias_filtradas), len(prompt_final)
+                    )
+                except Exception:
+                    pass
                 if response and response.text:
                     modelo_usado = m
                     break
             except Exception as e:
+                try:
+                    import sys
+                    pasta_radar = str(PASTA_CLIPPING.parent / "radar_participativo")
+                    if pasta_radar not in sys.path:
+                        sys.path.insert(0, pasta_radar)
+                    import registro_uso_ia
+                    registro_uso_ia.registrar_uso(
+                        "clipping_curadoria", m, tentativa, e, len(noticias_filtradas), len(prompt_final)
+                    )
+                except Exception:
+                    pass
                 ultimo_erro = e
                 codigo_erro, eh_passageiro, direto_contingencia = _classificar_erro_ia(e)
                 if direto_contingencia:
