@@ -113,7 +113,7 @@ jobs:
           git config user.email "actions@github.com"
           # email_dispatch.json NAO entra no commit: contem os e-mails dos destinatarios (repositorio publico).
           # Ele e lido no proprio job, no passo de envio abaixo, direto da pasta de trabalho.
-          git add clipping.html historico/ radar_participativo/historico_processos.json || true
+          git add clipping.html historico/ || true
           if git diff --staged --quiet; then
             echo "Nenhuma alteracao nos arquivos para commit."
           else

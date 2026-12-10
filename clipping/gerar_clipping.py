@@ -26,7 +26,18 @@ def obter_novos_processos_participativos_48h(api_key, em_github_actions=False):
         import publicador_web
 
         candidatos = coletor_participativo.coletar_processos_brasil_participativo()
+        caminho_hist = PASTA_RADAR / "historico_processos.json"
+        cache_antes = set(curador_participativo.carregar_historico(caminho_hist).get("analises_ia", {}).keys())
+        status_ativos = ("LANCADO_48H", "PRAZO_URGENTE", "ABERTO", "PRAZO_NO_ATO", "PRE_PUBLICACAO", "ENCERRADO_RECENTE")
+        do_cache = sum(
+            1
+            for c in candidatos
+            if c.get("status_ciclo") in status_ativos and curador_participativo._chave_cache(c) in cache_antes
+        )
         dossies = curador_participativo.curar_processos_participativos(candidatos, PASTA_RADAR, api_key=api_key)
+        cache_depois = set(curador_participativo.carregar_historico(caminho_hist).get("analises_ia", {}).keys())
+        novas_ia = len(cache_depois - cache_antes)
+        print(f"[PARTICIPATIVO] {do_cache} processos do cache, {novas_ia} novas análises de IA")
 
         recentes = [
             d for d in dossies

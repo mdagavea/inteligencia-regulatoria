@@ -39,7 +39,7 @@ Este repositório unifica dois sistemas autônomos de inteligência executiva da
 ## 2. Como Funciona a Execução Diária na Nuvem (GitHub Actions)
 
 * **Workflow Principal:** [`.github/workflows/clipping_diario_nuvem.yml`](.github/workflows/clipping_diario_nuvem.yml)
-* **Agendamento (`cron`):** Roda automaticamente de **Segunda a Sexta-feira às 07:17 BRT** (`17 10 * * 1-5` UTC) diretamente nos servidores do GitHub (`ubuntu-latest`), **sem depender de nenhum computador local ligado**.
+* **Agendamento e Gatilho Efetivo:** O gatilho efetivo é o **despertador das 08:10 BRT** (`clipping/executar_automatico.bat` / Apps Script, A-063), que aciona o workflow após o Radar local (08:00), o Valor (08:00) e o DOU no INLABS; o `cron` do GitHub Actions (08:10, 09:03 e 10:18 BRT, seg–sex, dentro da faixa 06:30–12:00 BRT) atua como salvaguarda.
 * **Secrets configurados no GitHub (`Settings -> Secrets and variables -> Actions`):**
   - `GEMINI_API_KEY`: Reativada em 05/11/2026 para a curadoria diária do clipping.
   - `GMAIL_USER`: Conta Gmail para leitura Atom de newsletters e envio SMTP.
@@ -55,6 +55,14 @@ Este repositório unifica dois sistemas autônomos de inteligência executiva da
 * **Fontes do clipping:** o boletim de assinante da Agência iNFRA **não é fonte** (conteúdo pago). O site aberto (`agenciainfra.com/blog`, RSS) continua como fonte.
 * **Aviso de projeto piloto:** `AVISO_PILOTO_FRASE` (topo) e `AVISO_PILOTO_TEXTO` (rodapé) mantidos em todas as páginas e no e-mail.
 * **Trava Anti-Duplicidade (`check_hoje`):** Encerra sem gastar tokens se a edição do dia já tiver sido enviada e `forcar_reexecucao` não for `true`.
+* **Dono de cada arquivo de estado (A-083, 10/12/2026):**
+
+| Arquivo de estado | Dono único (quem grava/publica) | Demais consumidores |
+|---|---|---|
+| `radar_participativo/historico_processos.json` | Radar no PC (`gerar_radar.py`, via `push` protegido após `radar.html`) | Clipping na nuvem só lê (não comita no repositório) |
+| `clipping.html` e `historico/*` | Clipping na nuvem (`clipping_diario_nuvem.yml`) | PC só recebe via `pull` |
+| `radar.html` e `index.html` | Radar no PC (`publicador_web.py`) | Clipping na nuvem não altera |
+| `clipping/log_descartados_filtro.txt` e `radar_participativo/log_descartados_filtro.txt` | Locais (PC) | Fora da sincronização (`ARQUIVOS_SINCRONIZADOS`) |
 
 ---
 

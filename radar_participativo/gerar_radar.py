@@ -19,6 +19,33 @@ import publicador_web
 import validador_publicacao
 
 
+def publicar_historico_processos():
+    """Envia radar_participativo/historico_processos.json pelo push protegido (dono único: Radar no PC)."""
+    try:
+        raiz_codigo = str(PASTA_PROJETO.parent)
+        if raiz_codigo not in sys.path:
+            sys.path.insert(0, raiz_codigo)
+        import sincronizar_nuvem
+
+        res = sincronizar_nuvem.push_para_nuvem(
+            "Atualiza memória da IA do Radar (historico_processos.json)",
+            ["radar_participativo/historico_processos.json"],
+        )
+        if res.get("ok"):
+            commit = res.get("commit")
+            if commit:
+                print(f"[HISTORICO] enviado commit {commit[:8]}")
+            else:
+                print("[HISTORICO] sem alterações (já sincronizado)")
+        else:
+            conflitos = ", ".join(res.get("conflitos", [])) or "erro desconhecido"
+            print(f"[HISTORICO] não enviado: conflito ({conflitos})")
+        return res
+    except Exception as exc:
+        print(f"[HISTORICO] não enviado: {exc}")
+        return {"ok": False, "erro": str(exc), "conflitos": [], "enviados": [], "commit": None}
+
+
 def _normalizar_url_dedup(url: str) -> str:
     if not url:
         return ""
@@ -166,6 +193,7 @@ def executar_radar(abrir_navegador=True, publicar=True):
         url_web = publicador_web.publicar_arquivo_html(caminho_atual, "radar.html", "Radar de Inteligência Regulatória — 4 Abas")
         if url_web:
             print(f"   -> Link Web atualizado: {url_web}")
+            publicar_historico_processos()
         elif publicador_web.ULTIMO_BLOQUEIO_OCORREU:
             bloqueado_trava = True
     else:
