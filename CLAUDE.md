@@ -61,6 +61,7 @@ Este repositório unifica dois sistemas autônomos de inteligência executiva da
 |---|---|---|
 | `radar_participativo/historico_processos.json` | Radar no PC (`gerar_radar.py`, via `push` protegido após `radar.html`) | Clipping na nuvem só lê (não comita no repositório) |
 | `clipping.html` e `historico/*` | Clipping na nuvem (`clipping_diario_nuvem.yml`) | PC só recebe via `pull` |
+| `clipping/dados_legislativo/monitor_legislativo.json` | Clipping na nuvem (`clipping_diario_nuvem.yml`) | PC só recebe via `pull` (nunca grava fora da nuvem; Decisão 73) |
 | `radar.html` e `index.html` | Radar no PC (`publicador_web.py`) | Clipping na nuvem não altera |
 | `clipping/log_descartados_filtro.txt` e `radar_participativo/log_descartados_filtro.txt` | Locais (PC) | Fora da sincronização (`ARQUIVOS_SINCRONIZADOS`) |
 

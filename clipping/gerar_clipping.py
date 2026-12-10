@@ -143,6 +143,30 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     else:
         print(f"   [Aviso DOU] {atos_do_dia.get('aviso') or 'Diário Oficial indisponível hoje'}: {atos_do_dia.get('erro', '')}")
 
+    print("\n[3.6/5] Coletando movimentação legislativa no Congresso (Câmara e Senado, sem IA)...")
+    try:
+        import coletor_legislativo
+        congresso = coletor_legislativo.coletar_congresso_do_dia()
+        m_cong = congresso.get("metricas") or {}
+        print(
+            f"   -> Congresso ({congresso.get('janela_br', '')}): "
+            f"{m_cong.get('tramitacao', 0)} tramitação, {m_cong.get('novas', 0)} novas, "
+            f"{m_cong.get('requerimentos', 0)} requerimentos."
+        )
+        if congresso.get("aviso_falha"):
+            print(f"   [Aviso Congresso] {congresso['aviso_falha']}")
+    except Exception as e:
+        print(f"   [Aviso Congresso] Falha ao coletar Congresso: {e}")
+        congresso = {
+            "disponivel": False,
+            "parcial": False,
+            "janela_br": "",
+            "aviso_falha": f"Falha na consulta ao Congresso ({e})",
+            "tramitacao": [],
+            "novas": [],
+            "requerimentos": [],
+        }
+
     print("\n[4/5] Gerando Dashboard HTML 2x2...")
     caminho_data, caminho_atual = renderizador.gerar_html_dashboard(
         dados_curados,
@@ -150,6 +174,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
         processos_recentes=processos_48h,
         caminho_radar_html=caminho_radar_uri,
         atos_do_dia=atos_do_dia,
+        congresso=congresso,
     )
     print(f"   -> Arquivo salvo: {caminho_data}")
     print(f"   -> Versão atualizada: {caminho_atual}")
@@ -166,7 +191,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
         ]
         payload_email = None
         if lista_dest:
-            corpo_email = renderizador.gerar_html_email_resumo(dados_curados, data_fmt, processos_recentes=processos_48h, atos_do_dia=atos_do_dia)
+            corpo_email = renderizador.gerar_html_email_resumo(dados_curados, data_fmt, processos_recentes=processos_48h, atos_do_dia=atos_do_dia, congresso=congresso)
             payload_email = {
                 "assunto": f"🧭 Clipping Diário Executivo DECON/MPOR — {data_fmt}",
                 "destinatarios": lista_dest,

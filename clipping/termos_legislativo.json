@@ -1,0 +1,300 @@
+{
+  "versao": "1.1",
+  "descricao": "Configuração de temas, termos contextuais, exclusões e regras de eventos do monitor legislativo (A-057 r2, Decisões 55, 56, 62, 63, 68, 73 e 74).",
+  "tipos_novas_proposicoes": ["PL", "PLP", "PEC", "MPV", "PDL"],
+  "tipos_requerimentos_camara": ["RIC", "REQ", "PFC"],
+  "tipos_requerimentos_senado": ["REQ", "RQS"],
+  "comissoes_alvo_audiencia": ["CVT", "CDE", "CME", "CFT", "CI", "CAE"],
+  "regras_ctb": {
+    "gatilhos": ["codigo de transito", "9.503", "9503"],
+    "excecoes_concessao": [
+      "concessao", "concessoes", "concessionaria", "concessionarias",
+      "contrato de concessao", "rodovia concedida", "rodovias concedidas",
+      "pedagio", "pedagios", "free flow"
+    ]
+  },
+  "temas_diretos": {
+    "portos_aquaviario": {
+      "exatos": [
+        "portos", "porto organizado", "lei dos portos", "12.815", "12815",
+        "antaq", "afrmm", "cabotagem", "marinha mercante", "fundo da marinha mercante",
+        "autoridade portuaria", "terminal portuario", "terminais portuarios",
+        "instalacao portuaria", "instalacoes portuarias", "infraestrutura portuaria",
+        "arrendamento portuario", "setor portuario", "zona portuaria", "estaleiro", "estaleiros"
+      ],
+      "prefixos": ["portuari", "hidrovi", "aquaviari"]
+    },
+    "aviacao_aeroportos": {
+      "exatos": [
+        "anac", "infraero", "fnac", "fundo nacional da aviacao civil",
+        "codigo brasileiro de aeronautica", "7.565", "7565", "11.182", "11182",
+        "tarifa aeroportuaria", "tarifas aeroportuarias", "infraestrutura aeroportuaria",
+        "aviacao civil", "aviacao regional", "transporte aereo", "servicos aereos",
+        "servico aereo", "empresa aerea", "empresas aereas", "companhia aerea", "companhias aereas"
+      ],
+      "prefixos": ["aeroport", "aerodrom", "aviacao", "aeronav"]
+    },
+    "transportes_rodovias_ferrovias": {
+      "exatos": [
+        "antt", "dnit", "10.233", "10233", "free flow", "pedagio", "pedagios",
+        "transporte rodoviario", "transporte ferroviario", "transporte aquaviario",
+        "transporte de cargas", "transporte de carga", "infraestrutura de transportes",
+        "infraestrutura rodoviaria", "infraestrutura ferroviaria", "logistica de transportes"
+      ],
+      "prefixos": ["rodovi", "ferrovi"]
+    },
+    "mobilidade_urbana": {
+      "exatos": [
+        "mobilidade urbana", "transporte publico", "transporte coletivo", "tarifa zero"
+      ],
+      "prefixos": []
+    },
+    "agencias_reguladoras": {
+      "exatos": [
+        "agencia reguladora", "agencias reguladoras", "governanca regulatoria",
+        "9.986", "9986", "13.848", "13848"
+      ],
+      "prefixos": []
+    },
+    "infraestrutura_financiamento": {
+      "exatos": [
+        "investimento publico", "investimentos publicos",
+        "reidi", "11.488", "12.431", "14.801", "11.478", "11478"
+      ],
+      "prefixos": ["debentur"]
+    },
+    "ppp_garantias": {
+      "exatos": [
+        "parceria publico-privada", "parcerias publico-privadas",
+        "parceria publico privada", "parcerias publico privadas",
+        "ppp", "ppps", "11.079", "11079",
+        "contraprestacao publica", "contraprestacao pecuniaria",
+        "fundo garantidor", "fundos garantidores", "fgp", "fgie",
+        "garantia de ppp", "contragarantia de ppp"
+      ],
+      "prefixos": []
+    },
+    "energia_petroleo_gas": {
+      "exatos": [
+        "energia eletrica", "setor eletrico", "aneel", "anp", "ons", "ccee",
+        "petroleo", "gas natural", "oleo e gas", "transicao energetica",
+        "hidrogenio verde", "tarifa de energia", "mercado livre de energia",
+        "transmissao de energia", "distribuicao de energia", "geracao de energia",
+        "combustivel", "combustiveis", "biocombustivel", "biocombustiveis"
+      ],
+      "prefixos": []
+    },
+    "saneamento_cidades": {
+      "exatos": [
+        "saneamento", "saneamento basico", "11.445", "11445", "14.026", "14026",
+        "drenagem urbana", "aguas pluviais", "residuos solidos",
+        "esgotamento sanitario", "abastecimento de agua", "agua e esgoto",
+        "agencia nacional de aguas"
+      ],
+      "prefixos": []
+    },
+    "mineracao": {
+      "exatos": [
+        "mineracao", "minerais criticos", "mineral critico", "terras raras",
+        "codigo de mineracao", "anm", "agencia nacional de mineracao",
+        "cfem", "lavra mineral", "pesquisa mineral"
+      ],
+      "prefixos": []
+    },
+    "carbono": {
+      "exatos": [
+        "mercado de carbono", "credito de carbono", "creditos de carbono",
+        "sbce", "precificacao de carbono", "descarbonizacao", "15.042", "15042",
+        "emissoes de carbono"
+      ],
+      "prefixos": []
+    },
+    "seguros": {
+      "exatos": [
+        "seguro-garantia", "seguro garantia", "performance bond",
+        "riscos de engenharia", "risco de engenharia",
+        "seguros obrigatorios", "seguro obrigatorio",
+        "decreto-lei 73", "decreto-lei n 73", "decreto-lei no 73", "73/1966",
+        "susep", "cnsp", "resseguro", "resseguros",
+        "garantia contratual", "garantias contratuais",
+        "protecao patrimonial mutualista"
+      ],
+      "prefixos": []
+    }
+  },
+  "regras_contextuais": [
+    {
+      "tema": "infraestrutura_financiamento",
+      "gatilhos": ["infraestrutura"],
+      "contextos": [
+        "transporte", "transportes", "rodovia", "rodovias", "rodoviaria", "rodoviario",
+        "ferrovia", "ferrovias", "ferroviaria", "ferroviario", "porto", "portos",
+        "portuaria", "portuario", "aeroporto", "aeroportos", "aeroportuaria", "aeroportuario",
+        "hidrovia", "hidrovias", "hidroviaria", "logistica", "mobilidade", "aviacao",
+        "energia", "eletrica", "petroleo", "gas", "saneamento", "agua", "esgoto",
+        "drenagem", "residuos solidos", "mineracao", "mineral", "minerais", "concessao", "concessoes",
+        "ppp", "parceria publico-privada", "debenture", "debentures", "reidi",
+        "fundo garantidor", "investimento publico", "agencia reguladora", "pedagio", "free flow"
+      ],
+      "exclusoes": []
+    },
+    {
+      "tema": "concessoes_servico_publico",
+      "gatilhos": ["concessao", "concessoes", "concessionaria", "concessionarias"],
+      "contextos": [
+        "servico publico", "servicos publicos", "infraestrutura", "rodovia", "rodovias",
+        "ferrovia", "ferrovias", "porto", "portos", "aeroporto", "aeroportos",
+        "energia", "saneamento", "transporte", "contrato de concessao", "contratos de concessao",
+        "tarifa", "tarifas", "pedagio", "obra publica", "obras publicas",
+        "agencia reguladora", "8.987", "concessao patrocinada", "concessao administrativa", "imovel", "patrimonio"
+      ],
+      "exclusoes": [
+        "concessao de beneficio", "beneficio de prestacao continuada", "bpc",
+        "bolsa familia", "aposentadoria", "pensao por morte", "auxilio-doenca",
+        "auxilio-acidente", "auxilio-reclusao", "salario-maternidade",
+        "licenca-maternidade", "licenca-paternidade", "visto", "cidadania",
+        "naturalizacao", "titulo de cidadao", "comenda", "medalha", "homenagem",
+        "habeas corpus", "anistia", "indulto", "porte de arma", "ferias",
+        "bolsa de estudo", "bolsas de estudo", "credito consignado", "credito rural",
+        "seguro-desemprego", "beneficio assistencial", "beneficio previdenciario",
+        "gratuidade", "paciente", "sus", "programa social"
+      ]
+    },
+    {
+      "tema": "ppp_garantias",
+      "gatilhos": [
+        "conta vinculada", "vinculacao de receitas",
+        "fpe", "fpm", "fundo de participacao dos estados", "fundo de participacao dos municipios"
+      ],
+      "contextos": [
+        "garantia", "garantias", "contragarantia", "contragarantias",
+        "ppp", "parceria publico-privada", "parcerias publico-privadas",
+        "parceria publico privada", "11.079", "concessao", "concessoes",
+        "obrigacao pecuniaria", "obrigacoes pecuniarias", "contraprestacao"
+      ],
+      "exclusoes": []
+    },
+    {
+      "tema": "ppp_garantias",
+      "gatilhos": [
+        "precatorio", "precatorios", "contingenciamento", "nao contingenciavel",
+        "despesa obrigatoria", "despesas obrigatorias", "obrigacoes pecuniarias"
+      ],
+      "contextos": [
+        "ppp", "parceria publico-privada", "parcerias publico-privadas",
+        "parceria publico privada", "11.079", "contraprestacao", "concessao patrocinada",
+        "concessao administrativa"
+      ],
+      "exclusoes": []
+    },
+    {
+      "tema": "seguros",
+      "gatilhos": ["seguro", "seguros", "responsabilidade civil"],
+      "contextos": [
+        "contrato", "contratos", "contratacao", "contratacao publica",
+        "concessao", "concessoes", "obra", "obras", "infraestrutura",
+        "garantia", "garantias", "obrigatorio", "obrigatorios",
+        "edital", "editais", "licitacao", "licitacoes", "empreendimento",
+        "rodovia", "porto", "aeroporto", "energia", "saneamento", "transporte", "federais"
+      ],
+      "exclusoes": [
+        "seguro-desemprego", "seguro desemprego",
+        "seguro-defeso", "seguro defeso",
+        "seguro rural", "seguro agricola", "seguro pecuario",
+        "plano de saude", "planos de saude", "seguro de saude", "seguros de saude", "seguro saude"
+      ]
+    },
+    {
+      "tema": "energia_petroleo_gas",
+      "gatilhos": ["transmissao", "distribuicao", "geracao"],
+      "contextos": ["energia", "eletrica", "eletrico", "gas natural", "petroleo", "combustivel", "combustiveis", "aneel", "anp"],
+      "exclusoes": []
+    },
+    {
+      "tema": "saneamento_cidades",
+      "gatilhos": ["agua", "esgoto", "drenagem"],
+      "contextos": ["saneamento", "tratamento", "esgotamento", "pluvial", "pluviais", "abastecimento", "alagamento", "11.445", "rede publica"],
+      "exclusoes": ["agua mineral", "parque aquatico"]
+    },
+    {
+      "tema": "portos_aquaviario",
+      "gatilhos": ["arrendamento", "arrendamentos"],
+      "contextos": ["porto", "portos", "portuario", "portuaria", "terminal", "aeroporto", "ferrovia", "infraestrutura", "12.815", "antaq"],
+      "exclusoes": ["arrendamento rural", "arrendamento mercantil", "leasing"]
+    }
+  ],
+  "exclusoes_globais": [
+    "seguro-desemprego",
+    "seguro desemprego",
+    "seguro-defeso",
+    "seguro defeso",
+    "seguro rural",
+    "plano de saude",
+    "planos de saude",
+    "seguro de saude",
+    "seguros de saude",
+    "gratuidade para paciente",
+    "transporte de pacientes",
+    "tratamento fora do domicilio",
+    "transporte escolar",
+    "transporte de animais",
+    "transporte de caes",
+    "transporte de gatos",
+    "transporte de orgaos",
+    "concessao de beneficio de prestacao continuada",
+    "beneficio de prestacao continuada",
+    "titulo de cidadao",
+    "dia nacional do",
+    "dia nacional da",
+    "semana nacional do",
+    "semana nacional da",
+    "denomina rodovia",
+    "denomina-se rodovia",
+    "denomina trecho",
+    "denomina ponte",
+    "denomina viaduto",
+    "denomina aeroporto",
+    "denomina trevo",
+    "denomina travessia",
+    "para denominar",
+    "radiodifusao",
+    "radiodifusao comunitaria",
+    "servico de radiodifusao",
+    "caes farejadores",
+    "defesa agropecuaria",
+    "codigo eleitoral",
+    "4.737",
+    "voto em transito",
+    "concessao de beneficios",
+    "transporte aereo de sangue",
+    "transporte de sangue",
+    "da o nome de",
+    "confere o nome de",
+    "inscreve o nome de",
+    "livro dos herois"
+  ],
+  "ministerios_alvo": [
+    "portos e aeroportos",
+    "ministro de estado de portos e aeroportos",
+    "ministro de portos e aeroportos",
+    "ministerio de portos e aeroportos",
+    "ministerio dos transportes",
+    "ministro dos transportes",
+    "ministro de estado dos transportes"
+  ],
+  "padroes_fiscalizacao": [
+    "tribunal de contas da uniao",
+    "tcu",
+    "procedimento fiscalizatorio",
+    "proposta de fiscalizacao e controle",
+    "fiscalizacao e controle",
+    "auditoria operacional",
+    "auditoria pelo tribunal de contas",
+    "art. 71, inciso iv",
+    "art. 71, iv",
+    "art. 71, inciso vii",
+    "art. 71, vii",
+    "art. 90, inciso x",
+    "art. 90, x"
+  ]
+}

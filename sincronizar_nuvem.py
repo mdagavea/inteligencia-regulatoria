@@ -43,9 +43,11 @@ ARQUIVOS_SINCRONIZADOS = [
     ".github/workflows/disparo_email.yml",
     ".github/workflows/clipping_diario_nuvem.yml",
     "clipping/coletor.py",
+    "clipping/coletor_legislativo.py",
     "clipping/curador.py",
     "clipping/renderizador.py",
     "clipping/gerar_clipping.py",
+    "clipping/termos_legislativo.json",
     "clipping/executar_clipping.bat",
     "clipping/executar_automatico.bat",
     "clipping/INSTRUCOES.md",
@@ -109,7 +111,7 @@ def deve_sincronizar_no_pull(path: str) -> bool:
     return (
         path in ARQUIVOS_SINCRONIZADOS
         or path.startswith("historico/")
-        or path in ("clipping.html", "radar.html")
+        or path in ("clipping.html", "radar.html", "clipping/dados_legislativo/monitor_legislativo.json")
     )
 
 

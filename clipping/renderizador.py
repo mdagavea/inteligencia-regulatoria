@@ -922,6 +922,7 @@ TEMPLATE_HTML = """<!DOCTYPE html>
     </div>
 
     {secao_atos_dia_html}
+    {secao_congresso_html}
 
     {faixa_participativo_html}
 
@@ -1467,11 +1468,165 @@ def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
     )
 
 
+def _truncar_ementa_congresso(texto: str, limite: int = 240) -> str:
+    limpa = " ".join(str(texto or "").split())
+    if len(limpa) <= limite:
+        return limpa
+    corte = limpa[: limite - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return (corte or limpa[: limite - 1]) + "…"
+
+
+def _formatar_data_congresso(data_iso: str) -> str:
+    if len(str(data_iso or "")) >= 10 and str(data_iso)[4] == "-":
+        p = str(data_iso)[:10].split("-")
+        return f"{p[2]}/{p[1]}/{p[0]}"
+    return str(data_iso or "")
+
+
+def render_secao_congresso(congresso):
+    """Renderiza a seção 'Congresso' (Câmara e Senado) no painel web, após 'Atos do dia'."""
+    if congresso is None:
+        return ""
+    disponivel = bool(congresso.get("disponivel", False))
+    aviso_falha = _esc_html_ato(congresso.get("aviso_falha") or "")
+    janela_br = _esc_html_ato(congresso.get("janela_br") or "")
+    tram = congresso.get("tramitacao") or []
+    novas = congresso.get("novas") or []
+    reqs = congresso.get("requerimentos") or []
+    total = len(tram) + len(novas) + len(reqs)
+
+    partes = []
+    if not disponivel:
+        msg = aviso_falha or "Falha na consulta às interfaces oficiais da Câmara e do Senado."
+        partes.append(
+            f'<div class="empty-note" style="padding:12px 16px;color:#8A5A12;background:#FFF4D6;'
+            f'border-radius:8px;border:1px solid #E6D3A0;">⚠️ {msg}</div>'
+        )
+        badge = "Fonte indisponível"
+    else:
+        if aviso_falha:
+            partes.append(
+                f'<div class="empty-note" style="padding:10px 14px;margin-bottom:12px;color:#8A5A12;'
+                f'background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ Aviso de fonte: {aviso_falha}</div>'
+            )
+        if total == 0:
+            partes.append(
+                '<div class="empty-note" style="padding:12px 16px;">Sem movimentação dos temas acompanhados na véspera.</div>'
+            )
+            badge = "0 itens"
+        else:
+            blocos_cfg = [
+                ("Tramitação", tram),
+                ("Novas proposições", novas),
+                ("Requerimentos e fiscalização", reqs),
+            ]
+            for titulo_bloco, itens_bloco in blocos_cfg:
+                if not itens_bloco:
+                    continue
+                itens_html = []
+                for it in itens_bloco:
+                    casa = _esc_html_ato(it.get("casa") or "")
+                    ident = _esc_html_ato(it.get("identificacao") or "")
+                    em = _esc_html_ato(_truncar_ementa_congresso(it.get("ementa") or "", 240))
+                    ev = _esc_html_ato(it.get("evento") or "")
+                    dt_br = _esc_html_ato(_formatar_data_congresso(it.get("data_evento") or ""))
+                    org = _esc_html_ato(it.get("orgao") or "")
+                    lk = _esc_html_ato(it.get("url") or "#")
+                    meta_org = f" · {org}" if org else ""
+                    meta_ev = f"{ev} · {dt_br}" if dt_br else ev
+                    itens_html.append(f"""
+              <div class="news-item" style="margin-bottom:10px;">
+                <div class="news-meta">
+                  <span class="source-tag">{casa}</span>
+                  <span style="font-size:11.5px;color:#5B5548;font-weight:600;">{meta_ev}{meta_org}</span>
+                </div>
+                <a class="news-link" href="{lk}" target="_blank" rel="noopener noreferrer">{ident}</a>
+                <p class="news-desc" style="margin-top:3px;">{em}</p>
+              </div>""")
+                partes.append(f"""
+            <div class="subsection" style="margin-bottom:12px;">
+              <div class="subsection-title">{titulo_bloco} ({len(itens_bloco)})</div>
+              {''.join(itens_html)}
+            </div>""")
+            badge = f"{total} ite{'ns' if total != 1 else 'm'}"
+
+    titulo_data = f" ({janela_br})" if janela_br else ""
+    return f"""
+    <section id="congresso" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #6B2D46;">
+      <div class="card-header">
+        <div class="card-header-left">
+          <h2 class="card-title">🏛️ Congresso — Câmara e Senado{titulo_data}</h2>
+        </div>
+        <span class="item-count-badge">{badge}</span>
+      </div>
+      <div class="card-body">
+        {''.join(partes)}
+      </div>
+    </section>"""
+
+
+def render_secao_congresso_email(congresso, incluir_ementa=True):
+    """Renderiza a seção 'Congresso' no corpo do e-mail corporativo, após 'Atos do dia'."""
+    if congresso is None:
+        return ""
+    disponivel = bool(congresso.get("disponivel", False))
+    aviso_falha = _esc_html_ato(congresso.get("aviso_falha") or "")
+    janela_br = _esc_html_ato(congresso.get("janela_br") or "")
+    tram = congresso.get("tramitacao") or []
+    novas = congresso.get("novas") or []
+    reqs = congresso.get("requerimentos") or []
+    total = len(tram) + len(novas) + len(reqs)
+
+    partes = []
+    if not disponivel:
+        msg = aviso_falha or "Falha na consulta às interfaces oficiais da Câmara e do Senado."
+        partes.append(f'<div style="font-size:13px;color:#8A5A12;">⚠️ {msg}</div>')
+    else:
+        if aviso_falha:
+            partes.append(f'<div style="font-size:12.5px;color:#8A5A12;margin-bottom:8px;">⚠️ Aviso de fonte: {aviso_falha}</div>')
+        if total == 0:
+            partes.append('<div style="font-size:13px;color:#6B6457;">Sem movimentação dos temas acompanhados na véspera.</div>')
+        else:
+            for titulo_bloco, itens_bloco in (
+                ("Tramitação", tram),
+                ("Novas proposições", novas),
+                ("Requerimentos e fiscalização", reqs),
+            ):
+                if not itens_bloco:
+                    continue
+                linhas = []
+                for it in itens_bloco:
+                    casa = _esc_html_ato(it.get("casa") or "")
+                    ident = _esc_html_ato(it.get("identificacao") or "")
+                    em = _esc_html_ato(_truncar_ementa_congresso(it.get("ementa") or "", 180)) if incluir_ementa else ""
+                    ev = _esc_html_ato(it.get("evento") or "")
+                    dt_br = _esc_html_ato(_formatar_data_congresso(it.get("data_evento") or ""))
+                    org = _esc_html_ato(it.get("orgao") or "")
+                    lk = _esc_html_ato(it.get("url") or "#")
+                    meta_org = f" · {org}" if org else ""
+                    meta_ev = f"{ev} · {dt_br}" if dt_br else ev
+                    em_div = f'<div class="ae">{em}</div>' if em else ""
+                    linhas.append(
+                        f'<div class="ato" style="border-left-color:#6B2D46;">'
+                        f'<a href="{lk}" class="al">[{casa}] {ident}</a> '
+                        f'<span class="am">{meta_ev}{meta_org}</span>{em_div}</div>'
+                    )
+                partes.append(f'<div class="ao">{titulo_bloco} ({len(itens_bloco)})</div>' + "".join(linhas))
+
+    titulo_data = f" ({janela_br})" if janela_br else ""
+    return (
+        '<div class="card" style="border-top:4px solid #6B2D46;">'
+        f'<h3 class="vh" style="color:#6B2D46;">🏛️ Congresso — Câmara e Senado{titulo_data}</h3>'
+        f'{"".join(partes)}</div>'
+    )
+
+
 def _montar_html_email_compacto(
     dados_curados,
     data_formatada,
     processos_recentes=None,
     atos_do_dia=None,
+    congresso=None,
     incluir_ementa_atos=True,
     limites_demais=None,
 ):
@@ -1555,6 +1710,7 @@ def _montar_html_email_compacto(
         )
 
     bloco_atos_email = render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=incluir_ementa_atos)
+    bloco_congresso_email = render_secao_congresso_email(congresso, incluir_ementa=incluir_ementa_atos)
 
     css = (
         "body{margin:0;padding:16px;background:#F4EFE6;font-family:'Segoe UI',Arial,sans-serif;color:#2C2B28}"
@@ -1603,7 +1759,7 @@ def _montar_html_email_compacto(
         f'<h1 class="ht">Clipping Diário Executivo — {data_formatada}</h1>'
         f'<div class="hb"><a href="{url_painel}" class="bp">👉 Abrir Painel Completo ↗</a>'
         '<a href="https://mdagavea.github.io/inteligencia-regulatoria/historico/index.html" class="bs">📚 Acervo de Edições</a></div>'
-        f'</div>{"".join(blocos_email)}{bloco_atos_email}{bloco_part}'
+        f'</div>{"".join(blocos_email)}{bloco_atos_email}{bloco_congresso_email}{bloco_part}'
         '<div class="ft">DECON / MPOR • Curadoria Autônoma de Inteligência Regulatória, Financeira e Tecnológica</div>'
         f'<div class="ap">{AVISO_PILOTO_TEXTO}</div></div></body></html>'
     )
@@ -1615,6 +1771,7 @@ def gerar_html_email_resumo(
     data_formatada,
     processos_recentes=None,
     atos_do_dia=None,
+    congresso=None,
     registrar_diagnostico=True,
 ):
     """Gera o corpo HTML executivo enxuto (Gmail/Outlook) com trava de orçamento em LIMITE_EMAIL_BYTES (92 KB)."""
@@ -1623,17 +1780,18 @@ def gerar_html_email_resumo(
     # Degrau 0: e-mail integral
     html, omitidas = _montar_html_email_compacto(
         dados_curados, data_formatada, processos_recentes=processos_recentes,
-        atos_do_dia=atos_do_dia, incluir_ementa_atos=True, limites_demais=None,
+        atos_do_dia=atos_do_dia, congresso=congresso, incluir_ementa_atos=True, limites_demais=None,
     )
     tam = len(html.encode("utf-8"))
     degrau = 0
     detalhe = "integral"
 
-    # Degrau 1: se exceder LIMITE_EMAIL_BYTES, retira ementa longa dos Atos do dia (mantém título + link)
-    if tam > LIMITE_EMAIL_BYTES and atos_do_dia and atos_do_dia.get("atos"):
+    # Degrau 1: se exceder LIMITE_EMAIL_BYTES, retira ementa longa dos Atos do dia e do Congresso (mantém título + link)
+    tem_ementa_extra = bool((atos_do_dia and atos_do_dia.get("atos")) or (congresso and (congresso.get("tramitacao") or congresso.get("novas") or congresso.get("requerimentos"))))
+    if tam > LIMITE_EMAIL_BYTES and tem_ementa_extra:
         html, omitidas = _montar_html_email_compacto(
             dados_curados, data_formatada, processos_recentes=processos_recentes,
-            atos_do_dia=atos_do_dia, incluir_ementa_atos=False, limites_demais=None,
+            atos_do_dia=atos_do_dia, congresso=congresso, incluir_ementa_atos=False, limites_demais=None,
         )
         tam = len(html.encode("utf-8"))
         degrau = 1
@@ -1661,7 +1819,7 @@ def gerar_html_email_resumo(
             limites_demais[ch_max] = max(0, limites_demais[ch_max] - passo)
             html, omitidas = _montar_html_email_compacto(
                 dados_curados, data_formatada, processos_recentes=processos_recentes,
-                atos_do_dia=atos_do_dia, incluir_ementa_atos=incluir_em, limites_demais=limites_demais,
+                atos_do_dia=atos_do_dia, congresso=congresso, incluir_ementa_atos=incluir_em, limites_demais=limites_demais,
             )
             tam = len(html.encode("utf-8"))
 
@@ -1678,7 +1836,7 @@ def gerar_html_email_resumo(
     return html
 
 
-def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None):
+def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None, congresso=None):
     """Gera o arquivo HTML com data de hoje, salva no repositório histórico e atualiza clipping_atual.html."""
     hoje = datetime.now()
     hoje_iso = hoje.strftime("%Y-%m-%d")
@@ -1766,6 +1924,7 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
 
     header_pill, faixa_html = render_faixa_participativo(processos_recentes or [], caminho_radar_html=caminho_radar_html)
     secao_atos_html = render_secao_atos_do_dia(atos_do_dia)
+    secao_congresso_html = render_secao_congresso(congresso)
     resumo_wpp = gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=processos_recentes)
 
     html_final = TEMPLATE_HTML.format(
@@ -1776,6 +1935,7 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
         badge_participativo_header=header_pill,
         seletor_historico_html=seletor_historico_html,
         secao_atos_dia_html=secao_atos_html,
+        secao_congresso_html=secao_congresso_html,
         faixa_participativo_html=faixa_html,
         blocos_html="\n".join(blocos),
     )
