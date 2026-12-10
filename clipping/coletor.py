@@ -478,6 +478,12 @@ def _formatar_titulo_caixa_alta(titulo_bruto: str) -> str:
     return " ".join(resultado)
 
 
+_RE_ENERGIA_TERMOS_CURTOS = re.compile(
+    r"\b(?:aneel|ccee|anp|ons|enel|light|cemig|copel)\b",
+    re.IGNORECASE,
+)
+
+
 def _classificar_vertical_boletim(titulo: str, resumo: str) -> str:
     texto = f"{titulo} {resumo}".lower()
     if any(k in texto for k in ["debênture", "debenture", "lei 12.431", "lei 14.801", "fidc", "mercado de capitais", "emissão de", "títulos incentivados", "anbima", "cvm", "reidi"]):
@@ -488,6 +494,14 @@ def _classificar_vertical_boletim(titulo: str, resumo: str) -> str:
         return "seguros"
     if any(k in texto for k in ["inteligência artificial", " ia ", " ai ", "data center", "automação", "software", "govtech", "transformação digital"]):
         return "tech"
+    if _RE_ENERGIA_TERMOS_CURTOS.search(texto) or any(k in texto for k in [
+        "petrobras", "eletrobras", "equatorial", "neoenergia",
+        "energia elétrica", "setor elétrico", "mercado livre de energia",
+        "leilão de transmissão", "leilão de energia", "leilão de baterias", "reserva de capacidade",
+        "distribuidora de energia", "transmissão de energia", "geração de energia",
+        "petróleo", "gás natural", "combustíveis", "pré-sal", "tarifa de energia",
+    ]):
+        return "energia"
     if any(k in texto for k in ["concessão", "concessões", "leilão", "outorga", "ppi", "pnd", "antt", "anac", "antaq", "rodovia", "ferrovia", "porto", "aeroporto", "hidrovia", "reequilíbrio"]):
         return "infra"
     return "outros"
@@ -523,7 +537,7 @@ def _parse_boletim_agencia_infra(html_content: str, base_url: str, published_str
         "mpor", "portos e aeroportos", "ministério dos transportes", "antaq", "anac", "antt",
         "ppi", "pnd", "evtea", "debênture", "reidi", "arrendamento", "concessão", "concessões",
         "reequilíbrio", "fmm", "marinha mercante", "saf", "probioqav", "tcu", "secexconsenso",
-        "ferrovi", "rodovi", "portuári", "aeroport", "tup", "hidrovi", "bndes", "aneel",
+        "ferrovi", "rodovi", "portuári", "aeroport", "tup", "hidrovi", "bndes",
     )
     termos_rotina_ignorar = (
         "autorizou o diretor",
@@ -582,6 +596,8 @@ def _parse_boletim_agencia_infra(html_content: str, base_url: str, published_str
             if resumo:
                 titulo_limpo = _formatar_titulo_caixa_alta(tit_cand)
                 vert = _classificar_vertical_boletim(titulo_limpo, resumo)
+                if vert == "outros" and escopo == "iNFRAEnergia":
+                    vert = "energia"
                 itens.append({
                     "title": titulo_limpo,
                     "link": f"{base_url}#{rep_idx}",
@@ -618,7 +634,7 @@ def _parse_boletim_agencia_infra(html_content: str, base_url: str, published_str
             txt_low = txt_item.lower()
             if any(ign in txt_low for ign in termos_rotina_ignorar):
                 continue
-            if not any(k in txt_low for k in palavras_chave_atos):
+            if not (any(k in txt_low for k in palavras_chave_atos) or _RE_ENERGIA_TERMOS_CURTOS.search(txt_low)):
                 continue
             if txt_item in atos_vistos:
                 continue
@@ -928,15 +944,24 @@ def fetch_all_raw_news(when="24h"):
     """
     queries = {
         "infra": {
-            "nome": "Infraestrutura & Outorgas",
+            "nome": "Transportes, Logística & Outorgas",
             "query": '(concessão OR leilão OR outorga OR PPI OR reequilíbrio OR arrendamento OR "free flow" OR "contas vinculadas" OR "reforma tributária" OR TCU) (ANTT OR ANAC OR ANTAQ OR rodovia OR ferrovia OR porto OR aeroporto OR hidrovia OR dragagem)',
             "vip_query": '(concessão OR leilão OR outorga OR PPI OR arrendamento OR "free flow" OR "contas vinculadas" OR TCU OR ANTT OR ANAC OR ANTAQ OR ferrovia OR rodovia OR porto OR aeroporto OR hidrovia OR dragagem)',
             "extra_vip_queries": [
-                '("agência reguladora" OR ANTT OR ANTAQ OR ANAC OR ANP OR ANEEL) (diretoria OR sabatina OR vacância)',
+                '("agência reguladora" OR ANTT OR ANTAQ OR ANAC) (diretoria OR sabatina OR vacância)',
                 '(Abdib OR "Associação Brasileira da Infraestrutura")',
                 # Decisao 47 (07/12/2026), ajuste de Marcos: plurais e "infraestrutura" em busca separada,
                 # para somar matérias sem tirar espaço da busca principal (que ficou como antes).
                 '(infraestrutura OR concessões OR leilões OR outorgas OR arrendamentos OR rodovias OR ferrovias OR portos OR aeroportos OR hidrovias)',
+            ],
+        },
+        "energia": {
+            "nome": "Energia",
+            "query": '(ANEEL OR CCEE OR ONS OR ANP OR "setor elétrico" OR "mercado livre de energia" OR "leilão de transmissão" OR "leilão de baterias" OR "energia elétrica" OR "gás natural" OR petróleo) (concessão OR leilão OR outorga OR regulação OR tarifa OR transmissão OR distribuição OR geração OR renovação OR Petrobras)',
+            "vip_query": '(ANEEL OR CCEE OR ONS OR ANP OR "setor elétrico" OR "mercado livre de energia" OR "energia elétrica" OR "gás natural" OR petróleo OR Petrobras OR Eletrobras OR Enel OR Light OR "leilão de transmissão" OR "leilão de baterias" OR "leilão de energia")',
+            "extra_vip_queries": [
+                '("agência reguladora" OR ANEEL OR ANP) (diretoria OR sabatina OR vacância OR decisão OR norma)',
+                '("distribuidora de energia" OR "transmissão de energia" OR "geração de energia" OR "armazenamento de energia" OR "reserva de capacidade" OR "pré-sal" OR "gás natural" OR "combustíveis") (leilão OR concessão OR renovação OR regulação OR ANEEL OR ANP)',
             ],
         },
         "seguros": {
@@ -1016,6 +1041,11 @@ def fetch_all_raw_news(when="24h"):
             'site:poder360.com.br (infraestrutura OR concessão OR leilão OR porto OR aeroporto OR ferrovia OR rodovia OR hidrovia OR aviação OR ANTT OR ANTAQ OR ANAC OR debêntures OR REIDI OR seguro OR SUSEP OR carbono OR SBCE OR "mercado de capitais")',
             8,
             "infra",
+        ),
+        (
+            'site:poder360.com.br (ANEEL OR ANP OR CCEE OR ONS OR "energia elétrica" OR "setor elétrico" OR "mercado livre de energia" OR petróleo OR "gás natural" OR Petrobras OR Eletrobras OR Enel OR Light OR "leilão de transmissão" OR "leilão de baterias" OR "leilão de energia")',
+            6,
+            "energia",
         ),
         (
             'site:poder360.com.br (ministério OR estatal OR comissão OR liderança OR Congresso OR Senado OR Câmara OR "reforma ministerial" OR veto)',

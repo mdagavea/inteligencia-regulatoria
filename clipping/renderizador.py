@@ -18,6 +18,14 @@ MEDALHOES_SVG = {
         <path d="M28 58 C30 74 70 74 72 58"/><path d="M24 62 L28 56 L34 61"/><path d="M76 62 L72 56 L66 61"/>
       </g>
     </svg>""",
+    "energia": """<svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#5B4B8A"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="54,23 32,54 48,54 44,77 68,46 52,46"/>
+      </g>
+    </svg>""",
     "seguros": """<svg viewBox="0 0 100 100" width="44" height="44">
       <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
       <circle cx="50" cy="50" r="41" fill="#D2694A"/>
@@ -90,6 +98,10 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       --color-infra: #1F3A5F;
       --dark-infra: #162944;
       --bg-infra: #E6ECF4;
+
+      --color-energia: #5B4B8A;
+      --dark-energia: #423568;
+      --bg-energia: #EEEBF6;
       
       --color-seguros: #D2694A;
       --dark-seguros: #B55437;
@@ -299,8 +311,24 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       z-index: 2;
     }}
 
+    .masonry-two-cols {{
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }}
+
+    .masonry-col {{
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }}
+
     @media (max-width: 960px) {{
-      .grid-dashboard {{
+      .grid-dashboard,
+      .masonry-two-cols {{
         grid-template-columns: 1fr;
       }}
     }}
@@ -406,14 +434,16 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       .card-body {{
         padding: 12px 14px;
       }}
+      .theme-infra .card-body,
       .theme-tech .card-body {{
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
       }}
+      .theme-infra .subsection,
       .theme-tech .subsection {{
-        border-right: none;
-        border-bottom: 1.5px dotted var(--sand-border);
-        padding-right: 0;
-        padding-bottom: 12px;
+        border-right: none !important;
+        border-bottom: 1.5px dotted var(--sand-border) !important;
+        padding-right: 0 !important;
+        padding-bottom: 12px !important;
       }}
       .scenic-footer, .footer-caption {{
         margin-left: -10px;
@@ -421,10 +451,31 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       }}
     }}
 
+    .theme-infra {{ grid-column: 1 / -1; }}
     .theme-infra .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-infra) 0px, var(--color-infra) 14px, var(--dark-infra) 14px, var(--dark-infra) 16px);
     }}
     .theme-infra .item-count-badge {{ color: var(--color-infra); }}
+    .theme-infra .card-body {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }}
+    .theme-infra .subsection {{
+      border-bottom: none;
+      border-right: 1.5px dotted var(--sand-border);
+      padding-right: 14px;
+      padding-bottom: 0;
+    }}
+    .theme-infra .subsection:last-child {{
+      border-right: none;
+      padding-right: 0;
+    }}
+
+    .theme-energia .card-header {{
+      background: repeating-linear-gradient(90deg, var(--color-energia) 0px, var(--color-energia) 14px, var(--dark-energia) 14px, var(--dark-energia) 16px);
+    }}
+    .theme-energia .item-count-badge {{ color: var(--color-energia); }}
 
     .theme-seguros .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-seguros) 0px, var(--color-seguros) 14px, var(--dark-seguros) 14px, var(--dark-seguros) 16px);
@@ -483,6 +534,8 @@ TEMPLATE_HTML = """<!DOCTYPE html>
     .subsection {{
       border-bottom: 1.5px dotted var(--sand-border);
       padding-bottom: 12px;
+      min-width: 0;
+      overflow-wrap: break-word;
     }}
 
     .subsection:last-child {{
@@ -504,6 +557,25 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       margin-bottom: 11px;
       padding-left: 10px;
       border-left: 2.5px solid #E5D7BE;
+    }}
+
+    .news-item.is-destaque {{
+      border-left: 3px solid #D2694A;
+      background: #FFF9EE;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+    }}
+
+    .destaque-badge {{
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #B5462B;
+      background: #FBE9E0;
+      border: 1px solid #E8B8A4;
+      padding: 1px 6px;
+      border-radius: 10px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }}
 
     .news-item:last-child {{
@@ -784,16 +856,6 @@ TEMPLATE_HTML = """<!DOCTYPE html>
     }}
   </style>
   <script>
-    function toggleAllDrawers() {{
-      const drawers = document.querySelectorAll('details.radar-drawer');
-      const btn = document.getElementById('btn-toggle-drawers');
-      const anyClosed = Array.from(drawers).some(d => !d.open);
-      drawers.forEach(d => d.open = anyClosed);
-      if (btn) {{
-        btn.textContent = anyClosed ? '➖ Recolher Radares Complementares' : '➕ Expandir Todos os Radares';
-      }}
-    }}
-
     function navegarHistorico(arquivo) {{
       if (!arquivo) return;
       const inHistorico = window.location.pathname.replace(/\\\\/g, '/').includes('/historico/');
@@ -851,7 +913,6 @@ TEMPLATE_HTML = """<!DOCTYPE html>
         <button id="btn-copy-whatsapp" class="whatsapp-btn" onclick="copyWhatsAppSummary()" title="Copia o resumo executivo formatado para colar no Grupo da Diretoria no WhatsApp">📲 Copiar Resumo WhatsApp</button>
         {badge_participativo_header}
         {seletor_historico_html}
-        <button id="btn-toggle-drawers" class="toggle-drawers-btn" onclick="toggleAllDrawers()">➕ Expandir Todos os Radares</button>
         <span class="date-stamp">📅 {data_formatada}</span>
       </div>
     </header>
@@ -939,46 +1000,49 @@ TEMPLATE_HTML = """<!DOCTYPE html>
 
 
 def render_bloco(chave_tema, titulo, itens):
-    """Renderiza um quadrante temático com Medalhão Setorial, Destaques Principais e Gaveta Expansível."""
-    destaques = [it for it in itens if it.get("camada") == "destaque"][:4]
-    if not destaques:
-        destaques = itens[:3]
-    ids_destaques = {id(it) for it in destaques}
-    complementares = [it for it in itens if id(it) not in ids_destaques]
+    """Renderiza um bloco temático com Medalhão Setorial e todas as matérias abertas (destaques primeiro, sem gaveta)."""
+    destaques_marcados = [it for it in itens if it.get("camada") == "destaque"]
+    ids_destaques = {id(it) for it in destaques_marcados}
 
-    n_dest = len(destaques)
-    n_comp = len(complementares)
-    if n_comp > 0:
-        badge_texto = f"{n_dest} destaque{'s' if n_dest != 1 else ''} + {n_comp} no radar"
+    n_total = len(itens)
+    n_dest = len(destaques_marcados)
+    if n_dest > 0:
+        badge_texto = f"{n_total} matéria{'s' if n_total != 1 else ''}, {n_dest} destaque{'s' if n_dest != 1 else ''}"
     else:
-        badge_texto = f"{n_dest} matéria{'s' if n_dest != 1 else ''}"
+        badge_texto = f"{n_total} matéria{'s' if n_total != 1 else ''}"
 
     medalhao_svg = MEDALHOES_SVG.get(chave_tema, "")
 
-    # Agrupa os destaques por subseção
+    # Agrupa todas as matérias por subseção; em cada subseção, destaques vêm primeiro
     subsecoes = {}
-    for it in destaques:
+    for it in itens:
         sub = it.get("subsecao", "Geral")
         if sub not in subsecoes:
             subsecoes[sub] = []
         subsecoes[sub].append(it)
 
     corpo_html = []
-    if not destaques:
+    if not itens:
         corpo_html.append('<div class="empty-note">Nenhum evento relevante registrado no período.</div>')
     else:
         for sub_nome, lista in subsecoes.items():
+            lista_ordenada = [it for it in lista if id(it) in ids_destaques] + [
+                it for it in lista if id(it) not in ids_destaques
+            ]
             itens_sub_html = []
-            for item in lista:
+            for item in lista_ordenada:
+                eh_dest = id(item) in ids_destaques
                 fonte = item.get("fonte", "Fonte")
                 link = item.get("link", "#")
                 titulo_item = item.get("titulo", "")
                 resumo = item.get("resumo", "")
+                classe_item = "news-item is-destaque" if eh_dest else "news-item"
+                selo_dest = '<span class="destaque-badge">★ Destaque</span>' if eh_dest else ""
 
                 itens_sub_html.append(f"""
-            <div class="news-item">
+            <div class="{classe_item}">
               <div class="news-meta">
-                <span class="source-tag">{fonte}</span>
+                <span class="source-tag">{fonte}</span>{selo_dest}
               </div>
               <a class="news-link" href="{link}" target="_blank" rel="noopener noreferrer">{titulo_item}</a>
               <p class="news-desc">{resumo}</p>
@@ -990,38 +1054,8 @@ def render_bloco(chave_tema, titulo, itens):
             {''.join(itens_sub_html)}
           </div>""")
 
-    gaveta_html = ""
-    if complementares:
-        itens_comp_html = []
-        for item in complementares:
-            fonte = item.get("fonte", "Fonte")
-            sub = item.get("subsecao", "Geral")
-            link = item.get("link", "#")
-            titulo_item = item.get("titulo", "")
-            resumo = item.get("resumo", "")
-            itens_comp_html.append(f"""
-            <div class="radar-compact-item">
-              <div class="news-meta">
-                <span class="source-tag">{fonte}</span>
-                <span class="subsecao-pill">{sub}</span>
-              </div>
-              <a class="news-link" href="{link}" target="_blank" rel="noopener noreferrer">{titulo_item}</a>
-              <p class="news-desc">{resumo}</p>
-            </div>""")
-
-        gaveta_html = f"""
-        <details class="radar-drawer">
-          <summary class="radar-drawer-summary">
-            <span>📂 Radar Complementar (+{n_comp} matéria{'s' if n_comp != 1 else ''} relevante{'s' if n_comp != 1 else ''} no período)</span>
-            <span class="drawer-chevron">Expandir lista ▾</span>
-          </summary>
-          <div class="radar-drawer-content">
-            {''.join(itens_comp_html)}
-          </div>
-        </details>"""
-
     return f"""
-      <div class="theme-card theme-{chave_tema}">
+      <div id="vertical-{chave_tema}" class="theme-card theme-{chave_tema}">
         <div class="card-header">
           <div class="card-header-left">
             <div class="medallion-wrap">{medalhao_svg}</div>
@@ -1031,7 +1065,7 @@ def render_bloco(chave_tema, titulo, itens):
         </div>
         <div class="card-body">
           {''.join(corpo_html)}
-        </div>{gaveta_html}
+        </div>
       </div>"""
 
 
@@ -1251,7 +1285,8 @@ def gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=None
         "",
     ]
     icones = {
-        "infra": ("⚓", "Infraestrutura & Outorgas"),
+        "infra": ("⚓", "Transportes, Logística & Outorgas"),
+        "energia": ("⚡", "Energia"),
         "seguros": ("🛡️", "Seguros & Grandes Riscos"),
         "carbono": ("🍃", "Carbono & Transição Climática"),
         "divida": ("📈", "Dívida & Mercado de Capitais"),
@@ -1274,7 +1309,7 @@ def gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=None
         linhas.append(f"🏛️ *Brasil Participativo (48h):* {qtd_part} novo(s) processo(s) aberto(s).")
         linhas.append("")
 
-    linhas.append("🔗 *Acesse o Painel Completo e Radares Complementares:*")
+    linhas.append("🔗 *Acesse o Painel Completo:*")
     linhas.append("https://mdagavea.github.io/inteligencia-regulatoria/clipping.html")
     return "\n".join(linhas)
 
@@ -1365,8 +1400,34 @@ def render_secao_atos_do_dia(atos_do_dia):
     </section>"""
 
 
-def render_secao_atos_do_dia_email(atos_do_dia):
-    """Renderiza a seção 'Atos do dia' no corpo do e-mail corporativo."""
+LIMITE_EMAIL_BYTES = 92_000
+ULTIMO_ORCAMENTO_EMAIL = {}
+
+
+def obter_orcamento_email() -> dict:
+    """Retorna os dados do último orçamento de tamanho do e-mail gerado (bytes, limite, degrau)."""
+    return dict(ULTIMO_ORCAMENTO_EMAIL)
+
+
+def _registrar_orcamento_email_no_diagnostico(info: dict):
+    """Acrescenta o degrau/orçamento do e-mail ao diagnostico_AAAA-MM-DD.json do dia, se já existir."""
+    try:
+        import json
+        from pathlib import Path
+        hoje_iso = datetime.now().strftime("%Y-%m-%d")
+        arq_diag = Path(__file__).resolve().parent / "diagnostico" / f"diagnostico_{hoje_iso}.json"
+        if not arq_diag.exists():
+            return
+        dados = json.loads(arq_diag.read_text(encoding="utf-8"))
+        if isinstance(dados, dict):
+            dados["orcamento_email"] = dict(info)
+            arq_diag.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
+    """Renderiza a seção 'Atos do dia' no corpo do e-mail corporativo (enxuto; opcionalmente sem ementa longa)."""
     if atos_do_dia is None:
         return ""
     disponivel = bool(atos_do_dia.get("disponivel", False))
@@ -1388,34 +1449,36 @@ def render_secao_atos_do_dia_email(atos_do_dia):
             linhas_a = []
             for a in grupos[org]:
                 tit = _esc_html_ato(a.get("titulo", ""))
-                em = _esc_html_ato(a.get("ementa", ""))
+                em = _esc_html_ato(a.get("ementa", "")) if incluir_ementa else ""
                 lk = _esc_html_ato(a.get("link", "#"))
                 marca = _esc_html_ato(a.get("marca", ""))
-                marca_span = (
-                    f' <span style="font-size:12px;color:#8A5A12;font-weight:normal;">{marca}</span>'
-                    if marca
-                    else ""
+                marca_span = f' <span class="am">{marca}</span>' if marca else ""
+                em_div = f'<div class="ae">{em}</div>' if em else ""
+                linhas_a.append(
+                    f'<div class="ato"><a href="{lk}" class="al">{tit}</a>{marca_span}{em_div}</div>'
                 )
-                em_div = f'<div style="font-size:12.5px;color:#3B3A36;margin-top:2px;line-height:1.4;">{em}</div>' if em else ""
-                linhas_a.append(f"""
-                <div style="margin-bottom:8px;padding-left:10px;border-left:3px solid #1F3A5F;">
-                  <a href="{lk}" style="font-size:13.5px;font-weight:bold;color:#1F3A5F;text-decoration:none;">{tit}</a>{marca_span}
-                  {em_div}
-                </div>""")
-            partes.append(f'<div style="font-size:12px;font-weight:bold;color:#8A7350;text-transform:uppercase;margin:10px 0 6px 0;">{_esc_html_ato(org)}</div>' + "".join(linhas_a))
+            partes.append(f'<div class="ao">{_esc_html_ato(org)}</div>' + "".join(linhas_a))
         conteudo = "".join(partes)
 
-    return f"""
-        <div style="background:#FFFCF6;border:1px solid #E2D5BE;border-top:4px solid #1F3A5F;border-radius:8px;padding:14px 18px;margin-bottom:14px;">
-          <h3 style="margin:0 0 10px 0;font-size:15px;color:#1F3A5F;">📜 Atos do dia — Diário Oficial da União</h3>
-          {conteudo}
-        </div>"""
+    return (
+        '<div class="card" style="border-top:4px solid #1F3A5F;">'
+        '<h3 class="vh" style="color:#1F3A5F;">📜 Atos do dia — Diário Oficial da União</h3>'
+        f'{conteudo}</div>'
+    )
 
 
-def gerar_html_email_resumo(dados_curados, data_formatada, processos_recentes=None, atos_do_dia=None):
-    """Gera o corpo HTML executivo compatível com clientes de e-mail corporativos (Outlook / M365)."""
+def _montar_html_email_compacto(
+    dados_curados,
+    data_formatada,
+    processos_recentes=None,
+    atos_do_dia=None,
+    incluir_ementa_atos=True,
+    limites_demais=None,
+):
+    """Monta o HTML enxuto do e-mail com estilos no <head> e sem indentação extra."""
     configs = [
-        ("infra", "⚓ Infraestrutura & Outorgas", "#1F3A5F"),
+        ("infra", "⚓ Transportes, Logística & Outorgas", "#1F3A5F"),
+        ("energia", "⚡ Energia", "#5B4B8A"),
         ("seguros", "🛡️ Seguros de Grandes Riscos", "#D2694A"),
         ("carbono", "🍃 Mercado de Carbono & Transição Climática", "#2F8291"),
         ("divida", "📈 Instrumentos de Dívida & Mercado de Capitais", "#C18C24"),
@@ -1423,63 +1486,196 @@ def gerar_html_email_resumo(dados_curados, data_formatada, processos_recentes=No
         ("economia", "💵 Economia & Política Fiscal/Tributária", "#2E6B4F"),
         ("tech", "🔍 Tecnologia, IA & Gestão Aplicada", "#3B4D6B"),
     ]
+    url_painel = "https://mdagavea.github.io/inteligencia-regulatoria/clipping.html"
 
     blocos_email = []
+    omitidas_por_vertical = {}
     for chave, titulo, cor in configs:
         itens = dados_curados.get(chave, [])
-        destaques = [it for it in itens if it.get("camada") == "destaque"][:3] or itens[:3]
-        n_comp = max(0, len(itens) - len(destaques))
-        nota_comp = f' <span style="font-size:11px;color:#6B6457;font-weight:normal;">(+{n_comp} no radar web)</span>' if n_comp > 0 else ""
+        if not itens:
+            continue
+        destaques = [it for it in itens if it.get("camada") == "destaque"]
+        if not destaques:
+            destaques = itens[:3]
+        ids_dest = {id(it) for it in destaques}
+        demais = [it for it in itens if id(it) not in ids_dest]
+
+        n_tot = len(itens)
+        n_dest = len(destaques)
+        nota_qtd = f' <span class="vq">({n_tot} matéria{"s" if n_tot != 1 else ""}, {n_dest} destaque{"s" if n_dest != 1 else ""})</span>'
 
         linhas_it = []
         for it in destaques:
-            linhas_it.append(f"""
-            <div style="margin-bottom:12px;padding-left:10px;border-left:3px solid {cor};">
-              <div style="font-size:11px;font-weight:bold;color:#6B6457;margin-bottom:2px;">[{it.get('fonte', 'Fonte')}] • {it.get('subsecao', '')}</div>
-              <a href="{it.get('link', '#')}" style="font-size:14px;font-weight:bold;color:#1F3A5F;text-decoration:none;">{it.get('titulo', '')}</a>
-              <div style="font-size:13px;color:#3B3A36;margin-top:3px;line-height:1.4;">{it.get('resumo', '')}</div>
-            </div>""")
+            linhas_it.append(
+                f'<div class="it" style="border-left:3px solid {cor};">'
+                f'<div class="mt">★ [{it.get("fonte", "Fonte")}] • {it.get("subsecao", "")}</div>'
+                f'<a href="{it.get("link", "#")}" class="tl">{it.get("titulo", "")}</a>'
+                f'<div class="rs">{it.get("resumo", "")}</div></div>'
+            )
 
-        blocos_email.append(f"""
-        <div style="background:#FFFCF6;border:1px solid #E2D5BE;border-top:4px solid {cor};border-radius:8px;padding:14px 18px;margin-bottom:14px;">
-          <h3 style="margin:0 0 12px 0;font-size:15px;color:{cor};">{titulo}{nota_comp}</h3>
-          {''.join(linhas_it)}
-        </div>""")
+        bloco_demais = ""
+        if demais:
+            lim = len(demais) if (limites_demais is None or chave not in limites_demais) else max(0, int(limites_demais[chave]))
+            exibidos = demais[:lim]
+            n_omit = len(demais) - len(exibidos)
+            if n_omit > 0:
+                omitidas_por_vertical[chave] = n_omit
+
+            partes_dm = []
+            if exibidos:
+                itens_compactos = [
+                    f'<li><span class="src">[{it.get("fonte", "Fonte")}]</span> '
+                    f'<a href="{it.get("link", "#")}" class="cl">{it.get("titulo", "")}</a></li>'
+                    for it in exibidos
+                ]
+                partes_dm.append(f'<ul class="dml">{"".join(itens_compactos)}</ul>')
+            if n_omit > 0:
+                partes_dm.append(
+                    f'<div class="dm-more"><a href="{url_painel}#vertical-{chave}" class="dm-link">'
+                    f'+{n_omit} matéria{"s" if n_omit != 1 else ""} desta vertical no painel completo ↗</a></div>'
+                )
+            bloco_demais = (
+                '<div class="dm"><div class="dmt">Demais matérias</div>'
+                f'{"".join(partes_dm)}</div>'
+            )
+
+        blocos_email.append(
+            f'<div class="card" style="border-top:4px solid {cor};">'
+            f'<h3 class="vh" style="color:{cor};">{titulo}{nota_qtd}</h3>'
+            f'{"".join(linhas_it)}{bloco_demais}</div>'
+        )
 
     qtd_part = len(processos_recentes or [])
     bloco_part = ""
     if qtd_part > 0:
-        bloco_part = f"""
-        <div style="background:#FAF6ED;border:1px solid #CDB892;border-left:4px solid #1F3A5F;border-radius:8px;padding:12px 16px;margin-top:16px;font-size:13px;color:#1F3A5F;">
-          🏛️ <strong>Radar Brasil Participativo (Últimas 48h):</strong> {qtd_part} novo(s) processo(s) detectado(s).
-          <a href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html" style="color:#D2694A;font-weight:bold;margin-left:8px;">Abrir Painel do Radar ↗</a>
-        </div>"""
+        bloco_part = (
+            '<div class="part">🏛️ <strong>Radar Brasil Participativo (Últimas 48h):</strong> '
+            f'{qtd_part} novo(s) processo(s) detectado(s). '
+            '<a href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html" class="part-a">Abrir Painel do Radar ↗</a></div>'
+        )
 
-    bloco_atos_email = render_secao_atos_do_dia_email(atos_do_dia)
+    bloco_atos_email = render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=incluir_ementa_atos)
 
-    return f"""<!DOCTYPE html>
-<html lang="pt-BR">
-<body style="margin:0;padding:20px;background-color:#F4EFE6;font-family:'Segoe UI',Arial,sans-serif;color:#2C2B28;">
-  <div style="max-width:740px;margin:0 auto 10px auto;background:#FFF4D6;border:1px solid #E6D3A0;border-radius:6px;padding:4px 10px;text-align:center;font-size:11px;color:#6B5314;">{AVISO_PILOTO_FRASE}</div>
-  <div style="max-width:740px;margin:0 auto;background:#F4EFE6;">
-    <div style="background:#FFFCF6;border:1px solid #CDB892;border-bottom:3px solid #1F3A5F;border-radius:10px;padding:18px 22px;margin-bottom:16px;">
-      <div style="font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#8A7350;text-transform:uppercase;">DECON · Diretoria de Assuntos Econômicos · MPOR</div>
-      <h1 style="margin:4px 0 8px 0;font-size:21px;color:#1F3A5F;">Clipping Diário Executivo — {data_formatada}</h1>
-      <div style="margin-top:12px;">
-        <a href="https://mdagavea.github.io/inteligencia-regulatoria/clipping.html" style="display:inline-block;background:#1F3A5F;color:#FFF8EC;text-decoration:none;font-size:13px;font-weight:bold;padding:9px 18px;border-radius:20px;margin-right:8px;">👉 Abrir Painel Completo & Radares Complementares ↗</a>
-        <a href="https://mdagavea.github.io/inteligencia-regulatoria/historico/index.html" style="display:inline-block;background:#F4EFE6;color:#1F3A5F;border:1px solid #CDB892;text-decoration:none;font-size:12px;font-weight:bold;padding:8px 14px;border-radius:20px;">📚 Acervo de Edições</a>
-      </div>
-    </div>
-    {''.join(blocos_email)}
-    {bloco_atos_email}
-    {bloco_part}
-    <div style="text-align:center;font-size:11px;color:#6B6457;margin-top:18px;padding-top:10px;border-top:1px dotted #CDB892;">
-      DECON / MPOR • Curadoria Autônoma de Inteligência Regulatória, Financeira e Tecnológica
-    </div>
-    <div style="font-size:10.5px;line-height:1.45;color:#6B6457;margin-top:10px;text-align:left;">{AVISO_PILOTO_TEXTO}</div>
-  </div>
-</body>
-</html>"""
+    css = (
+        "body{margin:0;padding:16px;background:#F4EFE6;font-family:'Segoe UI',Arial,sans-serif;color:#2C2B28}"
+        ".av{max-width:740px;margin:0 auto 10px;background:#FFF4D6;border:1px solid #E6D3A0;border-radius:6px;padding:4px 10px;text-align:center;font-size:11px;color:#6B5314}"
+        ".wr{max-width:740px;margin:0 auto;background:#F4EFE6}"
+        ".hd{background:#FFFCF6;border:1px solid #CDB892;border-bottom:3px solid #1F3A5F;border-radius:10px;padding:18px 22px;margin-bottom:16px}"
+        ".hk{font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#8A7350;text-transform:uppercase}"
+        ".ht{margin:4px 0 8px;font-size:21px;color:#1F3A5F}"
+        ".hb{margin-top:12px}"
+        ".bp{display:inline-block;background:#1F3A5F;color:#FFF8EC;text-decoration:none;font-size:13px;font-weight:bold;padding:9px 18px;border-radius:20px;margin:0 8px 6px 0}"
+        ".bs{display:inline-block;background:#F4EFE6;color:#1F3A5F;border:1px solid #CDB892;text-decoration:none;font-size:12px;font-weight:bold;padding:8px 14px;border-radius:20px}"
+        ".card{background:#FFFCF6;border:1px solid #E2D5BE;border-radius:8px;padding:14px 18px;margin-bottom:14px}"
+        ".vh{margin:0 0 12px;font-size:15px}"
+        ".vq{font-size:11px;color:#6B6457;font-weight:normal}"
+        ".it{margin-bottom:12px;padding-left:10px}"
+        ".mt{font-size:11px;font-weight:bold;color:#6B6457;margin-bottom:2px}"
+        ".tl{font-size:14px;font-weight:bold;color:#1F3A5F;text-decoration:none}"
+        ".rs{font-size:13px;color:#3B3A36;margin-top:3px;line-height:1.4}"
+        ".dm{margin-top:10px;padding-top:8px;border-top:1px dotted #CDB892}"
+        ".dmt{font-size:11px;font-weight:bold;color:#8A7350;text-transform:uppercase;margin-bottom:6px}"
+        ".dml{margin:0;padding-left:18px}"
+        ".dml li{margin-bottom:5px;line-height:1.35}"
+        ".src{font-size:11px;font-weight:bold;color:#6B6457}"
+        ".cl{font-size:13px;color:#1F3A5F;text-decoration:none}"
+        ".dm-more{margin-top:7px;font-size:12px;font-weight:bold}"
+        ".dm-link{color:#D2694A;text-decoration:none}"
+        ".ao{font-size:12px;font-weight:bold;color:#8A7350;text-transform:uppercase;margin:10px 0 6px}"
+        ".ato{margin-bottom:8px;padding-left:10px;border-left:3px solid #1F3A5F}"
+        ".al{font-size:13.5px;font-weight:bold;color:#1F3A5F;text-decoration:none}"
+        ".am{font-size:12px;color:#8A5A12;font-weight:normal}"
+        ".ae{font-size:12.5px;color:#3B3A36;margin-top:2px;line-height:1.4}"
+        ".part{background:#FAF6ED;border:1px solid #CDB892;border-left:4px solid #1F3A5F;border-radius:8px;padding:12px 16px;margin-top:16px;font-size:13px;color:#1F3A5F}"
+        ".part-a{color:#D2694A;font-weight:bold;margin-left:8px;text-decoration:none}"
+        ".ft{text-align:center;font-size:11px;color:#6B6457;margin-top:18px;padding-top:10px;border-top:1px dotted #CDB892}"
+        ".ap{font-size:10.5px;line-height:1.45;color:#6B6457;margin-top:10px;text-align:left}"
+        "@media(max-width:600px){body{padding:8px}.hd,.card{padding:12px 14px}.ht{font-size:18px}}"
+    )
+
+    html = (
+        f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1.0">'
+        f'<style>{css}</style></head><body>'
+        f'<div class="av">{AVISO_PILOTO_FRASE}</div>'
+        f'<div class="wr"><div class="hd">'
+        '<div class="hk">DECON · Diretoria de Assuntos Econômicos · MPOR</div>'
+        f'<h1 class="ht">Clipping Diário Executivo — {data_formatada}</h1>'
+        f'<div class="hb"><a href="{url_painel}" class="bp">👉 Abrir Painel Completo ↗</a>'
+        '<a href="https://mdagavea.github.io/inteligencia-regulatoria/historico/index.html" class="bs">📚 Acervo de Edições</a></div>'
+        f'</div>{"".join(blocos_email)}{bloco_atos_email}{bloco_part}'
+        '<div class="ft">DECON / MPOR • Curadoria Autônoma de Inteligência Regulatória, Financeira e Tecnológica</div>'
+        f'<div class="ap">{AVISO_PILOTO_TEXTO}</div></div></body></html>'
+    )
+    return html, omitidas_por_vertical
+
+
+def gerar_html_email_resumo(
+    dados_curados,
+    data_formatada,
+    processos_recentes=None,
+    atos_do_dia=None,
+    registrar_diagnostico=True,
+):
+    """Gera o corpo HTML executivo enxuto (Gmail/Outlook) com trava de orçamento em LIMITE_EMAIL_BYTES (92 KB)."""
+    global ULTIMO_ORCAMENTO_EMAIL
+
+    # Degrau 0: e-mail integral
+    html, omitidas = _montar_html_email_compacto(
+        dados_curados, data_formatada, processos_recentes=processos_recentes,
+        atos_do_dia=atos_do_dia, incluir_ementa_atos=True, limites_demais=None,
+    )
+    tam = len(html.encode("utf-8"))
+    degrau = 0
+    detalhe = "integral"
+
+    # Degrau 1: se exceder LIMITE_EMAIL_BYTES, retira ementa longa dos Atos do dia (mantém título + link)
+    if tam > LIMITE_EMAIL_BYTES and atos_do_dia and atos_do_dia.get("atos"):
+        html, omitidas = _montar_html_email_compacto(
+            dados_curados, data_formatada, processos_recentes=processos_recentes,
+            atos_do_dia=atos_do_dia, incluir_ementa_atos=False, limites_demais=None,
+        )
+        tam = len(html.encode("utf-8"))
+        degrau = 1
+        detalhe = "atos_sem_ementa"
+
+    # Degrau 2: se ainda exceder LIMITE_EMAIL_BYTES, reduz complementares das verticais mais cheias com link à âncora
+    if tam > LIMITE_EMAIL_BYTES:
+        chaves_ordem = ("infra", "energia", "seguros", "carbono", "divida", "politica", "economia", "tech")
+        limites_demais = {}
+        for ch in chaves_ordem:
+            itens = dados_curados.get(ch, [])
+            if not itens:
+                continue
+            dest = [it for it in itens if it.get("camada") == "destaque"] or itens[:3]
+            limites_demais[ch] = max(0, len(itens) - len(dest))
+
+        incluir_em = (degrau == 0)
+        degrau = 2
+        detalhe = "atos_sem_ementa_e_complementares_limitadas" if not incluir_em else "complementares_limitadas"
+        while tam > LIMITE_EMAIL_BYTES and any(v > 0 for v in limites_demais.values()):
+            # Escolhe a vertical mais cheia; reduz em passo adaptativo para convergir rápido sem excesso
+            ch_max = max(limites_demais, key=lambda k: limites_demais[k])
+            excesso = tam - LIMITE_EMAIL_BYTES
+            passo = max(1, min(limites_demais[ch_max], excesso // 900))
+            limites_demais[ch_max] = max(0, limites_demais[ch_max] - passo)
+            html, omitidas = _montar_html_email_compacto(
+                dados_curados, data_formatada, processos_recentes=processos_recentes,
+                atos_do_dia=atos_do_dia, incluir_ementa_atos=incluir_em, limites_demais=limites_demais,
+            )
+            tam = len(html.encode("utf-8"))
+
+    ULTIMO_ORCAMENTO_EMAIL = {
+        "bytes": tam,
+        "kb": round(tam / 1024, 1),
+        "limite_bytes": LIMITE_EMAIL_BYTES,
+        "degrau": degrau,
+        "detalhe": detalhe,
+        "omitidas_por_vertical": omitidas,
+    }
+    if registrar_diagnostico:
+        _registrar_orcamento_email_no_diagnostico(ULTIMO_ORCAMENTO_EMAIL)
+    return html
 
 
 def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None):
@@ -1526,20 +1722,47 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
         + "</select>"
     )
 
-    configs = [
-        ("infra", "Infraestrutura & Outorgas"),
+    # 1. Topo em largura inteira: Transportes, Logística & Outorgas (chave interna 'infra')
+    blocos = []
+    itens_infra = dados_curados.get("infra", [])
+    if itens_infra:
+        blocos.append(render_bloco("infra", "Transportes, Logística & Outorgas", itens_infra))
+
+    # 2. Demais verticais (exceto tech) em 2 colunas empilhadas e equilibradas pelo nº de matérias (guloso)
+    configs_meio = [
+        ("energia", "Energia"),
         ("seguros", "Seguros de Grandes Riscos"),
         ("carbono", "Mercado de Carbono & Transição Climática"),
         ("divida", "Instrumentos de Dívida & Mercado de Capitais"),
         ("politica", "Política & Articulação Institucional"),
         ("economia", "Economia & Política Fiscal/Tributária"),
-        ("tech", "Tecnologia, IA & Gestão Aplicada"),
     ]
-
-    blocos = []
-    for chave, titulo in configs:
+    col_esq, col_dir = [], []
+    peso_esq, peso_dir = 0, 0
+    for chave, titulo in configs_meio:
         itens = dados_curados.get(chave, [])
-        blocos.append(render_bloco(chave, titulo, itens))
+        if not itens:
+            continue
+        html_card = render_bloco(chave, titulo, itens)
+        if peso_esq <= peso_dir:
+            col_esq.append(html_card)
+            peso_esq += len(itens)
+        else:
+            col_dir.append(html_card)
+            peso_dir += len(itens)
+
+    if col_esq or col_dir:
+        blocos.append(
+            '<div class="masonry-two-cols">'
+            f'<div class="masonry-col">{"".join(col_esq)}</div>'
+            f'<div class="masonry-col">{"".join(col_dir)}</div>'
+            '</div>'
+        )
+
+    # 3. Rodapé em largura inteira: Tecnologia, IA & Gestão Aplicada
+    itens_tech = dados_curados.get("tech", [])
+    if itens_tech:
+        blocos.append(render_bloco("tech", "Tecnologia, IA & Gestão Aplicada", itens_tech))
 
     header_pill, faixa_html = render_faixa_participativo(processos_recentes or [], caminho_radar_html=caminho_radar_html)
     secao_atos_html = render_secao_atos_do_dia(atos_do_dia)

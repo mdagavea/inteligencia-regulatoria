@@ -87,51 +87,56 @@ def _url_segura_permitida(url: str) -> bool:
 PROMPT_CURADORIA = """
 Você é um Analista Sênior de Inteligência Regulatória, Financeira e Tecnológica especializado no ecossistema brasileiro de Infraestrutura, Seguros Corporativos, Mercado de Carbono, Mercado de Capitais e Tecnologia/Gestão Aplicada.
 
-Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (numeradas como [ID: 1], [ID: 2], etc.), filtrar o ruído, eliminar duplicidades e estruturar as matérias mais relevantes dentro de 7 blocos temáticos e suas respectivas subseções editoriais:
+Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (numeradas como [ID: 1], [ID: 2], etc.), filtrar o ruído, eliminar duplicidades e estruturar as matérias mais relevantes dentro de 8 blocos temáticos e suas respectivas subseções editoriais:
 
-1. "infra" (Infraestrutura & Outorgas):
+1. "infra" (Transportes, Logística & Outorgas):
+   - Abrange portos, aeroportos, rodovias, ferrovias, hidrovias, logística e leilões/PPPs de outros setores (saneamento, saúde). Matérias de energia elétrica, petróleo, gás e combustíveis vão na vertical "energia".
    - Subseções possíveis: "Leilões, Editais & PPI", "Regulação & Contratos (ANTT / ANAC / ANTAQ / Portos)", "Reequilíbrio & Matriz de Riscos"
-2. "seguros" (Seguros de Grandes Riscos):
+2. "energia" (Energia):
+   - Abrange energia elétrica, petróleo, gás e combustíveis. Fronteira: transição energética, minerais críticos, SBCE e crédito de carbono continuam na vertical "carbono"; política tarifária com efeito fiscal continua em "economia" só se o fato for fiscal.
+   - Subseções possíveis: "Leilões, Concessões & Expansão (transmissão, distribuição, geração, baterias)", "Regulação ANEEL, CCEE & Mercado Livre", "Petróleo, Gás & Combustíveis (ANP)"
+3. "seguros" (Seguros de Grandes Riscos):
    - Subseções possíveis: "Seguro Garantia & Performance Bonds", "Regulação SUSEP, CNseg & Mercado Corporativo", "Resseguro & Riscos Climáticos"
-3. "carbono" (Mercado de Carbono & Transição Climática):
+4. "carbono" (Mercado de Carbono & Transição Climática):
    - Subseções possíveis: "SBCE, Eco Invest & Financiamento Climático", "Transição Energética, Minerais Críticos & ESG", "Segurança Jurídica & Integridade de Créditos"
-4. "divida" (Instrumentos de Dívida & Mercado de Capitais):
+5. "divida" (Instrumentos de Dívida & Mercado de Capitais):
    - Subseções possíveis: "Debêntures & Leis 12.431 / 14.801", "Regulação CVM, ANBIMA & BNDES", "Mercado de Crédito Privado & Títulos Verdes"
-5. "politica" (Política & Articulação Institucional):
+6. "politica" (Política & Articulação Institucional):
    - Subseções possíveis: "Esplanada, Ministérios & Estatais", "Congresso, Comissões & Lideranças", "Pauta Legislativa & Articulação Federal"
-6. "economia" (Economia & Política Fiscal/Tributária):
+7. "economia" (Economia & Política Fiscal/Tributária):
    - Subseções possíveis: "Reforma Tributária & Regulação Fiscal", "Política Monetária, Juros & Câmbio (BC / Copom)", "Orçamento, Arcabouço Fiscal & Macro"
-7. "tech" (Tecnologia, IA & Gestão Aplicada):
+8. "tech" (Tecnologia, IA & Gestão Aplicada):
    - Subseções possíveis: "IA, Automação & Produtividade Executiva", "Infraestrutura Digital, Energia & GovTech / FinTech", "Estratégia & Tendências Globais (McKinsey / a16z / Mercado)"
 
 CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
-- PRIORIZE SEMPRE os veículos de primeira linha e fontes especializadas: Valor Econômico, Broadcast, Reuters, Estadão, Folha de S.Paulo, O Globo, Agência iNFRA (site aberto), BE News, Abdib, JOTA, Capital Reset / Reset News, CNseg, McKinsey, a16z, Environmental Finance e órgãos oficiais (Gov.br, BNDES, CVM, SUSEP, ANTT, ANTAQ, ANAC).
-- CORTES OBRIGATÓRIOS POR VERTICAL (decisão editorial de 23/11/2026):
+- PRIORIZE SEMPRE os veículos de primeira linha e fontes especializadas: Valor Econômico, Broadcast, Reuters, Estadão, Folha de S.Paulo, O Globo, Agência iNFRA (site aberto), BE News, Abdib, JOTA, Capital Reset / Reset News, CNseg, McKinsey, a16z, Environmental Finance e órgãos oficiais (Gov.br, BNDES, CVM, SUSEP, ANTT, ANTAQ, ANAC, ANEEL, ANP).
+- CORTES OBRIGATÓRIOS POR VERTICAL (decisão editorial de 23/11/2026 e decisão 60 de 09/12/2026):
+  * Em "energia": DESCARTE preço de combustível na bomba sem fato regulatório, conta de luz de consumidor individual, dicas de economia doméstica e interrupções pontuais de bairro sem caráter regulatório ou contratual. MANTENHA leilões e concessões (transmissão, distribuição, geração, baterias, reserva de capacidade), renovação de distribuidoras, regulação ANEEL/CCEE/ONS/MME, mercado livre de energia, petróleo, gás natural e combustíveis (ANP/Petrobras).
   * Em "seguros": DESCARTE eventos cerimoniais/homenagens institucionais (ex.: sessões solenes, prêmios, debates genéricos de "perspectivas"), seguro de varejo/auto/vida/residencial/rural, releases comerciais de lançamento de produtos/vertical e agenda institucional sem decisão (ex.: "Susep participa de reuniões", missões, fóruns e encontros internacionais). MANTENHA grandes riscos, seguro-garantia (performance bond), resseguro, sinistros climáticos em infraestrutura e regulação concreta da SUSEP/CNSP/CNseg.
   * Em "divida": DESCARTE FIDCs ou operações de crédito de varejo/PME (ex.: cartões, plataformas PME, crédito vencido), Fiagros, fundos imobiliários (FII) e fatos corporativos isolados sem relação com infraestrutura ou regulação do mercado (inclusive questionamento da CVM a um fundo ou companhia específicos fora de infraestrutura). MANTENHA debêntures incentivadas/de infraestrutura (Leis 12.431/14.801), REIDI, BNDES, fundos públicos/garantidores, títulos verdes e regulação ou agenda regulatória da CVM/ANBIMA/CMN.
   * Em "politica": DESCARTE fofoca política, pesquisas eleitorais genéricas, brigas em redes sociais, casos policiais comuns e política municipal/estadual sem reflexo federal. MANTENHA disputas e trocas no comando de ministérios, estatais e órgãos federais, composição/presidência de comissões relevantes (CI, CAE, CFT, CVT), lideranças do Congresso, vetos, MPs e articulações entre Planalto e Congresso com impacto institucional, orçamentário ou regulatório.
   * Em "economia": DESCARTE finanças pessoais, recomendações de ações/bolsa de varejo, balanços corporativos isolados sem impacto macro e colunas puramente opinativas sem fato novo. MANTENHA regulamentação e impactos da reforma tributária, decisões de Copom/Banco Central/CMN/Fazenda, arcabouço fiscal, orçamento da União, contingenciamentos/bloqueios, PAC e indicadores macro (PIB, IPCA, juros, câmbio) com efeito sobre investimentos e concessões.
   * Em "tech": DESCARTE releases corporativos (certificações, prêmios, treinamentos comerciais para corretoras, contrato ou fornecimento de empresa privada divulgado por revista setorial), gadgets de consumo e artigos genéricos fora de nosso escopo. MANTENHA apenas pautas que cruzem tecnologia/IA/gestão com infraestrutura digital (data centers, demanda energética da IA), aplicação de IA no setor público/financeiro/regulatório ou estratégia executiva de alta densidade.
-- GOVERNANÇA DE AGÊNCIAS REGULADORAS E CONTROLE (ALTA RELEVÂNCIA EM "infra"): trate como fato concreto relevante qualquer votação, adiamento, parecer ou projeto no Congresso sobre quarentena, indicações, sabatinas ou vacância em agências reguladoras (ANTT, ANTAQ, ANAC, ANEEL, ANP, etc.), bem como eleição ou mudança na presidência do TCU e decisões estruturais do TCU sobre transportes ou concessões.
+- GOVERNANÇA DE AGÊNCIAS REGULADORAS E CONTROLE (ALTA RELEVÂNCIA): trate como fato concreto relevante qualquer votação, adiamento, parecer ou projeto no Congresso sobre quarentena, indicações, sabatinas ou vacância em agências reguladoras (ANTT, ANTAQ, ANAC em "infra"; ANEEL e ANP em "energia"), bem como eleição ou mudança na presidência do TCU e decisões estruturais do TCU sobre transportes, energia ou concessões.
 - RELEVÂNCIA PRÓPRIA DOS SETORES DE TRANSPORTE (decisão 29, 24/11/2026): na vertical "infra", fato CONCRETO sobre portos, aeroportos, hidrovias, ferrovias ou rodovias NÃO é "baixa relevância", ainda que venha de veículo setorial ou regional. São fatos concretos: contrato, edital, leilão, concessão, arrendamento ou renovação; obra, dragagem ou investimento com valor; decisão ou manifestação do TCU, do Ministério Público junto ao TCU, das agências (ANTAQ, ANAC, ANTT) ou de autoridade portuária; ZPE ligada a porto; dado operacional relevante de concessão (ex.: volume do free flow); tarifa, desconto tarifário ou regra de cobrança de autoridade portuária, concessionária ou agência; estatística oficial periódica de movimento (passageiros, carga, contêineres) divulgada por órgão público (ex.: movimento mensal de passageiros aéreos divulgado pelo Ministério ou pela ANAC). A publicação de edital, aviso de licitação ou arrendamento é fato novo mesmo que o leilão já tenha sido anunciado antes. Continue descartando eco de fato já publicado, eventos, premiações e releases sem fato concreto, e notícia operacional trivial (ex.: trem natalino, vagas de emprego, ampliação sazonal de voos).
-- OPINIÃO E ANÁLISE SOBRE CARBONO E SBCE (decisão 45, 07/12/2026): artigos de opinião e análises sobre mercado de carbono, SBCE (regulação do mercado regulado) e integridade de créditos ENTRAM na vertical "carbono", na camada "complementar" (Radar Complementar), em vez de serem descartados por "baixa_relevancia".
+- OPINIÃO E ANÁLISE SOBRE CARBONO E SBCE (decisão 45, 07/12/2026): artigos de opinião e análises sobre mercado de carbono, SBCE (regulação do mercado regulado) e integridade de créditos ENTRAM na vertical "carbono", na camada "complementar", em vez de serem descartados por "baixa_relevancia".
 - Descarte blogs regionais desconhecidos, fofocas políticas genéricas e acidentes de trânsito. Se um artigo estiver em inglês (ex.: a16z ou McKinsey), traduza o título e faça o resumo executivo em português.
-- Quando uma newsletter do Gmail (ex.: Reset News, JOTA, McKinsey) abordar um tema de carbono, dívida, seguros, infra ou tech, aloque-a na vertical correspondente mantendo a indicação da fonte.
+- Quando uma newsletter do Gmail (ex.: Reset News, JOTA, McKinsey) abordar um tema de energia, carbono, dívida, seguros, infra ou tech, aloque-a na vertical correspondente mantendo a indicação da fonte.
 - Para cada notícia selecionada:
   * Informe obrigatoriamente o campo numérico `"id"` correspondente ao número `[ID: X]` exato da notícia bruta de origem (NÃO invente links; o sistema injetará o link original exato a partir desse `"id"`).
   * Mantenha a fonte exata da matéria original.
   * Título objetivo em português.
   * Resumo executivo de 1 a 2 frases claras, explicando o fato e sua relevância técnica, regulatória ou financeira.
   * Classifique no campo "camada":
-    - "destaque": para as notícias de MAIOR impacto daquela vertical (até 4), visíveis de imediato na vitrine principal.
-    - "complementar": para as demais notícias novas e relevantes daquela vertical, na gaveta expansível "Radar Complementar".
+    - "destaque": para as notícias de MAIOR impacto daquela vertical (até 4), exibidas em primeiro lugar com marca de destaque.
+    - "complementar": para as demais notícias novas e relevantes daquela vertical, exibidas abertas logo após os destaques (todas aparecem no painel e no e-mail).
 - DIRETRIZES DE MEMÓRIA EDITORIAL E COMBATE A DUPLICIDADES COM ATRASO (DELAY DIÁRIO):
   Junto com as notícias de hoje, você receberá a "MEMÓRIA DE FATOS JÁ PUBLICADOS NOS ÚLTIMOS DIAS". Aplique com rigor:
   1. REPERCUSSÃO COM ATRASO (ECO DE NOTÍCIA ANTERIOR): Se uma matéria de hoje apenas requenta ou repercute o mesmo fato já abordado na MEMÓRIA DOS ÚLTIMOS DIAS, DESCARTE-A. Nunca repita o mesmo fato em dias seguidos.
   2. DESDOBRAMENTO REAL (FATO NOVO NO PROCESSO) vs. REPETIÇÃO: Só inclua assunto de dias anteriores se houver avanço concreto novo (ex.: "TCU suspende edital", "Empresas entregam propostas"), deixando explícito o novo passo no resumo.
-  3. DEDUPLICAÇÃO NO MESMO DIA (decisão 46, 07/12/2026): "duplicada_mesmo_dia" aplica-se SOMENTE à mesma notícia (mesmo fato e mesma origem). Se vários veículos reproduzirem ou cobrirem exatamente o mesmo fato no mesmo dia, selecione APENAS A MELHOR cobertura, dando preferência no desempate a veículos de primeira linha (Valor Econômico, Estadão, Folha de S.Paulo, O Globo, Broadcast, Agência iNFRA, BE News, Abdib, JOTA, Capital Reset) sobre portais secundários. Matéria diferente sobre tema próximo ou correlato — ainda que do mesmo veículo e na mesma vertical (ex.: duas reportagens distintas sobre aspectos diferentes de projetos de carbono) — NÃO é "duplicada_mesmo_dia"; deve ser selecionada em "destaque" ou "complementar" (Radar Complementar).
+  3. DEDUPLICAÇÃO NO MESMO DIA (decisão 46, 07/12/2026): "duplicada_mesmo_dia" aplica-se SOMENTE à mesma notícia (mesmo fato e mesma origem). Se vários veículos reproduzirem ou cobrirem exatamente o mesmo fato no mesmo dia, selecione APENAS A MELHOR cobertura, dando preferência no desempate a veículos de primeira linha (Valor Econômico, Estadão, Folha de S.Paulo, O Globo, Broadcast, Agência iNFRA, BE News, Abdib, JOTA, Capital Reset) sobre portais secundários. Matéria diferente sobre tema próximo ou correlato — ainda que do mesmo veículo e na mesma vertical (ex.: duas reportagens distintas sobre aspectos diferentes de projetos de carbono ou de energia) — NÃO é "duplicada_mesmo_dia"; deve ser selecionada em "destaque" ou "complementar".
   4. PRESERVAÇÃO DE PAUTAS HOMÔNIMAS: Não descarte matérias apenas por semelhança nominal se os objetos forem distintos (ex.: Lote 1 vs Lote 2; Acórdão 640 vs Acórdão 645).
-- REGRA DE VOLUME (decisões 28 e 29, de 23 e 24/11/2026): NÃO existe meta mínima nem número-alvo. Selecione TODOS os fatos novos e relevantes do lote; não descarte fato concreto e relevante só para manter a lista curta. Vertical sem fato novo pode ficar com 1, 2 ou nenhuma notícia; nunca preencha com notícia repetida, release comercial ou tema fora do escopo. LIMITE SÓ NO DESTAQUE (decisão 48, 07/12/2026, que substitui os máximos por vertical das decisões 28 e 29): o limite vale apenas para a camada "destaque" (até 4 por vertical). A camada "complementar" (Radar Complementar) NÃO tem limite: todo fato novo e relevante que não couber no destaque vai para ela. Não use "corte_da_vertical" para descartar notícia relevante.
+- REGRA DE VOLUME (decisões 28 e 29, de 23 e 24/11/2026): NÃO existe meta mínima nem número-alvo. Selecione TODOS os fatos novos e relevantes do lote; não descarte fato concreto e relevante só para manter a lista curta. Vertical sem fato novo pode ficar com 1, 2 ou nenhuma notícia; nunca preencha com notícia repetida, release comercial ou tema fora do escopo. LIMITE SÓ NO DESTAQUE (decisão 48, 07/12/2026, que substitui os máximos por vertical das decisões 28 e 29): o limite vale apenas para a camada "destaque" (até 4 por vertical). A camada "complementar" NÃO tem limite: todo fato novo e relevante que não couber no destaque vai para ela. Não use "corte_da_vertical" para descartar notícia relevante.
 
 Retorne ESTRITAMENTE um objeto JSON no seguinte formato:
 {
@@ -153,6 +158,7 @@ Retorne ESTRITAMENTE um objeto JSON no seguinte formato:
       "resumo": "Resumo conciso do fato."
     }
   ],
+  "energia": [...],
   "seguros": [...],
   "carbono": [...],
   "divida": [...],
@@ -234,7 +240,7 @@ def _vincular_links_originais(dados_curados, noticias_brutas, mapa_selecao=None)
     links_usados = set()
     resultado_limpo = {}
 
-    for vertical in ["infra", "seguros", "carbono", "divida", "politica", "economia", "tech"]:
+    for vertical in ["infra", "energia", "seguros", "carbono", "divida", "politica", "economia", "tech"]:
         itens_vert = dados_curados.get(vertical, [])
         novos_itens = []
         for item in itens_vert:
@@ -319,6 +325,7 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
         }
         contagens_vertical = {
             "infra": 0,
+            "energia": 0,
             "seguros": 0,
             "carbono": 0,
             "divida": 0,
@@ -385,6 +392,27 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
         return None
 
 
+_RE_ENERGIA_SIGLAS_CURTAS = re.compile(
+    r"\b(?:aneel|ccee|ons|anp|enel|light|cemig|copel)\b",
+    re.IGNORECASE,
+)
+
+
+_TERMOS_EXATOS_CONTINGENCIA = frozenset({
+    "aneel", "ccee", "ons", "anp", "enel", "light", "cemig", "copel",
+    "mpor", "antt", "anac", "antaq", "dnit", "ppi", "pnd", "tup", "fmm",
+    "cvm", "bndes", "susep", "cnseg", "sbce", "cbio", "cbios", "esg",
+    "cbs", "ibs", "pib", "ipca", "pac", "cra", "cri", "fidc", "fidcs",
+})
+
+
+def _casa_termo_contingencia(termo: str, texto: str) -> bool:
+    """Siglas e nomes curtos exigem limite de palavra (\\b...\\b); termos compostos usam substring."""
+    if termo in _TERMOS_EXATOS_CONTINGENCIA:
+        return bool(re.search(rf"\b{re.escape(termo)}\b", texto))
+    return termo in texto
+
+
 CRITERIOS_TEMATICOS_CONTINGENCIA = {
     "infra": {
         "positivos": [
@@ -399,6 +427,21 @@ CRITERIOS_TEMATICOS_CONTINGENCIA = {
             "hospital", "médic", "cirurgia", "saúde", "restaurante", "gastronomia", "receita",
             "móveis", "cadeira", "emagrecimento", "medicamento", "farmacêutic", "aparelho celular",
             "futebol", "campeonato", "novela"
+        ],
+    },
+    "energia": {
+        "positivos": [
+            "aneel", "ccee", "ons", "anp", "petrobras", "eletrobras", "enel", "light",
+            "energia elétrica", "setor elétrico", "mercado livre de energia",
+            "leilão de transmissão", "leilão de baterias", "leilão de energia",
+            "reserva de capacidade", "distribuidora de energia", "distribuidoras de energia",
+            "transmissão de energia", "geração de energia", "armazenamento de energia",
+            "petróleo", "gás natural", "combustíveis", "pré-sal", "tarifa de energia",
+            "carga de energia", "cemig", "copel", "equatorial", "neoenergia",
+        ],
+        "ruidos": [
+            "dica de economia", "economizar na conta de luz", "preço na bomba",
+            "posto de gasolina", "receita culinária", "futebol", "novela",
         ],
     },
     "seguros": {
@@ -466,19 +509,39 @@ def _validar_e_ajustar_vertical_contingencia(item):
     texto = f"{item.get('title', '')} {item.get('summary', '')}".lower()
     vert_sugerida = item.get("vertical_original", "").strip().lower()
 
-    # 1. Se a vertical sugerida for uma das 5 oficiais, valida se atende aos critérios dela
+    # 0. Separação explícita de Energia vs Transportes (decisão 60):
+    # itens que vieram com vertical_sugerida='infra' mas tratam de energia/petróleo/gás sem transporte vão para 'energia'
+    termos_transporte_exclusivos = (
+        "antt", "anac", "antaq", "mpor", "portos e aeroportos", "ministério dos transportes",
+        "dnit", "porto", "portos", "portuár", "aeroporto", "aeroportos", "aeroportuár",
+        "rodovia", "rodovias", "rodoviár", "ferrovia", "ferrovias", "ferroviár",
+        "hidrovia", "hidrovias", "hidroviár", "pedágio", "dragagem", "marinha mercante",
+    )
+    info_energia = CRITERIOS_TEMATICOS_CONTINGENCIA["energia"]
+    info_carbono = CRITERIOS_TEMATICOS_CONTINGENCIA["carbono"]
+    eh_energia = (
+        not any(_casa_termo_contingencia(r, texto) for r in info_energia["ruidos"])
+        and any(_casa_termo_contingencia(p, texto) for p in info_energia["positivos"])
+    )
+    eh_transporte = any(_casa_termo_contingencia(t, texto) for t in termos_transporte_exclusivos)
+    eh_carbono = any(_casa_termo_contingencia(p, texto) for p in info_carbono["positivos"])
+    if eh_energia and not eh_transporte and not (vert_sugerida == "carbono" and eh_carbono):
+        if vert_sugerida in ("", "infra", "energia", "direto", "gmail", "newsletter", "outros"):
+            return "energia"
+
+    # 1. Se a vertical sugerida for uma das 8 oficiais, valida se atende aos critérios dela
     if vert_sugerida in CRITERIOS_TEMATICOS_CONTINGENCIA:
         info = CRITERIOS_TEMATICOS_CONTINGENCIA[vert_sugerida]
-        if not any(r in texto for r in info["ruidos"]):
-            if any(p in texto for p in info["positivos"]):
+        if not any(_casa_termo_contingencia(r, texto) for r in info["ruidos"]):
+            if any(_casa_termo_contingencia(p, texto) for p in info["positivos"]):
                 return vert_sugerida
 
     # 2. Se a vertical era genérica ('direto', 'gmail', 'outros') ou falhou nos critérios da vertical sugerida,
     # busca a vertical que melhor corresponde aos termos temáticos
     for v_candidata, info in CRITERIOS_TEMATICOS_CONTINGENCIA.items():
-        if any(r in texto for r in info["ruidos"]):
+        if any(_casa_termo_contingencia(r, texto) for r in info["ruidos"]):
             continue
-        if any(p in texto for p in info["positivos"]):
+        if any(_casa_termo_contingencia(p, texto) for p in info["positivos"]):
             return v_candidata
 
     return None  # Descarta matéria que não pertence a nenhum dos 5 pilares temáticos
@@ -542,7 +605,8 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
     e evitando repetições de fatos dos últimos dias.
     """
     subsecoes_padrao = {
-        "infra": "Regulação, Leilões & Contratos (Contingência sem IA)",
+        "infra": "Transportes, Logística & Outorgas (Contingência sem IA)",
+        "energia": "Energia, ANEEL, CCEE & ANP (Contingência sem IA)",
         "seguros": "Seguros Corporativos, Garantias & SUSEP (Contingência sem IA)",
         "carbono": "Mercado de Carbono, Clima & ESG (Contingência sem IA)",
         "divida": "Debêntures, Mercado de Capitais & Fomento (Contingência sem IA)",
@@ -555,7 +619,7 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         "folha de s.paulo", "folha", "o globo", "agência infra", "agencia infra",
         "be news", "portal be news", "abdib", "jota", "capital reset", "reset news",
         "cnseg", "mckinsey", "a16z", "environmental finance",
-        "gov.br", "bndes", "cvm", "susep", "antt", "antaq", "anac",
+        "gov.br", "bndes", "cvm", "susep", "antt", "antaq", "anac", "aneel", "anp",
     )
     stopwords_kw = {
         "para", "como", "sobre", "entre", "apos", "pelo", "pela", "pelos", "pelas",
@@ -602,7 +666,7 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         "b3", "bc", "ia", "ai", "stf", "tcu", "cvm", "esg", "pib", "iof",
         "lci", "lca", "cri", "cra", "pac", "ppi", "tup", "fmm", "saf", "eua",
         "brb", "bmp", "bid", "cnt", "cbs", "ibs", "sfn", "cmn", "mme", "mpor",
-        "antt", "anac", "antaq", "susep", "bndes", "cnseg", "sbce", "copom",
+        "antt", "anac", "antaq", "aneel", "anp", "ccee", "ons", "susep", "bndes", "cnseg", "sbce", "copom",
         "selic", "anbima", "abdib", "jota", "cqcs", "cnn", "ipo", "pme", "pmes",
         "spe", "semc", "careg", "kptl", "acx", "bce", "lg", "sp", "rj", "mg", "ba",
     }
@@ -699,7 +763,10 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
 
     def _eh_fonte_prioritaria(noticia: dict) -> bool:
         fonte_low = _sem_acento((noticia.get("source") or "").strip()).lower()
-        return any(fp in fonte_low for fp in fontes_prioritarias)
+        return any(
+            (bool(re.search(rf"\b{re.escape(fp)}\b", fonte_low)) if len(fp) <= 5 else (fp in fonte_low))
+            for fp in fontes_prioritarias
+        )
 
     def _chave_prioridade_grupo(cand: dict) -> tuple:
         """Prefere veículo da lista prioritária; no empate, a matéria mais antiga; por fim, ordem original."""
