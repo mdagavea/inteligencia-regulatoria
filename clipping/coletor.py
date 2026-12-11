@@ -1,8 +1,11 @@
 import os
 import re
+import ssl
+import json
 import socket
 import imaplib
 import email
+import http.client
 import unicodedata
 from email.header import decode_header
 from email.utils import parsedate_to_datetime
@@ -633,6 +636,265 @@ def fetch_internacional_news(when="24h", margem_horas=None, limpar_status=False)
         it["vertical_original"] = "internacional"
         combinados.append(it)
     return combinados
+
+
+_NS_EXCLUSOES_RESUMOS = (
+    "a semana no noticias do seguro",
+    "boletim noticias do seguro",
+)
+
+_NS_TERMOS_CONSUMO_EXCLUIR = (
+    "seguro auto", "seguro de carro", "seguro automotivo", "seguro veicular",
+    "seguro residencial", "seguro casa", "seguro de vida", "seguro viagem",
+    "seguro fianca", "fianca locaticia", "seguro celular", "seguro pet",
+    "seguro bicicleta", "seguro bike", "seguro rural", "seguro agricola",
+    "seguro prestamista", "golpe", "golpes", "fraude do pix", "phishing",
+    "dicas para contratar", "como escolher", "como contratar", "mitos e verdades",
+    "black friday", "ferias", "carnaval", "natal", "reveillon",
+    "plano de saude", "seguro saude individual", "odontologico",
+    "previdencia privada", "vgbl", "pgbl", "capitalizacao",
+)
+
+_NS_TERMOS_PRIORIDADE = (
+    "grandes riscos", "seguro garantia", "seguro-garantia", "performance bond",
+    "resseguro", "ressegurador", "resseguradora", "resseguradoras",
+    "infraestrutura", "concessao", "concessoes", "obra publica", "obras publicas",
+    "engenharia", "riscos de engenharia", "responsabilidade civil geral",
+    "transporte de cargas", "seguro transporte", "seguro de transporte", "transporte", "transportador",
+    "transportadores", "carga", "cargas", "rodovia", "rodovias", "ferrovia", "logistica",
+    "maritimo", "portuario", "aeroportuario",
+    "energia", "oleo e gas", "petroleo",
+    "risco climatico", "riscos climaticos", "eventos climaticos", "eventos extremos",
+    "mudancas climaticas", "catastrofe", "catastrofico", "seguro parametrico",
+    "seguro social contra catastrofes", "desastres naturais", "enchentes", "clima",
+    "susep", "cnsp", "lei 15.040", "15.040", "marco legal dos seguros",
+    "marco legal de seguros", "regulacao", "regulatorio", "norma", "resolucao",
+    "reforma tributaria", "ibs", "cbs", "solvencia", "open insurance",
+    "stj", "stf", "congresso", "senado", "camara dos deputados",
+    "letra de risco de seguro", "letras de risco de seguro", "lrs", "ils",
+    "mercado segurador", "setor segurador", "setor de seguros",
+    "fusoes e aquisicoes", "m&a", "sinistralidade", "arrecadacao do setor",
+    "pib", "cibernetico", "risco cibernetico", "riscos ciberneticos", "cyber",
+    "d&o", "credito corporativo", "seguro de credito", "garantia judicial",
+)
+
+
+# Conjuntura geral sem ligação com seguros (ajuste do Claude, 11/12/2026, A-089): sai se o título não falar de seguro
+_NS_TERMOS_CONJUNTURA_EXCLUIR = (
+    "juros", "inflacao", "inflacionaria", "inflacionarias", "cambio", "dolar", "favorecem o real",
+    "pacote fiscal", "ministro", "selic", "credito rotativo", "cartoes", "endividamento",
+    "crime organizado", "custo brasil", "desaceleracao da economia",
+)
+
+
+def _ns_bate_termo(termo: str, txt_norm: str) -> bool:
+    t = _normalizar_texto_vip(termo).strip()
+    if not t:
+        return False
+    if len(t) <= 4 and " " not in t:
+        return bool(re.search(rf"\b{re.escape(t)}\b", txt_norm))
+    return t in txt_norm
+
+
+def _classificar_item_noticias_do_seguro(titulo: str, resumo: str, editoria: str = ""):
+    """Pré-filtro da vertical 'seguros' para o portal Notícias do Seguro (CNseg — Decisão 84)."""
+    tit_n = _normalizar_texto_vip(titulo)
+    tit_sem_aspas = re.sub(r"['\"‘’“”`´]", "", tit_n)
+    txt_n = _normalizar_texto_vip(f"{titulo} {resumo} {editoria}")
+
+    for exc in _NS_EXCLUSOES_RESUMOS:
+        if exc in tit_sem_aspas:
+            return False, 0
+
+    hits_prio = [t for t in _NS_TERMOS_PRIORIDADE if _ns_bate_termo(t, txt_n)]
+    hits_cons = [t for t in _NS_TERMOS_CONSUMO_EXCLUIR if _ns_bate_termo(t, txt_n)]
+    hits_titulo = [t for t in _NS_TERMOS_PRIORIDADE if _ns_bate_termo(t, tit_n)]
+    cons_titulo = [t for t in _NS_TERMOS_CONSUMO_EXCLUIR if _ns_bate_termo(t, tit_n)]
+
+    if cons_titulo and not any(
+        k in tit_n for k in ("susep", "cnsp", "15.040", "marco legal", "grandes riscos", "resseguro", "seguro garantia", "letra de risco", "reforma tributaria")
+    ):
+        return False, 0
+    if hits_cons and not hits_titulo:
+        return False, 0
+    if any(_ns_bate_termo(t, tit_n) for t in _NS_TERMOS_CONJUNTURA_EXCLUIR) and not re.search(r"\bsegur|\bresseg|\bsolvencia", tit_n):
+        return False, 0
+    if not hits_prio:
+        return False, 0
+
+    score = len(hits_prio) + 2 * len(hits_titulo)
+    if any(k in txt_n for k in ("grandes riscos", "seguro garantia", "seguro-garantia", "resseguro", "susep", "cnsp", "15.040", "marco legal", "letra de risco", "parametrico", "infraestrutura")):
+        score += 3
+    return True, score
+
+
+def _baixar_pagina_noticias_do_seguro(url: str, timeout: int = 15):
+    """Baixa página do portal Notícias do Seguro sempre com verificação SSL ativa (nunca verify=False)."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "pt-BR,pt;q=0.9",
+    }
+    try:
+        r = requests.get(url, headers=headers, verify=True, timeout=timeout)
+        return r.status_code, r.text, None
+    except requests.exceptions.SSLError:
+        # Fallback usando o repositório de certificados do SO (verificação SSL ativa)
+        try:
+            ctx = ssl.create_default_context()
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                status = getattr(resp, "status", 200)
+                try:
+                    raw = resp.read()
+                except http.client.IncompleteRead as ir:
+                    raw = ir.partial
+                return status, raw.decode("utf-8", errors="replace"), None
+        except urllib.error.HTTPError as he:
+            return he.code, "", f"HTTP {he.code}"
+        except Exception as e2:
+            return None, "", f"{type(e2).__name__}: {str(e2)[:140]}"
+    except Exception as e:
+        return None, "", f"{type(e).__name__}: {str(e)[:140]}"
+
+
+def fetch_noticias_do_seguro(margem_horas=None, max_itens=3, max_paginas=3, max_por_dia=None, limpar_status=False):
+    """
+    Coleta matérias do portal Notícias do Seguro (CNseg) via __NEXT_DATA__ (?pagina=N),
+    aplicando o pré-filtro temático da vertical 'seguros' e o limite diário (Decisão 84, A-089).
+    Nunca desliga verificação SSL; qualquer falha gera aviso no log e 0 itens sem derrubar a coleta.
+    """
+    if limpar_status:
+        ULTIMO_STATUS_FEEDS_DIRETOS.clear()
+
+    base_url = "https://noticiasdoseguro.org.br"
+    margem = margem_horas if margem_horas is not None else calcular_margem_horas()
+    agora_utc = datetime.now(timezone.utc)
+    limite_dt = agora_utc - timedelta(hours=margem)
+    limite_data_iso = limite_dt.astimezone(FUSO_BRT).strftime("%Y-%m-%d")
+
+    candidatos = []
+    slugs_vistos = set()
+    ultimo_status = None
+    ultimo_erro = None
+    paginas_ok = 0
+
+    for pag in range(1, max(1, int(max_paginas)) + 1):
+        url = f"{base_url}/noticias?pagina={pag}"
+        status_http, html, erro_str = _baixar_pagina_noticias_do_seguro(url, timeout=15)
+        ultimo_status = status_http
+        if erro_str or status_http != 200 or not html:
+            ultimo_erro = erro_str or f"HTTP {status_http}"
+            print(f"   [Aviso] Notícias do Seguro (CNseg) p.{pag}: {ultimo_erro}")
+            break
+
+        try:
+            soup = BeautifulSoup(html, "html.parser")
+            script = soup.find("script", id="__NEXT_DATA__")
+            if not script or not script.string:
+                ultimo_erro = "html_sem_next_data"
+                print(f"   [Aviso] Notícias do Seguro (CNseg) p.{pag}: __NEXT_DATA__ ausente")
+                break
+            data = json.loads(script.string)
+            page_props = data.get("props", {}).get("pageProps", {})
+            noticias = page_props.get("noticias")
+            if isinstance(noticias, dict):
+                lista = noticias.get("data") or []
+            elif isinstance(noticias, list):
+                lista = noticias
+            else:
+                ultimo_erro = "estrutura_noticias_inesperada"
+                print(f"   [Aviso] Notícias do Seguro (CNseg) p.{pag}: estrutura inesperada")
+                break
+        except Exception as e:
+            ultimo_erro = f"erro_parse_next_data: {type(e).__name__}"
+            print(f"   [Aviso] Notícias do Seguro (CNseg) p.{pag}: {ultimo_erro}")
+            break
+
+        paginas_ok += 1
+        min_data_pag = None
+        for raw_item in lista:
+            attrs = raw_item.get("attributes") if isinstance(raw_item.get("attributes"), dict) else raw_item
+            if not isinstance(attrs, dict):
+                continue
+            titulo = (attrs.get("titulo") or "").strip()
+            slug = (attrs.get("slug") or "").strip().lstrip("/")
+            if not titulo or not slug or slug in slugs_vistos:
+                continue
+            slugs_vistos.add(slug)
+
+            data_raw = (attrs.get("dataNoticia") or attrs.get("publishedAt") or "").strip()
+            m_dt = re.match(r"(\d{4}-\d{2}-\d{2})", data_raw)
+            data_iso = m_dt.group(1) if m_dt else None
+            if data_iso and (min_data_pag is None or data_iso < min_data_pag):
+                min_data_pag = data_iso
+
+            if data_iso and data_iso < limite_data_iso:
+                continue
+
+            resumo = clean_html(attrs.get("descricao") or attrs.get("resumo") or "")[:450]
+            ed_obj = attrs.get("hub_editoria")
+            editoria = ""
+            if isinstance(ed_obj, dict):
+                d_ed = ed_obj.get("data")
+                if isinstance(d_ed, dict):
+                    editoria = (d_ed.get("attributes", {}).get("nome") or d_ed.get("attributes", {}).get("titulo") or "").strip()
+                else:
+                    editoria = (ed_obj.get("nome") or ed_obj.get("titulo") or "").strip()
+            elif isinstance(ed_obj, str):
+                editoria = ed_obj.strip()
+
+            passa, score = _classificar_item_noticias_do_seguro(titulo, resumo, editoria)
+            if not passa:
+                continue
+
+            candidatos.append({
+                "title": titulo,
+                "link": f"{base_url}/noticias/{slug}",
+                "published": data_raw,
+                "data_publicacao": data_iso,
+                "data_ilegivel": data_iso is None,
+                "source": "Notícias do Seguro (CNseg)",
+                "summary": resumo,
+                "vertical_original": "seguros",
+                "idioma": "pt",
+                "eh_pista": False,
+                "_score_ns": score,
+            })
+
+        if min_data_pag and min_data_pag < limite_data_iso:
+            break
+
+    # Ordena por prioridade temática e data mais recente, aplicando limite
+    candidatos.sort(key=lambda x: (-x["_score_ns"], x.get("data_publicacao") or ""), reverse=False)
+    # Reordena mantendo data mais recente em caso de empate de score
+    candidatos.sort(key=lambda x: (x["_score_ns"], x.get("data_publicacao") or ""), reverse=True)
+
+    selecionados = []
+    if max_por_dia is not None:
+        cont_dia = {}
+        for it in candidatos:
+            d_k = it.get("data_publicacao") or "sem_data"
+            if cont_dia.get(d_k, 0) >= int(max_por_dia):
+                continue
+            cont_dia[d_k] = cont_dia.get(d_k, 0) + 1
+            selecionados.append(it)
+    else:
+        selecionados = candidatos
+
+    if max_itens is not None:
+        selecionados = selecionados[: int(max_itens)]
+
+    for it in selecionados:
+        it.pop("_score_ns", None)
+
+    ULTIMO_STATUS_FEEDS_DIRETOS.append({
+        "fonte": "Notícias do Seguro (CNseg)",
+        "status_http": 200 if paginas_ok > 0 else ultimo_status,
+        "erro": None if paginas_ok > 0 else ultimo_erro,
+        "itens_lidos": len(selecionados),
+    })
+    return selecionados
 
 
 SIGLAS_PRESERVAR_TITULO = {
@@ -1298,6 +1560,10 @@ def fetch_all_raw_news(when="24h"):
     # 4. Vertical Infraestrutura Internacional (Decisões 79 e 81, A-086): RSS diretos EN + Google News EN/PT + Reconecta (pista)
     itens_internacional = fetch_internacional_news(when=when, margem_horas=margem_dia, limpar_status=False)
     adicionar_itens(itens_internacional, "internacional")
+
+    # 5. Portal Notícias do Seguro (CNseg) — Vertical Seguros (Decisão 84, A-089)
+    itens_ns = fetch_noticias_do_seguro(margem_horas=margem_dia, max_itens=3, limpar_status=False)
+    adicionar_itens(itens_ns, "seguros")
 
     return coleta
 

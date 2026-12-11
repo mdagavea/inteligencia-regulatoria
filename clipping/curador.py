@@ -52,6 +52,8 @@ ALLOWED_FEED_HOSTS = {
     "www.globalconstructionreview.com",
     "reconectanews.com.br",
     "www.reconectanews.com.br",
+    "noticiasdoseguro.org.br",
+    "www.noticiasdoseguro.org.br",
     "mail.google.com",
 }
 
