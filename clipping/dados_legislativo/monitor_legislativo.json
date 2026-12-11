@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-10T11:16:52",
+  "ultima_coleta": "2026-12-11T08:14:23",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -2821,7 +2821,255 @@
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
       "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173080"
+    },
+    "Senado:7791566": {
+      "casa": "Senado",
+      "id": "7791566",
+      "sigla": "PL",
+      "numero": 5017,
+      "ano": 2019,
+      "identificacao": "PL 5017/2019",
+      "ementa": "Altera a Lei nº 10.438, de 26 de abril de 2002, para conceder descontos especiais nas tarifas de energia elétrica utilizada para atividade de irrigação, aquicultura e exploração de poços semiartesianos para dessedentação humana.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-10",
+      "ultima_coleta": "2026-12-11T08:14:23",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/138714"
+    },
+    "Câmara:2644537": {
+      "casa": "Câmara",
+      "id": "2644537",
+      "sigla": "PL",
+      "numero": 5167,
+      "ano": 2026,
+      "identificacao": "PL 5167/2026",
+      "ementa": "Altera a Lei nº 9.478, de 6 de agosto de 1997, para fortalecer a segurança do abastecimento de Gás Liquefeito de Petróleo (GLP) destinado ao consumo residencial, ampliar a transparência do setor e aperfeiçoar os mecanismos de fiscalização e rastreabilidade.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-10",
+      "ultima_coleta": "2026-12-11T08:14:23",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2644537"
+    },
+    "Câmara:2081903": {
+      "casa": "Câmara",
+      "id": "2081903",
+      "sigla": "PL",
+      "numero": 4995,
+      "ano": 2016,
+      "identificacao": "PL 4995/2016",
+      "ementa": "Dispõe sobre os reajustes dos preços dos derivados básicos de petróleo e do gás natural nas unidades produtoras ou de processamento da Petrobrás.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-10",
+      "ultima_coleta": "2026-12-11T08:14:23",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2081903"
+    },
+    "Câmara:2259740": {
+      "casa": "Câmara",
+      "id": "2259740",
+      "sigla": "PDL",
+      "numero": 362,
+      "ano": 2020,
+      "identificacao": "PDL 362/2020",
+      "ementa": "Susta a Resolução Homologatória no 2.750, de 6 de agosto de 2020, da Agência Nacional de Energia Elétrica Aneel.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-10",
+      "ultima_coleta": "2026-12-11T08:14:23",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2259740"
+    },
+    "Câmara:2664161": {
+      "casa": "Câmara",
+      "id": "2664161",
+      "sigla": "PDL",
+      "numero": 1358,
+      "ano": 2026,
+      "identificacao": "PDL 1358/2026",
+      "ementa": "Susta a aplicação de dispositivo da Resolução Normativa nº 1.176, de 17 de novembro de 2026, da Agência Nacional de Energia Elétrica (ANEEL), na parte em que altera o critério legal de compensação de energia elétrica no Sistema de Compensação de Energia Elétrica (SCEE).",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-10",
+      "ultima_coleta": "2026-12-11T08:14:23",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664161"
+    },
+    "Câmara:2664380": {
+      "casa": "Câmara",
+      "id": "2664380",
+      "sigla": "RIC",
+      "numero": 3193,
+      "ano": 2026,
+      "identificacao": "RIC 3193/2026",
+      "ementa": "Requer do Ministro de Estado de Portos e Aeroportos pedido de informações acerca das medidas adotadas para garantir a segurança das infraestruturas portuárias e aeroportuárias da Amazônia Legal, especialmente no Estado do Amazonas, diante do avanço das organizações criminosas e da utilização dessas instalações para a prática de atividades ilícitas.",
+      "temas": [
+        "portos_aquaviario",
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-10",
+      "ultima_coleta": "2026-12-11T08:14:23",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664380"
+    },
+    "Câmara:2664219": {
+      "casa": "Câmara",
+      "id": "2664219",
+      "sigla": "REQ",
+      "numero": 90,
+      "ano": 2026,
+      "identificacao": "REQ 90/2026",
+      "ementa": "Requer auditoria, com auxílio do Tribunal de Contas da União, e a prestação de informações sobre a atuação da Agência Nacional de Energia Elétrica - ANEEL na implementação das medidas emergenciais de enfrentamento da crise hídrica de 2021, em especial o despacho termelétrico excepcional, seus custos e o repasse aos consumidores.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-10",
+      "ultima_coleta": "2026-12-11T08:14:23",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664219"
     }
   },
-  "eventos": []
+  "eventos": [
+    {
+      "chave_evento": "tramitacao|Senado|7791566|2026-12-10|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "7791566",
+      "identificacao": "PL 5017/2019",
+      "sigla": "PL",
+      "numero": 5017,
+      "ano": 2019,
+      "ementa": "Altera a Lei nº 10.438, de 26 de abril de 2002, para conceder descontos especiais nas tarifas de energia elétrica utilizada para atividade de irrigação, aquicultura e exploração de poços semiartesianos para dessedentação humana.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-10",
+      "orgao": "PLEN",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/138714",
+      "data_coleta": "2026-12-11T08:14:23"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2644537|2026-12-10|CME|Parecer do relator (pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2644537",
+      "identificacao": "PL 5167/2026",
+      "sigla": "PL",
+      "numero": 5167,
+      "ano": 2026,
+      "ementa": "Altera a Lei nº 9.478, de 6 de agosto de 1997, para fortalecer a segurança do abastecimento de Gás Liquefeito de Petróleo (GLP) destinado ao consumo residencial, ampliar a transparência do setor e aperfeiçoar os mecanismos de fiscalização e rastreabilidade.",
+      "evento": "Parecer do relator (pela aprovação)",
+      "data_evento": "2026-12-10",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2644537",
+      "data_coleta": "2026-12-11T08:14:23"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2081903|2026-12-10|CDE|Parecer do relator (com substitutivo)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2081903",
+      "identificacao": "PL 4995/2016",
+      "sigla": "PL",
+      "numero": 4995,
+      "ano": 2016,
+      "ementa": "Dispõe sobre os reajustes dos preços dos derivados básicos de petróleo e do gás natural nas unidades produtoras ou de processamento da Petrobrás.",
+      "evento": "Parecer do relator (com substitutivo)",
+      "data_evento": "2026-12-10",
+      "orgao": "CDE",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2081903",
+      "data_coleta": "2026-12-11T08:14:23"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2259740|2026-12-10|CME|Parecer do relator (pela rejeição)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2259740",
+      "identificacao": "PDL 362/2020",
+      "sigla": "PDL",
+      "numero": 362,
+      "ano": 2020,
+      "ementa": "Susta a Resolução Homologatória no 2.750, de 6 de agosto de 2020, da Agência Nacional de Energia Elétrica Aneel.",
+      "evento": "Parecer do relator (pela rejeição)",
+      "data_evento": "2026-12-10",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2259740",
+      "data_coleta": "2026-12-11T08:14:23"
+    },
+    {
+      "chave_evento": "novas|Câmara|2664161|2026-12-10|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2664161",
+      "identificacao": "PDL 1358/2026",
+      "sigla": "PDL",
+      "numero": 1358,
+      "ano": 2026,
+      "ementa": "Susta a aplicação de dispositivo da Resolução Normativa nº 1.176, de 17 de novembro de 2026, da Agência Nacional de Energia Elétrica (ANEEL), na parte em que altera o critério legal de compensação de energia elétrica no Sistema de Compensação de Energia Elétrica (SCEE).",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-10",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664161",
+      "data_coleta": "2026-12-11T08:14:23"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2664380|2026-12-10|Mesa Diretora|Requerimento de informação (MPor/MT)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2664380",
+      "identificacao": "RIC 3193/2026",
+      "sigla": "RIC",
+      "numero": 3193,
+      "ano": 2026,
+      "ementa": "Requer do Ministro de Estado de Portos e Aeroportos pedido de informações acerca das medidas adotadas para garantir a segurança das infraestruturas portuárias e aeroportuárias da Amazônia Legal, especialmente no Estado do Amazonas, diante do avanço das organizações criminosas e da utilização dessas instalações para a prática de atividades ilícitas.",
+      "evento": "Requerimento de informação (MPor/MT)",
+      "data_evento": "2026-12-10",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "portos_aquaviario",
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664380",
+      "data_coleta": "2026-12-11T08:14:23"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2664219|2026-12-10|CME|Pedido de fiscalização ao TCU",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2664219",
+      "identificacao": "REQ 90/2026",
+      "sigla": "REQ",
+      "numero": 90,
+      "ano": 2026,
+      "ementa": "Requer auditoria, com auxílio do Tribunal de Contas da União, e a prestação de informações sobre a atuação da Agência Nacional de Energia Elétrica - ANEEL na implementação das medidas emergenciais de enfrentamento da crise hídrica de 2021, em especial o despacho termelétrico excepcional, seus custos e o repasse aos consumidores.",
+      "evento": "Pedido de fiscalização ao TCU",
+      "data_evento": "2026-12-10",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664219",
+      "data_coleta": "2026-12-11T08:14:23"
+    }
+  ]
 }
