@@ -222,15 +222,17 @@ def _extrair_ministerio_da_ementa(ementa: str) -> str:
     return "outro Ministério"
 
 
-def _comissao_audiencia_permitida(orgao: str, ident: str, cfg: dict[str, Any]) -> bool:
-    """Decisão 74 (corte 3): audiência pública só das comissões-alvo (CVT, CDE, CME, CFT, CI, CAE)."""
+def _comissao_audiencia_permitida(orgao: str, ident: str, cfg: dict[str, Any], temas: list[str] | None = None) -> bool:
+    """Decisões 74 e 75: comissões-alvo padrão ou comissões socioambientais só com tema licenciamento_comunidades + contexto."""
     alvos = {c.upper() for c in (cfg.get("comissoes_alvo_audiencia") or ["CVT", "CDE", "CME", "CFT", "CI", "CAE"])}
+    alvos_ctx = {c.upper() for c in (cfg.get("comissoes_alvo_audiencia_com_contexto") or [])}
     org_u = str(orgao or "").strip().upper()
-    if org_u in alvos:
-        return True
     m = re.search(r"-\s*([A-Z]{2,8})\s*$", str(ident or "").strip().upper())
-    if m and m.group(1) in alvos:
+    sigla_ident = m.group(1) if m else ""
+    if org_u in alvos or sigla_ident in alvos:
         return True
+    if org_u in alvos_ctx or sigla_ident in alvos_ctx:
+        return "licenciamento_comunidades" in (temas or [])
     return False
 
 
@@ -558,8 +560,8 @@ def _coletar_camara(
                 rotulo = "Requerimento dirigido ao MPor/MT"
             temas_final = res["temas"] or ["mpor_mt"]
         elif eh_aud:
-            # Decisão 74 (corte 3): audiência pública só das comissões-alvo
-            if not _comissao_audiencia_permitida(orgao_req, ident, cfg):
+            # Decisões 74 e 75: audiência pública só das comissões-alvo (ou socioambientais com tema+contexto)
+            if not _comissao_audiencia_permitida(orgao_req, ident, cfg, temas=res["temas"]):
                 descartados[f"camara_aud:comissao_fora_alvo:{orgao_req}"] += 1
                 continue
             if not res["casou"]:
@@ -796,7 +798,7 @@ def _coletar_senado(
                 rotulo = "Requerimento de informação (MPor/MT)" if eh_ric else "Requerimento dirigido ao MPor/MT"
                 temas_f = res["temas"] or ["mpor_mt"]
             elif eh_aud:
-                if not _comissao_audiencia_permitida(org_ap, ident, cfg):
+                if not _comissao_audiencia_permitida(org_ap, ident, cfg, temas=res["temas"]):
                     descartados[f"senado_aud_novo:comissao_fora_alvo:{org_ap}"] += 1
                     continue
                 if not res["casou"]:
@@ -942,7 +944,7 @@ def _coletar_senado(
                 sufixo_req = " (MPor/MT)"
             elif eh_aud:
                 org_aud = eventos_brutos[0][1]
-                if not _comissao_audiencia_permitida(org_aud, ident, cfg):
+                if not _comissao_audiencia_permitida(org_aud, ident, cfg, temas=res["temas"]):
                     loc_desc[f"senado_aud_mov:comissao_fora_alvo:{org_aud}"] += 1
                     return [], loc_desc
                 if not (res["casou"] or na_semente):

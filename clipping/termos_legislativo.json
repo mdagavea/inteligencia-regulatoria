@@ -1,10 +1,11 @@
 {
-  "versao": "1.1",
-  "descricao": "Configuração de temas, termos contextuais, exclusões e regras de eventos do monitor legislativo (A-057 r2, Decisões 55, 56, 62, 63, 68, 73 e 74).",
+  "versao": "1.2",
+  "descricao": "Configuração de temas, termos contextuais, exclusões e regras de eventos do monitor legislativo (A-057 r3, Decisões 55, 56, 62, 63, 68, 73, 74 e 75).",
   "tipos_novas_proposicoes": ["PL", "PLP", "PEC", "MPV", "PDL"],
   "tipos_requerimentos_camara": ["RIC", "REQ", "PFC"],
   "tipos_requerimentos_senado": ["REQ", "RQS"],
   "comissoes_alvo_audiencia": ["CVT", "CDE", "CME", "CFT", "CI", "CAE"],
+  "comissoes_alvo_audiencia_com_contexto": ["CMADS", "CPOVOS", "CMA"],
   "regras_ctb": {
     "gatilhos": ["codigo de transito", "9.503", "9503"],
     "excecoes_concessao": [
@@ -123,6 +124,29 @@
     }
   },
   "regras_contextuais": [
+    {
+      "tema": "licenciamento_comunidades",
+      "gatilhos": [
+        "licenciamento ambiental", "licenca ambiental", "licenca previa",
+        "consulta previa", "convencao 169", "oit 169",
+        "povos indigenas", "povo indigena", "terra indigena", "terras indigenas",
+        "quilombola", "quilombolas",
+        "comunidades tradicionais", "comunidade tradicional",
+        "15.190", "15190"
+      ],
+      "contextos": [
+        "obra", "obras", "empreendimento", "empreendimentos",
+        "transporte", "transportes", "rodovia", "rodovias", "rodoviaria", "rodoviario",
+        "ferrovia", "ferrovias", "ferroviaria", "ferroviario",
+        "porto", "portos", "portuaria", "portuario",
+        "hidrovia", "hidrovias", "hidroviaria",
+        "aeroporto", "aeroportos", "aeroportuaria", "aeroportuario",
+        "energia", "eletrica", "transmissao de energia", "geracao de energia",
+        "petroleo", "gas natural", "mineracao", "minerais criticos",
+        "concessao", "concessoes", "ppp", "parceria publico-privada"
+      ],
+      "exclusoes": []
+    },
     {
       "tema": "infraestrutura_financiamento",
       "gatilhos": ["infraestrutura"],
