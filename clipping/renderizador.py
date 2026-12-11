@@ -18,6 +18,15 @@ MEDALHOES_SVG = {
         <path d="M28 58 C30 74 70 74 72 58"/><path d="M24 62 L28 56 L34 61"/><path d="M76 62 L72 56 L66 61"/>
       </g>
     </svg>""",
+    "internacional": """<svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#1E5C78"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="50" r="22"/><ellipse cx="50" cy="50" rx="10" ry="22"/>
+        <line x1="28" y1="50" x2="72" y2="50"/><path d="M32 38 Q50 43 68 38"/><path d="M32 62 Q50 57 68 62"/>
+      </g>
+    </svg>""",
     "energia": """<svg viewBox="0 0 100 100" width="44" height="44">
       <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
       <circle cx="50" cy="50" r="41" fill="#5B4B8A"/>
@@ -98,6 +107,10 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       --color-infra: #1F3A5F;
       --dark-infra: #162944;
       --bg-infra: #E6ECF4;
+
+      --color-internacional: #1E5C78;
+      --dark-internacional: #144054;
+      --bg-internacional: #E1EFF5;
 
       --color-energia: #5B4B8A;
       --dark-energia: #423568;
@@ -473,6 +486,16 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       border: none;
       padding: 0;
     }}
+
+    .theme-internacional {{
+      --sub-color: var(--color-internacional);
+      --sub-bg: var(--bg-internacional);
+      --sub-text: var(--dark-internacional);
+    }}
+    .theme-internacional .card-header {{
+      background: repeating-linear-gradient(90deg, var(--color-internacional) 0px, var(--color-internacional) 14px, var(--dark-internacional) 14px, var(--dark-internacional) 16px);
+    }}
+    .theme-internacional .item-count-badge {{ color: var(--color-internacional); }}
 
     .theme-energia {{
       --sub-color: var(--color-energia);
@@ -1361,6 +1384,7 @@ def gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=None
     ]
     icones = {
         "infra": ("⚓", "Transportes, Logística & Outorgas"),
+        "internacional": ("🌐", "Infraestrutura Internacional"),
         "energia": ("⚡", "Energia"),
         "seguros": ("🛡️", "Seguros & Grandes Riscos"),
         "carbono": ("🍃", "Carbono & Transição Climática"),
@@ -1876,6 +1900,7 @@ def _montar_html_email_compacto(
     """Monta o HTML enxuto do e-mail com estilos no <head> e sem indentação extra."""
     configs = [
         ("infra", "⚓ Transportes, Logística & Outorgas", "#1F3A5F"),
+        ("internacional", "🌐 Infraestrutura Internacional", "#1E5C78"),
         ("energia", "⚡ Energia", "#5B4B8A"),
         ("seguros", "🛡️ Seguros de Grandes Riscos", "#D2694A"),
         ("carbono", "🍃 Mercado de Carbono & Transição Climática", "#2F8291"),
@@ -2048,7 +2073,7 @@ def gerar_html_email_resumo(
 
     # Degrau 2: se ainda exceder LIMITE_EMAIL_BYTES, reduz complementares das verticais mais cheias com link à âncora
     if tam > LIMITE_EMAIL_BYTES:
-        chaves_ordem = ("infra", "energia", "seguros", "carbono", "divida", "politica", "economia", "tech")
+        chaves_ordem = ("infra", "internacional", "energia", "seguros", "carbono", "divida", "politica", "economia", "tech")
         limites_demais = {}
         for ch in chaves_ordem:
             itens = dados_curados.get(ch, [])
@@ -2148,6 +2173,7 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
 
     # 2. Demais verticais (exceto tech) em 2 colunas empilhadas e equilibradas por altura estimada (partição ótima exata)
     configs_meio = [
+        ("internacional", "Infraestrutura Internacional"),
         ("energia", "Energia"),
         ("seguros", "Seguros de Grandes Riscos"),
         ("carbono", "Mercado de Carbono & Transição Climática"),

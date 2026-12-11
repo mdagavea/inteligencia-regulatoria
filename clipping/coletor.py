@@ -7,6 +7,8 @@ import unicodedata
 from email.header import decode_header
 from email.utils import parsedate_to_datetime
 import urllib.parse
+import urllib.request
+import urllib.error
 import urllib3
 import requests
 import feedparser
@@ -250,10 +252,13 @@ def formatar_data_curta_ia(published_str):
     return dt_utc.astimezone(FUSO_BRT).strftime("%d/%m")
 
 
-def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, vertical_tag=""):
+def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, vertical_tag="", idioma="pt"):
     """Coleta notícias no Google News RSS com filtros de tempo, descarte de matérias antigas e bloqueio de redes sociais."""
     encoded = urllib.parse.quote(f"{query} when:{when}")
-    url = f"https://news.google.com/rss/search?q={encoded}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    if str(idioma or "pt").lower() == "en":
+        url = f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en"
+    else:
+        url = f"https://news.google.com/rss/search?q={encoded}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
     feed = feedparser.parse(url)
     agora_utc = datetime.now(timezone.utc)
     margem = margem_horas if margem_horas is not None else calcular_margem_horas(when=when, agora_utc=agora_utc)
@@ -312,14 +317,76 @@ def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, verti
             "data_ilegivel": dt_pub is None,
             "source": source or "Fonte Web",
             "summary": clean_html(entry.get("summary", "")),
+            "idioma": str(idioma or "pt").lower(),
+            "eh_pista": False,
         })
         if len(items) >= max_results:
             break
     return items
 
 
-def fetch_direct_rss_feeds(max_per_feed=10):
-    """Lê feeds RSS diretos de veículos estratégicos (Agência iNFRA, BE News, Abdib, Capital Reset, JOTA, a16z) — Degrau 1."""
+_INDICADORES_BLOQUEIO_RSS = (
+    "just a moment",
+    "attention required",
+    "cf-browser-verification",
+    "verify you are human",
+    "access denied",
+    "bot protection",
+)
+
+_TERMOS_TEMA_RECONECTA = (
+    "porto", "portos", "portuar", "terminal", "aeroporto", "aeroportuar",
+    "hidrovia", "dragagem", "eclusa", "canal do panama", "canal de suez",
+    "mar vermelho", "ferrovia", "ferroviar", "rodovia", "rodoviar", "tunel",
+    "ponte", "megaprojeto", "corredor bioceanic", "chancay", "frete maritim",
+    "navegacao", "logistica", "concessao", "ppp", "infraestrutura",
+)
+
+_SINAIS_INTERNACIONAL_RECONECTA = (
+    "china", "chines", "eua", "estados unidos", "europa", "europeu", "europeia",
+    "peru", "chancay", "chile", "argentina", "paraguai", "uruguai", "bolivia",
+    "panama", "suez", "mar vermelho", "portugal", "espanha", "alemanha",
+    "reino unido", "roterda", "rotterdam", "singapura", "india", "japao",
+    "exterior", "internacional", "global", "mundial", "mundo", "bioceanic",
+    "america do sul", "america latina", "dalian", "yantai",
+)
+
+
+def _passa_filtro_tema_reconecta(titulo: str, resumo: str) -> bool:
+    """Filtro leve de tema internacional para o Reconecta News (fonte de pista), barrando comex geral sem infraestrutura."""
+    txt = _normalizar_texto_vip(f"{titulo} {resumo}")
+    if any(t in txt for t in ("carne de aves", "carne bovina", "gripe aviaria", "ibama", "inmetro", "selos digitais")):
+        if not any(f in txt for f in ("porto", "terminal", "aeroporto", "hidrovia", "ferrovia", "rodovia", "tunel", "dragagem")):
+            return False
+    tem_tema = any(re.search(rf"\b{re.escape(t)}", txt) for t in _TERMOS_TEMA_RECONECTA)
+    tem_inter = any(re.search(rf"\b{re.escape(s)}", txt) for s in _SINAIS_INTERNACIONAL_RECONECTA)
+    return tem_tema and tem_inter
+
+
+def _baixar_feed_direto_bytes(url: str, verify_ssl: bool = True, timeout: int = 12):
+    """Baixa bytes de um feed RSS via requests, com fallback para urllib (certificados do SO no Windows) em erro SSL."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    }
+    try:
+        r = requests.get(url, headers=headers, verify=verify_ssl, timeout=timeout)
+        return r.status_code, r.content, r.headers.get("Content-Type", ""), None
+    except requests.exceptions.SSLError:
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return getattr(resp, "status", 200), resp.read(), resp.headers.get("Content-Type", ""), None
+        except urllib.error.HTTPError as he:
+            return he.code, b"", "", f"HTTP {he.code}"
+        except Exception as e2:
+            return None, b"", "", f"{type(e2).__name__}: {str(e2)[:140]}"
+    except Exception as e:
+        return None, b"", "", f"{type(e).__name__}: {str(e)[:140]}"
+
+
+def fetch_direct_rss_feeds(max_per_feed=10, apenas_vertical=None, excluir_verticais=None, margem_horas=None, limpar_status=True):
+    """Lê feeds RSS diretos de veículos estratégicos (nacionais e internacionais) — Degrau 1."""
     direct_feeds = [
         {
             "source": "Agência iNFRA",
@@ -327,6 +394,8 @@ def fetch_direct_rss_feeds(max_per_feed=10):
             "vertical": "infra",
             "verify_ssl": False,
             "max": 15,
+            "idioma": "pt",
+            "eh_pista": False,
         },
         {
             "source": "BE News",
@@ -334,6 +403,8 @@ def fetch_direct_rss_feeds(max_per_feed=10):
             "vertical": "infra",
             "verify_ssl": True,
             "max": 12,
+            "idioma": "pt",
+            "eh_pista": False,
         },
         {
             "source": "Abdib",
@@ -341,6 +412,8 @@ def fetch_direct_rss_feeds(max_per_feed=10):
             "vertical": "infra",
             "verify_ssl": True,
             "max": 10,
+            "idioma": "pt",
+            "eh_pista": False,
         },
         {
             "source": "Capital Reset",
@@ -348,6 +421,8 @@ def fetch_direct_rss_feeds(max_per_feed=10):
             "vertical": "carbono",
             "verify_ssl": False,  # Contorna erro de cadeia SSL intermediária do servidor UOL
             "max": max_per_feed,
+            "idioma": "pt",
+            "eh_pista": False,
         },
         {
             "source": "JOTA",
@@ -355,6 +430,8 @@ def fetch_direct_rss_feeds(max_per_feed=10):
             "vertical": "infra",
             "verify_ssl": True,
             "max": 10,
+            "idioma": "pt",
+            "eh_pista": False,
         },
         {
             "source": "a16z News",
@@ -362,57 +439,200 @@ def fetch_direct_rss_feeds(max_per_feed=10):
             "vertical": "tech",
             "verify_ssl": True,
             "max": 6,
+            "idioma": "en",
+            "eh_pista": False,
+        },
+        # Vertical "internacional" — Decisões 79 e 81 (A-086): 4 originais especializados EN + Reconecta (pista, última prioridade)
+        {
+            "source": "The Loadstar",
+            "url": "https://theloadstar.com/feed/",
+            "vertical": "internacional",
+            "verify_ssl": True,
+            "max": 6,
+            "idioma": "en",
+            "eh_pista": False,
+        },
+        {
+            "source": "gCaptain",
+            "url": "https://gcaptain.com/feed/",
+            "vertical": "internacional",
+            "verify_ssl": True,
+            "max": 6,
+            "idioma": "en",
+            "eh_pista": False,
+        },
+        {
+            "source": "Splash247",
+            "url": "https://splash247.com/feed/",
+            "vertical": "internacional",
+            "verify_ssl": True,
+            "max": 5,
+            "idioma": "en",
+            "eh_pista": False,
+        },
+        {
+            "source": "Global Construction Review",
+            "url": "https://www.globalconstructionreview.com/feed/",
+            "vertical": "internacional",
+            "verify_ssl": True,
+            "max": 4,
+            "idioma": "en",
+            "eh_pista": False,
+        },
+        {
+            "source": "Reconecta News",
+            "url": "https://reconectanews.com.br/feed/",
+            "vertical": "internacional",
+            "verify_ssl": True,
+            "max": 3,
+            "idioma": "pt",
+            "eh_pista": True,
         },
     ]
 
-    ULTIMO_STATUS_FEEDS_DIRETOS.clear()
+    if limpar_status:
+        ULTIMO_STATUS_FEEDS_DIRETOS.clear()
+    excluir_set = set(excluir_verticais or ())
+    limite_dt = (datetime.now(timezone.utc) - timedelta(hours=margem_horas)) if margem_horas is not None else None
     results = []
     for cfg in direct_feeds:
-        try:
-            r = requests.get(
-                cfg["url"],
-                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
-                verify=cfg["verify_ssl"],
-                timeout=10,
-            )
-            if r.status_code != 200:
-                print(f"   [Aviso] Feed direto {cfg['source']}: HTTP {r.status_code}")
-                ULTIMO_STATUS_FEEDS_DIRETOS.append({
-                    "fonte": cfg["source"],
-                    "status_http": r.status_code,
-                    "erro": None,
-                    "itens_lidos": 0,
-                })
-                continue
-            feed = feedparser.parse(r.content)
-            lidos = 0
-            for entry in feed.entries[: cfg["max"]]:
-                results.append({
-                    "title": entry.get("title", ""),
-                    "link": entry.get("link", ""),
-                    "published": entry.get("published", entry.get("updated", "")),
-                    "source": cfg["source"],
-                    "summary": clean_html(entry.get("summary", entry.get("description", "")))[:450],
-                    "vertical_original": cfg["vertical"],
-                })
-                lidos += 1
-            if lidos == 0:
-                print(f"   [Aviso] Feed direto {cfg['source']}: HTTP 200 com 0 itens")
+        if apenas_vertical and cfg["vertical"] != apenas_vertical:
+            continue
+        if cfg["vertical"] in excluir_set:
+            continue
+        status_http, raw_bytes, ctype, erro_str = _baixar_feed_direto_bytes(
+            cfg["url"], verify_ssl=cfg["verify_ssl"], timeout=12
+        )
+        if erro_str or status_http != 200:
+            if status_http is not None and status_http != 200:
+                print(f"   [Aviso] Feed direto {cfg['source']}: HTTP {status_http}")
+            else:
+                print(f"   [Aviso] Falha ao ler feed direto {cfg['source']}: {erro_str}")
             ULTIMO_STATUS_FEEDS_DIRETOS.append({
                 "fonte": cfg["source"],
-                "status_http": 200,
-                "erro": None,
-                "itens_lidos": lidos,
-            })
-        except Exception as e:
-            print(f"   [Aviso] Falha ao ler feed direto {cfg['source']}: {e}")
-            ULTIMO_STATUS_FEEDS_DIRETOS.append({
-                "fonte": cfg["source"],
-                "status_http": None,
-                "erro": f"{type(e).__name__}: {str(e)[:140]}",
+                "status_http": status_http,
+                "erro": erro_str,
                 "itens_lidos": 0,
             })
+            continue
+
+        amostra_low = raw_bytes[:5000].decode("utf-8", errors="ignore").lower()
+        if any(ind in amostra_low for ind in _INDICADORES_BLOQUEIO_RSS) or (
+            "text/html" in (ctype or "").lower()
+            and "<rss" not in amostra_low
+            and "<feed" not in amostra_low
+            and "<rdf" not in amostra_low
+        ):
+            print(f"   [Aviso] Feed direto {cfg['source']}: bloqueio ou HTML inesperado")
+            ULTIMO_STATUS_FEEDS_DIRETOS.append({
+                "fonte": cfg["source"],
+                "status_http": status_http,
+                "erro": "bloqueio_ou_html_nao_rss",
+                "itens_lidos": 0,
+            })
+            continue
+
+        feed = feedparser.parse(raw_bytes)
+        lidos = 0
+        for entry in feed.entries:
+            title = (entry.get("title") or "").strip()
+            link = (entry.get("link") or "").strip()
+            pub_raw = entry.get("published", entry.get("updated", ""))
+            summary = clean_html(entry.get("summary", entry.get("description", "")))[:450]
+            if not title or not link:
+                continue
+            dt_pub = parsear_data_publicacao(pub_raw)
+            if limite_dt is not None and dt_pub is not None and dt_pub < limite_dt:
+                continue
+            if cfg.get("eh_pista") and not _passa_filtro_tema_reconecta(title, summary):
+                continue
+            results.append({
+                "title": title,
+                "link": link,
+                "published": pub_raw,
+                "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d") if dt_pub else None,
+                "data_ilegivel": dt_pub is None,
+                "source": cfg["source"],
+                "summary": summary,
+                "vertical_original": cfg["vertical"],
+                "idioma": cfg.get("idioma", "pt"),
+                "eh_pista": bool(cfg.get("eh_pista", False)),
+            })
+            lidos += 1
+            if lidos >= cfg["max"]:
+                break
+        if lidos == 0:
+            print(f"   [Aviso] Feed direto {cfg['source']}: HTTP 200 com 0 itens aproveitados")
+        ULTIMO_STATUS_FEEDS_DIRETOS.append({
+            "fonte": cfg["source"],
+            "status_http": 200,
+            "erro": None,
+            "itens_lidos": lidos,
+        })
     return results
+
+
+INTERNACIONAL_GNEWS_EN_QUERIES = [
+    ("gnews_en_ports", '("port concession" OR "container terminal" OR "port authority" OR "port expansion") (investment OR contract OR tender OR PPP OR operator)', 5),
+    ("gnews_en_airports", '("airport concession" OR "airport PPP" OR "airport privatization" OR "airport expansion") (investment OR bid OR contract OR tender)', 5),
+    ("gnews_en_waterways", '("inland waterway" OR "dredging contract" OR "Panama Canal" OR "Suez Canal") (shipping OR lock OR investment OR capacity)', 5),
+    ("gnews_en_routes", '("Red Sea shipping" OR "maritime freight" OR "Chancay port" OR "bioceanic corridor" OR "global supply chain") (port OR logistics OR shipping)', 5),
+    ("gnews_en_rail_infra", '("rail megaproject" OR "high-speed rail" OR "infrastructure PPP" OR "toll road concession") (billion OR financing OR contract OR tender)', 5),
+]
+
+INTERNACIONAL_GNEWS_PT_QUERIES = [
+    ("gnews_pt_portos", '("porto" OR "terminal portuário" OR "terminal de contêineres") (concessão OR investimento OR expansão OR leilão) (China OR Europa OR Peru OR Chile OR EUA OR Panamá OR Roterdã OR Chancay OR exterior)', 4),
+    ("gnews_pt_aeroportos", '("aeroporto internacional" OR aeroportos) (concessão OR PPP OR leilão OR privatização OR expansão) (exterior OR Europa OR Ásia OR EUA OR "América Latina" OR Portugal OR Chile OR Peru)', 4),
+    ("gnews_pt_hidrovias", '(hidrovia OR "via navegável" OR dragagem OR eclusa) ("Canal do Panamá" OR "Canal de Suez" OR Paraguai OR Paraná OR Reno OR exterior OR internacional OR Europa)', 4),
+    ("gnews_pt_rotas_latam", '("Canal do Panamá" OR "Mar Vermelho" OR "corredor bioceânico" OR "Porto de Chancay" OR "frete marítimo") (logística OR navios OR carga OR porto OR infraestrutura)', 4),
+    ("gnews_pt_megaprojetos", '(ferrovia OR túnel OR ponte OR rodovia OR megaprojeto) (concessão OR PPP OR investimento OR bilhão OR bilhões) (China OR Europa OR EUA OR Índia OR "América do Sul" OR exterior)', 4),
+]
+
+
+def fetch_internacional_news(when="24h", margem_horas=None, limpar_status=False):
+    """
+    Coleta notícias da vertical 'internacional' (Infraestrutura Internacional — Decisões 79 e 81, A-086),
+    em ordem de prioridade:
+      1) 4 feeds RSS diretos especializados em inglês (The Loadstar, gCaptain, Splash247, Global Construction Review);
+      2) 5 buscas Google News EN (max 5 cada) e 5 buscas Google News PT (max 4 cada);
+      3) Reconecta News como pista (última prioridade, max 3 após filtro de tema).
+    """
+    margem = margem_horas if margem_horas is not None else calcular_margem_horas(when=when)
+    itens_rss = fetch_direct_rss_feeds(
+        apenas_vertical="internacional",
+        margem_horas=margem,
+        limpar_status=limpar_status,
+    )
+    originais_rss = [it for it in itens_rss if not it.get("eh_pista")]
+    pistas_rss = [it for it in itens_rss if it.get("eh_pista")]
+
+    itens_gnews = []
+    for _, q_en, lim_en in INTERNACIONAL_GNEWS_EN_QUERIES:
+        try:
+            r_en = fetch_google_news(q_en, when=when, max_results=lim_en, margem_horas=margem, vertical_tag="internacional", idioma="en")
+            itens_gnews.extend(r_en)
+        except Exception as e:
+            print(f"   [Aviso] Busca Google News EN internacional falhou: {type(e).__name__}: {str(e)[:100]}")
+
+    for _, q_pt, lim_pt in INTERNACIONAL_GNEWS_PT_QUERIES:
+        try:
+            r_pt = fetch_google_news(q_pt, when=when, max_results=lim_pt, margem_horas=margem, vertical_tag="internacional", idioma="pt")
+            itens_gnews.extend(r_pt)
+        except Exception as e:
+            print(f"   [Aviso] Busca Google News PT internacional falhou: {type(e).__name__}: {str(e)[:100]}")
+
+    # Ordem de prioridade: 1) originais especializados EN -> 2) Google News EN/PT -> 3) pistas (Reconecta)
+    combinados = []
+    vistos = set()
+    for it in originais_rss + itens_gnews + pistas_rss:
+        lk = (it.get("link") or "").strip()
+        if lk and lk in vistos:
+            continue
+        if lk:
+            vistos.add(lk)
+        it["vertical_original"] = "internacional"
+        combinados.append(it)
+    return combinados
 
 
 SIGLAS_PRESERVAR_TITULO = {
@@ -1067,13 +1287,17 @@ def fetch_all_raw_news(when="24h"):
         itens_ded = fetch_google_news(q_ded, when=when, max_results=max_ded, margem_horas=margem_dia, vertical_tag=vert_ded)
         adicionar_itens(itens_ded, vert_ded)
 
-    # 2. Feeds Diretos Especializados (Agência iNFRA=15, Capital Reset=10, JOTA=10, a16z=6)
-    itens_diretos = fetch_direct_rss_feeds(max_per_feed=10)
+    # 2. Feeds Diretos Especializados (Agência iNFRA=15, BE News=12, Abdib=10, Capital Reset=10, JOTA=10, a16z=6)
+    itens_diretos = fetch_direct_rss_feeds(max_per_feed=10, excluir_verticais=("internacional",), limpar_status=True)
     adicionar_itens(itens_diretos, "direto")
 
     # 3. Newsletters do Gmail via IMAP 993 + Extrator Estruturado Agência iNFRA (com fallback HTTPS 443)
     itens_gmail = fetch_gmail_imap_newsletters(when=when, max_items=35)
     adicionar_itens(itens_gmail, "gmail")
+
+    # 4. Vertical Infraestrutura Internacional (Decisões 79 e 81, A-086): RSS diretos EN + Google News EN/PT + Reconecta (pista)
+    itens_internacional = fetch_internacional_news(when=when, margem_horas=margem_dia, limpar_status=False)
+    adicionar_itens(itens_internacional, "internacional")
 
     return coleta
 

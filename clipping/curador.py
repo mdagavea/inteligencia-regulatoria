@@ -42,6 +42,16 @@ ALLOWED_FEED_HOSTS = {
     "www.a16z.news",
     "abdib.org.br",
     "www.abdib.org.br",
+    "theloadstar.com",
+    "www.theloadstar.com",
+    "gcaptain.com",
+    "www.gcaptain.com",
+    "splash247.com",
+    "www.splash247.com",
+    "globalconstructionreview.com",
+    "www.globalconstructionreview.com",
+    "reconectanews.com.br",
+    "www.reconectanews.com.br",
     "mail.google.com",
 }
 
@@ -87,7 +97,7 @@ def _url_segura_permitida(url: str) -> bool:
 PROMPT_CURADORIA = """
 Você é um Analista Sênior de Inteligência Regulatória, Financeira e Tecnológica especializado no ecossistema brasileiro de Infraestrutura, Seguros Corporativos, Mercado de Carbono, Mercado de Capitais e Tecnologia/Gestão Aplicada.
 
-Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (numeradas como [ID: 1], [ID: 2], etc.), filtrar o ruído, eliminar duplicidades e estruturar as matérias mais relevantes dentro de 8 blocos temáticos e suas respectivas subseções editoriais:
+Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (numeradas como [ID: 1], [ID: 2], etc.), filtrar o ruído, eliminar duplicidades e estruturar as matérias mais relevantes dentro de 9 blocos temáticos e suas respectivas subseções editoriais:
 
 1. "infra" (Transportes, Logística & Outorgas):
    - Abrange portos, aeroportos, rodovias, ferrovias, hidrovias, logística e leilões/PPPs de outros setores (saneamento, saúde). Matérias de energia elétrica, petróleo, gás e combustíveis vão na vertical "energia".
@@ -107,6 +117,9 @@ Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (
    - Subseções possíveis: "Reforma Tributária & Regulação Fiscal", "Política Monetária, Juros & Câmbio (BC / Copom)", "Orçamento, Arcabouço Fiscal & Macro"
 8. "tech" (Tecnologia, IA & Gestão Aplicada):
    - Subseções possíveis: "IA, Automação & Produtividade Executiva", "Infraestrutura Digital, Energia & GovTech / FinTech", "Estratégia & Tendências Globais (McKinsey / a16z / Mercado)"
+9. "internacional" (Infraestrutura Internacional):
+   - Abrange infraestrutura e logística fora do Brasil e rotas/corredores internacionais que afetam o Brasil, com prioridade para portos, aeroportos e hidrovias (foco do MPOR). Traduza títulos e redija os resumos executivos em português quando a fonte estiver em inglês.
+   - Subseções possíveis: "Portos & Hidrovias", "Aeroportos", "Ferrovias, Rodovias & Megaprojetos", "Rotas, Fretes & Cadeias Logísticas"
 
 CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
 - PRIORIZE SEMPRE os veículos de primeira linha e fontes especializadas: Valor Econômico, Broadcast, Reuters, Estadão, Folha de S.Paulo, O Globo, Agência iNFRA (site aberto), BE News, Abdib, JOTA, Capital Reset / Reset News, CNseg, McKinsey, a16z, Environmental Finance e órgãos oficiais (Gov.br, BNDES, CVM, SUSEP, ANTT, ANTAQ, ANAC, ANEEL, ANP).
@@ -117,6 +130,7 @@ CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
   * Em "politica": DESCARTE fofoca política, pesquisas eleitorais genéricas, brigas em redes sociais, casos policiais comuns e política municipal/estadual sem reflexo federal. MANTENHA disputas e trocas no comando de ministérios, estatais e órgãos federais, composição/presidência de comissões relevantes (CI, CAE, CFT, CVT), lideranças do Congresso, vetos, MPs e articulações entre Planalto e Congresso com impacto institucional, orçamentário ou regulatório.
   * Em "economia": DESCARTE finanças pessoais, recomendações de ações/bolsa de varejo, balanços corporativos isolados sem impacto macro e colunas puramente opinativas sem fato novo. MANTENHA regulamentação e impactos da reforma tributária, decisões de Copom/Banco Central/CMN/Fazenda, arcabouço fiscal, orçamento da União, contingenciamentos/bloqueios, PAC e indicadores macro (PIB, IPCA, juros, câmbio) com efeito sobre investimentos e concessões.
   * Em "tech": DESCARTE releases corporativos (certificações, prêmios, treinamentos comerciais para corretoras, contrato ou fornecimento de empresa privada divulgado por revista setorial), gadgets de consumo e artigos genéricos fora de nosso escopo. MANTENHA apenas pautas que cruzem tecnologia/IA/gestão com infraestrutura digital (data centers, demanda energética da IA), aplicação de IA no setor público/financeiro/regulatório ou estratégia executiva de alta densidade.
+  * Em "internacional": DESCARTE economia e geopolítica internacional genéricas sem fato concreto de infraestrutura ou logística, comércio exterior/agro geral (tarifas de importação, cotas sanitárias, carne/grãos sem gargalo logístico), notícias corporativas ou escândalos administrativos/políticos locais sem impacto em concessão/obra/financiamento, mercado imobiliário urbano, carreiras/educação, turismo e aviação como produto de consumo (passagens, tarifas, novas rotas comerciais sazonais, entregas rotineiras de aeronaves, avaliações de cabine/serviço) e obras estritamente domésticas do Brasil (que pertencem à vertical "infra"). MANTENHA, com prioridade para portos, aeroportos e hidrovias, concessões, PPPs, leilões, contratos, investimentos, dragagens, ampliações de terminais e regulação no exterior que sirvam de referência; megaprojetos ferroviários, rodoviários, túneis e pontes com modelo de financiamento/garantias relevantes; gargalos e rotas marítimas globais (Canal do Panamá, Canal de Suez, Mar Vermelho, fretes marítimos e cadeias de suprimento); e projetos internacionais com impacto direto no Brasil (Porto de Chancay, corredores bioceânicos, investimentos estrangeiros em logística sul-americana). PRIORIDADE DE FONTES: veículos originais e especializados (The Loadstar, gCaptain, Splash247, Global Construction Review, Reuters, Valor, Estadão, Agência iNFRA, BE News etc.) prevalecem SEMPRE sobre fontes de pista/reescrita como Reconecta News; se o mesmo fato vier de veículo original e do Reconecta News, descarte o item do Reconecta como "duplicada_mesmo_dia".
 - GOVERNANÇA DE AGÊNCIAS REGULADORAS E CONTROLE (ALTA RELEVÂNCIA): trate como fato concreto relevante qualquer votação, adiamento, parecer ou projeto no Congresso sobre quarentena, indicações, sabatinas ou vacância em agências reguladoras (ANTT, ANTAQ, ANAC em "infra"; ANEEL e ANP em "energia"), bem como eleição ou mudança na presidência do TCU e decisões estruturais do TCU sobre transportes, energia ou concessões.
 - RELEVÂNCIA PRÓPRIA DOS SETORES DE TRANSPORTE (decisão 29, 24/11/2026): na vertical "infra", fato CONCRETO sobre portos, aeroportos, hidrovias, ferrovias ou rodovias NÃO é "baixa relevância", ainda que venha de veículo setorial ou regional. São fatos concretos: contrato, edital, leilão, concessão, arrendamento ou renovação; obra, dragagem ou investimento com valor; decisão ou manifestação do TCU, do Ministério Público junto ao TCU, das agências (ANTAQ, ANAC, ANTT) ou de autoridade portuária; ZPE ligada a porto; dado operacional relevante de concessão (ex.: volume do free flow); tarifa, desconto tarifário ou regra de cobrança de autoridade portuária, concessionária ou agência; estatística oficial periódica de movimento (passageiros, carga, contêineres) divulgada por órgão público (ex.: movimento mensal de passageiros aéreos divulgado pelo Ministério ou pela ANAC). A publicação de edital, aviso de licitação ou arrendamento é fato novo mesmo que o leilão já tenha sido anunciado antes. Continue descartando eco de fato já publicado, eventos, premiações e releases sem fato concreto, e notícia operacional trivial (ex.: trem natalino, vagas de emprego, ampliação sazonal de voos).
 - OPINIÃO E ANÁLISE SOBRE CARBONO E SBCE (decisão 45, 07/12/2026): artigos de opinião e análises sobre mercado de carbono, SBCE (regulação do mercado regulado) e integridade de créditos ENTRAM na vertical "carbono", na camada "complementar", em vez de serem descartados por "baixa_relevancia".
@@ -165,6 +179,7 @@ Retorne ESTRITAMENTE um objeto JSON no seguinte formato:
   "politica": [...],
   "economia": [...],
   "tech": [...],
+  "internacional": [...],
   "descartados": [
     {
       "id": 2,
@@ -240,7 +255,7 @@ def _vincular_links_originais(dados_curados, noticias_brutas, mapa_selecao=None)
     links_usados = set()
     resultado_limpo = {}
 
-    for vertical in ["infra", "energia", "seguros", "carbono", "divida", "politica", "economia", "tech"]:
+    for vertical in ["infra", "internacional", "energia", "seguros", "carbono", "divida", "politica", "economia", "tech"]:
         itens_vert = dados_curados.get(vertical, [])
         novos_itens = []
         for item in itens_vert:
@@ -325,6 +340,7 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
         }
         contagens_vertical = {
             "infra": 0,
+            "internacional": 0,
             "energia": 0,
             "seguros": 0,
             "carbono": 0,
@@ -510,7 +526,31 @@ CRITERIOS_TEMATICOS_CONTINGENCIA = {
             "smartphone", "celular", "iphone", "galaxy", "videogame", "playstation", "xbox"
         ],
     },
+    "internacional": {
+        "positivos": [
+            "porto", "portos", "portuár", "terminal portuário", "terminal de contêineres",
+            "aeroporto", "aeroportos", "aeroportuár", "hidrovia", "hidrovias", "via navegável",
+            "dragagem", "eclusa", "canal do panamá", "canal de suez", "mar vermelho",
+            "corredor bioceânico", "chancay", "frete marítimo", "ferrovia", "rodovia",
+            "túnel", "megaprojeto", "concessão", "ppp", "cadeia de suprimento", "logística"
+        ],
+        "ruidos": [
+            "imobiliário", "apartamento", "passagem aérea", "milhas", "bagagem de mão",
+            "carne de aves", "carne bovina", "gripe aviária", "ibama", "inmetro",
+            "futebol", "novela", "turismo", "restaurante", "loteria"
+        ],
+    },
 }
+
+
+_SINAIS_INTERNACIONAL_CONTINGENCIA = (
+    "china", "chinês", "chinesa", "eua", "estados unidos", "europa", "europeu", "europeia",
+    "peru", "chancay", "chile", "argentina", "paraguai", "uruguai", "bolívia",
+    "panamá", "suez", "mar vermelho", "portugal", "espanha", "alemanha", "reino unido",
+    "roterdã", "rotterdam", "singapura", "índia", "japão", "exterior", "internacional",
+    "global", "mundial", "mundo", "bioceânico", "américa do sul", "américa latina",
+    "dalian", "yantai",
+)
 
 
 def _validar_e_ajustar_vertical_contingencia(item):
@@ -520,6 +560,20 @@ def _validar_e_ajustar_vertical_contingencia(item):
     """
     texto = f"{item.get('title', '')} {item.get('summary', '')}".lower()
     vert_sugerida = item.get("vertical_original", "").strip().lower()
+    idioma = str(item.get("idioma") or "").strip().lower()
+
+    # Na contingência sem IA, itens em inglês ficam fora (não há tradução automática sem IA)
+    if idioma == "en" and vert_sugerida == "internacional":
+        return None
+    if vert_sugerida == "internacional":
+        info_int = CRITERIOS_TEMATICOS_CONTINGENCIA["internacional"]
+        if any(_casa_termo_contingencia(r, texto) for r in info_int["ruidos"]):
+            return None
+        tem_tema = any(_casa_termo_contingencia(p, texto) for p in info_int["positivos"])
+        tem_inter = any(s in texto for s in _SINAIS_INTERNACIONAL_CONTINGENCIA)
+        if tem_tema and tem_inter:
+            return "internacional"
+        return None
 
     # 0. Separação explícita de Energia vs Transportes (decisão 60):
     # itens que vieram com vertical_sugerida='infra' mas tratam de energia/petróleo/gás sem transporte vão para 'energia'
@@ -549,8 +603,10 @@ def _validar_e_ajustar_vertical_contingencia(item):
                 return vert_sugerida
 
     # 2. Se a vertical era genérica ('direto', 'gmail', 'outros') ou falhou nos critérios da vertical sugerida,
-    # busca a vertical que melhor corresponde aos termos temáticos
+    # busca a vertical que melhor corresponde aos termos temáticos (exceto 'internacional', validada acima)
     for v_candidata, info in CRITERIOS_TEMATICOS_CONTINGENCIA.items():
+        if v_candidata == "internacional":
+            continue
         if any(_casa_termo_contingencia(r, texto) for r in info["ruidos"]):
             continue
         if any(_casa_termo_contingencia(p, texto) for p in info["positivos"]):
@@ -618,6 +674,7 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
     """
     subsecoes_padrao = {
         "infra": "Transportes, Logística & Outorgas (Contingência sem IA)",
+        "internacional": "Infraestrutura Internacional (Contingência sem IA)",
         "energia": "Energia, ANEEL, CCEE & ANP (Contingência sem IA)",
         "seguros": "Seguros Corporativos, Garantias & SUSEP (Contingência sem IA)",
         "carbono": "Mercado de Carbono, Clima & ESG (Contingência sem IA)",
@@ -781,9 +838,16 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
         )
 
     def _chave_prioridade_grupo(cand: dict) -> tuple:
-        """Prefere veículo da lista prioritária; no empate, a matéria mais antiga; por fim, ordem original."""
+        """Prefere veículo da lista prioritária (0), depois original comum (1) e por último pista/Reconecta (2); no empate, mais antiga."""
         n = cand["noticia"]
-        pri = 0 if _eh_fonte_prioritaria(n) else 1
+        fonte_low = _sem_acento((n.get("source") or "").strip()).lower()
+        eh_pista = bool(n.get("eh_pista")) or ("reconecta" in fonte_low)
+        if eh_pista:
+            pri = 2
+        elif _eh_fonte_prioritaria(n):
+            pri = 0
+        else:
+            pri = 1
         dt_pub = _parsear_data_noticia_curador(n.get("published", ""))
         if dt_pub is not None:
             ts = dt_pub.timestamp()
