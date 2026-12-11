@@ -507,6 +507,13 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       background: repeating-linear-gradient(90deg, var(--color-tech) 0px, var(--color-tech) 14px, var(--dark-tech) 14px, var(--dark-tech) 16px);
     }}
     .theme-tech .item-count-badge {{ color: var(--color-tech); }}
+    /* A-085 (11/12/2026): cartoes sem vertical (Atos do dia, Congresso, Agenda) ganham faixa escura no cabecalho; titulo creme e contador legiveis (contraste >= 6:1) */
+    #atos-do-dia .card-header {{ background: #1F3A5F; }}
+    #atos-do-dia .item-count-badge {{ color: #1F3A5F; }}
+    #congresso .card-header {{ background: #6B2D46; }}
+    #congresso .item-count-badge {{ color: #6B2D46; }}
+    #agenda-proximos-dias .card-header {{ background: #246670; }}
+    #agenda-proximos-dias .item-count-badge {{ color: #246670; }}
     .theme-tech .card-body {{
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
