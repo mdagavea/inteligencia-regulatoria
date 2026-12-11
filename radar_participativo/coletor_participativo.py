@@ -13,6 +13,7 @@ BASE_URL = "https://brasilparticipativo.presidencia.gov.br"
 PASTA_PROJETO = Path(__file__).parent.resolve()
 ARQUIVO_TERMOS_FILTRO = PASTA_PROJETO / "termos_filtro.json"
 LOG_DESCARTADOS_PARTICIPATIVO = PASTA_PROJETO / "log_descartados_participativo.txt"
+ULTIMO_DIAGNOSTICO = {}
 
 
 def carregar_exclusoes_participativo() -> list:
@@ -357,8 +358,21 @@ def coletar_processos_brasil_participativo(dias_historico_encerrados: int = 20):
     }
     """
 
-    resposta = executar_graphql(query)
-    dados = resposta.get("data", {}) or {}
+    global ULTIMO_DIAGNOSTICO
+    ULTIMO_DIAGNOSTICO = {}
+    try:
+        resposta = executar_graphql(query)
+        dados = resposta.get("data", {}) or {}
+    except Exception as e_bp:
+        ULTIMO_DIAGNOSTICO["brasil_participativo"] = {
+            "estado": "falhou",
+            "erro": str(e_bp)[:240],
+            "coletados": 0,
+            "aprovados": 0,
+            "filtrados_por_regra": {},
+            "filtrados_detalhe": [],
+        }
+        raise
 
     processos_publicados = dados.get("participatoryProcesses", []) or []
     tipos_processos = dados.get("participatoryProcessTypes", []) or []
@@ -488,6 +502,26 @@ def coletar_processos_brasil_participativo(dias_historico_encerrados: int = 20):
     registrar_descartados_participativo(descartados_prefiltro, modo="w")
     if descartados_prefiltro:
         print(f"   -> {len(descartados_prefiltro)} processo(s) retido(s) no pré-filtro determinístico (log_descartados_participativo.txt).")
+
+    cont_regras_bp = {}
+    det_filtrados_bp = []
+    for d_pf in descartados_prefiltro:
+        regra_k = str(d_pf.get("origem") or "PRE-FILTRO")
+        cont_regras_bp[regra_k] = cont_regras_bp.get(regra_k, 0) + 1
+        det_filtrados_bp.append({
+            "id": str(d_pf.get("id") or ""),
+            "titulo": str(d_pf.get("titulo") or "")[:140],
+            "regra": f"{regra_k}: {str(d_pf.get('motivo') or '')[:120]}",
+        })
+    total_lidos_bp = len(processos_publicados) + len(rascunhos_por_id)
+    ULTIMO_DIAGNOSTICO["brasil_participativo"] = {
+        "estado": "respondeu" if total_lidos_bp > 0 else "sem_item",
+        "erro": "",
+        "coletados": total_lidos_bp,
+        "aprovados": len(candidatos),
+        "filtrados_por_regra": cont_regras_bp,
+        "filtrados_detalhe": det_filtrados_bp,
+    }
 
     # 3. Complementa com portais próprios de Agências Reguladoras (ANTT ParticipANTT e ANTAQ Gov.br), deduplicando
     try:
@@ -689,12 +723,17 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) RadarParticipativo/1.0"}
 
     # A) ANTT — API JSON ParticipANTT
+    antes_antt = len(resultados)
+    antt_lidos = 0
+    antt_aprov = 0
+    antt_filt = {}
     try:
         url_antt = "https://participantt.antt.gov.br/api/ManterEvento?Situacao=2&PageSize=50&PageNumber=1"
         req = urllib.request.Request(url_antt, headers=headers)
         with urllib.request.urlopen(req, context=ctx, timeout=20) as r:
             dados_antt = json.loads(r.read().decode("utf-8", errors="replace"))
         itens_antt = ((dados_antt.get("result") or {}).get("items")) or []
+        antt_lidos = len(itens_antt)
         for ev in itens_antt:
             ev_id = ev.get("id")
             tipo_ev = (ev.get("tipoEvento") or "Processo Participativo").strip()
@@ -702,17 +741,21 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
             desc_html = ev.get("descricao") or ""
             desc_txt, links_html = extrair_texto_e_links_html(desc_html)
             if not desc_txt:
+                antt_filt["sem_descricao"] = antt_filt.get("sem_descricao", 0) + 1
                 continue
             # Exclui planos de dados abertos administrativos sem relação com outorgas/regulação
             if "plano de dados abertos" in desc_txt.lower():
+                antt_filt["plano_dados_abertos"] = antt_filt.get("plano_dados_abertos", 0) + 1
                 continue
             if not REGEX_TEMAS_INTERESSE.search(f"{tipo_ev} {numero} {desc_txt}"):
+                antt_filt["fora_temas_interesse"] = antt_filt.get("fora_temas_interesse", 0) + 1
                 continue
 
             d_ini = parse_iso_date((ev.get("dtInicioValidade") or "")[:10]) or hoje
             d_fim = parse_iso_date((ev.get("dtFimValidade") or "")[:10])
             dias_rest = (d_fim - hoje).days if d_fim else None
             if dias_rest is not None and dias_rest < -3:
+                antt_filt["prazo_encerrado_antigo"] = antt_filt.get("prazo_encerrado_antigo", 0) + 1
                 continue
 
             lanc_48h = bool(0 <= (hoje - d_ini).days <= 2)
@@ -760,10 +803,26 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
                 "documentos": docs,
                 "relevante_bruto": True,
             })
+        antt_aprov = len(resultados) - antes_antt
+        ULTIMO_DIAGNOSTICO["antt"] = {
+            "estado": "respondeu" if antt_lidos > 0 else "sem_item",
+            "erro": "",
+            "coletados": antt_lidos,
+            "aprovados": antt_aprov,
+            "filtrados_por_regra": antt_filt,
+        }
     except Exception as e:
         print(f"   [Aviso] Coleta ANTT ParticipANTT: {e}")
+        ULTIMO_DIAGNOSTICO["antt"] = {
+            "estado": "falhou",
+            "erro": str(e)[:240],
+            "coletados": antt_lidos,
+            "aprovados": antt_aprov,
+            "filtrados_por_regra": antt_filt,
+        }
 
     # B) ANTAQ — Portal Gov.br Audiências Públicas em Andamento
+    antes_antaq_ap = len(resultados)
     try:
         url_antaq = "https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento"
         req = urllib.request.Request(url_antaq, headers=headers)
@@ -879,10 +938,26 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
                 "documentos": docs_antaq,
                 "relevante_bruto": True,
             })
+        antaq_ap_aprov = len(resultados) - antes_antaq_ap
+        ULTIMO_DIAGNOSTICO["antaq_audiencias"] = {
+            "estado": "respondeu" if antaq_ap_aprov > 0 else "sem_item",
+            "erro": "",
+            "coletados": antaq_ap_aprov,
+            "aprovados": antaq_ap_aprov,
+            "filtrados_por_regra": {},
+        }
     except Exception as e:
         print(f"   [Aviso] Coleta ANTAQ Portal Próprio: {e}")
+        ULTIMO_DIAGNOSTICO["antaq_audiencias"] = {
+            "estado": "falhou",
+            "erro": str(e)[:240],
+            "coletados": 0,
+            "aprovados": 0,
+            "filtrados_por_regra": {},
+        }
 
     # C) ANTAQ — Tomadas de Subsídios em Andamento (API JSON ++api++ do Gov.br, com fallback HTML)
+    antes_antaq_ts = len(resultados)
     url_lista_ts = (
         "https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/"
         "tomada-de-subsidio-1/tomada-de-subsidios-em-andamento"
@@ -1059,8 +1134,23 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
             if texto_janela_ts:
                 item_ts["texto_janela"] = texto_janela_ts
             resultados.append(item_ts)
+        antaq_ts_aprov = len(resultados) - antes_antaq_ts
+        ULTIMO_DIAGNOSTICO["antaq_tomadas_subsidios"] = {
+            "estado": "respondeu" if antaq_ts_aprov > 0 else "sem_item",
+            "erro": "",
+            "coletados": antaq_ts_aprov,
+            "aprovados": antaq_ts_aprov,
+            "filtrados_por_regra": {},
+        }
     except Exception as e:
         print(f"   [Aviso] Coleta ANTAQ Tomadas de Subsídios: {e}")
+        ULTIMO_DIAGNOSTICO["antaq_tomadas_subsidios"] = {
+            "estado": "falhou",
+            "erro": str(e)[:240],
+            "coletados": 0,
+            "aprovados": 0,
+            "filtrados_por_regra": {},
+        }
 
     return resultados
 

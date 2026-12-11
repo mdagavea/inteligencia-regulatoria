@@ -29,6 +29,7 @@ SUSEP_APP_URL = "https://www2.susep.gov.br/safe/SCP/app/consultas-publicas"
 SUSEP_BUCKET = "producao"
 
 CVM_AUDIENCIAS_URL = "https://conteudo.cvm.gov.br/audiencias_publicas/index.html"
+ULTIMO_DIAGNOSTICO = {}
 CVM_BASE_URL = "https://conteudo.cvm.gov.br"
 
 
@@ -179,6 +180,7 @@ def coletar_susep_consultas() -> list:
     itens = []
     vistos = set()
 
+    erro_susep = ""
     for pagina in (1, 2):
         url = f"{SUSEP_GATEWAY_BASE}/SugestaoConsultaAndamento/{pagina}/true"
         try:
@@ -187,6 +189,7 @@ def coletar_susep_consultas() -> list:
             registros = (dados.get("retorno") or {}).get("registros") or []
         except Exception as e:
             print(f"   [Aviso SFN] Falha ao consultar SUSEP página {pagina}: {e}")
+            erro_susep = str(e)[:240]
             break
 
         for reg in registros:
@@ -278,6 +281,17 @@ def coletar_susep_consultas() -> list:
                 "motivo_exclusao": classif["motivo_exclusao"],
             })
 
+    ULTIMO_DIAGNOSTICO["susep"] = {
+        "estado": "falhou" if (erro_susep and not itens) else ("respondeu" if itens else "sem_item"),
+        "erro": erro_susep,
+        "coletados": len(itens),
+        "aprovados": sum(1 for x in itens if x.get("aprovado_filtro")),
+        "filtrados_por_regra": {"fora_do_filtro": sum(1 for x in itens if not x.get("aprovado_filtro"))},
+        "filtrados_detalhe": [
+            {"id": str(x.get("id") or ""), "titulo": str(x.get("titulo") or "")[:140], "regra": str(x.get("motivo_filtro") or "fora_do_filtro")[:120]}
+            for x in itens if not x.get("aprovado_filtro")
+        ],
+    }
     return itens
 
 
@@ -319,6 +333,14 @@ def coletar_cvm_audiencias() -> list:
         soup = BeautifulSoup(html, "html.parser")
     except Exception as e:
         print(f"   [Aviso SFN] Falha ao consultar CVM ({CVM_AUDIENCIAS_URL}): {e}")
+        ULTIMO_DIAGNOSTICO["cvm"] = {
+            "estado": "falhou",
+            "erro": str(e)[:240],
+            "coletados": 0,
+            "aprovados": 0,
+            "filtrados_por_regra": {},
+            "filtrados_detalhe": [],
+        }
         return []
 
     for tr in soup.select("table tr"):
@@ -398,6 +420,17 @@ def coletar_cvm_audiencias() -> list:
             "motivo_exclusao": classif["motivo_exclusao"],
         })
 
+    ULTIMO_DIAGNOSTICO["cvm"] = {
+        "estado": "respondeu" if itens else "sem_item",
+        "erro": "",
+        "coletados": len(itens),
+        "aprovados": sum(1 for x in itens if x.get("aprovado_filtro")),
+        "filtrados_por_regra": {"fora_do_filtro": sum(1 for x in itens if not x.get("aprovado_filtro"))},
+        "filtrados_detalhe": [
+            {"id": str(x.get("id") or ""), "titulo": str(x.get("titulo") or "")[:140], "regra": str(x.get("motivo_filtro") or "fora_do_filtro")[:120]}
+            for x in itens if not x.get("aprovado_filtro")
+        ],
+    }
     return itens
 
 

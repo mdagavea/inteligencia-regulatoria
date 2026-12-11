@@ -241,7 +241,22 @@ def coletar_licitacoes_infra_sa(max_itens: int = 12) -> list:
             itens.append(item_dict)
     except Exception as e:
         print(f"   [Aviso] Falha ao consultar API Infra S.A.: {e}")
+        ULTIMO_DIAGNOSTICO["infra_sa"] = {
+            "estado": "falhou",
+            "erro": str(e)[:240],
+            "coletados": len(itens),
+            "aprovados": len(itens),
+            "filtrados_por_regra": {},
+        }
+        return itens
 
+    ULTIMO_DIAGNOSTICO["infra_sa"] = {
+        "estado": "respondeu" if itens else "sem_item",
+        "erro": "",
+        "coletados": len(itens),
+        "aprovados": len(itens),
+        "filtrados_por_regra": {},
+    }
     return itens
 
 
@@ -497,24 +512,29 @@ def coletar_carteira_bndes_estruturadores() -> list:
     projetos_bndes = []
 
     # 1. Hidrovias Tapajós e Tocantins (Coleta dinâmica e factual com validação de links)
+    erros_bndes = []
     try:
         dados_hidrovias = coletar_hidrovias_tapajos_tocantins()
         if dados_hidrovias.get("links_invalidos"):
             print(f"[Aviso BNDES] Links inválidos em Hidrovias: {dados_hidrovias['links_invalidos']}")
+            erros_bndes.append(f"Hidrovias links inválidos: {len(dados_hidrovias['links_invalidos'])}")
         else:
             projetos_bndes.append(dados_hidrovias["card"])
     except Exception as e:
         print(f"[Erro BNDES] Falha ao coletar Hidrovias: {e}")
+        erros_bndes.append(f"Hidrovias: {str(e)[:120]}")
 
     # 2. Porto Greenfield RN (Coleta dinâmica e factual com validação de links)
     try:
         dados_rn = coletar_porto_greenfield_rn()
         if dados_rn.get("links_invalidos"):
             print(f"[Aviso BNDES] Links inválidos em Porto RN: {dados_rn['links_invalidos']}")
+            erros_bndes.append(f"Porto RN links inválidos: {len(dados_rn['links_invalidos'])}")
         else:
             projetos_bndes.append(dados_rn["card"])
     except Exception as e:
         print(f"[Erro BNDES] Falha ao coletar Porto RN: {e}")
+        erros_bndes.append(f"Porto RN: {str(e)[:120]}")
 
     # Demais projetos estruturados do BNDES
     outros_projetos = [
@@ -643,6 +663,13 @@ def coletar_carteira_bndes_estruturadores() -> list:
             "documentos": p["documentos"],
         })
 
+    ULTIMO_DIAGNOSTICO["bndes"] = {
+        "estado": "falhou" if erros_bndes else ("respondeu" if itens else "sem_item"),
+        "erro": " | ".join(erros_bndes)[:240],
+        "coletados": len(itens),
+        "aprovados": len(itens),
+        "filtrados_por_regra": {},
+    }
     return itens
 
 
@@ -686,6 +713,13 @@ def coletar_tudo_aba_estruturacao() -> list:
         else:
             pncp_filtrados.append(p)
 
+    ULTIMO_DIAGNOSTICO["pncp"] = {
+        "estado": "respondeu" if itens_pncp else "sem_item",
+        "erro": "",
+        "coletados": len(itens_pncp),
+        "aprovados": len(pncp_filtrados),
+        "filtrados_por_regra": {"mesclados_infra_sa": len(itens_pncp) - len(pncp_filtrados)} if len(itens_pncp) > len(pncp_filtrados) else {},
+    }
     # Atalho de contingência editorial: Acompanhamento prioritário do Acórdão ANTAQ 640/2026 e Portaria 530/2019
     hoje = date.today()
     prazo_530 = date(2026, 11, 13)
@@ -803,6 +837,7 @@ def _coletar_noticias_recentes_leiloes() -> list:
 
 
 DATA_CONFERENCIA_CARTEIRA = "04/12/2026"
+ULTIMO_DIAGNOSTICO = {}
 
 
 def coletar_radar_leiloes() -> list:
@@ -1135,6 +1170,13 @@ def coletar_radar_leiloes() -> list:
         else:
             l["dias_restantes"] = None
 
+    ULTIMO_DIAGNOSTICO["leiloes_carteira"] = {
+        "estado": "respondeu" if leiloes else "sem_item",
+        "erro": "",
+        "coletados": len(leiloes),
+        "aprovados": len(leiloes),
+        "filtrados_por_regra": {},
+    }
     return leiloes
 
 

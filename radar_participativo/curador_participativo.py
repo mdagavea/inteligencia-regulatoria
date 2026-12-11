@@ -12,6 +12,7 @@ load_dotenv()
 
 # Versão do critério editorial das CPs (incrementar ao mudar regras de corte para reavaliar itens ativos)
 VERSAO_CRITERIO_CP = "v4"
+ULTIMO_DIAGNOSTICO_IA = {}
 ARQUIVO_PARAMETROS_IA = Path(__file__).resolve().parent.parent / "parametros_ia.json"
 
 
@@ -412,6 +413,21 @@ def curar_processos_participativos(candidatos: list, pasta_projeto: Path, api_ke
             print(f"   -> {len(descartados_ia)} processo(s) descartado(s) pela curadoria IA (log_descartados_participativo.txt).")
         except Exception:
             pass
+
+    global ULTIMO_DIAGNOSTICO_IA
+    ULTIMO_DIAGNOSTICO_IA = {
+        "total_candidatos_ativos": len(candidatos_ativos),
+        "aprovados": len(dossies_aprovados),
+        "reprovados_ia": [
+            {
+                "id": str(d.get("id") or ""),
+                "orgao": str(d.get("orgao") or "")[:80],
+                "titulo": str(d.get("titulo") or "")[:140],
+                "motivo": str(d.get("motivo") or "")[:180],
+            }
+            for d in descartados_ia
+        ],
+    }
 
     # Ordena: 1) Lançados 48h, 2) Prazo Urgente, 3) Abertos (por menor dias_restantes), 4) Prazo no Ato, 5) Pré-Publicação, 6) Encerrados Recentes
     ordem_status = {
