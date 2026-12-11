@@ -223,16 +223,31 @@ def _extrair_ministerio_da_ementa(ementa: str) -> str:
 
 
 def _comissao_audiencia_permitida(orgao: str, ident: str, cfg: dict[str, Any], temas: list[str] | None = None) -> bool:
-    """Decisões 74 e 75: comissões-alvo padrão ou comissões socioambientais só com tema licenciamento_comunidades + contexto."""
+    """Decisões 74, 75 e 76: comissões-alvo padrão (incl. CMO), prefixos (CMMPV/CPMI), por tema (CMMC) ou socioambientais."""
     alvos = {c.upper() for c in (cfg.get("comissoes_alvo_audiencia") or ["CVT", "CDE", "CME", "CFT", "CI", "CAE"])}
     alvos_ctx = {c.upper() for c in (cfg.get("comissoes_alvo_audiencia_com_contexto") or [])}
+    prefixos = tuple(c.upper() for c in (cfg.get("comissoes_alvo_prefixos") or []))
+    por_tema = {k.upper(): set(v or []) for k, v in (cfg.get("comissoes_alvo_por_tema") or {}).items()}
+    temas_set = set(temas or [])
+
     org_u = str(orgao or "").strip().upper()
-    m = re.search(r"-\s*([A-Z]{2,8})\s*$", str(ident or "").strip().upper())
-    sigla_ident = m.group(1) if m else ""
-    if org_u in alvos or sigla_ident in alvos:
-        return True
-    if org_u in alvos_ctx or sigla_ident in alvos_ctx:
-        return "licenciamento_comunidades" in (temas or [])
+    m = re.search(r"-\s*([A-Z0-9 /.-]{2,24})\s*$", str(ident or "").strip().upper())
+    sigla_ident = m.group(1).strip() if m else ""
+    candidatos = [s for s in (org_u, sigla_ident) if s]
+
+    for sig in candidatos:
+        if sig in alvos or (sig.startswith("CMO ") or sig.startswith("CMO-")):
+            if "CMO" in alvos or sig in alvos:
+                return True
+    for sig in candidatos:
+        if any(sig == p or sig.startswith(p + " ") or sig.startswith(p + "-") or sig.startswith(p + "/") or (p == "CPMI" and sig.startswith("CPMI")) for p in prefixos):
+            return bool(temas_set)
+    for sig in candidatos:
+        if sig in por_tema:
+            return bool(temas_set & por_tema[sig])
+    for sig in candidatos:
+        if sig in alvos_ctx:
+            return "licenciamento_comunidades" in temas_set
     return False
 
 

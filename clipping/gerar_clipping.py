@@ -167,6 +167,30 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             "requerimentos": [],
         }
 
+    print("\n[3.7/5] Coletando Agenda dos próximos 7 dias (STF, TCU e Congresso, sem IA)...")
+    try:
+        import coletor_agenda
+        agenda = coletor_agenda.coletar_agenda_proximos_dias(
+            pastas_historico=[PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"],
+        )
+        m_ag = agenda.get("metricas") or {}
+        print(
+            f"   -> Agenda ({agenda.get('janela_br', '')}): {m_ag.get('total_eventos', 0)} evento(s) "
+            f"(STF {m_ag.get('stf', 0)}, TCU {m_ag.get('tcu', 0)}, Câmara {m_ag.get('camara', 0)}, Senado {m_ag.get('senado', 0)})."
+        )
+        if agenda.get("aviso_falha"):
+            print(f"   [Aviso Agenda] {agenda['aviso_falha']}")
+    except Exception as e:
+        print(f"   [Aviso Agenda] Falha ao coletar Agenda dos próximos dias: {e}")
+        agenda = {
+            "disponivel": False,
+            "parcial": False,
+            "janela_br": "",
+            "avisos_falha": [f"Falha na consulta à Agenda dos próximos dias ({e})"],
+            "aviso_falha": f"Falha na consulta à Agenda dos próximos dias ({e})",
+            "eventos": [],
+        }
+
     print("\n[4/5] Gerando Dashboard HTML 2x2...")
     caminho_data, caminho_atual = renderizador.gerar_html_dashboard(
         dados_curados,
@@ -175,6 +199,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
         caminho_radar_html=caminho_radar_uri,
         atos_do_dia=atos_do_dia,
         congresso=congresso,
+        agenda=agenda,
     )
     print(f"   -> Arquivo salvo: {caminho_data}")
     print(f"   -> Versão atualizada: {caminho_atual}")
@@ -191,7 +216,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
         ]
         payload_email = None
         if lista_dest:
-            corpo_email = renderizador.gerar_html_email_resumo(dados_curados, data_fmt, processos_recentes=processos_48h, atos_do_dia=atos_do_dia, congresso=congresso)
+            corpo_email = renderizador.gerar_html_email_resumo(dados_curados, data_fmt, processos_recentes=processos_48h, atos_do_dia=atos_do_dia, congresso=congresso, agenda=agenda)
             payload_email = {
                 "assunto": f"🧭 Clipping Diário Executivo DECON/MPOR — {data_fmt}",
                 "destinatarios": lista_dest,

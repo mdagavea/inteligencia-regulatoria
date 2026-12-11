@@ -1,11 +1,61 @@
 {
-  "versao": "1.2",
-  "descricao": "Configuração de temas, termos contextuais, exclusões e regras de eventos do monitor legislativo (A-057 r3, Decisões 55, 56, 62, 63, 68, 73, 74 e 75).",
+  "versao": "1.5",
+  "descricao": "Configuração de temas, termos contextuais, exclusões, comissões-alvo e unidades do TCU (A-057 r3 + A-056 r2, Decisões 55, 56, 62, 63, 68, 73, 74, 75, 76 e 77; blockchain só com contexto e sem apostas, opção b de Marcos em 11/12/2026).",
   "tipos_novas_proposicoes": ["PL", "PLP", "PEC", "MPV", "PDL"],
   "tipos_requerimentos_camara": ["RIC", "REQ", "PFC"],
   "tipos_requerimentos_senado": ["REQ", "RQS"],
-  "comissoes_alvo_audiencia": ["CVT", "CDE", "CME", "CFT", "CI", "CAE"],
+  "comissoes_alvo_audiencia": ["CVT", "CDE", "CME", "CFT", "CI", "CAE", "CMO"],
   "comissoes_alvo_audiencia_com_contexto": ["CMADS", "CPOVOS", "CMA"],
+  "comissoes_alvo_prefixos": ["CMMPV", "CPMI"],
+  "comissoes_alvo_por_tema": {
+    "CMMC": ["carbono", "energia_petroleo_gas", "licenciamento_comunidades"]
+  },
+  "tcu_unidades_setor": [
+    "ministerio de portos e aeroportos",
+    "ministerio dos transportes",
+    "ministerio de minas e energia",
+    "ministerio das cidades",
+    "antaq",
+    "agencia nacional de transportes aquaviarios",
+    "anac",
+    "agencia nacional de aviacao civil",
+    "antt",
+    "agencia nacional de transportes terrestres",
+    "aneel",
+    "agencia nacional de energia eletrica",
+    "anp",
+    "agencia nacional do petroleo",
+    "anm",
+    "agencia nacional de mineracao",
+    "ana",
+    "agencia nacional de aguas",
+    "dnit",
+    "departamento nacional de infraestrutura de transportes",
+    "infraero",
+    "empresa brasileira de infraestrutura aeroportuaria",
+    "valec",
+    "infra s.a",
+    "epl",
+    "empresa de planejamento e logistica",
+    "autoridade portuaria",
+    "companhia docas",
+    "companhias docas",
+    "docas do",
+    "docas de",
+    "santos port authority",
+    "petrobras",
+    "petroleo brasileiro",
+    "ppsa",
+    "pre-sal petroleo",
+    "eletrobras",
+    "centrais eletricas brasileiras",
+    "enbpar",
+    "bndes",
+    "banco nacional de desenvolvimento economico e social",
+    "secretaria nacional de portos",
+    "aviacao civil",
+    "secretaria nacional de transportes"
+  ],
   "regras_ctb": {
     "gatilhos": ["codigo de transito", "9.503", "9503"],
     "excecoes_concessao": [
@@ -60,7 +110,8 @@
     "infraestrutura_financiamento": {
       "exatos": [
         "investimento publico", "investimentos publicos",
-        "reidi", "11.488", "12.431", "14.801", "11.478", "11478"
+        "reidi", "11.488", "12.431", "14.801", "11.478", "11478",
+        "indicios de irregularidades graves", "irregularidades graves"
       ],
       "prefixos": ["debentur"]
     },
@@ -119,6 +170,13 @@
         "susep", "cnsp", "resseguro", "resseguros",
         "garantia contratual", "garantias contratuais",
         "protecao patrimonial mutualista"
+      ],
+      "prefixos": []
+    },
+    "ativos_virtuais_tokenizacao": {
+      "exatos": [
+        "ativos virtuais", "ativo virtual", "ativos digitais",
+        "tokenizacao", "tokenizado", "tokenizados"
       ],
       "prefixos": []
     }
@@ -225,7 +283,14 @@
         "seguro-desemprego", "seguro desemprego",
         "seguro-defeso", "seguro defeso",
         "seguro rural", "seguro agricola", "seguro pecuario",
-        "plano de saude", "planos de saude", "seguro de saude", "seguros de saude", "seguro saude"
+        "plano de saude", "planos de saude", "seguro de saude", "seguros de saude", "seguro saude",
+        "beneficio previdenciario", "beneficios previdenciarios",
+        "beneficio assistencial", "beneficios assistenciais",
+        "concessao de beneficio", "concessao irregular de beneficio",
+        "beneficio de prestacao continuada", "bpc",
+        "aposentadoria", "pensao por morte",
+        "auxilio-doenca", "auxilio-acidente", "auxilio-reclusao", "salario-maternidade",
+        "instituto nacional do seguro social", "inss"
       ]
     },
     {
@@ -245,6 +310,12 @@
       "gatilhos": ["arrendamento", "arrendamentos"],
       "contextos": ["porto", "portos", "portuario", "portuaria", "terminal", "aeroporto", "ferrovia", "infraestrutura", "12.815", "antaq"],
       "exclusoes": ["arrendamento rural", "arrendamento mercantil", "leasing"]
+    },
+    {
+      "tema": "ativos_virtuais_tokenizacao",
+      "gatilhos": ["blockchain"],
+      "contextos": ["ativo", "ativos", "token", "tokens", "tokenizacao", "valores mobiliarios", "mercado de capitais", "financeiro", "financeira", "financeiros", "pagamento", "pagamentos", "registro", "registros", "contrato", "contratos", "credito", "titulo", "titulos", "debenture", "debentures", "infraestrutura", "energia", "carbono", "rastreabilidade", "cartorio", "cartorios", "banco central", "cvm"],
+      "exclusoes": ["aposta", "apostas", "bets", "quota fixa", "loteria", "loterias", "jogos de azar"]
     }
   ],
   "exclusoes_globais": [

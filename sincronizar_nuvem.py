@@ -44,6 +44,7 @@ ARQUIVOS_SINCRONIZADOS = [
     ".github/workflows/clipping_diario_nuvem.yml",
     "clipping/coletor.py",
     "clipping/coletor_legislativo.py",
+    "clipping/coletor_agenda.py",
     "clipping/curador.py",
     "clipping/renderizador.py",
     "clipping/gerar_clipping.py",

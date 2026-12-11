@@ -923,6 +923,7 @@ TEMPLATE_HTML = """<!DOCTYPE html>
 
     {secao_atos_dia_html}
     {secao_congresso_html}
+    {secao_agenda_html}
 
     {faixa_participativo_html}
 
@@ -1621,12 +1622,181 @@ def render_secao_congresso_email(congresso, incluir_ementa=True):
     )
 
 
+_DIAS_SEMANA_PT = ("Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo")
+
+
+def _formatar_dia_agenda(data_iso: str) -> str:
+    try:
+        dt = datetime.strptime(str(data_iso)[:10], "%Y-%m-%d")
+        return f"{dt.strftime('%d/%m/%Y')} — {_DIAS_SEMANA_PT[dt.weekday()]}"
+    except Exception:
+        return _formatar_data_congresso(data_iso)
+
+
+def render_secao_agenda(agenda):
+    """Renderiza a seção 'Agenda dos próximos dias' (STF, TCU e Congresso) no painel web, após 'Congresso'."""
+    if agenda is None:
+        return ""
+    disponivel = bool(agenda.get("disponivel", False))
+    avisos = agenda.get("avisos_falha") or ([] if not agenda.get("aviso_falha") else [agenda["aviso_falha"]])
+    janela_br = _esc_html_ato(agenda.get("janela_br") or "")
+    eventos = agenda.get("eventos") or []
+
+    partes = []
+    if not disponivel:
+        msg = _esc_html_ato(" | ".join(avisos) if avisos else "Falha na consulta às fontes oficiais da Agenda (STF, TCU, Câmara e Senado).")
+        partes.append(
+            f'<div class="empty-note" style="padding:12px 16px;color:#8A5A12;background:#FFF4D6;'
+            f'border-radius:8px;border:1px solid #E6D3A0;">⚠️ {msg}</div>'
+        )
+        badge = "Fontes indisponíveis"
+    else:
+        if avisos:
+            aviso_txt = _esc_html_ato(" | ".join(avisos))
+            partes.append(
+                f'<div class="empty-note" style="padding:10px 14px;margin-bottom:12px;color:#8A5A12;'
+                f'background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ Aviso de fonte: {aviso_txt}</div>'
+            )
+        if not eventos:
+            partes.append(
+                '<div class="empty-note" style="padding:12px 16px;">Sem eventos dos temas acompanhados nos próximos 7 dias.</div>'
+            )
+            badge = "0 eventos"
+        else:
+            por_dia = {}
+            for ev in eventos:
+                por_dia.setdefault(ev.get("data") or "", []).append(ev)
+            for dt_iso in sorted(por_dia.keys()):
+                itens_dia = []
+                for ev in por_dia[dt_iso]:
+                    id_ev = _esc_html_ato(ev.get("id_evento") or "")
+                    attr_id = f' data-agenda-id="{id_ev}"' if id_ev else ""
+                    casa = _esc_html_ato(ev.get("casa") or "")
+                    org_sig = _esc_html_ato(ev.get("orgao_sigla") or "")
+                    hora = _esc_html_ato(ev.get("hora") or "")
+                    tipo = _esc_html_ato(ev.get("tipo") or "")
+                    assunto = _esc_html_ato(_truncar_ementa_congresso(ev.get("assunto") or "", 240))
+                    lk = _esc_html_ato(ev.get("link") or "#")
+                    selo_novo = (
+                        ' <span style="background:#D2694A;color:#FFF8EC;padding:1px 6px;border-radius:8px;'
+                        'font-size:10.5px;font-weight:700;letter-spacing:0.04em;">NOVO</span>'
+                        if ev.get("novo")
+                        else ""
+                    )
+                    meta_partes = [p for p in (hora, org_sig, tipo) if p]
+                    meta_str = " · ".join(meta_partes)
+                    procs = ev.get("processos") or []
+                    procs_html = ""
+                    if procs:
+                        linhas_p = [
+                            f"<li><strong>{_esc_html_ato(p.get('identificacao') or '')}</strong>: "
+                            f"{_esc_html_ato(_truncar_ementa_congresso(p.get('ementa') or '', 150))}</li>"
+                            for p in procs[:5]
+                        ]
+                        mais_p = f"<li>+{len(procs) - 5} processo(s)/matéria(s) na pauta</li>" if len(procs) > 5 else ""
+                        procs_html = f'<ul style="margin:4px 0 0 18px;padding:0;font-size:12px;color:#4B463D;">{"".join(linhas_p)}{mais_p}</ul>'
+                    convs = ev.get("convidados") or []
+                    conv_html = ""
+                    if convs:
+                        conv_txt = _esc_html_ato("; ".join(convs[:3]))
+                        conv_html = f'<div style="font-size:11.5px;color:#6B6457;margin-top:3px;"><strong>Convidados:</strong> {conv_txt}</div>'
+                    itens_dia.append(f"""
+              <div class="news-item" style="margin-bottom:10px;"{attr_id}>
+                <div class="news-meta">
+                  <span class="source-tag">{casa}</span>
+                  <span style="font-size:11.5px;color:#5B5548;font-weight:600;">{meta_str}</span>{selo_novo}
+                </div>
+                <a class="news-link" href="{lk}" target="_blank" rel="noopener noreferrer">{assunto}</a>
+                {procs_html}
+                {conv_html}
+              </div>""")
+                partes.append(f"""
+            <div class="subsection" style="margin-bottom:12px;">
+              <div class="subsection-title">📅 {_esc_html_ato(_formatar_dia_agenda(dt_iso))} ({len(por_dia[dt_iso])})</div>
+              {''.join(itens_dia)}
+            </div>""")
+            badge = f"{len(eventos)} evento{'s' if len(eventos) != 1 else ''}"
+
+    titulo_data = f" ({janela_br})" if janela_br else ""
+    return f"""
+    <section id="agenda-proximos-dias" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #2F8291;">
+      <div class="card-header">
+        <div class="card-header-left">
+          <h2 class="card-title">🗓️ Agenda dos próximos dias — STF, TCU e Congresso{titulo_data}</h2>
+        </div>
+        <span class="item-count-badge">{badge}</span>
+      </div>
+      <div class="card-body">
+        {''.join(partes)}
+      </div>
+    </section>"""
+
+
+def render_secao_agenda_email(agenda, incluir_detalhes=True):
+    """Renderiza a seção 'Agenda dos próximos dias' no e-mail corporativo, após 'Congresso'."""
+    if agenda is None:
+        return ""
+    disponivel = bool(agenda.get("disponivel", False))
+    avisos = agenda.get("avisos_falha") or ([] if not agenda.get("aviso_falha") else [agenda["aviso_falha"]])
+    janela_br = _esc_html_ato(agenda.get("janela_br") or "")
+    eventos = agenda.get("eventos") or []
+
+    partes = []
+    if not disponivel:
+        msg = _esc_html_ato(" | ".join(avisos) if avisos else "Falha na consulta às fontes oficiais da Agenda.")
+        partes.append(f'<div style="font-size:13px;color:#8A5A12;">⚠️ {msg}</div>')
+    else:
+        if avisos:
+            aviso_txt = _esc_html_ato(" | ".join(avisos))
+            partes.append(f'<div style="font-size:12.5px;color:#8A5A12;margin-bottom:8px;">⚠️ Aviso de fonte: {aviso_txt}</div>')
+        if not eventos:
+            partes.append('<div style="font-size:13px;color:#6B6457;">Sem eventos dos temas acompanhados nos próximos 7 dias.</div>')
+        else:
+            por_dia = {}
+            for ev in eventos:
+                por_dia.setdefault(ev.get("data") or "", []).append(ev)
+            for dt_iso in sorted(por_dia.keys()):
+                linhas = []
+                for ev in por_dia[dt_iso]:
+                    casa = _esc_html_ato(ev.get("casa") or "")
+                    org_sig = _esc_html_ato(ev.get("orgao_sigla") or "")
+                    hora = _esc_html_ato(ev.get("hora") or "")
+                    tipo = _esc_html_ato(ev.get("tipo") or "")
+                    assunto = _esc_html_ato(_truncar_ementa_congresso(ev.get("assunto") or "", 180))
+                    lk = _esc_html_ato(ev.get("link") or "#")
+                    selo_novo = ' <span style="color:#D2694A;font-weight:bold;">[NOVO]</span>' if ev.get("novo") else ""
+                    meta_str = " · ".join(p for p in (hora, org_sig, tipo) if p)
+                    detalhe_div = ""
+                    if incluir_detalhes:
+                        procs = ev.get("processos") or []
+                        if procs:
+                            p_txt = "; ".join(_esc_html_ato(p.get("identificacao") or "") for p in procs[:4])
+                            detalhe_div = f'<div class="ae">Pauta: {p_txt}</div>'
+                        elif ev.get("convidados"):
+                            c_txt = _esc_html_ato("; ".join(ev["convidados"][:2]))
+                            detalhe_div = f'<div class="ae">Convidados: {c_txt}</div>'
+                    linhas.append(
+                        f'<div class="ato" style="border-left-color:#2F8291;">'
+                        f'<a href="{lk}" class="al">[{casa}] {assunto}</a>{selo_novo} '
+                        f'<span class="am">{meta_str}</span>{detalhe_div}</div>'
+                    )
+                partes.append(f'<div class="ao">{_esc_html_ato(_formatar_dia_agenda(dt_iso))} ({len(por_dia[dt_iso])})</div>' + "".join(linhas))
+
+    titulo_data = f" ({janela_br})" if janela_br else ""
+    return (
+        '<div class="card" style="border-top:4px solid #2F8291;">'
+        f'<h3 class="vh" style="color:#2F8291;">🗓️ Agenda dos próximos dias — STF, TCU e Congresso{titulo_data}</h3>'
+        f'{"".join(partes)}</div>'
+    )
+
+
 def _montar_html_email_compacto(
     dados_curados,
     data_formatada,
     processos_recentes=None,
     atos_do_dia=None,
     congresso=None,
+    agenda=None,
     incluir_ementa_atos=True,
     limites_demais=None,
 ):
@@ -1711,6 +1881,7 @@ def _montar_html_email_compacto(
 
     bloco_atos_email = render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=incluir_ementa_atos)
     bloco_congresso_email = render_secao_congresso_email(congresso, incluir_ementa=incluir_ementa_atos)
+    bloco_agenda_email = render_secao_agenda_email(agenda, incluir_detalhes=incluir_ementa_atos)
 
     css = (
         "body{margin:0;padding:16px;background:#F4EFE6;font-family:'Segoe UI',Arial,sans-serif;color:#2C2B28}"
@@ -1759,7 +1930,7 @@ def _montar_html_email_compacto(
         f'<h1 class="ht">Clipping Diário Executivo — {data_formatada}</h1>'
         f'<div class="hb"><a href="{url_painel}" class="bp">👉 Abrir Painel Completo ↗</a>'
         '<a href="https://mdagavea.github.io/inteligencia-regulatoria/historico/index.html" class="bs">📚 Acervo de Edições</a></div>'
-        f'</div>{"".join(blocos_email)}{bloco_atos_email}{bloco_congresso_email}{bloco_part}'
+        f'</div>{"".join(blocos_email)}{bloco_atos_email}{bloco_congresso_email}{bloco_agenda_email}{bloco_part}'
         '<div class="ft">DECON / MPOR • Curadoria Autônoma de Inteligência Regulatória, Financeira e Tecnológica</div>'
         f'<div class="ap">{AVISO_PILOTO_TEXTO}</div></div></body></html>'
     )
@@ -1772,6 +1943,7 @@ def gerar_html_email_resumo(
     processos_recentes=None,
     atos_do_dia=None,
     congresso=None,
+    agenda=None,
     registrar_diagnostico=True,
 ):
     """Gera o corpo HTML executivo enxuto (Gmail/Outlook) com trava de orçamento em LIMITE_EMAIL_BYTES (92 KB)."""
@@ -1780,18 +1952,22 @@ def gerar_html_email_resumo(
     # Degrau 0: e-mail integral
     html, omitidas = _montar_html_email_compacto(
         dados_curados, data_formatada, processos_recentes=processos_recentes,
-        atos_do_dia=atos_do_dia, congresso=congresso, incluir_ementa_atos=True, limites_demais=None,
+        atos_do_dia=atos_do_dia, congresso=congresso, agenda=agenda, incluir_ementa_atos=True, limites_demais=None,
     )
     tam = len(html.encode("utf-8"))
     degrau = 0
     detalhe = "integral"
 
-    # Degrau 1: se exceder LIMITE_EMAIL_BYTES, retira ementa longa dos Atos do dia e do Congresso (mantém título + link)
-    tem_ementa_extra = bool((atos_do_dia and atos_do_dia.get("atos")) or (congresso and (congresso.get("tramitacao") or congresso.get("novas") or congresso.get("requerimentos"))))
+    # Degrau 1: se exceder LIMITE_EMAIL_BYTES, retira ementa longa dos Atos do dia, Congresso e Agenda (mantém título + link)
+    tem_ementa_extra = bool(
+        (atos_do_dia and atos_do_dia.get("atos"))
+        or (congresso and (congresso.get("tramitacao") or congresso.get("novas") or congresso.get("requerimentos")))
+        or (agenda and agenda.get("eventos"))
+    )
     if tam > LIMITE_EMAIL_BYTES and tem_ementa_extra:
         html, omitidas = _montar_html_email_compacto(
             dados_curados, data_formatada, processos_recentes=processos_recentes,
-            atos_do_dia=atos_do_dia, congresso=congresso, incluir_ementa_atos=False, limites_demais=None,
+            atos_do_dia=atos_do_dia, congresso=congresso, agenda=agenda, incluir_ementa_atos=False, limites_demais=None,
         )
         tam = len(html.encode("utf-8"))
         degrau = 1
@@ -1819,7 +1995,7 @@ def gerar_html_email_resumo(
             limites_demais[ch_max] = max(0, limites_demais[ch_max] - passo)
             html, omitidas = _montar_html_email_compacto(
                 dados_curados, data_formatada, processos_recentes=processos_recentes,
-                atos_do_dia=atos_do_dia, congresso=congresso, incluir_ementa_atos=incluir_em, limites_demais=limites_demais,
+                atos_do_dia=atos_do_dia, congresso=congresso, agenda=agenda, incluir_ementa_atos=incluir_em, limites_demais=limites_demais,
             )
             tam = len(html.encode("utf-8"))
 
@@ -1836,7 +2012,7 @@ def gerar_html_email_resumo(
     return html
 
 
-def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None, congresso=None):
+def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None, congresso=None, agenda=None):
     """Gera o arquivo HTML com data de hoje, salva no repositório histórico e atualiza clipping_atual.html."""
     hoje = datetime.now()
     hoje_iso = hoje.strftime("%Y-%m-%d")
@@ -1925,6 +2101,7 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
     header_pill, faixa_html = render_faixa_participativo(processos_recentes or [], caminho_radar_html=caminho_radar_html)
     secao_atos_html = render_secao_atos_do_dia(atos_do_dia)
     secao_congresso_html = render_secao_congresso(congresso)
+    secao_agenda_html = render_secao_agenda(agenda)
     resumo_wpp = gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=processos_recentes)
 
     html_final = TEMPLATE_HTML.format(
@@ -1936,6 +2113,7 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
         seletor_historico_html=seletor_historico_html,
         secao_atos_dia_html=secao_atos_html,
         secao_congresso_html=secao_congresso_html,
+        secao_agenda_html=secao_agenda_html,
         faixa_participativo_html=faixa_html,
         blocos_html="\n".join(blocos),
     )
