@@ -13,10 +13,17 @@ Conteúdo baixado de APIs, páginas e PDFs oficiais é tratado estritamente como
 from __future__ import annotations
 
 import datetime
+import hashlib
 import html
+import http.client
 import io
+import json
 import re
+import ssl
 import time
+import urllib.error
+import urllib.request
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -1081,6 +1088,561 @@ def coletar_agenda_stf(
         }
 
 
+# ---------------------------------------------------------------------------
+# Executivo e Agências do Setor (A-087, Decisões 80 e 88)
+# ---------------------------------------------------------------------------
+
+_DIAS_SEMANA_PT_MAP = {
+    "segunda": 0, "segunda-feira": 0,
+    "terca": 1, "terca-feira": 1,
+    "quarta": 2, "quarta-feira": 2,
+    "quinta": 3, "quinta-feira": 3,
+    "sexta": 4, "sexta-feira": 4,
+    "sabado": 5,
+    "domingo": 6,
+}
+
+_MESES_PT_MAP = {
+    "janeiro": 1, "jan": 1,
+    "fevereiro": 2, "fev": 2,
+    "marco": 3, "mar": 3,
+    "abril": 4, "abr": 4,
+    "maio": 5, "mai": 5,
+    "junho": 6, "jun": 6,
+    "julho": 7, "jul": 7,
+    "agosto": 8, "ago": 8,
+    "setembro": 9, "set": 9,
+    "outubro": 10, "out": 10,
+    "novembro": 11, "nov": 11,
+    "dezembro": 12, "dez": 12,
+}
+
+_MARCADORES_PASSADO_EVENTO = (
+    "foram leiloadas", "foram leiloados", "foi leiloada", "foi leiloado",
+    "foram arrematados", "foram arrematadas", "foi arrematado", "foi arrematada",
+    "ocorreu nesta", "ocorreu neste", "aconteceu nesta", "aconteceu neste",
+    "se reuniu nesta", "se reuniu neste", "reuniu-se nesta", "reuniu-se neste",
+    "participou da sessao", "participou do evento", "foi apresentada", "foi apresentado",
+    "foi entregue", "foi assinado nesta", "foi assinada nesta", "destacou avancos",
+    "reuniu instituicoes",
+)
+
+_TIPOS_EVENTO_SETOR = (
+    ("Leilão", ("leilao", "leiloes", "certame", "arrendamento", "licitacao de concessao")),
+    ("Reunião de Diretoria", ("reuniao de diretoria", "reuniao deliberativa", "reuniao ordinaria da diretoria", "diretoria colegiada", "pauta da reuniao")),
+    ("Audiência / Sessão Pública", ("audiencia publica", "sessao publica", "consulta publica", "tomada de subsidio", "tomada de subsidios")),
+    ("Assinatura / Acordo", ("assinatura", "acordo de cooperacao", "celebra acordo", "celebram acordo", "cerimonia da agenda", "cerimonia de assinatura")),
+    ("Seminário / Evento", ("seminario", "forum", "workshop", "apresenta estudos", "agenda conectar", "congresso")),
+)
+
+_EXCLUSOES_EVENTO_SETOR = (
+    "reuniao interna", "despacho interno", "audiencia privada", "viagem sem evento",
+    "homenagem", "selo ouro", "selo prata", "premio", "premiacao",
+    "concurso publico", "processo seletivo", "estagio", "natal", "recesso",
+    "feriado", "expediente", "campanha de vacinacao", "extrato de contrato",
+    "extrato de termo aditivo", "extrato de apostilamento", "aviso de dispensa",
+    "aviso de inexigibilidade",
+)
+
+_GOVBR_ULTIMO_ACESSO = 0.0
+
+
+def _esperar_govbr(min_seg: float = 3.5) -> None:
+    global _GOVBR_ULTIMO_ACESSO
+    agora = time.monotonic()
+    if _GOVBR_ULTIMO_ACESSO > 0:
+        falta = min_seg - (agora - _GOVBR_ULTIMO_ACESSO)
+        if falta > 0:
+            time.sleep(falta)
+    _GOVBR_ULTIMO_ACESSO = time.monotonic()
+
+
+def _extrair_hora_texto(texto_norm: str) -> str:
+    m = re.search(r"\b(?:as|a partir das|das)\s+(\d{1,2})\s*(?:h|:)\s*(\d{2})?\b", texto_norm)
+    if not m:
+        m = re.search(r"\b(\d{1,2})h(\d{2})?\b", texto_norm)
+    if m:
+        hh = int(m.group(1))
+        mm = int(m.group(2) or 0)
+        if 0 <= hh <= 23 and 0 <= mm <= 59:
+            return f"{hh:02d}:{mm:02d}"
+    return ""
+
+
+def _resolver_dia_mes_proximo(dia: int, ref: datetime.date) -> datetime.date | None:
+    """Resolve um numero de dia (ex.: '(11)') para o mes de referencia ou mes seguinte."""
+    candidatos = []
+    for delta_m in (0, 1):
+        ano = ref.year + ((ref.month - 1 + delta_m) // 12)
+        mes = ((ref.month - 1 + delta_m) % 12) + 1
+        try:
+            d_cand = datetime.date(ano, mes, dia)
+            candidatos.append(d_cand)
+        except ValueError:
+            continue
+    for d_cand in candidatos:
+        if d_cand >= ref - datetime.timedelta(days=2) and d_cand <= ref + datetime.timedelta(days=35):
+            return d_cand
+    return candidatos[0] if candidatos else None
+
+
+def extrair_data_evento_texto(texto: str, data_ref_iso: str, permitir_passado: bool = False) -> tuple[str | None, str, str]:
+    """
+    Extrai a data (YYYY-MM-DD) e hora (HH:MM) de um evento a partir do título e descrição,
+    usando `data_ref_iso` (data de publicação) como referência (A-087, rodada 2).
+
+    Trata:
+      1) 'nesta/neste/na próxima <dia da semana> (<dia>)' (valida compatibilidade dia da semana vs dia);
+      2) 'amanhã' e 'hoje';
+      3) 'dia <d> de <mês> [de <ano>]' ou '<d> de <mês> [de <ano>]';
+      4) '<d>/<m>[/<ano>]';
+      5) hora ('às 17h', 'às 9h30').
+
+    Retorna (data_iso | None, hora_str, detalhe_ou_motivo).
+    Sem data identificável ou com dia da semana incompatível -> (None, '', motivo).
+    """
+    if not texto or not data_ref_iso:
+        return None, "", "sem_data_evento"
+    try:
+        ref = datetime.date.fromisoformat(str(data_ref_iso)[:10])
+    except Exception:
+        return None, "", "data_ref_invalida"
+
+    tn = cl.normalizar_texto(texto)
+    hora = _extrair_hora_texto(tn)
+
+    # Descarta relatos retrospectivos de fatos já ocorridos (salvo se explicitamente permitido)
+    if not permitir_passado and any(m in tn for m in _MARCADORES_PASSADO_EVENTO):
+        return None, "", "fato_ja_ocorrido"
+
+    # 1. 'nesta/neste/na proxima/na/no <dia da semana> (<dia>)' ou '<dia da semana>, dia <dia>'
+    pat_sem_dia = re.search(
+        r"\b(?:nesta|neste|na proxima|no proximo|proxima|proximo|na|no)?\s*"
+        r"(segunda(?:-feira)?|terca(?:-feira)?|quarta(?:-feira)?|quinta(?:-feira)?|sexta(?:-feira)?|sabado|domingo)"
+        r"\s*(?:\(\s*(\d{1,2})(?:/\d{1,2})?\s*\)|,?\s*dia\s+(\d{1,2})\b)",
+        tn,
+    )
+    if pat_sem_dia:
+        wd_nome = pat_sem_dia.group(1)
+        dia_num = int(pat_sem_dia.group(2) or pat_sem_dia.group(3))
+        wd_esperado = _DIAS_SEMANA_PT_MAP.get(wd_nome)
+        d_res = _resolver_dia_mes_proximo(dia_num, ref)
+        if d_res is None or d_res.weekday() != wd_esperado:
+            print(f"   [Aviso Agenda] Dia da semana incompatível ({wd_nome} vs dia {dia_num}, ref={data_ref_iso}); evento descartado.")
+            return None, "", "dia_semana_incompativel"
+        return d_res.isoformat(), hora, "relativa_semana_dia"
+
+    # 2. 'dia <d> de <mes> [de <ano>]' ou '<d> de <mes> [de <ano>]'
+    pat_mes = re.search(
+        r"\b(?:dia\s+)?(\d{1,2})\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
+        r"(?:\s+de\s+(202\d))?\b",
+        tn,
+    )
+    if pat_mes:
+        dia_num = int(pat_mes.group(1))
+        mes_num = _MESES_PT_MAP[pat_mes.group(2)]
+        ano_num = int(pat_mes.group(3)) if pat_mes.group(3) else (ref.year + 1 if mes_num < ref.month - 6 else ref.year)
+        try:
+            d_res = datetime.date(ano_num, mes_num, dia_num)
+            return d_res.isoformat(), hora, "data_extenso"
+        except ValueError:
+            return None, "", "data_extenso_invalida"
+
+    # 3. '<d>/<m>[/<ano>]' (ex.: 14/12 ou 14/12/2026)
+    pat_barra = re.search(r"\b(\d{1,2})/(\d{1,2})(?:/(202\d))?\b", tn)
+    if pat_barra:
+        dia_num = int(pat_barra.group(1))
+        mes_num = int(pat_barra.group(2))
+        ano_num = int(pat_barra.group(3)) if pat_barra.group(3) else (ref.year + 1 if mes_num < ref.month - 6 else ref.year)
+        if 1 <= mes_num <= 12 and 1 <= dia_num <= 31:
+            try:
+                d_res = datetime.date(ano_num, mes_num, dia_num)
+                return d_res.isoformat(), hora, "data_barra"
+            except ValueError:
+                pass
+
+    # 4. 'amanha' e 'hoje' (somente com verbo/contexto de evento futuro ou agendado)
+    if re.search(r"\bamanha\b", tn):
+        return (ref + datetime.timedelta(days=1)).isoformat(), hora, "relativa_amanha"
+    if re.search(r"\bhoje\b", tn) and any(
+        k in tn for k in ("acontece", "sera realizad", "ocorre", "vai a leilao", "comeca", "inicia", "as ")
+    ):
+        return ref.isoformat(), hora, "relativa_hoje"
+
+    return None, "", "sem_data_evento"
+
+
+def _http_get_govbr_json(url: str, sess: requests.Session | None = None, timeout: int = 18) -> tuple[int | None, str, str]:
+    """GET JSON em gov.br respeitando >=3,5s de espaçamento, sem verify=False e parando em 429."""
+    _esperar_govbr(3.5)
+    headers = {
+        "User-Agent": HEADERS_WEB["User-Agent"],
+        "Accept": "application/json",
+        "Accept-Language": "pt-BR,pt;q=0.9",
+    }
+    try:
+        s = sess or cl._criar_sessao()
+        r = s.get(url, headers=headers, timeout=timeout, verify=True)
+        if r.status_code == 429 or "acesso temporariamente interrompido" in (r.text[:2000].lower()):
+            return 429, "", "HTTP 429 (limite de acesso gov.br — parado sem contorno)"
+        if r.status_code != 200:
+            return r.status_code, "", f"HTTP {r.status_code}"
+        return 200, r.text, ""
+    except requests.exceptions.SSLError:
+        try:
+            ctx = ssl.create_default_context()
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                st = getattr(resp, "status", 200)
+                try:
+                    raw = resp.read()
+                except http.client.IncompleteRead as ir:
+                    raw = ir.partial
+                txt = raw.decode("utf-8", errors="replace")
+                if "acesso temporariamente interrompido" in txt[:2000].lower():
+                    return 429, "", "HTTP 429 (limite de acesso gov.br — parado sem contorno)"
+                return st, txt, ""
+        except urllib.error.HTTPError as he:
+            if he.code == 429:
+                return 429, "", "HTTP 429 (limite de acesso gov.br — parado sem contorno)"
+            return he.code, "", f"HTTP {he.code}"
+        except Exception as e2:
+            return None, "", f"{type(e2).__name__}: {str(e2)[:120]}"
+    except Exception as e:
+        return None, "", f"{type(e).__name__}: {str(e)[:120]}"
+
+
+def _classificar_tipo_evento_setor(titulo: str, descricao: str = "") -> tuple[str | None, str]:
+    tn = cl.normalizar_texto(f"{titulo} {descricao}")
+    for exc in _EXCLUSOES_EVENTO_SETOR:
+        if exc in tn:
+            return None, f"excluido_ruido:{exc}"
+    for tipo_nome, termos in _TIPOS_EVENTO_SETOR:
+        if any(t in tn for t in termos):
+            return tipo_nome, "ok"
+    return None, "sem_tipo_evento"
+
+
+def coletar_eventos_govbr_setor(
+    data_inicio: str,
+    data_fim: str,
+    cfg: dict[str, Any] | None = None,
+    sess: requests.Session | None = None,
+) -> dict[str, Any]:
+    """
+    Coleta eventos públicos futuros (leilões, assinaturas, seminários, audiências e reuniões de diretoria)
+    das buscas JSON oficiais do gov.br (MPOR, MT, ANTAQ, ANAC) e das páginas de leilões/audiências da ANTAQ
+    (A-087, Decisões 80 e 88). Espaçamento >= 3,5 s em gov.br; para imediatamente em HTTP 429 naquela fonte.
+    """
+    cfg = cfg or cl.carregar_termos()
+    sess = sess or cl._criar_sessao()
+    alvos = [
+        ("MPOR", "Ministério de Portos e Aeroportos", "https://www.gov.br/portos-e-aeroportos/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
+        ("MT", "Ministério dos Transportes", "https://www.gov.br/transportes/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
+        ("ANTAQ", "Agência Nacional de Transportes Aquaviários", "https://www.gov.br/antaq/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
+        ("ANAC", "Agência Nacional de Aviação Civil", "https://www.gov.br/anac/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
+        ("ANTAQ", "ANTAQ — Leilões e Arrendamentos", "https://www.gov.br/antaq/++api++/pt-br/assuntos/leiloes"),
+        ("ANTAQ", "ANTAQ — Audiências Públicas em Andamento", "https://www.gov.br/antaq/++api++/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento"),
+    ]
+
+    aprovados: list[dict[str, Any]] = []
+    descartados: list[dict[str, Any]] = []
+    avisos: list[str] = []
+    total_lidos = 0
+    sem_data_count = 0
+    orgaos_ok = 0
+
+    for sigla, nome_org, url_api in alvos:
+        st, txt, err = _http_get_govbr_json(url_api, sess=sess, timeout=18)
+        if err or st != 200 or not txt:
+            avisos.append(f"{sigla} ({url_api.split('/')[-1].split('?')[0]}): {err or f'HTTP {st}'}")
+            continue
+        try:
+            data = json.loads(txt)
+        except Exception as e:
+            avisos.append(f"{sigla}: JSON inválido ({type(e).__name__})")
+            continue
+
+        orgaos_ok += 1
+        items = data.get("items") or []
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            tit = (it.get("title") or "").strip()
+            desc = (it.get("description") or "").strip()
+            lk = (it.get("@id") or "").replace("/++api++", "")
+            dt_pub = (it.get("effective") or it.get("created") or it.get("modified") or "")[:10]
+            if not tit or not dt_pub:
+                continue
+            total_lidos += 1
+
+            tipo_ev, mot_tipo = _classificar_tipo_evento_setor(tit, desc)
+            if not tipo_ev:
+                descartados.append({"orgao": sigla, "titulo": tit, "motivo": mot_tipo})
+                continue
+
+            data_ev, hora_ev, mot_dt = extrair_data_evento_texto(f"{tit}. {desc}", dt_pub)
+            if not data_ev:
+                if mot_dt == "sem_data_evento":
+                    sem_data_count += 1
+                descartados.append({"orgao": sigla, "titulo": tit, "motivo": mot_dt})
+                continue
+
+            if not (data_inicio <= data_ev <= data_fim):
+                descartados.append({"orgao": sigla, "titulo": tit, "data_evento": data_ev, "motivo": "fora_da_janela"})
+                continue
+
+            # Aplica classificação temática de termos_legislativo.json (permite eventos institucionais de MPOR/MT/ANTAQ/ANAC mesmo quando o título usa "conectividade aérea" ou "estudos aquaviários")
+            cls_t = cl.classificar_temas(f"{tit} {desc}", config=cfg)
+            temas, termos = cls_t.get("temas") or [], cls_t.get("termos") or []
+            eh_setorial_direto = any(
+                k in cl.normalizar_texto(f"{tit} {desc}")
+                for k in ("leilao", "concessao", "arrendamento", "portuari", "aquaviari", "aeroport", "aerea", "rodovia", "ferrovia", "hidrovia", "diretoria colegiada", "agenda conectar")
+            )
+            if not temas and not eh_setorial_direto:
+                descartados.append({"orgao": sigla, "titulo": tit, "data_evento": data_ev, "motivo": "sem_termo_legislativo"})
+                continue
+
+            hid = hashlib.sha1(f"{sigla}|{data_ev}|{cl.normalizar_texto(tit)[:90]}".encode("utf-8")).hexdigest()[:12]
+            assunto_fmt = tit if not desc else f"{tit} — {desc}"
+            aprovados.append({
+                "id_evento": f"GOVBR-{sigla}-{hid}",
+                "casa": sigla,
+                "bloco": "Executivo",
+                "orgao_sigla": sigla,
+                "orgao_nome": nome_org,
+                "data": data_ev,
+                "hora": hora_ev,
+                "data_hora": f"{data_ev}T{hora_ev}" if hora_ev else data_ev,
+                "tipo": tipo_ev,
+                "assunto": cl.truncar_ementa(assunto_fmt, 240),
+                "processos": [],
+                "convidados": [],
+                "link": lk,
+                "temas": temas or ["infraestrutura_setorial"],
+                "termos_casados": list(dict.fromkeys(termos)),
+                "novo": False,
+                "data_publicacao_origem": dt_pub,
+                "padrao_data": mot_dt,
+            })
+
+    return {
+        "fonte": "Executivo/Agências (gov.br)",
+        "disponivel": orgaos_ok > 0,
+        "aviso_falha": " | ".join(avisos),
+        "eventos": aprovados,
+        "descartados": descartados,
+        "fora_por_comissao": [],
+        "total_lidos": total_lidos,
+        "sem_data_count": sem_data_count,
+    }
+
+
+def _identificar_sigla_orgao_dou(org_str: str, texto_norm: str) -> str:
+    on = cl.normalizar_texto(org_str)
+    if "antaq" in on or "transportes aquaviarios" in on:
+        return "ANTAQ"
+    if "antt" in on or "transportes terrestres" in on:
+        return "ANTT"
+    if "anac" in on or "aviacao civil" in on:
+        return "ANAC"
+    if "portos e aeroportos" in on:
+        return "MPOR"
+    if "ministerio dos transportes" in on:
+        return "MT"
+    if "ppi" in on or "parcerias de investimentos" in on:
+        return "PPI"
+    for sg in ("ANTAQ", "ANTT", "ANAC", "MPOR"):
+        if sg.lower() in texto_norm:
+            return sg
+    return "DOU"
+
+
+def coletar_sessoes_dou_agenda(
+    data_inicio: str,
+    data_fim: str,
+    cfg: dict[str, Any] | None = None,
+    atos_do_dia: dict[str, Any] | None = None,
+    pasta_cache_dou: Path | str | None = None,
+) -> dict[str, Any]:
+    """
+    Extrai avisos de sessão pública, audiência pública e leilão com data futura dos JSONs do DOU
+    já coletados no fluxo (zero requisição extra ao INLABS; A-087, Decisão 88a/c).
+    Inclui Comunicados Relevantes da ANTT apenas quando tiverem data futura de sessão/leilão e tema.
+    """
+    cfg = cfg or cl.carregar_termos()
+    pasta_dou = Path(pasta_cache_dou) if pasta_cache_dou else (Path(__file__).resolve().parent.parent / "radar_participativo" / "cache_dou")
+
+    registros_dou: list[dict[str, Any]] = []
+    arquivos_lidos: list[str] = []
+
+    if pasta_dou.is_dir():
+        # Lê apenas os arquivos de cache mais recentes (por mtime) correspondentes aos últimos dias úteis
+        arqs = sorted(pasta_dou.glob("dou_??-??-????_do*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:6]
+        for arq in arqs:
+            try:
+                d = json.loads(arq.read_text(encoding="utf-8", errors="ignore"))
+                if isinstance(d, dict) and isinstance(d.get("itens"), list):
+                    arquivos_lidos.append(arq.name)
+                    registros_dou.extend(d["itens"])
+            except Exception:
+                continue
+
+    # Fallback: se o cache_dou não estiver disponível, aproveita atos já carregados em atos_do_dia
+    origem_fallback = False
+    if not registros_dou and isinstance(atos_do_dia, dict) and atos_do_dia.get("atos"):
+        origem_fallback = True
+        for ato in atos_do_dia.get("atos") or []:
+            registros_dou.append({
+                "hierarchyStr": ato.get("orgao") or "",
+                "title": ato.get("titulo") or "",
+                "content": ato.get("ementa") or "",
+                "pubDate": atos_do_dia.get("data_br") or "",
+                "url_oficial": ato.get("link") or "",
+            })
+
+    if not registros_dou:
+        return {
+            "fonte": "DOU (Sessões/Leilões)",
+            "disponivel": False,
+            "aviso_falha": "Atos do DOU indisponíveis localmente para extração de sessões futuras (sem nova requisição ao INLABS)",
+            "eventos": [],
+            "descartados": [],
+            "fora_por_comissao": [],
+            "total_lidos": 0,
+            "sem_data_count": 0,
+            "arquivos_lidos": [],
+        }
+
+    # Links já presentes em "Atos do dia" (para evitar repetir no mesmo dia sem data futura)
+    links_atos_dia = {
+        (a.get("link") or "").strip()
+        for a in ((atos_do_dia or {}).get("atos") or [])
+        if isinstance(a, dict) and a.get("link")
+    }
+
+    aprovados: list[dict[str, Any]] = []
+    descartados: list[dict[str, Any]] = []
+    sem_data_count = 0
+    total_lidos = 0
+
+    for it in registros_dou:
+        if not isinstance(it, dict):
+            continue
+        org_raw = str(it.get("hierarchyStr") or "")
+        tit = str(it.get("title") or it.get("titulo") or "").strip()
+        cont = str(it.get("content") or it.get("texto_integral") or "").strip()
+        pub_br = str(it.get("pubDate") or "").strip()
+        link = str(it.get("url_oficial") or "").strip()
+        if not tit:
+            continue
+
+        txt = f"{org_raw} {tit} {cont[:1000]}"
+        tn = cl.normalizar_texto(txt)
+        org_ok = any(
+            k in tn
+            for k in ("antaq", "antt", "anac", "portos e aeroportos", "ministerio dos transportes", "infra s.a", "programa de parcerias")
+        )
+        if not org_ok:
+            continue
+
+        eh_aviso_evento = any(
+            k in tn
+            for k in ("audiencia publica", "sessao publica", "aviso de leilao", "leilao", "reuniao de diretoria", "reuniao deliberativa", "tomada de subsidio", "comunicado relevante")
+        )
+        if not eh_aviso_evento:
+            continue
+        if any(k in cl.normalizar_texto(tit) for k in ("extrato de contrato", "extrato de termo", "extrato de apostilamento", "aviso de dispensa", "aviso de inexigibilidade")):
+            continue
+        # Decisao de Marcos (11/12/2026): pregao e outras compras comuns nao entram na agenda
+        if any(k in cl.normalizar_texto(f"{tit} {cont[:300]}") for k in ("pregao", "registro de precos", "dispensa eletronica")):
+            descartados.append({"orgao": org_raw[:60], "titulo": tit, "motivo": "compra_comum_pregao"})
+            continue
+
+        total_lidos += 1
+        # Converte pubDate DD/MM/AAAA -> YYYY-MM-DD
+        m_pub = re.match(r"(\d{2})/(\d{2})/(\d{4})", pub_br)
+        pub_iso = f"{m_pub.group(3)}-{m_pub.group(2)}-{m_pub.group(1)}" if m_pub else data_inicio
+
+        # Procura todas as datas futuras no texto do aviso (priorizando datas estritamente > pub_iso)
+        data_ev = None
+        hora_ev = _extrair_hora_texto(cl.normalizar_texto(cont[:1200]))
+        datas_futuras = []
+        for d_s, m_s, a_s in re.findall(r"\b(\d{2})/(\d{2})/(202\d)\b", cont[:1500]):
+            try:
+                iso_c = datetime.date(int(a_s), int(m_s), int(d_s)).isoformat()
+                if iso_c > pub_iso and data_inicio <= iso_c <= data_fim:
+                    datas_futuras.append(iso_c)
+            except ValueError:
+                pass
+        if not datas_futuras:
+            dt_ex, hr_ex, mot_ex = extrair_data_evento_texto(f"{tit}. {cont[:1000]}", pub_iso)
+            if dt_ex and dt_ex > pub_iso and data_inicio <= dt_ex <= data_fim:
+                datas_futuras.append(dt_ex)
+                hora_ev = hora_ev or hr_ex
+
+        if not datas_futuras:
+            sem_data_count += 1
+            descartados.append({"orgao": org_raw[:60], "titulo": tit, "motivo": "sem_data_futura_na_janela"})
+            continue
+
+        data_ev = sorted(datas_futuras)[0]
+        # Se for exatamente o mesmo link de Atos do dia e data_ev == pub_iso (já protegido acima por > pub_iso), pula
+        if link and link in links_atos_dia and data_ev <= pub_iso:
+            continue
+
+        cls_t = cl.classificar_temas(txt, config=cfg)
+        temas, termos = cls_t.get("temas") or [], cls_t.get("termos") or []
+        if not temas:
+            descartados.append({"orgao": org_raw[:60], "titulo": tit, "data_evento": data_ev, "motivo": "sem_termo_legislativo"})
+            continue
+
+        sigla = _identificar_sigla_orgao_dou(org_raw, tn)
+        eh_com_antt = "comunicado relevante" in cl.normalizar_texto(tit)
+        if eh_com_antt:
+            # Regra 88(c): Comunicado Relevante da ANTT entra só se trouxer sessão pública ou leilão futuro
+            if not any(k in tn for k in ("sessao publica", "audiencia publica", "leilao")):
+                descartados.append({"orgao": sigla, "titulo": tit, "data_evento": data_ev, "motivo": "comunicado_antt_sem_sessao_ou_leilao"})
+                continue
+
+        tipo_ev = "Leilão" if "leilao" in tn else ("Audiência / Sessão Pública" if ("audiencia" in tn or "sessao" in tn) else "Reunião / Aviso DOU")
+        resumo_limpo = " ".join(cont[:220].split())
+        assunto = f"{tit} — {resumo_limpo}" if resumo_limpo else tit
+        hid = hashlib.sha1(f"DOU|{sigla}|{data_ev}|{cl.normalizar_texto(tit)[:80]}".encode("utf-8")).hexdigest()[:12]
+
+        aprovados.append({
+            "id_evento": f"DOU-{sigla}-{hid}",
+            "casa": sigla,
+            "bloco": "DOU",
+            "orgao_sigla": f"{sigla} (DOU)",
+            "orgao_nome": org_raw[:100] or sigla,
+            "data": data_ev,
+            "hora": hora_ev,
+            "data_hora": f"{data_ev}T{hora_ev}" if hora_ev else data_ev,
+            "tipo": tipo_ev,
+            "assunto": cl.truncar_ementa(assunto, 240),
+            "processos": [],
+            "convidados": [],
+            "link": link or "https://www.in.gov.br/servicos/diario-oficial-da-uniao",
+            "temas": temas,
+            "termos_casados": list(dict.fromkeys(termos)),
+            "novo": False,
+        })
+
+    return {
+        "fonte": "DOU (Sessões/Leilões)",
+        "disponivel": True,
+        "aviso_falha": "",
+        "eventos": aprovados,
+        "descartados": descartados,
+        "fora_por_comissao": [],
+        "total_lidos": total_lidos,
+        "sem_data_count": sem_data_count,
+        "arquivos_lidos": arquivos_lidos,
+        "usou_fallback_atos": origem_fallback,
+    }
+
+
 def _carregar_ids_agenda_edicao_anterior(
     pastas_historico: list[Path | str] | None,
     hoje_iso: str,
@@ -1114,8 +1676,11 @@ def coletar_agenda_proximos_dias(
     pastas_historico: list[Path | str] | None = None,
     ids_anteriores: set[str] | None = None,
     caminho_termos: Path | None = None,
+    atos_do_dia: dict[str, Any] | None = None,
+    incluir_executivo_agencias: bool = True,
+    pasta_cache_dou: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Coleta a agenda unificada (STF, TCU, Câmara e Senado) de hoje até +7 dias corridos, sem IA."""
+    """Coleta a agenda unificada (STF, TCU, Câmara, Senado, Executivo/Agências gov.br e DOU sessões) sem IA."""
     hoje = datetime.date.today()
     d_ini_obj = datetime.date.fromisoformat(data_inicio) if data_inicio else hoje
     d_fim_obj = datetime.date.fromisoformat(data_fim) if data_fim else (d_ini_obj + datetime.timedelta(days=dias_frente))
@@ -1131,29 +1696,55 @@ def coletar_agenda_proximos_dias(
     res_tcu = coletar_agenda_tcu(d_ini, d_fim, cfg=cfg, sess=sess)
     res_stf = coletar_agenda_stf(d_ini, d_fim, cfg=cfg, sess=sess)
 
-    fontes = {
+    fontes: dict[str, Any] = {
         "camara": res_camara,
         "senado": res_senado,
         "tcu": res_tcu,
         "stf": res_stf,
     }
+    lista_fontes_ordem = [res_stf, res_tcu, res_camara, res_senado]
+
+    res_govbr = None
+    res_dou = None
+    if incluir_executivo_agencias:
+        res_govbr = coletar_eventos_govbr_setor(d_ini, d_fim, cfg=cfg, sess=sess)
+        res_dou = coletar_sessoes_dou_agenda(d_ini, d_fim, cfg=cfg, atos_do_dia=atos_do_dia, pasta_cache_dou=pasta_cache_dou)
+        fontes["govbr_setor"] = res_govbr
+        fontes["dou_sessoes"] = res_dou
+        lista_fontes_ordem.extend([res_govbr, res_dou])
+
     avisos_falha = [r["aviso_falha"] for r in fontes.values() if not r.get("disponivel") and r.get("aviso_falha")]
+    # Inclui avisos parciais do gov.br (ex.: um órgão deu 429 mas outros funcionaram)
+    if res_govbr and res_govbr.get("disponivel") and res_govbr.get("aviso_falha"):
+        avisos_falha.append(res_govbr["aviso_falha"])
     alguma_disponivel = any(r.get("disponivel") for r in fontes.values())
 
-    # Deduplicação interna da agenda
+    # Deduplicação interna da agenda (exata + similaridade >= 0,75 para mesmo órgão e mesma data)
     ids_vistos: set[str] = set()
     chaves_vistas: set[tuple[str, str, str, str]] = set()
     eventos: list[dict[str, Any]] = []
-    for r in (res_stf, res_tcu, res_camara, res_senado):
+    for r in lista_fontes_ordem:
         for ev in r.get("eventos") or []:
+            assunto_norm = cl.normalizar_texto(ev["assunto"])
             chave_alt = (
                 ev["casa"],
                 ev["orgao_sigla"],
                 ev["data"],
-                cl.normalizar_texto(ev["assunto"])[:80],
+                assunto_norm[:80],
             )
             if ev["id_evento"] in ids_vistos or chave_alt in chaves_vistas:
                 continue
+            # Deduplicação por similaridade (>= 0,75) aplicada apenas entre Executivo (gov.br) e DOU (mesmo órgão e mesma data)
+            if ev.get("bloco") in ("Executivo", "DOU"):
+                dup_sim = any(
+                    e.get("bloco") in ("Executivo", "DOU")
+                    and e["casa"] == ev["casa"]
+                    and e["data"] == ev["data"]
+                    and SequenceMatcher(None, assunto_norm[:120], cl.normalizar_texto(e["assunto"])[:120]).ratio() >= 0.75
+                    for e in eventos
+                )
+                if dup_sim:
+                    continue
             ids_vistos.add(ev["id_evento"])
             chaves_vistas.add(chave_alt)
             eventos.append(ev)
@@ -1184,6 +1775,8 @@ def coletar_agenda_proximos_dias(
             "senado": len(res_senado.get("eventos") or []),
             "tcu": len(res_tcu.get("eventos") or []),
             "stf": len(res_stf.get("eventos") or []),
+            "govbr_setor": len(res_govbr.get("eventos") or []) if res_govbr else 0,
+            "dou_sessoes": len(res_dou.get("eventos") or []) if res_dou else 0,
             "fora_por_comissao": len(fora_por_comissao),
         },
     }

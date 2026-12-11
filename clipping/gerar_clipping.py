@@ -172,6 +172,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
         import coletor_agenda
         agenda = coletor_agenda.coletar_agenda_proximos_dias(
             pastas_historico=[PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"],
+            atos_do_dia=atos_do_dia,
         )
         m_ag = agenda.get("metricas") or {}
         print(
