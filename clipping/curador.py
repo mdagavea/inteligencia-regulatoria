@@ -143,6 +143,7 @@ CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
   * Mantenha a fonte exata da matéria original.
   * Título objetivo em português.
   * Resumo executivo de 1 a 2 frases claras, explicando o fato e sua relevância técnica, regulatória ou financeira.
+  * FIDELIDADE AO TEXTO RECEBIDO (decisão 83): o título e o resumo só podem conter informações presentes no título e no resumo da notícia bruta recebida. NÃO acrescente números, valores, percentuais, datas, nomes de pessoas, empresas, órgãos, projetos ou lugares, nem causas, consequências ou contexto que não estejam no texto recebido, mesmo que você os conheça. Traduzir e reordenar é permitido; completar não é. Se a notícia bruta trouxer só o título, escreva um resumo curto, de uma frase, que diga por que o fato importa para a vertical, usando apenas o que o título informa. Na dúvida, omita o detalhe.
   * Classifique no campo "camada":
     - "destaque": para as notícias de MAIOR impacto daquela vertical (até 4), exibidas em primeiro lugar com marca de destaque.
     - "complementar": para as demais notícias novas e relevantes daquela vertical, exibidas abertas logo após os destaques (todas aparecem no painel e no e-mail).
