@@ -436,14 +436,13 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       }}
       .theme-infra .card-body,
       .theme-tech .card-body {{
-        grid-template-columns: 1fr !important;
+        column-count: 1 !important;
+        column-rule: none !important;
       }}
       .theme-infra .subsection,
       .theme-tech .subsection {{
         border-right: none !important;
-        border-bottom: 1.5px dotted var(--sand-border) !important;
         padding-right: 0 !important;
-        padding-bottom: 12px !important;
       }}
       .scenic-footer, .footer-caption {{
         margin-left: -10px;
@@ -451,58 +450,96 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       }}
     }}
 
-    .theme-infra {{ grid-column: 1 / -1; }}
+    .theme-infra {{
+      grid-column: 1 / -1;
+      --sub-color: var(--color-infra);
+      --sub-bg: #E4E8EE;
+      --sub-text: var(--dark-infra);
+    }}
     .theme-infra .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-infra) 0px, var(--color-infra) 14px, var(--dark-infra) 14px, var(--dark-infra) 16px);
     }}
     .theme-infra .item-count-badge {{ color: var(--color-infra); }}
     .theme-infra .card-body {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
+      display: block;
+      column-count: 3;
+      column-width: 320px;
+      column-gap: 26px;
+      column-rule: 1.5px dotted var(--sand-border);
+      column-fill: balance;
     }}
     .theme-infra .subsection {{
-      border-bottom: none;
-      border-right: 1.5px dotted var(--sand-border);
-      padding-right: 14px;
-      padding-bottom: 0;
-    }}
-    .theme-infra .subsection:last-child {{
-      border-right: none;
-      padding-right: 0;
+      display: contents;
+      border: none;
+      padding: 0;
     }}
 
+    .theme-energia {{
+      --sub-color: var(--color-energia);
+      --sub-bg: #EBE9F0;
+      --sub-text: var(--dark-energia);
+    }}
     .theme-energia .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-energia) 0px, var(--color-energia) 14px, var(--dark-energia) 14px, var(--dark-energia) 16px);
     }}
     .theme-energia .item-count-badge {{ color: var(--color-energia); }}
 
+    .theme-seguros {{
+      --sub-color: var(--color-seguros);
+      --sub-bg: #FAEDE6;
+      --sub-text: #8E3A21;
+    }}
     .theme-seguros .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-seguros) 0px, var(--color-seguros) 14px, var(--dark-seguros) 14px, var(--dark-seguros) 16px);
     }}
     .theme-seguros .item-count-badge {{ color: var(--color-seguros); }}
 
+    .theme-carbono {{
+      --sub-color: var(--color-carbono);
+      --sub-bg: #E6F0F0;
+      --sub-text: var(--dark-carbono);
+    }}
     .theme-carbono .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-carbono) 0px, var(--color-carbono) 14px, var(--dark-carbono) 14px, var(--dark-carbono) 16px);
     }}
     .theme-carbono .item-count-badge {{ color: var(--color-carbono); }}
 
+    .theme-divida {{
+      --sub-color: var(--color-divida);
+      --sub-bg: #F8F0DF;
+      --sub-text: #704F0E;
+    }}
     .theme-divida .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-divida) 0px, var(--color-divida) 14px, var(--dark-divida) 14px, var(--dark-divida) 16px);
     }}
     .theme-divida .item-count-badge {{ color: var(--color-divida); }}
 
+    .theme-politica {{
+      --sub-color: var(--color-politica);
+      --sub-bg: #EFE5E7;
+      --sub-text: var(--dark-politica);
+    }}
     .theme-politica .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-politica) 0px, var(--color-politica) 14px, var(--dark-politica) 14px, var(--dark-politica) 16px);
     }}
     .theme-politica .item-count-badge {{ color: var(--color-politica); }}
 
+    .theme-economia {{
+      --sub-color: var(--color-economia);
+      --sub-bg: #E6EFE9;
+      --sub-text: var(--dark-economia);
+    }}
     .theme-economia .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-economia) 0px, var(--color-economia) 14px, var(--dark-economia) 14px, var(--dark-economia) 16px);
     }}
     .theme-economia .item-count-badge {{ color: var(--color-economia); }}
 
-    .theme-tech {{ grid-column: 1 / -1; }}
+    .theme-tech {{
+      grid-column: 1 / -1;
+      --sub-color: var(--color-tech);
+      --sub-bg: #E7E9ED;
+      --sub-text: var(--dark-tech);
+    }}
     .theme-tech .card-header {{
       background: repeating-linear-gradient(90deg, var(--color-tech) 0px, var(--color-tech) 14px, var(--dark-tech) 14px, var(--dark-tech) 16px);
     }}
@@ -515,19 +552,30 @@ TEMPLATE_HTML = """<!DOCTYPE html>
     #agenda-proximos-dias .card-header {{ background: #246670; }}
     #agenda-proximos-dias .item-count-badge {{ color: #246670; }}
     .theme-tech .card-body {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
+      display: block;
+      column-count: 3;
+      column-width: 320px;
+      column-gap: 26px;
+      column-rule: 1.5px dotted var(--sand-border);
+      column-fill: balance;
     }}
     .theme-tech .subsection {{
-      border-bottom: none;
-      border-right: 1.5px dotted var(--sand-border);
-      padding-right: 14px;
-      padding-bottom: 0;
+      display: contents;
+      border: none;
+      padding: 0;
     }}
-    .theme-tech .subsection:last-child {{
-      border-right: none;
-      padding-right: 0;
+    @media (max-width: 1160px) {{
+      .theme-infra .card-body,
+      .theme-tech .card-body {{
+        column-count: 2;
+      }}
+    }}
+    @media (max-width: 960px) {{
+      .theme-infra .card-body,
+      .theme-tech .card-body {{
+        column-count: 1;
+        column-rule: none;
+      }}
     }}
 
     .card-body {{
@@ -550,20 +598,37 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       padding-bottom: 2px;
     }}
 
+    .subsection-head-pair {{
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }}
+
     .subsection-title {{
       font-family: "Bahnschrift", "Segoe UI", sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.80rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--kraft);
-      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      color: var(--sub-text, var(--kraft));
+      background: var(--sub-bg, #F4EFE6);
+      border-top: 2px solid var(--sub-color, var(--sand-border));
+      border-radius: 3px;
+      padding: 5px 9px;
+      margin: 14px 0 9px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }}
+
+    .subsection:first-child .subsection-title {{
+      margin-top: 0;
     }}
 
     .news-item {{
       margin-bottom: 11px;
       padding-left: 10px;
       border-left: 2.5px solid #E5D7BE;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }}
 
     .news-item.is-destaque {{
@@ -1014,11 +1079,7 @@ def render_bloco(chave_tema, titulo, itens):
     ids_destaques = {id(it) for it in destaques_marcados}
 
     n_total = len(itens)
-    n_dest = len(destaques_marcados)
-    if n_dest > 0:
-        badge_texto = f"{n_total} matéria{'s' if n_total != 1 else ''}, {n_dest} destaque{'s' if n_dest != 1 else ''}"
-    else:
-        badge_texto = f"{n_total} matéria{'s' if n_total != 1 else ''}"
+    badge_texto = f"{n_total} matéria{'s' if n_total != 1 else ''}"
 
     medalhao_svg = MEDALHOES_SVG.get(chave_tema, "")
 
@@ -1046,7 +1107,7 @@ def render_bloco(chave_tema, titulo, itens):
                 titulo_item = item.get("titulo", "")
                 resumo = item.get("resumo", "")
                 classe_item = "news-item is-destaque" if eh_dest else "news-item"
-                selo_dest = '<span class="destaque-badge">★ Destaque</span>' if eh_dest else ""
+                selo_dest = ""
 
                 itens_sub_html.append(f"""
             <div class="{classe_item}">
@@ -1057,10 +1118,15 @@ def render_bloco(chave_tema, titulo, itens):
               <p class="news-desc">{resumo}</p>
             </div>""")
 
+            primeiro_item = itens_sub_html[0] if itens_sub_html else ""
+            demais_itens = "".join(itens_sub_html[1:]) if len(itens_sub_html) > 1 else ""
             corpo_html.append(f"""
           <div class="subsection">
-            <div class="subsection-title">{sub_nome}</div>
-            {''.join(itens_sub_html)}
+            <div class="subsection-head-pair">
+              <div class="subsection-title">{sub_nome}</div>
+              {primeiro_item}
+            </div>
+            {demais_itens}
           </div>""")
 
     return f"""
@@ -2019,6 +2085,17 @@ def gerar_html_email_resumo(
     return html
 
 
+def _estimar_altura_vertical(itens):
+    """Estima altura relativa (px) de uma vertical no painel para equilibrar as duas colunas do meio."""
+    subsecoes = {it.get("subsecao", "Geral") for it in itens}
+    peso = 76.0 + len(subsecoes) * 42.0
+    for it in itens:
+        t_len = len(str(it.get("titulo") or ""))
+        d_len = len(str(it.get("resumo") or ""))
+        peso += 46.0 + 0.55 * t_len + 0.42 * d_len
+    return peso
+
+
 def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None, congresso=None, agenda=None):
     """Gera o arquivo HTML com data de hoje, salva no repositório histórico e atualiza clipping_atual.html."""
     hoje = datetime.now()
@@ -2069,7 +2146,7 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
     if itens_infra:
         blocos.append(render_bloco("infra", "Transportes, Logística & Outorgas", itens_infra))
 
-    # 2. Demais verticais (exceto tech) em 2 colunas empilhadas e equilibradas pelo nº de matérias (guloso)
+    # 2. Demais verticais (exceto tech) em 2 colunas empilhadas e equilibradas por altura estimada (partição ótima exata)
     configs_meio = [
         ("energia", "Energia"),
         ("seguros", "Seguros de Grandes Riscos"),
@@ -2078,19 +2155,29 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
         ("politica", "Política & Articulação Institucional"),
         ("economia", "Economia & Política Fiscal/Tributária"),
     ]
-    col_esq, col_dir = [], []
-    peso_esq, peso_dir = 0, 0
+    ativas_meio = []
     for chave, titulo in configs_meio:
         itens = dados_curados.get(chave, [])
         if not itens:
             continue
-        html_card = render_bloco(chave, titulo, itens)
-        if peso_esq <= peso_dir:
-            col_esq.append(html_card)
-            peso_esq += len(itens)
-        else:
-            col_dir.append(html_card)
-            peso_dir += len(itens)
+        ativas_meio.append((chave, render_bloco(chave, titulo, itens), _estimar_altura_vertical(itens)))
+
+    col_esq, col_dir = [], []
+    if ativas_meio:
+        n_m = len(ativas_meio)
+        melhor_mask = 1
+        melhor_diff = float("inf")
+        for mask in range(1 << n_m):
+            if not (mask & 1):
+                continue
+            p_esq = sum(ativas_meio[i][2] for i in range(n_m) if (mask & (1 << i)))
+            p_dir = sum(ativas_meio[i][2] for i in range(n_m) if not (mask & (1 << i)))
+            diff = abs(p_esq - p_dir)
+            if diff < melhor_diff:
+                melhor_diff = diff
+                melhor_mask = mask
+        col_esq = [ativas_meio[i][1] for i in range(n_m) if (melhor_mask & (1 << i))]
+        col_dir = [ativas_meio[i][1] for i in range(n_m) if not (melhor_mask & (1 << i))]
 
     if col_esq or col_dir:
         blocos.append(
