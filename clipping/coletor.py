@@ -1416,6 +1416,39 @@ def fetch_gmail_newsletters(max_items=12):
     return newsletters
 
 
+def _carregar_queries_estatais(tamanho_bloco=2):
+    """
+    Carrega os termos de busca das empresas estatais vinculadas ao MPOR a partir de
+    clipping/termos_estatais.json (gerado de ENTIDADES_MONITORADAS_v2.csv, Decisões 57 e 64),
+    agrupando-os em blocos para compor extra_vip_queries sem termos fixos no código.
+    """
+    caminho = os.path.join(os.path.dirname(os.path.abspath(__file__)), "termos_estatais.json")
+    if not os.path.exists(caminho):
+        print(f"   [Aviso] Lista de estatais não encontrada em {caminho}; buscas de estatais desativadas.")
+        return []
+    try:
+        with open(caminho, "r", encoding="utf-8") as f:
+            dados = json.load(f)
+        termos = []
+        for ent in dados.get("entidades", []):
+            t = (ent.get("termos_busca") or "").strip()
+            if not t:
+                continue
+            if t.startswith("(") and t.endswith(")"):
+                t = t[1:-1].strip()
+            if t:
+                termos.append(t)
+        queries_blocos = []
+        for i in range(0, len(termos), max(1, int(tamanho_bloco))):
+            bloco = termos[i : i + max(1, int(tamanho_bloco))]
+            if bloco:
+                queries_blocos.append("(" + " OR ".join(bloco) + ")")
+        return queries_blocos
+    except Exception as e:
+        print(f"   [Aviso] Falha ao ler lista de estatais ({caminho}): {type(e).__name__}")
+        return []
+
+
 def fetch_all_raw_news(when="24h"):
     """
     Varre todas as 5 verticais estratégicas combinando:
@@ -1435,6 +1468,8 @@ def fetch_all_raw_news(when="24h"):
                 # Decisao 47 (07/12/2026), ajuste de Marcos: plurais e "infraestrutura" em busca separada,
                 # para somar matérias sem tirar espaço da busca principal (que ficou como antes).
                 '(infraestrutura OR concessões OR leilões OR outorgas OR arrendamentos OR rodovias OR ferrovias OR portos OR aeroportos OR hidrovias)',
+                # Decisões 57 e 64 (A-076 / A-079): empresas estatais vinculadas ao MPOR lidas de termos_estatais.json
+                *_carregar_queries_estatais(),
             ],
         },
         "energia": {
@@ -1468,6 +1503,12 @@ def fetch_all_raw_news(when="24h"):
             "nome": "Tecnologia, IA & Gestão Aplicada",
             "query": '("inteligência artificial" OR "data center" OR McKinsey OR GovTech OR automação) (infraestrutura OR energia OR regulação OR governo OR financeiro OR produtividade)',
             "vip_query": '("inteligência artificial" OR "data center" OR McKinsey OR automação) (infraestrutura OR energia OR regulação OR bancos OR seguros OR gestão)',
+            "extra_vip_queries": [
+                # Decisão 58 (08/12/2026, A-076): ataques/riscos cibernéticos em infraestrutura crítica (Brasil e exterior)
+                '("ataque cibernético" OR "ataque hacker" OR ransomware OR cibersegurança OR "segurança cibernética") (porto OR aeroporto OR "autoridade portuária" OR logística OR ferrovia OR rodovia OR energia OR "infraestrutura crítica" OR transporte OR banco OR pagamento)',
+                # Decisão 58 (08/12/2026, A-076): criptografia pós-quântica e computação quântica no mercado financeiro e criptoativos
+                '("computação quântica" OR "criptografia pós-quântica" OR "pós-quântica" OR "segurança quântica" OR "ameaça quântica") (banco OR financeiro OR cripto OR criptoativo OR blockchain OR pagamento OR bitcoin OR mercado OR regulação)',
+            ],
         },
         "politica": {
             "nome": "Política & Articulação Institucional",

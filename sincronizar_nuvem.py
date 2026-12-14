@@ -56,6 +56,7 @@ ARQUIVOS_SINCRONIZADOS = [
     "clipping/HISTORICO_PROJETO.md",
     "clipping/2026-11-05_Passagem_Envio_Email_Clipping_para_Gemini.md",
     "clipping/termos_filtro.json",
+    "clipping/termos_estatais.json",  # A-076 (decisoes 57 e 64): lista das estatais lida pelo coletor
     "radar_participativo/coletor_participativo.py",
     "radar_participativo/coletor_estruturacao_leiloes.py",
     "radar_participativo/coletor_sfn.py",
