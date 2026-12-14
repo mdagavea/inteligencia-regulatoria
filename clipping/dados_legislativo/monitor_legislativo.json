@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-11T08:14:23",
+  "ultima_coleta": "2026-12-14T08:14:56",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -2579,7 +2579,7 @@
       "origem_inclusao": "boletim_nucleo",
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
-      "ultima_coleta": "2026-12-10T11:16:52",
+      "ultima_coleta": "2026-12-14T08:14:56",
       "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169641"
     },
     "Senado:8932497": {
@@ -2627,7 +2627,7 @@
       "origem_inclusao": "boletim_nucleo",
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
-      "ultima_coleta": "2026-12-10T11:16:52",
+      "ultima_coleta": "2026-12-14T08:14:56",
       "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171453"
     },
     "Senado:8981237": {
@@ -2934,6 +2934,138 @@
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-11T08:14:23",
       "url": "https://www.camara.leg.br/propostas-legislativas/2664219"
+    },
+    "Senado:8876232": {
+      "casa": "Senado",
+      "id": "8876232",
+      "sigla": "PL",
+      "numero": 3846,
+      "ano": 2025,
+      "identificacao": "PL 3846/2025",
+      "ementa": "Dispõe sobre a isenção de cobrança de taxas de pouso, decolagem ou uso de infraestrutura rodoviária por aeronaves civis de uso público em missões oficiais de segurança pública, saúde e defesa civil.",
+      "temas": [
+        "aviacao_aeroportos",
+        "transportes_rodovias_ferrovias",
+        "infraestrutura_financiamento",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169779"
+    },
+    "Senado:8774874": {
+      "casa": "Senado",
+      "id": "8774874",
+      "sigla": "PL",
+      "numero": 2600,
+      "ano": 2023,
+      "identificacao": "PL 2600/2023",
+      "ementa": "Altera a Lei nº 11.343, de 23 de agosto de 2006, para tipificar a violação, adulteração ou troca de bagagem, etiqueta ou outro dispositivo identificador de bagagem de passageiro usuário do transporte aéreo ou rodoviário para a prática do tráfico ilícito de drogas, bem como para aumentar as penas previstas nos arts. 33 a 37 da referida Lei se o agente cometer o crime na prestação dos serviços de transporte aéreo ou rodoviário ou dos serviços que lhes são auxiliares.",
+      "temas": [
+        "aviacao_aeroportos",
+        "transportes_rodovias_ferrovias"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166698"
+    },
+    "Câmara:2420615": {
+      "casa": "Câmara",
+      "id": "2420615",
+      "sigla": "PL",
+      "numero": 722,
+      "ano": 2024,
+      "identificacao": "PL 722/2024",
+      "ementa": "Institui a Visão Zero, como parte da estratégia da elaboração de políticas, planos, programas e ações relacionadas à mobilidade urbana, trânsito e transporte no país.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2420615"
+    },
+    "Câmara:2478421": {
+      "casa": "Câmara",
+      "id": "2478421",
+      "sigla": "PL",
+      "numero": 4819,
+      "ano": 2024,
+      "identificacao": "PL 4819/2024",
+      "ementa": "Estabelece incentivos para a mobilidade urbana sustentável por meio de subsídios e financiamentos destinados à ampliação de ciclovias, transporte público elétrico e sistemas de caronas compartilhadas, e dá outras providências.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2478421"
+    },
+    "Câmara:2448532": {
+      "casa": "Câmara",
+      "id": "2448532",
+      "sigla": "PL",
+      "numero": 2826,
+      "ano": 2024,
+      "identificacao": "PL 2826/2024",
+      "ementa": "Altera o artigo 261 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 - Código Penal Brasileiro, para dispor sobre aquisição, preparação ou utilização de embarcação ou aeronave para ato de violência, inclui o art. 261-A à referida lei, para estabelecer como crime a direção de aeronave sem o devido licenciamento, revoga os artigos 33 e 35 da Lei nº 3.688, de 3 de outubro de 1941,e dá outras providências.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2448532"
+    },
+    "Câmara:2664823": {
+      "casa": "Câmara",
+      "id": "2664823",
+      "sigla": "PDL",
+      "numero": 1368,
+      "ano": 2026,
+      "identificacao": "PDL 1368/2026",
+      "ementa": "Aprova o texto do Acordo sobre Serviços Aéreos entre a República Federativa do Brasil e a República da Eslovênia, assinado em Brasília, no dia 4 de julho de 2024.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664823"
+    },
+    "Câmara:2664834": {
+      "casa": "Câmara",
+      "id": "2664834",
+      "sigla": "RIC",
+      "numero": 3232,
+      "ano": 2026,
+      "identificacao": "RIC 3232/2026",
+      "ementa": "Requer informações complementares ao Ministro de Estado da Defesa, em razão de pontos não respondidos no Requerimento de Informação nº 2672/2026, sobre os ocupantes e os registros de tráfego aéreo das aeronaves PP-NLR, PR-SAD, PT-PVH, PP-BIO e PS-FSW, a guarda desses registros e as providências adotadas.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664834"
+    },
+    "Câmara:2664676": {
+      "casa": "Câmara",
+      "id": "2664676",
+      "sigla": "RIC",
+      "numero": 3227,
+      "ano": 2026,
+      "identificacao": "RIC 3227/2026",
+      "ementa": "Requer informações complementares ao Ministro de Estado dos Transportes, ouvida a Agência Nacional de Transportes Terrestres (ANTT), em complemento ao RIC nº 2450/2026, sobre a oferta de transporte rodoviário interestadual de passageiros no Estado de São Paulo e a suspensão da Janela Extraordinária nº 01/2024.",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-11",
+      "ultima_coleta": "2026-12-14T08:14:56",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664676"
     }
   },
   "eventos": [
@@ -3070,6 +3202,200 @@
       ],
       "url": "https://www.camara.leg.br/propostas-legislativas/2664219",
       "data_coleta": "2026-12-11T08:14:23"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8948021|2026-12-11|CSP|Aviso de pauta (reunião em 15/12/2026)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8948021",
+      "identificacao": "PL 5646/2025",
+      "sigla": "PL",
+      "numero": 5646,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986 (Código Brasileiro de Aeronáutica), para dispor sobre a interceptação, neutralização e abate de Aeronaves Remotamente Pilotadas (ARP) por órgãos de segurança pública, bem como para regulamentar o emprego de Contramedidas Anti-Drones (CAD) no território nacional, em situações de ameaça à segurança pública, à vida humana ou à ordem nacional.",
+      "evento": "Aviso de pauta (reunião em 15/12/2026)",
+      "data_evento": "2026-12-11",
+      "orgao": "CSP",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171453",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8876232|2026-12-11|CSP|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8876232",
+      "identificacao": "PL 3846/2025",
+      "sigla": "PL",
+      "numero": 3846,
+      "ano": 2025,
+      "ementa": "Dispõe sobre a isenção de cobrança de taxas de pouso, decolagem ou uso de infraestrutura rodoviária por aeronaves civis de uso público em missões oficiais de segurança pública, saúde e defesa civil.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-11",
+      "orgao": "CSP",
+      "temas": [
+        "aviacao_aeroportos",
+        "transportes_rodovias_ferrovias",
+        "infraestrutura_financiamento",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169779",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8865885|2026-12-11|CCT|Aviso de pauta (reunião em 16/12/2026)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8865885",
+      "identificacao": "PL 3519/2025",
+      "sigla": "PL",
+      "numero": 3519,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986, para prover base legal à regulamentação do uso de aeronaves autônomas e remotamente pilotadas no Brasil, e a Lei nº 10.973, de 2 de dezembro de 2004, para dar prioridade, pelo período mínimo de 2026 a 2030, ao incentivo à inovação e à pesquisa científica e tecnológica ligada às aeronaves autônomas e remotamente pilotadas.",
+      "evento": "Aviso de pauta (reunião em 16/12/2026)",
+      "data_evento": "2026-12-11",
+      "orgao": "CCT",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169641",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8774874|2026-12-11|CSP|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8774874",
+      "identificacao": "PL 2600/2023",
+      "sigla": "PL",
+      "numero": 2600,
+      "ano": 2023,
+      "ementa": "Altera a Lei nº 11.343, de 23 de agosto de 2006, para tipificar a violação, adulteração ou troca de bagagem, etiqueta ou outro dispositivo identificador de bagagem de passageiro usuário do transporte aéreo ou rodoviário para a prática do tráfico ilícito de drogas, bem como para aumentar as penas previstas nos arts. 33 a 37 da referida Lei se o agente cometer o crime na prestação dos serviços de transporte aéreo ou rodoviário ou dos serviços que lhes são auxiliares.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-11",
+      "orgao": "CSP",
+      "temas": [
+        "aviacao_aeroportos",
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166698",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2420615|2026-12-11|CCJC|Parecer do relator (com substitutivo, pela constitucionalidade)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2420615",
+      "identificacao": "PL 722/2024",
+      "sigla": "PL",
+      "numero": 722,
+      "ano": 2024,
+      "ementa": "Institui a Visão Zero, como parte da estratégia da elaboração de políticas, planos, programas e ações relacionadas à mobilidade urbana, trânsito e transporte no país.",
+      "evento": "Parecer do relator (com substitutivo, pela constitucionalidade)",
+      "data_evento": "2026-12-11",
+      "orgao": "CCJC",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2420615",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2478421|2026-12-11|CVT|Parecer do relator (pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2478421",
+      "identificacao": "PL 4819/2024",
+      "sigla": "PL",
+      "numero": 4819,
+      "ano": 2024,
+      "ementa": "Estabelece incentivos para a mobilidade urbana sustentável por meio de subsídios e financiamentos destinados à ampliação de ciclovias, transporte público elétrico e sistemas de caronas compartilhadas, e dá outras providências.",
+      "evento": "Parecer do relator (pela aprovação)",
+      "data_evento": "2026-12-11",
+      "orgao": "CVT",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2478421",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2448532|2026-12-11|CCJC|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2448532",
+      "identificacao": "PL 2826/2024",
+      "sigla": "PL",
+      "numero": 2826,
+      "ano": 2024,
+      "ementa": "Altera o artigo 261 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 - Código Penal Brasileiro, para dispor sobre aquisição, preparação ou utilização de embarcação ou aeronave para ato de violência, inclui o art. 261-A à referida lei, para estabelecer como crime a direção de aeronave sem o devido licenciamento, revoga os artigos 33 e 35 da Lei nº 3.688, de 3 de outubro de 1941,e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-11",
+      "orgao": "CCJC",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2448532",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "novas|Câmara|2664823|2026-12-11|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2664823",
+      "identificacao": "PDL 1368/2026",
+      "sigla": "PDL",
+      "numero": 1368,
+      "ano": 2026,
+      "ementa": "Aprova o texto do Acordo sobre Serviços Aéreos entre a República Federativa do Brasil e a República da Eslovênia, assinado em Brasília, no dia 4 de julho de 2024.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-11",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664823",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2664834|2026-12-11|MESA|Requerimento de informação (Ministério de Defesa)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2664834",
+      "identificacao": "RIC 3232/2026",
+      "sigla": "RIC",
+      "numero": 3232,
+      "ano": 2026,
+      "ementa": "Requer informações complementares ao Ministro de Estado da Defesa, em razão de pontos não respondidos no Requerimento de Informação nº 2672/2026, sobre os ocupantes e os registros de tráfego aéreo das aeronaves PP-NLR, PR-SAD, PT-PVH, PP-BIO e PS-FSW, a guarda desses registros e as providências adotadas.",
+      "evento": "Requerimento de informação (Ministério de Defesa)",
+      "data_evento": "2026-12-11",
+      "orgao": "MESA",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664834",
+      "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2664676|2026-12-11|MESA|Requerimento de informação (MPor/MT)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2664676",
+      "identificacao": "RIC 3227/2026",
+      "sigla": "RIC",
+      "numero": 3227,
+      "ano": 2026,
+      "ementa": "Requer informações complementares ao Ministro de Estado dos Transportes, ouvida a Agência Nacional de Transportes Terrestres (ANTT), em complemento ao RIC nº 2450/2026, sobre a oferta de transporte rodoviário interestadual de passageiros no Estado de São Paulo e a suspensão da Janela Extraordinária nº 01/2024.",
+      "evento": "Requerimento de informação (MPor/MT)",
+      "data_evento": "2026-12-11",
+      "orgao": "MESA",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664676",
+      "data_coleta": "2026-12-14T08:14:56"
     }
   ]
 }
