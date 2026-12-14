@@ -1859,8 +1859,12 @@ def fetch_all_raw_news(when="24h"):
         },
         "seguros": {
             "nome": "Seguros de Grandes Riscos",
-            "query": '("seguro garantia" OR "performance bond" OR SUSEP OR CNseg OR "grandes riscos" OR "resseguro" OR "seguro climático" OR "seguro paramétrico" OR "Lei 15.040") (seguros OR regulação OR obras OR sinistro OR infraestrutura OR clima)',
-            "vip_query": '("seguro garantia" OR SUSEP OR CNseg OR resseguro OR "grandes riscos" OR "seguro climático" OR "seguro paramétrico" OR "Lei 15.040" OR apólice)',
+            "query": '("Marco Legal dos Seguros" OR "Lei 15.040" OR "seguro-garantia" OR "seguro garantia" OR "performance bond" OR SUSEP OR CNSP OR CNseg OR "grandes riscos" OR resseguro OR "seguro climático" OR "seguro paramétrico") (seguros OR regulação OR obras OR sinistro OR infraestrutura OR clima)',
+            "vip_query": '("Marco Legal dos Seguros" OR "Lei 15.040" OR SUSEP OR CNSP OR CNseg OR "seguro-garantia" OR "seguro garantia" OR resseguro OR "grandes riscos" OR "seguro climático" OR "seguro paramétrico")',
+            "extra_vip_queries": [
+                # Decisão 90 (14/12/2026, A-091): reforço VIP para Marco Legal dos Seguros, CNSP e seguro-garantia
+                '("Marco Legal dos Seguros" OR "Lei 15.040" OR CNSP OR "seguro-garantia" OR "performance bond")',
+            ],
         },
         "carbono": {
             "nome": "Mercado de Carbono & Transição Climática",
