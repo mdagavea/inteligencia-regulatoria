@@ -27,6 +27,7 @@ MOTIVOS_DESCARTE_IA = {
     "fora_do_escopo",
     "corte_da_vertical",
     "baixa_relevancia",
+    "link_newsletter_bloqueado",
 }
 
 ALLOWED_FEED_HOSTS = {
@@ -36,10 +37,37 @@ ALLOWED_FEED_HOSTS = {
     "portalbenews.com.br",
     "www.portalbenews.com.br",
     "capitalreset.uol.com.br",
+    "capitalreset.com",
+    "www.capitalreset.com",
     "jota.info",
     "www.jota.info",
+    "cnseg.org.br",
+    "www.cnseg.org.br",
     "a16z.news",
     "www.a16z.news",
+    "a16z.com",
+    "www.a16z.com",
+    "mckinsey.com",
+    "www.mckinsey.com",
+    "substack.com",
+    "www.substack.com",
+    "jeffsu.org",
+    "www.jeffsu.org",
+    "environmental-finance.com",
+    "www.environmental-finance.com",
+    "cfainstitute.org",
+    "www.cfainstitute.org",
+    "rpc.cfainstitute.org",
+    "garp.com",
+    "www.garp.com",
+    "garp.org",
+    "www.garp.org",
+    "valor.globo.com",
+    "estadao.com.br",
+    "www.estadao.com.br",
+    "folha.uol.com.br",
+    "www1.folha.uol.com.br",
+    "oglobo.globo.com",
     "abdib.org.br",
     "www.abdib.org.br",
     "theloadstar.com",
@@ -54,7 +82,6 @@ ALLOWED_FEED_HOSTS = {
     "www.reconectanews.com.br",
     "noticiasdoseguro.org.br",
     "www.noticiasdoseguro.org.br",
-    "mail.google.com",
 }
 
 
@@ -261,16 +288,34 @@ def _vincular_links_originais(dados_curados, noticias_brutas, mapa_selecao=None)
     """Injeta diretamente os links originais coletados pelo coletor.py, eliminando URLs inventadas ou truncadas."""
     links_usados = set()
     resultado_limpo = {}
+    mapa_id_lote = {id(n): i for i, n in enumerate(noticias_brutas, 1)}
+
+    def _registrar_link_bloqueado(orig_item):
+        idx_lote = mapa_id_lote.get(id(orig_item))
+        if idx_lote is None or not isinstance(dados_curados, dict):
+            return
+        lista_desc = dados_curados.get("descartados")
+        if not isinstance(lista_desc, list):
+            lista_desc = []
+            dados_curados["descartados"] = lista_desc
+        lista_desc.append({"id": idx_lote, "motivo": "link_newsletter_bloqueado"})
 
     for vertical in ["infra", "estatais", "internacional", "energia", "seguros", "carbono", "divida", "politica", "economia", "tech"]:
         itens_vert = dados_curados.get(vertical, [])
         novos_itens = []
         for item in itens_vert:
             orig = _resolver_noticia_original(item, noticias_brutas)
-            if not orig or not orig.get("link"):
+            if not orig:
                 continue
-            link_real = orig["link"].strip()
-            if not _url_segura_permitida(link_real):
+            link_real = (orig.get("link") or "").strip()
+            eh_newsletter = (
+                "newsletter gmail" in (orig.get("source") or "").lower()
+                or orig.get("vertical_original") == "newsletter"
+                or orig.get("motivo_bloqueio_link") == "link_newsletter_bloqueado"
+            )
+            if not link_real or not _url_segura_permitida(link_real):
+                if eh_newsletter or "mail.google.com" in link_real.lower():
+                    _registrar_link_bloqueado(orig)
                 continue
             if link_real in links_usados:
                 continue
@@ -342,6 +387,7 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
             "trava_url": 0,
             "trava_titulo": 0,
             "termo_ruido": 0,
+            "link_newsletter_bloqueado": 0,
             "descartada_ia": 0,
             "selecionada": 0,
         }
@@ -1033,6 +1079,16 @@ def _filtrar_ruido_pre_ia(noticias_brutas, retornar_registros=False, margem_hora
                 reg_a["motivo"] = "materia_antiga"
                 itens_diag.append(reg_a)
                 descartadas.append((ant, f"Matéria antiga ({reg_a.get('data_publicacao') or 'data anterior à janela'})"))
+            for blq in coletor.obter_links_newsletter_bloqueados():
+                reg_b = _criar_item_base_diagnostico(len(itens_diag) + 1, blq)
+                reg_b["link"] = ""
+                reg_b["destino"] = "link_newsletter_bloqueado"
+                reg_b["motivo"] = "link_newsletter_bloqueado"
+                reg_b["regra"] = _sanitizar_texto_diagnostico(blq.get("regra") or "regra_3_bloqueado")
+                host_rec = _sanitizar_texto_diagnostico(blq.get("host_destino_recusado") or "")
+                reg_b["host_destino_recusado"] = host_rec or None
+                itens_diag.append(reg_b)
+                descartadas.append((blq, "Link de newsletter bloqueado (sem endereço público)"))
         except Exception:
             pass
 

@@ -1204,6 +1204,351 @@ def _fetch_agencia_infra_mailchimp_fallback(when="24h") -> list:
     return itens_extraidos
 
 
+_NEWSLETTER_PUBLIC_HOSTS_BY_SENDER = {
+    "capitalreset": {"capitalreset.uol.com.br", "capitalreset.com", "www.capitalreset.com"},
+    "jota.info": {"jota.info", "www.jota.info"},
+    "cnseg": {"cnseg.org.br", "www.cnseg.org.br"},
+    "noticiasseguro": {"noticiasdoseguro.org.br", "www.noticiasdoseguro.org.br"},
+    "portalbenews": {"portalbenews.com.br", "www.portalbenews.com.br"},
+    "benews": {"portalbenews.com.br", "www.portalbenews.com.br"},
+    "mckinsey.com": {"mckinsey.com", "www.mckinsey.com"},
+    "a16z": {"a16z.news", "www.a16z.news", "a16z.com", "www.a16z.com"},
+    "substack.com": {"substack.com", "www.substack.com"},
+    "jeffsu.org": {"jeffsu.org", "www.jeffsu.org"},
+    "environmental-finance.com": {"environmental-finance.com", "www.environmental-finance.com"},
+    "cfainstitute.org": {"cfainstitute.org", "www.cfainstitute.org", "rpc.cfainstitute.org"},
+    "garp.com": {"garp.com", "www.garp.com", "garp.org", "www.garp.org"},
+    "valor.globo.com": {"valor.globo.com"},
+    "estadao.com.br": {"estadao.com.br", "www.estadao.com.br"},
+    "folha.uol.com.br": {"folha.uol.com.br", "www1.folha.uol.com.br"},
+    "oglobo.globo.com": {"oglobo.globo.com"},
+}
+
+_TRACKING_QUERY_PARAMS = {
+    "s_cid", "cid", "qs", "stcr", "hlkid", "hctky", "hdpid", "fbclid", "gclid",
+    "mc_cid", "mc_eid", "mkt_tok", "account_id", "email", "subscriber_id",
+    "ref", "trk", "source", "campaign", "campaign_id", "oly_anon_id", "oly_enc_id",
+    "vero_conv", "vero_id", "pt", "ct", "mt", "referrer",
+}
+
+_STOPWORDS_NEWSLETTER = {
+    "para", "como", "sobre", "entre", "apos", "pelo", "pela", "pelos", "pelas",
+    "mais", "menos", "pode", "podem", "entra", "entram", "esta", "estao", "isso",
+    "esse", "essa", "aqui", "onde", "quando", "with", "from", "that", "this",
+    "into", "your", "their", "have", "will", "what", "about", "after", "before",
+}
+
+_CTAS_LEITURA_NEWSLETTER = (
+    "leia mais",
+    "leia a reportagem completa",
+    "leia a materia completa",
+    "leia na integra",
+    "read the full article",
+    "read the article",
+    "read more",
+)
+
+_TERMOS_ADMIN_NEWSLETTER = (
+    "unsubscribe", "cancelar assinatura", "privacy policy", "manage subscriptions",
+    "update my preferences", "contact us", "alimentado por beehiiv", "meuestadao",
+    "whatsapp", "ir para newsletters", "copyright", "app store", "google play",
+    "facebook", "instagram", "youtube", "linkedin", "tiktok", "podcast",
+    "wechat", "weibo", "gostei", "nao gostei", "inscreva-se", "clique aqui",
+    "ver mais quadrinhos", "os melhores livros", "veja receita",
+)
+
+ULTIMOS_LINKS_NEWSLETTER_BLOQUEADOS = []
+
+
+def obter_links_newsletter_bloqueados():
+    """Retorna cópia dos itens de newsletter descartados por falta de link público (A-081)."""
+    return [dict(it) for it in ULTIMOS_LINKS_NEWSLETTER_BLOQUEADOS]
+
+
+def limpar_links_newsletter_bloqueados():
+    """Esvazia a lista de itens de newsletter bloqueados no início de uma nova coleta (A-081 r2)."""
+    ULTIMOS_LINKS_NEWSLETTER_BLOQUEADOS.clear()
+
+
+def _hosts_publicos_para_remetente(remetente: str) -> set:
+    rem_low = (remetente or "").lower()
+    hosts = set()
+    for chave, cj in _NEWSLETTER_PUBLIC_HOSTS_BY_SENDER.items():
+        if chave in rem_low:
+            hosts.update(cj)
+    return hosts
+
+
+def _normalizar_texto_newsletter(texto: str) -> str:
+    sem_acento = "".join(
+        c for c in unicodedata.normalize("NFD", (texto or "").lower())
+        if unicodedata.category(c) != "Mn"
+    )
+    return re.sub(r"[^a-z0-9]+", " ", sem_acento).strip()
+
+
+def _extrair_titulo_alvo_assunto(assunto: str) -> str:
+    s = (assunto or "").strip()
+    if "|" in s:
+        partes = [p.strip() for p in s.split("|") if p.strip()]
+        if len(partes) >= 2 and len(partes[1]) >= 12:
+            s = partes[1]
+    return s
+
+
+def _palavras_chave_newsletter(texto: str) -> list:
+    toks = _normalizar_texto_newsletter(texto).split()
+    return [t for t in toks if len(t) >= 4 and t not in _STOPWORDS_NEWSLETTER]
+
+
+def _score_correspondencia_assunto(titulo_alvo: str, texto_candidato: str) -> float:
+    from difflib import SequenceMatcher
+    n_alvo = _normalizar_texto_newsletter(titulo_alvo)
+    n_cand = _normalizar_texto_newsletter(texto_candidato)
+    if not n_alvo or not n_cand:
+        return 0.0
+    if n_alvo == n_cand:
+        return 1.0
+    if n_alvo in n_cand and len(n_alvo) >= 15:
+        return 0.95
+    seq = SequenceMatcher(None, n_alvo, n_cand).ratio()
+    kws_alvo = _palavras_chave_newsletter(titulo_alvo)
+    if not kws_alvo:
+        return seq
+    hits = sum(1 for kw in kws_alvo if kw in n_cand)
+    frac = hits / len(kws_alvo)
+    return max(seq, 0.5 * seq + 0.5 * frac)
+
+
+def _score_slug_url_assunto(titulo_alvo: str, url: str) -> tuple:
+    parsed = urllib.parse.urlparse(url or "")
+    slug_norm = _normalizar_texto_newsletter(parsed.path or "")
+    kws = _palavras_chave_newsletter(titulo_alvo)
+    if not slug_norm or not kws:
+        return (0.0, 0)
+    hits = sum(1 for kw in kws if kw in slug_norm)
+    return (hits / len(kws), hits)
+
+
+def _limpar_parametros_rastreamento_url(url: str) -> str:
+    if not url or not isinstance(url, str):
+        return ""
+    parsed = urllib.parse.urlparse(url.strip())
+    if parsed.scheme != "https" or not parsed.hostname:
+        return ""
+    if parsed.query:
+        pares = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
+        mantidos = []
+        for k, v in pares:
+            kl = k.lower().strip()
+            if kl.startswith(("utm_", "__", "campaign", "oly_", "vero_")) or kl in _TRACKING_QUERY_PARAMS:
+                continue
+            mantidos.append((k, v))
+        nova_query = urllib.parse.urlencode(mantidos, doseq=True)
+    else:
+        nova_query = ""
+    return urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, nova_query, ""))
+
+
+def _eh_link_administrativo_newsletter(texto_ancora: str, url: str) -> bool:
+    t_norm = _normalizar_texto_newsletter(texto_ancora)
+    url_low = (url or "").lower()
+    if any(p in url_low for p in ("/u/", "/unsubscribe", "/privacy", "/homefeed", "/contact-us", "/about-us/", "apple-store", "play.google", "beehiivstatus.com")):
+        return True
+    if t_norm in ("", "imagem", "chat", "mensagem", "in", "tw", "fb", "insta", "x"):
+        return True
+    if t_norm.startswith("imagem ") and any(
+        rs in t_norm for rs in ("facebook", "instagram", "linkedin", "youtube", "tiktok", "podcast", "wechat", "weibo", "app store", "google play", "logo", "estadao", "mckinsey", "gostei")
+    ):
+        return True
+    if any(adm in t_norm for adm in _TERMOS_ADMIN_NEWSLETTER):
+        return True
+    return False
+
+
+def _extrair_candidatos_links_newsletter(html_content: str) -> list:
+    candidatos = []
+    if not html_content:
+        return candidatos
+    soup = BeautifulSoup(html_content, "html.parser")
+    for a in soup.find_all("a", href=True):
+        href = (a.get("href") or "").strip()
+        if not href.startswith("https://"):
+            continue
+        host = (urllib.parse.urlparse(href).hostname or "").lower()
+        if not host or host == "mail.google.com":
+            continue
+        texto = a.get_text(" ", strip=True)
+        candidatos.append({"url": href, "host": host, "texto": texto, "origem": "anchor"})
+
+    # Comentários condicionais do Outlook (ex.: CFA Institute <!--[if mso]><v:roundrect href="https://..."><![endif]-->)
+    for m_com in re.finditer(r"<!--\[if[^\]]*\]>(.*?)<!\[endif\]-->", html_content, flags=re.I | re.S):
+        bloco = m_com.group(1)
+        for m_href in re.finditer(r'href\s*=\s*["\'](https://[^"\']+)["\']', bloco, flags=re.I):
+            href = m_href.group(1).strip()
+            host = (urllib.parse.urlparse(href).hostname or "").lower()
+            if not host or host == "mail.google.com":
+                continue
+            candidatos.append({"url": href, "host": host, "texto": "", "origem": "mso_comment"})
+    return candidatos
+
+
+def _seguir_um_redirecionamento_newsletter(url: str, timeout: int = 5):
+    """Segue exatamente UM redirecionamento (sem cookies, timeout curto) e retorna o Location absoluto ou None."""
+    try:
+        sess = requests.Session()
+        sess.cookies.clear()
+        headers = {"User-Agent": "Mozilla/5.0"}
+        resp = sess.head(url, headers=headers, allow_redirects=False, timeout=timeout)
+        if resp.status_code in (400, 403, 405, 501):
+            resp.close()
+            resp = sess.get(url, headers=headers, allow_redirects=False, timeout=timeout, stream=True)
+        try:
+            if resp.status_code in (301, 302, 303, 307, 308):
+                loc = (resp.headers.get("Location") or "").strip()
+                if loc:
+                    return urllib.parse.urljoin(url, loc)
+            return None
+        finally:
+            resp.close()
+    except Exception:
+        return None
+
+
+def resolver_link_newsletter(html_content: str, assunto: str, remetente: str, seguidor_redirect=None) -> dict:
+    """
+    Aplica a regra de escolha de link para newsletters do Gmail (Decisões 70 e 94, Pacote A-081):
+      1) Link público direto no corpo (ou comentário condicional MSO) cujo host é o site público do remetente
+         e corresponde ao assunto (âncora ou slug), removendo parâmetros de rastreamento;
+      2) Se só houver link de rastreamento correspondente ao assunto (ou CTA único de leitura), seguir UM
+         redirecionamento sem cookies com timeout curto; aceitar apenas se o destino final for host público
+         do remetente, removendo parâmetros;
+      3) Senão, bloquear o item com motivo 'link_newsletter_bloqueado' (nunca mail.google.com).
+    """
+    hosts_publicos = _hosts_publicos_para_remetente(remetente)
+    titulo_alvo = _extrair_titulo_alvo_assunto(assunto)
+    candidatos = _extrair_candidatos_links_newsletter(html_content)
+    seguir = seguidor_redirect or _seguir_um_redirecionamento_newsletter
+
+    if not hosts_publicos or not candidatos:
+        return {
+            "link": None,
+            "regra": "regra_3_bloqueado",
+            "link_original": None,
+            "motivo": "link_newsletter_bloqueado",
+            "host_destino_recusado": None,
+        }
+
+    # Regra 1: link público direto no corpo correspondente ao assunto
+    melhor_r1 = None
+    melhor_score_r1 = 0.0
+    for c in candidatos:
+        if c["host"] not in hosts_publicos:
+            continue
+        if c["origem"] == "anchor" and _eh_link_administrativo_newsletter(c["texto"], c["url"]):
+            continue
+        sc_anc = _score_correspondencia_assunto(titulo_alvo, c["texto"])
+        sc_slug, hits_slug = _score_slug_url_assunto(titulo_alvo, c["url"])
+        sc = sc_anc if c["origem"] == "anchor" else max(sc_anc, sc_slug)
+        valido = (sc >= 0.45) or (c["origem"] == "mso_comment" and hits_slug >= 2)
+        if valido and sc > melhor_score_r1:
+            melhor_score_r1 = sc
+            melhor_r1 = c
+
+    if melhor_r1:
+        url_limpa = _limpar_parametros_rastreamento_url(melhor_r1["url"])
+        if url_limpa:
+            return {
+                "link": url_limpa,
+                "regra": "regra_1_link_publico_corpo",
+                "link_original": melhor_r1["url"],
+                "motivo": None,
+                "host_destino_recusado": None,
+            }
+
+    # Regra 2a: link de rastreamento cujo texto âncora corresponde ao assunto
+    melhor_r2 = None
+    melhor_score_r2 = 0.0
+    ctas_leitura = []
+    for c in candidatos:
+        if c["origem"] != "anchor":
+            continue
+        if _eh_link_administrativo_newsletter(c["texto"], c["url"]):
+            continue
+        sc = _score_correspondencia_assunto(titulo_alvo, c["texto"])
+        if sc >= 0.45 and sc > melhor_score_r2:
+            melhor_score_r2 = sc
+            melhor_r2 = c
+        t_norm = _normalizar_texto_newsletter(c["texto"])
+        if any(cta in t_norm for cta in _CTAS_LEITURA_NEWSLETTER):
+            ctas_leitura.append(c)
+
+    if melhor_r2:
+        dest = seguir(melhor_r2["url"])
+        host_recusado = None
+        if dest and isinstance(dest, str):
+            dest_host = (urllib.parse.urlparse(dest).hostname or "").lower()
+            if dest.startswith("https://") and dest_host in hosts_publicos:
+                url_limpa = _limpar_parametros_rastreamento_url(dest)
+                if url_limpa:
+                    return {
+                        "link": url_limpa,
+                        "regra": "regra_2_redirect_unico",
+                        "link_original": melhor_r2["url"],
+                        "motivo": None,
+                        "host_destino_recusado": None,
+                    }
+            elif dest_host:
+                host_recusado = dest_host
+        return {
+            "link": None,
+            "regra": "regra_3_bloqueado",
+            "link_original": melhor_r2["url"],
+            "motivo": "link_newsletter_bloqueado",
+            "host_destino_recusado": host_recusado,
+        }
+
+    # Regra 2b: CTA de leitura quando o e-mail não repete o assunto como âncora
+    if ctas_leitura:
+        # Conta links editoriais não-administrativos para distinguir e-mail de artigo único vs boletim multi-matérias
+        editoriais = [c for c in candidatos if c["origem"] == "anchor" and not _eh_link_administrativo_newsletter(c["texto"], c["url"])]
+        eh_artigo_unico = len(editoriais) <= 2
+        cand_cta = ctas_leitura[0]
+        dest = seguir(cand_cta["url"])
+        host_recusado = None
+        if dest and isinstance(dest, str):
+            dest_host = (urllib.parse.urlparse(dest).hostname or "").lower()
+            if dest.startswith("https://") and dest_host in hosts_publicos:
+                sc_slug, hits_slug = _score_slug_url_assunto(titulo_alvo, dest)
+                if eh_artigo_unico or sc_slug >= 0.35 or hits_slug >= 2:
+                    url_limpa = _limpar_parametros_rastreamento_url(dest)
+                    if url_limpa:
+                        return {
+                            "link": url_limpa,
+                            "regra": "regra_2_redirect_unico_cta",
+                            "link_original": cand_cta["url"],
+                            "motivo": None,
+                            "host_destino_recusado": None,
+                        }
+            elif dest_host:
+                host_recusado = dest_host
+        return {
+            "link": None,
+            "regra": "regra_3_bloqueado",
+            "link_original": cand_cta["url"],
+            "motivo": "link_newsletter_bloqueado",
+            "host_destino_recusado": host_recusado,
+        }
+
+    return {
+        "link": None,
+        "regra": "regra_3_bloqueado",
+        "link_original": None,
+        "motivo": "link_newsletter_bloqueado",
+        "host_destino_recusado": None,
+    }
+
+
 def fetch_gmail_imap_newsletters(when="24h", max_items=35):
     """
     Lê newsletters recentes no Gmail diretamente via IMAP SSL (porta 993) em modo readonly:
@@ -1214,6 +1559,7 @@ def fetch_gmail_imap_newsletters(when="24h", max_items=35):
     - Quando executado em rede corporativa local com porta 993 bloqueada, aciona automaticamente
       o fallback HTTPS (porta 443) sem interromper a execução.
     """
+    limpar_links_newsletter_bloqueados()
     user = os.getenv("GMAIL_USER", "").strip()
     password = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
     if not user or not password:
@@ -1314,22 +1660,27 @@ def fetch_gmail_imap_newsletters(when="24h", max_items=35):
             if "agenciainfra.com" in frm_low:
                 continue  # salvaguarda: nunca processar e-mails da Agencia iNFRA
 
-            # Demais newsletters (Reset News, JOTA, CNseg, McKinsey, a16z, Substack, etc.)
+            # Demais newsletters (Reset News, JOTA, CNseg, McKinsey, a16z, Substack, Estadão, CFA, etc.)
             resumo_limpo = clean_html(full_html or full_txt)
             # Remove cabeçalhos genéricos de 'View in browser' do início do resumo
             resumo_limpo = re.sub(r"^(View this email in your browser|Ver no navegador|Read online)\s*", "", resumo_limpo, flags=re.I)
-            link_ext = ""
-            if full_html:
-                s_nl = BeautifulSoup(full_html, "html.parser")
-                for a in s_nl.find_all("a", href=True):
-                    href = a["href"].strip()
-                    if href.startswith("https://") and any(d in href.lower() for d in ("capitalreset", "jota.info", "a16z", "mckinsey", "substack", "agenciainfra")):
-                        link_ext = href
-                        break
-            if not link_ext:
-                link_ext = f"https://mail.google.com/mail/u/0/#inbox/{uid.decode()}"
 
+            res_link = resolver_link_newsletter(full_html, subj, frm)
+            link_ext = res_link.get("link") or ""
             sender_clean = re.sub(r"<[^>]+>", "", frm).replace('"', "").strip() or "Newsletter"
+            if not link_ext:
+                ULTIMOS_LINKS_NEWSLETTER_BLOQUEADOS.append({
+                    "title": subj,
+                    "link": "",
+                    "published": dt_str,
+                    "source": f"{sender_clean} (Newsletter Gmail)",
+                    "vertical_original": "newsletter",
+                    "motivo": "link_newsletter_bloqueado",
+                    "regra": res_link.get("regra") or "regra_3_bloqueado",
+                    "host_destino_recusado": res_link.get("host_destino_recusado"),
+                })
+                continue
+
             vert = _classificar_vertical_boletim(subj, resumo_limpo[:450])
             itens_coletados.append({
                 "title": subj,
@@ -1366,6 +1717,7 @@ def fetch_gmail_newsletters(max_items=12):
     Lê newsletters recentes no Gmail via canal HTTPS Atom (porta 443).
     Não sofre bloqueio de firewall na porta 993/IMAP.
     """
+    limpar_links_newsletter_bloqueados()
     user = os.getenv("GMAIL_USER", "").strip()
     password = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
     if not user or not password:
@@ -1399,10 +1751,34 @@ def fetch_gmail_newsletters(max_items=12):
                     continue
 
                 seen_ids.add(eid)
-                summary = clean_html(entry.get("summary", ""))
+                summary_raw = entry.get("summary", "")
+                summary = clean_html(summary_raw)
+                # Nunca publica link mail.google.com (Decisões 70 e 94, A-081): só aceita se houver URL pública do remetente no corpo
+                hosts_pub = _hosts_publicos_para_remetente(sender_email)
+                link_publico = ""
+                for m_url in re.finditer(r"https://[^\s\"'<>]+", summary_raw or ""):
+                    cand_u = m_url.group(0).rstrip(".,;)")
+                    cand_h = (urllib.parse.urlparse(cand_u).hostname or "").lower()
+                    if cand_h in hosts_pub and cand_h != "mail.google.com":
+                        link_publico = _limpar_parametros_rastreamento_url(cand_u)
+                        if link_publico:
+                            break
+                if not link_publico:
+                    ULTIMOS_LINKS_NEWSLETTER_BLOQUEADOS.append({
+                        "title": title,
+                        "link": "",
+                        "published": entry.get("issued", entry.get("published", "")),
+                        "source": f"{sender_name} (Newsletter Gmail)",
+                        "vertical_original": "newsletter",
+                        "motivo": "link_newsletter_bloqueado",
+                        "regra": "regra_3_bloqueado_atom",
+                        "host_destino_recusado": None,
+                    })
+                    continue
+
                 newsletters.append({
                     "title": title,
-                    "link": re.sub(r"account_id=[^&]*&", "", entry.get("link", "")),
+                    "link": link_publico,
                     "published": entry.get("issued", entry.get("published", "")),
                     "source": f"{sender_name} (Newsletter Gmail)",
                     "summary": summary[:450],
