@@ -192,10 +192,14 @@ def _buscar_vip_em_grupos(tema_q, when, max_results, margem_horas, vertical_tag,
     n_com_tema = sum(1 for it in selecionados if _titulo_contem_termo_tema(it.get("title", ""), termos))
     n_total = len(selecionados)
     chave_reg = chave_metrica or vertical_tag
-    ULTIMO_DIAGNOSTICO_VIP[chave_reg] = {
-        "vip_vagas_com_tema": n_com_tema,
-        "vip_vagas_total": n_total,
-    }
+    if chave_reg in ULTIMO_DIAGNOSTICO_VIP and chave_metrica and chave_metrica.startswith("estatais_"):
+        ULTIMO_DIAGNOSTICO_VIP[chave_reg]["vip_vagas_com_tema"] += n_com_tema
+        ULTIMO_DIAGNOSTICO_VIP[chave_reg]["vip_vagas_total"] += n_total
+    else:
+        ULTIMO_DIAGNOSTICO_VIP[chave_reg] = {
+            "vip_vagas_com_tema": n_com_tema,
+            "vip_vagas_total": n_total,
+        }
     if n_com_tema == 0:
         print(f"   [Aviso] Busca VIP {chave_reg}: 0 de {n_total} vagas com tema")
     return selecionados
@@ -1825,6 +1829,49 @@ def _carregar_queries_estatais(tamanho_bloco=2):
         return []
 
 
+# Decisões 100 e 101 (A-096): termos depurados de apuração nas 7 estatais vinculadas
+# e de governança/supervisão de estatais federais em geral.
+TERMOS_APURACAO_ESTATAIS = (
+    '("Polícia Federal" OR "operação policial" OR "Ministério Público" OR "MPF" OR "TCU" OR "CGU" '
+    'OR "inquérito" OR "denúncia" OR "corrupção" OR "fraude" OR "improbidade" OR "decisão judicial" OR "liminar")'
+)
+
+QUERIES_GOVERNANCA_ESTATAIS = [
+    # B1 (dividida em 2 blocos curtos para evitar IncompleteRead no Google News RSS)
+    '("Secretaria de Coordenação e Governança das Empresas Estatais" OR "SISEST" OR "CGPAR")',
+    '("SEST" ("empresas estatais" OR "estatais federais" OR governança OR CGPAR OR SISEST) -SENAT) '
+    'OR ("supervisão ministerial" (estatal OR estatais OR "empresa pública"))',
+    # B2 (dividida em 2 blocos curtos para evitar IncompleteRead no Google News RSS)
+    '("Lei das Estatais" OR "governança de estatais" OR "governança das estatais" '
+    'OR ("Lei 13.303" (federal OR federais OR governança OR SEST OR TCU OR Congresso)))',
+    '("TCU" ("estatais federais" OR "empresas estatais" OR "governança de estatais" OR "Lei das Estatais" OR "SEST"))',
+]
+
+
+def _carregar_queries_estatais_apuracao(tamanho_bloco=2):
+    """
+    Lê os blocos das 7 estatais vinculadas ao MPOR de clipping/termos_estatais.json
+    e combina cada bloco com TERMOS_APURACAO_ESTATAIS (Decisões 100 e 101, A-096).
+    """
+    blocos = _carregar_queries_estatais(tamanho_bloco=tamanho_bloco)
+    return [f"{bloco} {TERMOS_APURACAO_ESTATAIS}" for bloco in blocos]
+
+
+def _registrar_metrica_busca_aberta(chave_reg, query_str, itens):
+    """Registra contagem de vagas com tema de buscas abertas extras no mesmo padrão do diagnóstico VIP."""
+    termos = _extrair_termos_tema_query(query_str)
+    n_com_tema = sum(1 for it in itens if _titulo_contem_termo_tema(it.get("title", ""), termos))
+    n_total = len(itens)
+    if chave_reg in ULTIMO_DIAGNOSTICO_VIP:
+        ULTIMO_DIAGNOSTICO_VIP[chave_reg]["vip_vagas_com_tema"] += n_com_tema
+        ULTIMO_DIAGNOSTICO_VIP[chave_reg]["vip_vagas_total"] += n_total
+    else:
+        ULTIMO_DIAGNOSTICO_VIP[chave_reg] = {
+            "vip_vagas_com_tema": n_com_tema,
+            "vip_vagas_total": n_total,
+        }
+
+
 def fetch_all_raw_news(when="24h"):
     """
     Varre todas as 5 verticais estratégicas combinando:
@@ -1846,6 +1893,14 @@ def fetch_all_raw_news(when="24h"):
                 '(infraestrutura OR concessões OR leilões OR outorgas OR arrendamentos OR rodovias OR ferrovias OR portos OR aeroportos OR hidrovias)',
                 # Decisões 57 e 64 (A-076 / A-079): empresas estatais vinculadas ao MPOR lidas de termos_estatais.json
                 *_carregar_queries_estatais(),
+                # Decisões 100 e 101 (A-096): investigações nas 7 vinculadas e governança/supervisão de estatais federais
+                *[("estatais_apuracao", q) for q in _carregar_queries_estatais_apuracao()],
+                *[("estatais_governanca", q) for q in QUERIES_GOVERNANCA_ESTATAIS],
+            ],
+            "extra_queries_abertas": [
+                # Decisões 100 e 101 (A-096): buscas abertas de apuração (7 vinculadas) e governança/supervisão (geral)
+                *[("estatais_apuracao_aberta", q) for q in _carregar_queries_estatais_apuracao()],
+                *[("estatais_governanca_aberta", q) for q in QUERIES_GOVERNANCA_ESTATAIS],
             ],
         },
         "energia": {
@@ -1926,9 +1981,13 @@ def fetch_all_raw_news(when="24h"):
             itens_vip = _buscar_vip_em_grupos(info["vip_query"], when="72h", max_results=24, margem_horas=margem_dia, vertical_tag=key)
         adicionar_itens(itens_vip, key)
 
-        # 1a-extra. Buscas VIP complementares (ex.: governança de agências reguladoras)
-        for idx_ex, q_extra in enumerate(info.get("extra_vip_queries", []), 1):
-            chave_ex = f"{key}_extra" if idx_ex == 1 else f"{key}_extra_{idx_ex}"
+        # 1a-extra. Buscas VIP complementares (ex.: governança de agências reguladoras, estatais)
+        for idx_ex, item_extra in enumerate(info.get("extra_vip_queries", []), 1):
+            if isinstance(item_extra, tuple):
+                chave_ex, q_extra = item_extra
+            else:
+                chave_ex = f"{key}_extra" if idx_ex == 1 else f"{key}_extra_{idx_ex}"
+                q_extra = item_extra
             itens_extra = _buscar_vip_em_grupos(q_extra, when=when, max_results=10, margem_horas=margem_dia, vertical_tag=key, chave_metrica=chave_ex)
             adicionar_itens(itens_extra, key)
 
@@ -1937,6 +1996,21 @@ def fetch_all_raw_news(when="24h"):
         if len(itens_abertos) < 4 and when == "24h":
             itens_abertos = fetch_google_news(info["query"], when="48h", max_results=8, margem_horas=margem_dia, vertical_tag=key)
         adicionar_itens(itens_abertos, key)
+
+        # 1b-extra. Buscas abertas complementares (somente verticais com extra_queries_abertas; Decisões 100 e 101, A-096)
+        for idx_ab, item_ab in enumerate(info.get("extra_queries_abertas", []), 1):
+            if isinstance(item_ab, tuple):
+                chave_ab, q_ab = item_ab
+            else:
+                chave_ab = f"{key}_aberta_extra_{idx_ab}"
+                q_ab = item_ab
+            try:
+                itens_ab_ex = fetch_google_news(q_ab, when=when, max_results=8, margem_horas=margem_dia, vertical_tag=key)
+            except Exception as e:
+                print(f"   [Aviso] Falha na busca aberta extra {chave_ab}: {type(e).__name__}")
+                itens_ab_ex = []
+            _registrar_metrica_busca_aberta(chave_ab, q_ab, itens_ab_ex)
+            adicionar_itens(itens_ab_ex, key)
 
     # 1c. Buscas próprias no Google Notícias para Poder360 e Portal BE News (A-054 + Política/Economia)
     buscas_dedicadas = [
