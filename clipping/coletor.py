@@ -2045,6 +2045,669 @@ def fetch_seguros_sites_especializados(
     return coletados_todos
 
 
+# Bloco 5c — Empresas do setor de transportes na vertical infra (Decisões 64 e 67, A-080)
+_ARQUIVO_EMPRESAS_INFRA = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "empresas_monitoradas.csv"
+)
+
+_INFRA_EMPRESAS_GRUPOS = ("aeroporto", "rodovia", "ferrovia", "arrendamento", "tup")
+
+_INFRA_EMPRESAS_CONTEXTO_QUERY = {
+    "aeroporto": "(ANAC OR concessão OR tarifa OR reequilíbrio OR obras OR leilão OR relicitação)",
+    "rodovia": '(ANTT OR pedágio OR tarifa OR "free flow" OR concessão OR obras OR leilão) -acidente -colisão',
+    "ferrovia": "(ANTT OR ferrovia OR malha OR concessão OR obras OR investimento OR leilão) -acidente",
+    "arrendamento": "(ANTAQ OR porto OR portuário OR terminal OR arrendamento OR cais OR dragagem)",
+    "tup": "(ANTAQ OR porto OR portuário OR terminal OR TUP OR cais OR dragagem)",
+}
+
+# Lotes compactos de busca por grupo (Decisão 105: 18 consultas/execução, <28 palavras cada)
+# Todos os 244 registros do CSV continuam usados no casamento e na geração de empresa_candidatas.
+_INFRA_EMPRESAS_LOTES_COMPACTOS = {
+    "aeroporto": [
+        ['"GRU Airport"', "RIOgaleão", "Viracopos", '"BH Airport"'],
+        ["Aena", "Fraport", '"Zurich Airport"', '"Vinci Airports"'],
+        ["Inframerica", '"Floripa Airport"', '"Salvador Bahia Airport"', '"Centro-Oeste Airports"'],
+        ['"PAX Aeroportos"', '"CCR Aeroportos"', '"Motiva Aeroportos"', '"Norte da Amazônia Airports"'],
+    ],
+    "rodovia": [
+        ["Arteris", "EcoRodovias", "EPR", "Motiva", '"Way Brasil"'],
+        ["Concebra", "Concer", "Ecosul", "Ecovias", "Autopista"],
+        ["Elovias", '"Litoral Pioneiro"', '"Nova 364"', '"Nova 381"', '"Nova Rota do Oeste"'],
+        ["RIOSP", '"Rodovia do Aço"', '"Rota Verde Goiás"', "Transbrasiliana", '"Via Araucária"', '"Via Brasil"', '"Via Sul"'],
+    ],
+    "ferrovia": [
+        ["Rumo", "VLI", '"MRS Logística"', "Transnordestina", "Ferroeste"],
+        ['"Ferrovia Centro-Atlântica"', '"Ferrovia Norte-Sul"', '"Ferrovia Tereza Cristina"', "FIOL", "Bamin", '"Carajás"'],
+    ],
+    "arrendamento": [
+        ['"Santos Brasil"', '"Brasil Terminal Portuário"', '"TCP"', '"Ecoporto Santos"', "Concais", "ICTSI", '"Multi-Rio"'],
+        ["Tequimar", "Ultracargo", "Vopak", '"CLI Sul"', '"Sepetiba Tecon"', '"Tecon Salvador"', '"Pier Mauá"'],
+        ['"Hidrovias do Brasil"', "COFCO", "Cargill", "ADM", "Ageo", "Braskem", '"CSN Mineração"'],
+        ["Bracell", "Eldorado", "Fibria", '"JBS Terminais"', "Movecta", "TESC", "TERMAG", "Vports"],
+    ],
+    "tup": [
+        ['"Porto do Açu"', "Portonave", '"Porto Itapoá"', '"DP World Santos"', '"Porto Sudeste"', '"Porto do Pecém"'],
+        ['"Ponta da Madeira"', '"Terminal de Tubarão"', '"Ilha Guaíba"', '"Praia Mole"', "TIPLAM", '"Ponta Ubu"'],
+        ["Tebig", "Alumar", "Trombetas", "Hermasa", "Unitapajós", '"Porto Chibatão"'],
+        ["Petrocity", '"Porto Central"', "Portocel", '"Tecon Rio Grande"', '"Barra do Rio"', "Imetame", "Ferroport"],
+    ],
+}
+
+_RGX_TERMO_PORTUARIO_INFRA = re.compile(
+    r"\b(porto|portos|portuari\w*|terminal|terminais|cais|arrendament\w*|antaq|berco|bercos|calado|dragagem|tup)\b",
+    re.I,
+)
+
+_INFRA_EMPRESAS_EXCLUSOES_COMUNS = (
+    "acidente",
+    "colisao",
+    "transito",
+    "congestionamento",
+    "atropelamento",
+    "capotamento",
+    "tombamento",
+    "vitima fatal",
+    "promocao",
+    "turismo",
+    "passagem aerea",
+    "passagens aereas",
+    "voo inaugural",
+    "novos voos",
+    "novas rotas",
+    "nova rota",
+    "voo direto",
+    "voos diretos",
+    "melhores destinos",
+    "previsao do tempo",
+    "vagas de emprego",
+    "processo seletivo",
+    "arvore de natal",
+)
+
+_INFRA_EMPRESAS_SINAIS_REGULATORIOS = (
+    "anac",
+    "antt",
+    "antaq",
+    "tarifa",
+    "pedagio",
+    "free flow",
+    "reequilibrio",
+    "aditivo",
+    "obras",
+    "obra ",
+    "duplicacao",
+    "investimento",
+    "leilao",
+    "leiloes",
+    "relicitacao",
+    "concessao",
+    "concessoes",
+    "subconcessao",
+    "arrendamento",
+    "caducidade",
+    "outorga",
+    "contrato",
+    "venda",
+    "aquisicao",
+    "controle",
+    "acionista",
+    "dragagem",
+    "tcu",
+    "mpor",
+)
+
+_INFRA_EMPRESAS_EXCLUSOES_AEROPORTO = (
+    "voo",
+    "voos",
+    "rota",
+    "rotas",
+    "passagem",
+    "passagens",
+    "sala vip",
+    "duty free",
+    "embarque",
+    "desembarque",
+    "turista",
+    "turistas",
+)
+
+# Termos isolados genéricos demais para busca aberta (cobertos por ativos compostos)
+_INFRA_EMPRESAS_TERMOS_GENERICOS_PULAR_QUERY = {
+    "vale",
+    "perola",
+    "pantanal",
+}
+
+_INFRA_EMPRESAS_MARCADORES_LACUNA = {
+    "",
+    "-",
+    "--",
+    "?",
+    "a preencher",
+    "a confirmar",
+    "a definir",
+    "a verificar",
+    "nao informado",
+    "nao disponivel",
+    "sem informacao",
+    "sem grupo",
+    "desconhecido",
+    "n/a",
+    "na",
+    "n/d",
+    "nd",
+    "none",
+    "null",
+    "tbd",
+    "pendente",
+}
+
+
+def _limpar_marcador_grupo_economico(valor: str) -> str:
+    """Trata marcadores de lacuna ('a preencher', 'a confirmar', '?', '-', 'n/d' etc.) como vazio (Decisão 107)."""
+    s = (valor or "").strip()
+    if not s:
+        return ""
+    if re.fullmatch(r"[\s?\-_./—–]+", s):
+        return ""
+    sn = _normalizar_texto_vip(s)
+    sn_limpo = re.sub(r"[^a-z0-9/?-]+", " ", sn).strip()
+    if sn_limpo in _INFRA_EMPRESAS_MARCADORES_LACUNA:
+        return ""
+    if any(
+        sn_limpo.startswith(pref)
+        for pref in ("a preencher", "a confirmar", "a definir", "a verificar", "nao informado", "sem informacao")
+    ):
+        return ""
+    return s
+
+
+def _carregar_empresas_monitoradas(caminho=None):
+    """Lê codigo/clipping/empresas_monitoradas.csv sem falhar se ausente."""
+    import csv
+
+    arq = caminho or _ARQUIVO_EMPRESAS_INFRA
+    if not os.path.isfile(arq):
+        print(f"   [Aviso] Arquivo de empresas monitoradas ausente: {arq}")
+        return []
+    linhas = []
+    with open(arq, "r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            linhas.append({
+                "id": (row.get("id") or "").strip(),
+                "grupo": (row.get("grupo") or "").strip(),
+                "nome_de_uso": (row.get("nome_de_uso") or "").strip(),
+                "grupo_economico": _limpar_marcador_grupo_economico(row.get("grupo_economico") or ""),
+                "termos_busca": [
+                    t.strip() for t in (row.get("termos_busca") or "").split("|") if t.strip()
+                ],
+                "termos_mercado": [
+                    t.strip() for t in (row.get("termos_mercado") or "").split("|") if t.strip()
+                ],
+                "rotulo": (row.get("rotulo") or "").strip(),
+            })
+    return linhas
+
+
+def _normalizar_titulo_infra_empresa(titulo: str, source: str = "") -> str:
+    """Normaliza título removendo sufixo ' - Veículo', acentos e pontuação para deduplicação (A-080)."""
+    t = (titulo or "").strip()
+    if source and t.lower().endswith(f" - {source.strip().lower()}"):
+        t = t[: -(len(source.strip()) + 3)].strip()
+    elif " - " in t:
+        partes = t.rsplit(" - ", 1)
+        if len(partes[1]) <= 40:
+            t = partes[0].strip()
+    tn = _normalizar_texto_vip(t)
+    return re.sub(r"[^a-z0-9]+", " ", tn).strip()
+
+
+def _titulo_infra_empresa_repetido(tn: str, vistos_norm: list) -> bool:
+    """Verifica repetição por título normalizado contra coleta prévia e entre grupos (A-080)."""
+    if not tn:
+        return False
+    from difflib import SequenceMatcher
+
+    for v in vistos_norm:
+        if not v:
+            continue
+        if tn == v:
+            return True
+        if len(tn) >= 25 and len(v) >= 25 and (tn in v or v in tn):
+            return True
+        if SequenceMatcher(None, tn, v).ratio() >= 0.78:
+            return True
+    return False
+
+
+def _excluido_infra_empresa(titulo: str, grupo: str) -> str:
+    """Retorna o termo de exclusão casado no título normalizado, ou '' se permitido."""
+    tn = _normalizar_texto_vip(titulo)
+    for termo in _INFRA_EMPRESAS_EXCLUSOES_COMUNS:
+        if re.search(rf"\b{re.escape(termo)}", tn):
+            return termo
+    if grupo == "aeroporto":
+        tem_reg = any(re.search(rf"\b{re.escape(r)}", tn) for r in _INFRA_EMPRESAS_SINAIS_REGULATORIOS)
+        if not tem_reg:
+            for termo in _INFRA_EMPRESAS_EXCLUSOES_AEROPORTO:
+                if re.search(rf"\b{re.escape(termo)}\b", tn):
+                    return termo
+    return ""
+
+
+def _extrair_termos_consulta_empresa(emp: dict) -> list:
+    """Seleciona termos enxutos de busca para a empresa, privilegiando nomes de mercado quando existirem."""
+    brutos = []
+    if emp.get("termos_mercado"):
+        brutos.extend(emp["termos_mercado"])
+        # Em rodovias/aeroportos/ferrovias, inclui também o nome de uso curto se diferente
+        nome = emp.get("nome_de_uso", "")
+        if nome and len(nome) <= 32 and "(" not in nome and " - " not in nome:
+            brutos.append(nome)
+    else:
+        for t in emp.get("termos_busca", []):
+            # Evita razões sociais longas demais que nunca aparecem literais em manchete
+            t_curto = t.split(" - ")[0].strip() if len(t) > 42 and " - " in t else t
+            t_curto = re.sub(r"\s*\(.*?\)\s*", " ", t_curto).strip()
+            t_curto = re.sub(r"\s+", " ", t_curto)
+            if t_curto:
+                brutos.append(t_curto)
+
+    filtrados = []
+    vistos = set()
+    for t in brutos:
+        tn = _normalizar_texto_vip(t)
+        if not tn or len(tn) < 3:
+            continue
+        if tn in _INFRA_EMPRESAS_TERMOS_GENERICOS_PULAR_QUERY:
+            if tn == "pantanal" and emp.get("grupo") == "rodovia":
+                t = "Motiva Pantanal"
+                tn = "motiva pantanal"
+            else:
+                continue
+        if tn not in vistos:
+            vistos.add(tn)
+            filtrados.append(t)
+    return filtrados
+
+
+def _tem_termo_portuario_infra_empresa(titulo: str, resumo: str) -> bool:
+    """Exige contexto portuário explícito no título ou resumo para arrendamentos e TUPs (Decisão 105)."""
+    txt = _normalizar_texto_vip(f"{titulo} {resumo}")
+    return bool(_RGX_TERMO_PORTUARIO_INFRA.search(txt))
+
+
+def _montar_lotes_consulta_empresas(empresas_grupo: list, grupo: str = "", max_termos_lote: int = 8, max_chars_or: int = 240) -> list:
+    """Retorna os lotes compactos do grupo (18 consultas totais, <28 palavras/consulta; Decisão 105)."""
+    if grupo and grupo in _INFRA_EMPRESAS_LOTES_COMPACTOS:
+        return [list(lote) for lote in _INFRA_EMPRESAS_LOTES_COMPACTOS[grupo]]
+    termos_unicos = []
+    vistos = set()
+    for emp in empresas_grupo:
+        for t in _extrair_termos_consulta_empresa(emp):
+            tn = _normalizar_texto_vip(t)
+            if tn not in vistos:
+                vistos.add(tn)
+                termos_unicos.append(t)
+
+    lotes = []
+    atual = []
+    chars_atual = 0
+    for t in termos_unicos:
+        frag = f'"{t}"' if " " in t or "-" in t else t
+        add_len = len(frag) + (4 if atual else 0)
+        if atual and (len(atual) >= max_termos_lote or chars_atual + add_len > max_chars_or):
+            lotes.append(atual)
+            atual = []
+            chars_atual = 0
+        atual.append(frag)
+        chars_atual += add_len
+    if atual:
+        lotes.append(atual)
+    return lotes
+
+
+def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo: list):
+    """
+    Identifica empresas do grupo no título/resumo, resolvendo colisões entre modais, e retorna:
+      (casadas, candidatas, candidatas_mercado)
+    onde `candidatas` inclui tanto a(s) concessionária(s) casada(s) quanto o(s) grupo(s) econômico(s)
+    lidos da coluna `grupo_economico` do CSV (Decisão 105), e `candidatas_mercado` marca quais
+    rótulos são nomes de imprensa (Decisão 67).
+    """
+    texto_norm = _normalizar_texto_vip(f"{titulo} {resumo}")
+    if not texto_norm:
+        return [], [], []
+
+    sinal_aero = bool(re.search(r"\b(aeroporto|aeroportos|anac|terminal aereo|congonhas|guarulhos|galeao|viracopos|confins|brasilia|salvador|fortaleza|florianopolis|porto alegre|recife|curitiba|goiania|belem|manaus)\b", texto_norm))
+    sinal_rod = bool(re.search(r"\b(rodovia|rodovias|estrada|pedagio|free flow|antt|duplicacao|autopista|br-\d|sp-\d|concessionaria de rodovia)\b", texto_norm))
+
+    casadas_especificas = []
+    casadas_por_grupo = []
+    grupos_econ = []
+    mercado_set = set()
+    vistos_nome = set()
+    vistos_ge = set()
+
+    for emp in empresas_grupo:
+        nome = emp["nome_de_uso"]
+        ge = _limpar_marcador_grupo_economico(emp.get("grupo_economico") or "")
+        eh_rotulo_mercado = "nome de imprensa" in (emp.get("rotulo") or "").lower()
+
+        # Testa primeiro termos específicos (nome_de_uso e termos_busca) vs termos genéricos de grupo/mercado
+        termos_especificos = [nome] + list(emp.get("termos_busca") or [])
+        termos_mercado = list(emp.get("termos_mercado") or [])
+        if ge:
+            termos_mercado.append(ge)
+
+        def _casa_termo(termo: str) -> bool:
+            tn = _normalizar_texto_vip(termo)
+            if not tn or len(tn) < 3:
+                return False
+            if tn in ("vale", "perola") and grupo == "tup":
+                return False
+            if tn in ("motiva", "ccr"):
+                if grupo == "aeroporto" and not sinal_aero:
+                    return False
+                if grupo == "rodovia" and not sinal_rod:
+                    return False
+            if len(tn) <= 7 or " " not in tn:
+                return bool(re.search(rf"\b{re.escape(tn)}\b", texto_norm))
+            return tn in texto_norm
+
+        bateu_especifico = any(_casa_termo(t) for t in termos_especificos)
+        bateu_mercado = False if bateu_especifico else any(_casa_termo(t) for t in termos_mercado)
+
+        if bateu_especifico or bateu_mercado:
+            if nome not in vistos_nome:
+                vistos_nome.add(nome)
+                if bateu_especifico:
+                    casadas_especificas.append(nome)
+                else:
+                    casadas_por_grupo.append(nome)
+                if eh_rotulo_mercado:
+                    mercado_set.add(nome)
+            if ge and ge not in vistos_ge:
+                vistos_ge.add(ge)
+                grupos_econ.append(ge)
+                if eh_rotulo_mercado or _normalizar_texto_vip(ge) in ("motiva", "arteris", "ecorodovias", "epr", "rumo", "vli", "aena", "fraport", "zurich airport", "vinci airports"):
+                    mercado_set.add(ge)
+
+    casadas = (casadas_especificas + casadas_por_grupo)[:5]
+    # Candidatas para a etiqueta da IA: concessionárias nomeadas explicitamente + grupos econômicos + demais casadas
+    candidatas = []
+    for c in casadas_especificas + grupos_econ + casadas_por_grupo:
+        if c and c not in candidatas:
+            candidatas.append(c)
+    candidatas = candidatas[:8]
+    candidatas_mercado = [c for c in candidatas if c in mercado_set]
+    return casadas, candidatas, candidatas_mercado
+
+
+def _consultar_google_news_infra_empresas(
+    query: str,
+    when: str = "24h",
+    max_results: int = 10,
+    margem_horas=None,
+    excluir_agencia_infra: bool = False,
+):
+    """
+    Consulta própria ao Google News RSS para o Bloco 5c, distinguindo falha/bloqueio de busca vazia
+    sem alterar fetch_google_news. Usa requests + feedparser sobre os bytes recebidos para evitar
+    IncompleteRead do urllib no Windows. Nunca contorna bloqueios (429/403/CAPTCHA).
+    """
+    encoded = urllib.parse.quote(f"{query} when:{when}")
+    url = f"https://news.google.com/rss/search?q={encoded}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+
+    try:
+        resp = requests.get(url, timeout=15)
+        status_http = resp.status_code
+        raw_bytes = resp.content
+    except requests.exceptions.SSLError:
+        try:
+            resp = requests.get(url, verify=False, timeout=15)
+            status_http = resp.status_code
+            raw_bytes = resp.content
+        except Exception as e2:
+            return [], None, f"{type(e2).__name__}: {str(e2)[:100]}", False
+    except Exception as e:
+        return [], None, f"{type(e).__name__}: {str(e)[:100]}", False
+
+    if status_http in (403, 429, 503):
+        return [], status_http, f"HTTP {status_http} (bloqueio/limite)", True
+    if status_http >= 400:
+        return [], status_http, f"HTTP {status_http}", False
+
+    head_low = raw_bytes[:1024].decode("utf-8", errors="ignore").lower()
+    if any(ind in head_low for ind in _INDICADORES_BLOQUEIO_RSS) or "captcha" in head_low:
+        return [], status_http, "bloqueio/CAPTCHA detectado na resposta", True
+
+    try:
+        feed = feedparser.parse(raw_bytes)
+    except Exception as e:
+        return [], status_http, f"{type(e).__name__}: {str(e)[:100]}", False
+
+    bozo = bool(feed.get("bozo"))
+    bozo_exc = feed.get("bozo_exception")
+    if bozo and not feed.entries:
+        exc_nome = type(bozo_exc).__name__ if bozo_exc else "BozoError"
+        exc_msg = str(bozo_exc)[:100] if bozo_exc else ""
+        return [], status_http, f"{exc_nome}: {exc_msg}".strip(": "), False
+
+    agora_utc = datetime.now(timezone.utc)
+    margem = margem_horas if margem_horas is not None else calcular_margem_horas(when=when, agora_utc=agora_utc)
+    limite_dt = agora_utc - timedelta(hours=margem)
+    links_antigos_vistos = {it.get("link", "") for it in ULTIMOS_DESCARTADOS_ANTIGOS}
+
+    items = []
+    for entry in feed.entries:
+        source_obj = entry.get("source", {})
+        source = source_obj.get("title", "")
+        source_href = (source_obj.get("href") or "").lower().strip()
+        title = entry.get("title", "")
+        if not source and " - " in title:
+            source = title.split(" - ")[-1]
+
+        if excluir_agencia_infra:
+            if "agenciainfra" in source_href or "agência infra" in source.lower() or "agencia infra" in source.lower():
+                continue
+
+        if source_href and not source_href.startswith("https://"):
+            continue
+        if any(dom in source_href for dom in SOCIAL_MEDIA_BLOCKLIST):
+            continue
+        if source.strip().lower() in ("instagram", "facebook", "tiktok", "threads"):
+            continue
+
+        src_low = source.strip().lower()
+        tit_low = title.strip().lower()
+        if any(b in src_low for b in PUBLI_FONTES_BLOCKLIST):
+            continue
+        if any(tit_low.startswith(b) or b in tit_low for b in PUBLI_TITULOS_BLOCKLIST):
+            continue
+
+        link = entry.get("link", "").strip()
+        if not link.startswith("https://news.google.com/"):
+            continue
+
+        published_raw = entry.get("published", "")
+        dt_pub = parsear_data_publicacao(published_raw)
+        if dt_pub is not None and dt_pub < limite_dt:
+            if link not in links_antigos_vistos:
+                links_antigos_vistos.add(link)
+                ULTIMOS_DESCARTADOS_ANTIGOS.append({
+                    "title": title,
+                    "link": link,
+                    "published": published_raw,
+                    "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d"),
+                    "source": source or "Fonte Web",
+                    "vertical_original": "infra",
+                    "motivo": "materia_antiga",
+                })
+            continue
+
+        items.append({
+            "title": title,
+            "link": link,
+            "published": published_raw,
+            "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d") if dt_pub else None,
+            "data_ilegivel": dt_pub is None,
+            "source": source or "Fonte Web",
+            "summary": clean_html(entry.get("summary", "")),
+            "idioma": "pt",
+            "eh_pista": False,
+        })
+        if len(items) >= max_results:
+            break
+
+    return items, status_http, None, False
+
+
+def fetch_infra_empresas_monitoradas(
+    when="24h",
+    margem_horas=None,
+    titulos_existentes=None,
+    max_por_lote=10,
+    pausa_segundos=0.8,
+    excluir_agencia_infra=False,
+    grupos=None,
+    caminho_csv=None,
+):
+    """
+    Bloco 5c (Decisões 64 e 67, A-080): busca notícias das empresas monitoradas do setor de
+    transportes (aeroporto, rodovia, ferrovia, arrendamento, tup) via Google News RSS, com
+    consultas agrupadas por grupo, contexto do setor/regulatório, exclusões de ruído, corte
+    de repetidas por título contra toda a coleta do dia e métrica por grupo em
+    ULTIMO_DIAGNOSTICO_VIP distinguindo falha de busca de dia sem notícia.
+    """
+    import time
+
+    todas_empresas = _carregar_empresas_monitoradas(caminho=caminho_csv)
+    grupos_ativos = tuple(grupos) if grupos else _INFRA_EMPRESAS_GRUPOS
+
+    vistos_norm = [
+        _normalizar_titulo_infra_empresa(t)
+        for t in (titulos_existentes or [])
+        if (t or "").strip()
+    ]
+    links_vistos = set()
+    coletados_todos = []
+    bloqueio_global = False
+
+    for idx_grp, grp in enumerate(grupos_ativos):
+        chave_diag = f"infra_empresas_{grp}"
+        empresas_grp = [e for e in todas_empresas if e.get("grupo") == grp]
+        lotes = _montar_lotes_consulta_empresas(empresas_grp, grupo=grp)
+        ctx = _INFRA_EMPRESAS_CONTEXTO_QUERY.get(grp, "")
+
+        lidos = 0
+        barrados_exclusao = 0
+        barrados_sem_contexto_portuario = 0
+        barrados_sem_match = 0
+        repetidos = 0
+        consultas_ok = 0
+        consultas_falha = 0
+        consultas_vazias = 0
+        falhas_msgs = []
+        selecionados = []
+
+        if bloqueio_global:
+            falhas_msgs.append("interrompido por bloqueio anterior do Google Notícias")
+            consultas_falha = len(lotes)
+        else:
+            for idx_lote, frags in enumerate(lotes):
+                q_lote = f"({' OR '.join(frags)}) {ctx}".strip()
+                brutos, _st, erro_str, bloqueado = _consultar_google_news_infra_empresas(
+                    q_lote,
+                    when=when,
+                    max_results=max_por_lote,
+                    margem_horas=margem_horas,
+                    excluir_agencia_infra=excluir_agencia_infra,
+                )
+                if erro_str:
+                    consultas_falha += 1
+                    falhas_msgs.append(f"lote {idx_lote + 1}: {erro_str}")
+                    print(f"   [Aviso] Busca {chave_diag} lote {idx_lote + 1}/{len(lotes)} falhou ({erro_str}).")
+                    if bloqueado:
+                        bloqueio_global = True
+                        print(f"   [Aviso] Bloqueio detectado no Google Notícias; interrompendo buscas do Bloco 5c sem contornar.")
+                        break
+                else:
+                    consultas_ok += 1
+                    if not brutos:
+                        consultas_vazias += 1
+                    lidos += len(brutos)
+                    for it in brutos:
+                        lk = it.get("link", "")
+                        if lk and lk in links_vistos:
+                            repetidos += 1
+                            continue
+                        tit = (it.get("title") or "").strip()
+                        res = (it.get("summary") or "").strip()
+                        src = (it.get("source") or "").strip()
+
+                        if _excluido_infra_empresa(tit, grp):
+                            barrados_exclusao += 1
+                            continue
+
+                        if grp in ("arrendamento", "tup") and not _tem_termo_portuario_infra_empresa(tit, res):
+                            barrados_sem_contexto_portuario += 1
+                            continue
+
+                        casadas, candidatas, candidatas_mercado = _casar_empresas_no_item(tit, res, grp, empresas_grp)
+                        if not casadas:
+                            barrados_sem_match += 1
+                            continue
+
+                        tn = _normalizar_titulo_infra_empresa(tit, src)
+                        if _titulo_infra_empresa_repetido(tn, vistos_norm):
+                            repetidos += 1
+                            continue
+
+                        it["vertical_original"] = "infra"
+                        it["empresa_grupo"] = grp
+                        it["empresas_casadas"] = casadas
+                        it["empresa_candidatas"] = candidatas
+                        it["empresa_candidatas_mercado"] = candidatas_mercado
+                        vistos_norm.append(tn)
+                        if lk:
+                            links_vistos.add(lk)
+                        selecionados.append(it)
+                        coletados_todos.append(it)
+
+                if pausa_segundos and (idx_lote + 1 < len(lotes) or idx_grp + 1 < len(grupos_ativos)):
+                    time.sleep(pausa_segundos)
+
+        if consultas_falha > 0 and consultas_ok == 0:
+            status_grp = "falha"
+        elif consultas_falha > 0:
+            status_grp = "falha_parcial"
+        elif lidos == 0:
+            status_grp = "vazio"
+        else:
+            status_grp = "ok"
+
+        ULTIMO_DIAGNOSTICO_VIP[chave_diag] = {
+            "vip_vagas_com_tema": len(selecionados),
+            "vip_vagas_total": lidos,
+            "consultas": len(lotes),
+            "consultas_ok": consultas_ok,
+            "consultas_falha": consultas_falha,
+            "consultas_vazias": consultas_vazias,
+            "lidos": lidos,
+            "barrados_exclusao": barrados_exclusao,
+            "barrados_sem_contexto_portuario": barrados_sem_contexto_portuario,
+            "barrados_sem_match": barrados_sem_match,
+            "repetidos": repetidos,
+            "entraram": len(selecionados),
+            "status": status_grp,
+            "falha": "; ".join(falhas_msgs) if falhas_msgs else None,
+            "vazio": (consultas_falha == 0 and lidos == 0),
+        }
+
+    return coletados_todos
+
+
 def fetch_all_raw_news(when="24h"):
     """
     Varre todas as 5 verticais estratégicas combinando:
@@ -2241,6 +2904,15 @@ def fetch_all_raw_news(when="24h"):
         titulos_existentes=titulos_ja_coletados,
     )
     adicionar_itens(itens_sites_seg, "seguros")
+
+    # 5c. Empresas do setor de transportes — Vertical Infra (Decisões 64 e 67, A-080)
+    titulos_ja_coletados_infra = [it.get("title", "") for it in coleta]
+    itens_emp_infra = fetch_infra_empresas_monitoradas(
+        when=when,
+        margem_horas=margem_dia,
+        titulos_existentes=titulos_ja_coletados_infra,
+    )
+    adicionar_itens(itens_emp_infra, "infra")
 
     return coleta
 

@@ -590,6 +590,23 @@ TEMPLATE_HTML = """<!DOCTYPE html>
       background: repeating-linear-gradient(90deg, var(--color-tech) 0px, var(--color-tech) 14px, var(--dark-tech) 14px, var(--dark-tech) 16px);
     }}
     .theme-tech .item-count-badge {{ color: var(--color-tech); }}
+    .empresa-tag {{
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      background: #E8EEF5;
+      border: 1px solid #C6D3E3;
+      color: #1F3A5F;
+      font-size: 0.72rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }}
+    .empresa-tag-nota {{
+      font-weight: 400;
+      color: #5C6B7C;
+      font-size: 0.68rem;
+    }}
     /* A-085 (11/12/2026): cartoes sem vertical (Atos do dia, Congresso, Agenda) ganham faixa escura no cabecalho; titulo creme e contador legiveis (contraste >= 6:1) */
     #atos-do-dia .card-header {{ background: #1F3A5F; }}
     #atos-do-dia .item-count-badge {{ color: #1F3A5F; }}
@@ -1119,6 +1136,31 @@ TEMPLATE_HTML = """<!DOCTYPE html>
 """
 
 
+def _render_etiqueta_empresa_painel(item: dict) -> str:
+    """Renderiza etiqueta discreta de empresa no painel (Decisões 64, 67 e 105, A-080)."""
+    etq = (item.get("empresa_etiqueta") or "").strip()
+    if not etq:
+        return ""
+    etq_esc = etq.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    if item.get("empresa_etiqueta_mercado"):
+        return (
+            f'<span class="empresa-tag" title="Nome de imprensa, não oficial">'
+            f'{etq_esc} <span class="empresa-tag-nota">(nome de imprensa, não oficial)</span></span>'
+        )
+    return f'<span class="empresa-tag">{etq_esc}</span>'
+
+
+def _render_etiqueta_empresa_email(item: dict) -> str:
+    """Renderiza etiqueta discreta de empresa no e-mail (Decisões 64, 67 e 105, A-080)."""
+    etq = (item.get("empresa_etiqueta") or "").strip()
+    if not etq:
+        return ""
+    etq_esc = etq.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    if item.get("empresa_etiqueta_mercado"):
+        return f' <span class="et">{etq_esc} (nome de imprensa, não oficial)</span>'
+    return f' <span class="et">{etq_esc}</span>'
+
+
 def render_bloco(chave_tema, titulo, itens):
     """Renderiza um bloco temático com Medalhão Setorial e todas as matérias abertas (destaques primeiro, sem gaveta)."""
     destaques_marcados = [it for it in itens if it.get("camada") == "destaque"]
@@ -1154,11 +1196,12 @@ def render_bloco(chave_tema, titulo, itens):
                 resumo = item.get("resumo", "")
                 classe_item = "news-item is-destaque" if eh_dest else "news-item"
                 selo_dest = ""
+                etiqueta_emp = _render_etiqueta_empresa_painel(item)
 
                 itens_sub_html.append(f"""
             <div class="{classe_item}">
               <div class="news-meta">
-                <span class="source-tag">{fonte}</span>{selo_dest}
+                <span class="source-tag">{fonte}</span>{selo_dest}{etiqueta_emp}
               </div>
               <a class="news-link" href="{link}" target="_blank" rel="noopener noreferrer">{titulo_item}</a>
               <p class="news-desc">{resumo}</p>
@@ -1954,9 +1997,10 @@ def _montar_html_email_compacto(
 
         linhas_it = []
         for it in destaques:
+            et_em = _render_etiqueta_empresa_email(it)
             linhas_it.append(
                 f'<div class="it" style="border-left:3px solid {cor};">'
-                f'<div class="mt">★ [{it.get("fonte", "Fonte")}] • {it.get("subsecao", "")}</div>'
+                f'<div class="mt">★ [{it.get("fonte", "Fonte")}] • {it.get("subsecao", "")}{et_em}</div>'
                 f'<a href="{it.get("link", "#")}" class="tl">{it.get("titulo", "")}</a>'
                 f'<div class="rs">{it.get("resumo", "")}</div></div>'
             )
@@ -1972,7 +2016,7 @@ def _montar_html_email_compacto(
             partes_dm = []
             if exibidos:
                 itens_compactos = [
-                    f'<li><span class="src">[{it.get("fonte", "Fonte")}]</span> '
+                    f'<li><span class="src">[{it.get("fonte", "Fonte")}]</span>{_render_etiqueta_empresa_email(it)} '
                     f'<a href="{it.get("link", "#")}" class="cl">{it.get("titulo", "")}</a></li>'
                     for it in exibidos
                 ]
@@ -2028,6 +2072,7 @@ def _montar_html_email_compacto(
         ".dml{margin:0;padding-left:18px}"
         ".dml li{margin-bottom:5px;line-height:1.35}"
         ".src{font-size:11px;font-weight:bold;color:#6B6457}"
+        ".et{display:inline-block;background:#E8EEF5;border:1px solid #C6D3E3;color:#1F3A5F;font-size:10px;font-weight:bold;padding:1px 5px;border-radius:8px;margin-left:4px}"
         ".cl{font-size:13px;color:#1F3A5F;text-decoration:none}"
         ".dm-more{margin-top:7px;font-size:12px;font-weight:bold}"
         ".dm-link{color:#D2694A;text-decoration:none}"

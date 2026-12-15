@@ -1,0 +1,245 @@
+id,grupo,nome_de_uso,grupo_economico,termos_busca,termos_mercado,rotulo
+AER-001,aeroporto,Zurich Airport Brasil (Natal),,ACI do Brasil|INFRAMÉRICA CONCESSIONÁRIA DO AEROPORTO INTERNACIONAL DE SÃO GONÇALO DO AMARANTE,Zurich Airport|Natal Airport,"nome de imprensa, não oficial"
+AER-002,aeroporto,Inframerica Brasília,,Inframérica Concessionária do Aeroporto de Brasília|INFRAMÉRICA CONCESSIONÁRIA DO AEROPORTO DE BRASÍLIA|INFRAMERICA CONCESSIONÁRIA DO AEROPORTO DE BRASÍLIA,Inframerica,"nome de imprensa, não oficial"
+AER-003,aeroporto,GRU Airport,,Concessionária do Aeroporto Internacional de Guarulhos|CONCESSIONÁRIA DO AEROPORTO INTERNACIONAL DE GUARULHOS,GRU Airport,"nome de imprensa, não oficial"
+AER-004,aeroporto,Aeroportos Brasil Viracopos,,Aeroportos Brasil - Viracopos|AEROPORTOS BRASIL VIRACOPOS,Viracopos,"nome de imprensa, não oficial"
+AER-005,aeroporto,RIOgaleão,,Concessionária Aeroporto Rio de Janeiro|Concessionária Aeroporto Rio de Janeiro - CARJ,RIOgaleão,"nome de imprensa, não oficial"
+AER-006,aeroporto,BH Airport,,Concessionária do Aeroporto Internacional de Confins|CONCESSIONÁRIA DO AEROPORTO INTERNACIONAL DE CONFINS,BH Airport,"nome de imprensa, não oficial"
+AER-007,aeroporto,Fraport Porto Alegre,,Fraport Brasil . Aeroporto de Porto Alegre,Fraport,"nome de imprensa, não oficial"
+AER-008,aeroporto,Floripa Airport,,Concessionária do Aeroporto Internacional de Florianópolis,Zurich Airport|Floripa Airport,"nome de imprensa, não oficial"
+AER-009,aeroporto,Salvador Bahia Airport,,Concessionária do Aeroporto de Salvador,Vinci Airports|Salvador Bahia Airport,"nome de imprensa, não oficial"
+AER-010,aeroporto,Fraport Fortaleza,,Fraport Brasil . Aeroporto de Fortaleza,Fraport,"nome de imprensa, não oficial"
+AER-011,aeroporto,Aena Brasil,,Aeroportos do Nordeste do Brasil,Aena,"nome de imprensa, não oficial"
+AER-012,aeroporto,Centro-Oeste Airports,,SPE Concessionária Aeroeste Aeroportos,Centro-Oeste Airports,"nome de imprensa, não oficial"
+AER-013,aeroporto,Zurich Airport Brasil (Vitória/Macaé),,Aeroportos do Sudeste do Brasil,Zurich Airport,"nome de imprensa, não oficial"
+AER-014,aeroporto,Vinci Airports (Amazônia),,Concessionária dos Aeroportos da Amazônia|CONCESSIONARIA DOS AEROPORTOS DA AMAZONIA,Vinci Airports,"nome de imprensa, não oficial"
+AER-015,aeroporto,Motiva Aeroportos (Bloco Sul),,Concessionária do Bloco Sul|CONCESSIONÁRIA DO BLOCO SUL,Motiva|CCR Aeroportos,"nome de imprensa, não oficial"
+AER-016,aeroporto,Motiva Aeroportos (Bloco Central),,Concessionária do Bloco Central|CONCESSIONÁRIA DO BLOCO CENTRAL,Motiva|CCR Aeroportos,"nome de imprensa, não oficial"
+AER-017,aeroporto,PAX Aeroportos (Campo de Marte/Jacarepaguá),,PRS Aeroportos|PRS AEROPORTOS,PAX Aeroportos|PRS Aeroportos,"nome de imprensa, não oficial"
+AER-018,aeroporto,Bloco de Onze Aeroportos do Brasil,,Bloco de Onze Aeroportos do Brasil|BLOCO DE ONZE AEROPORTOS DO BRASIL,,oficial
+AER-019,aeroporto,Norte da Amazônia Airports (Belém/Macapá),,SPE Novo Norte Aeroportos|NOVO NORTE AEROPORTOS,Norte da Amazônia Airports|Novo Norte Aeroportos,"nome de imprensa, não oficial"
+AER-020,aeroporto,EWS ESTACIONAMENTOS S.A. (ESTAPAR),ESTAPAR,EWS ESTACIONAMENTOS S.A. (ESTAPAR),,complementar
+AER-021,aeroporto,SBPB PARNAÍBA SOCIEDADE DE PROPÓSITO ESPECÍFICO,Consórcio SBPB,SBPB PARNAÍBA SOCIEDADE DE PROPÓSITO ESPECÍFICO,,complementar
+AER-022,aeroporto,CONCESSIONÁRIA DO AEROPORTO DE ILHÉUS,,CONCESSIONÁRIA DO AEROPORTO DE ILHÉUS,,complementar
+AER-023,aeroporto,CONCESSIONÁRIA VOE XAP,,CONCESSIONÁRIA VOE XAP,,complementar
+ROD-001,rodovia,Autopista Fluminense,,Autopista Fluminense,Arteris|Autopista Fluminense,"nome de imprensa, não oficial"
+ROD-002,rodovia,Autopista Litoral Sul,,Autopista Litoral Sul,Arteris|Autopista Litoral Sul,"nome de imprensa, não oficial"
+ROD-003,rodovia,Autopista Planalto Sul,,Autopista Planalto Sul,Arteris|Autopista Planalto Sul,"nome de imprensa, não oficial"
+ROD-004,rodovia,Autopista Regis Bittencourt,,Autopista Regis Bittencourt,Arteris|Autopista Regis Bittencourt,"nome de imprensa, não oficial"
+ROD-005,rodovia,Concebra,,Concebra,Concebra,"nome de imprensa, não oficial"
+ROD-006,rodovia,Concer,,Concer,Concer,"nome de imprensa, não oficial"
+ROD-007,rodovia,Ecosul,,Ecosul,EcoRodovias|Ecosul,"nome de imprensa, não oficial"
+ROD-008,rodovia,Ecovias Capixaba,,Ecovias Capixaba,EcoRodovias|Ecovias Capixaba,"nome de imprensa, não oficial"
+ROD-009,rodovia,Ecovias Das Gerais,,Ecovias Das Gerais,EcoRodovias|Ecovias Das Gerais,"nome de imprensa, não oficial"
+ROD-010,rodovia,Ecovias Do Araguaia,,Ecovias Do Araguaia,EcoRodovias|Ecovias Do Araguaia,"nome de imprensa, não oficial"
+ROD-011,rodovia,Ecovias Do Cerrado,,Ecovias Do Cerrado,EcoRodovias|Ecovias Do Cerrado,"nome de imprensa, não oficial"
+ROD-012,rodovia,Ecovias Minas Goiás,,Ecovias Minas Goiás,EcoRodovias|Ecovias Minas Goiás,"nome de imprensa, não oficial"
+ROD-013,rodovia,Ecovias Ponte,,Ecovias Ponte,EcoRodovias|Ecovias Ponte,"nome de imprensa, não oficial"
+ROD-014,rodovia,Ecovias Rio Minas,,Ecovias Rio Minas,EcoRodovias|Ecovias Rio Minas,"nome de imprensa, não oficial"
+ROD-015,rodovia,Elovias,,Elovias,Elovias,"nome de imprensa, não oficial"
+ROD-016,rodovia,EPR Iguaçu,,EPR Iguaçu,EPR|EPR Iguaçu,"nome de imprensa, não oficial"
+ROD-017,rodovia,EPR Paraná,,EPR Paraná,EPR|EPR Paraná,"nome de imprensa, não oficial"
+ROD-018,rodovia,EPR Via Mineira,,EPR Via Mineira,EPR|EPR Via Mineira,"nome de imprensa, não oficial"
+ROD-019,rodovia,Litoral Pioneiro,,Litoral Pioneiro,EPR|Litoral Pioneiro,"nome de imprensa, não oficial"
+ROD-020,rodovia,Motiva Minas SP,,Motiva Minas SP,Motiva|CCR|Motiva Minas SP,"nome de imprensa, não oficial"
+ROD-021,rodovia,Motiva Paraná,,Motiva Paraná,Motiva|CCR|Motiva Paraná,"nome de imprensa, não oficial"
+ROD-022,rodovia,Nova 364,,Nova 364,Nova 364,"nome de imprensa, não oficial"
+ROD-023,rodovia,Nova 381,,Nova 381,Nova 381,"nome de imprensa, não oficial"
+ROD-024,rodovia,Nova Rota Do Oeste,,Nova Rota Do Oeste,Nova Rota Do Oeste,"nome de imprensa, não oficial"
+ROD-025,rodovia,Pantanal,,Pantanal,Motiva|CCR|Pantanal,"nome de imprensa, não oficial"
+ROD-026,rodovia,RIOSP,,RIOSP,Motiva|CCR|RIOSP,"nome de imprensa, não oficial"
+ROD-027,rodovia,Rodovia Do Aço,,Rodovia Do Aço,Rodovia Do Aço,"nome de imprensa, não oficial"
+ROD-028,rodovia,Rota Verde Goiás,,Rota Verde Goiás,Rota Verde Goiás,"nome de imprensa, não oficial"
+ROD-029,rodovia,Transbrasiliana,,Transbrasiliana,Transbrasiliana,"nome de imprensa, não oficial"
+ROD-030,rodovia,Via Araucária,,Via Araucária,Via Araucária,"nome de imprensa, não oficial"
+ROD-031,rodovia,Via Brasil,,Via Brasil,Via Brasil,"nome de imprensa, não oficial"
+ROD-032,rodovia,Via Campo,,Via Campo,Via Campo,"nome de imprensa, não oficial"
+ROD-033,rodovia,Via Costeira,,Via Costeira,Motiva|CCR|Via Costeira,"nome de imprensa, não oficial"
+ROD-034,rodovia,Via Cristais,,Via Cristais,Via Cristais,"nome de imprensa, não oficial"
+ROD-035,rodovia,Via Sul,,Via Sul,Motiva|CCR|Via Sul,"nome de imprensa, não oficial"
+ROD-036,rodovia,Way 153,,Way 153,Way Brasil|Way 153,"nome de imprensa, não oficial"
+ROD-037,rodovia,Way 262,,Way 262,Way Brasil|Way 262,"nome de imprensa, não oficial"
+ROD-038,rodovia,Way 364,,Way 364,Way Brasil|Way 364,"nome de imprensa, não oficial"
+FER-001,ferrovia,Estrada de Ferro Paraná Oeste,,Estrada de Ferro Paraná Oeste,Ferroeste|Estrada de Ferro Paraná Oeste,"nome de imprensa, não oficial"
+FER-002,ferrovia,Ferrovia Centro-Atlântica,,Ferrovia Centro-Atlântica,VLI|Ferrovia Centro-Atlântica,"nome de imprensa, não oficial"
+FER-003,ferrovia,Ferrovia Norte Sul Tramo Norte (FNSTN),,Ferrovia Norte Sul Tramo Norte (FNSTN),VLI|Ferrovia Norte-Sul,"nome de imprensa, não oficial"
+FER-004,ferrovia,Ferrovia Tereza Cristina,,Ferrovia Tereza Cristina,Ferrovia Tereza Cristina,"nome de imprensa, não oficial"
+FER-005,ferrovia,Transnordestina Logística,,Transnordestina Logística,Transnordestina,"nome de imprensa, não oficial"
+FER-006,ferrovia,Ferrovia Transnordestina Logística,,Ferrovia Transnordestina Logística,Transnordestina,"nome de imprensa, não oficial"
+FER-007,ferrovia,MRS Logística,,MRS Logística,MRS Logística,"nome de imprensa, não oficial"
+FER-008,ferrovia,Ferrovia Norte Sul Tramo Central (FNSTC),,Ferrovia Norte Sul Tramo Central (FNSTC),Rumo|Ferrovia Norte-Sul,"nome de imprensa, não oficial"
+FER-009,ferrovia,Rumo Malha Norte,Rumo,Rumo Malha Norte,Rumo,"nome de imprensa, não oficial"
+FER-010,ferrovia,Rumo Malha Oeste,Rumo,Rumo Malha Oeste,Rumo,"nome de imprensa, não oficial"
+FER-011,ferrovia,Rumo Malha Paulista,Rumo,Rumo Malha Paulista,Rumo,"nome de imprensa, não oficial"
+FER-012,ferrovia,Rumo Malha Sul,Rumo,Rumo Malha Sul,Rumo,"nome de imprensa, não oficial"
+FER-013,ferrovia,VALE - Estrada de Ferro Carajás,Vale,VALE - Estrada de Ferro Carajás,Vale|Estrada de Ferro Carajás,"nome de imprensa, não oficial"
+FER-014,ferrovia,VALE - Estrada de Ferro Vitória a Minas,Vale,VALE - Estrada de Ferro Vitória a Minas,Vale|Vitória a Minas,"nome de imprensa, não oficial"
+FER-015,ferrovia,Ferrovia de Integração Oeste-Leste - FIOL – Trecho 1,,Ferrovia de Integração Oeste-Leste - FIOL – Trecho 1,FIOL|Bamin,"nome de imprensa, não oficial"
+ARR-001,arrendamento,ICTSI Rio Brasil Terminal 1,,ICTSI Rio Brasil Terminal 1,,provisório (autoridades portuárias)
+ARR-002,arrendamento,Multi-Rio Operações Portuárias,,Multi-Rio Operações Portuárias|MULTIRIO OPERAÇÕES PORTUÁRIAS,,provisório (autoridades portuárias)
+ARR-003,arrendamento,ADM DO BRASIL,,ADM DO BRASIL|ADM do Brasil,,provisório (autoridades portuárias)
+ARR-004,arrendamento,ADONAI EAST TERMINAL DE LÍQUIDOS,,ADONAI EAST TERMINAL DE LÍQUIDOS,,provisório (autoridades portuárias)
+ARR-005,arrendamento,ADONAI QUÍMICA,,ADONAI QUÍMICA|ADONAI,,provisório (autoridades portuárias)
+ARR-006,arrendamento,AGEO LESTE TERMINAIS E ARMAZÉNS GERAIS,,AGEO LESTE TERMINAIS E ARMAZÉNS GERAIS|AGEO NORTE TERMINAIS E ARMAZÉNS GERAIS|AGEO TERMINAIS E ARMAZÉNS GERAIS,,provisório (autoridades portuárias)
+ARR-007,arrendamento,Nitshore Engenharia e Serviços Portuários,,Nitshore Engenharia e Serviços Portuários,,provisório (autoridades portuárias)
+ARR-008,arrendamento,ATU12 ARRENDATÁRIA PORTUÁRIA,,ATU12 ARRENDATÁRIA PORTUÁRIA|ATU18 ARRENDATÁRIA PORTUÁRIA|ATU 12 Arrendatária Portuária|ATU 18 Arrendatária Portuária,,provisório (autoridades portuárias)
+ARR-009,arrendamento,BANDEIRANTES DEICMAR LOGÍSTICA INTEGRADA,,BANDEIRANTES DEICMAR LOGÍSTICA INTEGRADA,,provisório (autoridades portuárias)
+ARR-010,arrendamento,BRACELL SP CELULOSE,,BRACELL SP CELULOSE|Bracell SP Celulose,,provisório (autoridades portuárias)
+ARR-011,arrendamento,BRASIL TERMINAL PORTUÁRIO,,BRASIL TERMINAL PORTUÁRIO,,provisório (autoridades portuárias)
+ARR-012,arrendamento,BRASKEM,,BRASKEM,,provisório (autoridades portuárias)
+ARR-013,arrendamento,CSN Mineração,GRUPO VICUNHA,CSN Mineração|CSN MINERAÇÃO,,provisório (autoridades portuárias)
+ARR-014,arrendamento,CITROSUCO SERVIÇOS PORTUÁRIOS,,CITROSUCO SERVIÇOS PORTUÁRIOS,,provisório (autoridades portuárias)
+ARR-015,arrendamento,CLI SUL,,CLI SUL,,provisório (autoridades portuárias)
+ARR-016,arrendamento,COMPANHIA AUXILIAR DE ARMAZÉNS GERAIS - TEAÇU 3,,COMPANHIA AUXILIAR DE ARMAZÉNS GERAIS - TEAÇU 3,,provisório (autoridades portuárias)
+ARR-017,arrendamento,Companhia Portuária Baía de Sepetiba,,Companhia Portuária Baía de Sepetiba,,provisório (autoridades portuárias)
+ARR-018,arrendamento,CONCAIS,,CONCAIS,,provisório (autoridades portuárias)
+ARR-019,arrendamento,CONTERMAS - ARRENDATÁRIA NOVO TERMINAL MARÍTIMO DE SALVADOR,,CONTERMAS - ARRENDATÁRIA NOVO TERMINAL MARÍTIMO DE SALVADOR,,provisório (autoridades portuárias)
+ARR-020,arrendamento,ECOPORTO SANTOS,,ECOPORTO SANTOS,,provisório (autoridades portuárias)
+ARR-021,arrendamento,ELDORADO BRASIL CELULOSE LOGÍSTICA,,ELDORADO BRASIL CELULOSE LOGÍSTICA|Eldorado Brasil Celulose Logística,,provisório (autoridades portuárias)
+ARR-022,arrendamento,FIBRIA TERMINAL DE CELULOSE DE SANTOS,,"FIBRIA TERMINAL DE CELULOSE DE SANTOS|Fibria Terminal de Celulose de Santos|FIBRIA TERMINAL DE CELULOSE DE SANTOS SPE S.A. (""FIBRIA TERMINAL"")",,provisório (autoridades portuárias)
+ARR-023,arrendamento,Cedro Porto do Meio,,Cedro Porto do Meio,,provisório (autoridades portuárias)
+ARR-024,arrendamento,HIDROVIAS DO BRASIL - ADMINISTRAÇÃO PORTUÁRIA SANTOS,,HIDROVIAS DO BRASIL - ADMINISTRAÇÃO PORTUÁRIA SANTOS|Hidrovias do Brasil|Terminal Vila do Conde|HIDROVIAS DO BRASIL - VILA DO CONDE|HIDROVIAS DO BRASIL ADMINISTRAÇÃO PORTUÁRIA SANTOS,,provisório (autoridades portuárias)
+ARR-025,arrendamento,Iconic Lubrificantes,,Iconic Lubrificantes,,provisório (autoridades portuárias)
+ARR-026,arrendamento,INTERMARÍTIMA PORTOS E LOGÍSTICA,,INTERMARÍTIMA PORTOS E LOGÍSTICA|Intermarítima Portos e Logística,,provisório (autoridades portuárias)
+ARR-027,arrendamento,M. DIAS BRANCO INDÚSTRIA E COMÉRCIO DE ALIMENTOS - FILIAL GRANDE MOINHO POTIGUAR,,M. DIAS BRANCO INDÚSTRIA E COMÉRCIO DE ALIMENTOS - FILIAL GRANDE MOINHO POTIGUAR,,provisório (autoridades portuárias)
+ARR-028,arrendamento,MAGNESITA REFRATÁRIOS,,MAGNESITA REFRATÁRIOS,,provisório (autoridades portuárias)
+ARR-029,arrendamento,"MARIMEX DESPACHOS, TRANSPORTES E SERVIÇOS",,"MARIMEX DESPACHOS, TRANSPORTES E SERVIÇOS",,provisório (autoridades portuárias)
+ARR-030,arrendamento,MOVECTA,,MOVECTA,,provisório (autoridades portuárias)
+ARR-031,arrendamento,Nitport Serviços Portuários,,Nitport Serviços Portuários,,provisório (autoridades portuárias)
+ARR-032,arrendamento,NST - TERMINAIS E LOGÍSTICA,,NST - TERMINAIS E LOGÍSTICA,,provisório (autoridades portuárias)
+ARR-033,arrendamento,Pier Mauá,,Pier Mauá|PIER MAUÁ,,provisório (autoridades portuárias)
+ARR-034,arrendamento,PORT MASTER OPERADOR PORTUÁRIO,,PORT MASTER OPERADOR PORTUÁRIO,,provisório (autoridades portuárias)
+ARR-035,arrendamento,TPAR - Terminal Portuário de Angra dos Reis,,TPAR - Terminal Portuário de Angra dos Reis,,provisório (autoridades portuárias)
+ARR-036,arrendamento,Triunfo Logística,,Triunfo Logística,,provisório (autoridades portuárias)
+ARR-037,arrendamento,PROQUIGEL QUÍMICA,,PROQUIGEL QUÍMICA,,provisório (autoridades portuárias)
+ARR-038,arrendamento,RELIANCE AGENCIAMENTO E SERVIÇOS PORTUÁRIOS,,RELIANCE AGENCIAMENTO E SERVIÇOS PORTUÁRIOS,,provisório (autoridades portuárias)
+ARR-039,arrendamento,Multi-Car Rio Terminal de Veículos,,Multi-Car Rio Terminal de Veículos|MULTICAR RIO TERMINAL DE VEÍCULOS,,provisório (autoridades portuárias)
+ARR-040,arrendamento,SANTOS BRASIL PARTICIPAÇÕES,,SANTOS BRASIL PARTICIPAÇÕES|Santos Brasil Participações,,provisório (autoridades portuárias)
+ARR-041,arrendamento,Sepetiba Tecon,,Sepetiba Tecon|SEPETIBA/TECON,,provisório (autoridades portuárias)
+ARR-042,arrendamento,T-GRÃO CARGO TERMINAL DE GRANÉIS,,T-GRÃO CARGO TERMINAL DE GRANÉIS,,provisório (autoridades portuárias)
+ARR-043,arrendamento,TEAG - TERMINAL DE EXPORTAÇÃO DE AÇÚCAR DO GUARUJÁ,,TEAG - TERMINAL DE EXPORTAÇÃO DE AÇÚCAR DO GUARUJÁ,,provisório (autoridades portuárias)
+ARR-044,arrendamento,TEC - TERMINAL EXPORT COFCO,,TEC - TERMINAL EXPORT COFCO|TEC - TERMINAL EXPORT COFCO LTDA – STS 11,,provisório (autoridades portuárias)
+ARR-045,arrendamento,TEG - TERMINAL EXPORTADOR DO GUARUJÁ,,TEG - TERMINAL EXPORTADOR DO GUARUJÁ,,provisório (autoridades portuárias)
+ARR-046,arrendamento,TEQUIMAR/ULTRACARGO LOGÍSTICA,Grupo Ultra,TEQUIMAR/ULTRACARGO LOGÍSTICA|TERMINAL QUÍMICO DE ARATU S.A - TEQUIMAR|TERMINAL QUÍMICO DE ARATU|TERMINAL QUÍMICO DE ARATU S.A. - TEQUIMAR|Ultracargo Logística|ULTRACARGO LOGÍSTICA S.A. (TEQUIMAR),,provisório (autoridades portuárias)
+ARR-047,arrendamento,TERLOC - TERMINAL LOGÍSTICO CESARI,,TERLOC - TERMINAL LOGÍSTICO CESARI,,provisório (autoridades portuárias)
+ARR-048,arrendamento,TERMARES - TERMINAIS MARÍTIMOS ESPECIALIZADOS,,TERMARES - TERMINAIS MARÍTIMOS ESPECIALIZADOS,,provisório (autoridades portuárias)
+ARR-049,arrendamento,TERMINAL DE GRANÉIS DO GUARUJÁ - TGG,,TERMINAL DE GRANÉIS DO GUARUJÁ - TGG,,provisório (autoridades portuárias)
+ARR-050,arrendamento,Terminal de Trigo do Rio de Janeiro - Logística,,Terminal de Trigo do Rio de Janeiro - Logística|TERMINAL DE TRIGO DO RIO DE JANEIRO - TTRJ,,provisório (autoridades portuárias)
+ARR-051,arrendamento,TERMINAL DE VEÍCULOS DE SANTOS,,TERMINAL DE VEÍCULOS DE SANTOS,,provisório (autoridades portuárias)
+ARR-052,arrendamento,TERMINAL EXPORTADOR DE SANTOS - TES,,TERMINAL EXPORTADOR DE SANTOS - TES|Terminal Exportador de Santos|TES - TERMINAL EXPORTADOR DE SANTOS,,provisório (autoridades portuárias)
+ARR-053,arrendamento,TERMINAL MARÍTIMO DO GUARUJÁ - TERMAG,,TERMINAL MARÍTIMO DO GUARUJÁ - TERMAG,,provisório (autoridades portuárias)
+ARR-054,arrendamento,TERMINAL XXXIX DE SANTOS,,TERMINAL XXXIX DE SANTOS,,provisório (autoridades portuárias)
+ARR-055,arrendamento,TRANSBRASA - TRANSITÁRIA BRASILEIRA,,TRANSBRASA - TRANSITÁRIA BRASILEIRA,,provisório (autoridades portuárias)
+ARR-056,arrendamento,VOPAK BRASIL,,VOPAK BRASIL,,provisório (autoridades portuárias)
+ARR-057,arrendamento,AMAGGI & LD COMMODITIES TERMINAIS PORTUÁRIOS,,AMAGGI & LD COMMODITIES TERMINAIS PORTUÁRIOS,,complementar
+ARR-058,arrendamento,Aruanã Energia,,Aruanã Energia,,complementar
+ARR-059,arrendamento,Ascensus Gestão e Participações,,Ascensus Gestão e Participações,,complementar
+ARR-060,arrendamento,ASSOCIACAO GESTORA DA FERROVIA INTERNA DO PORTO DE SANTOS,,ASSOCIACAO GESTORA DA FERROVIA INTERNA DO PORTO DE SANTOS,,complementar
+ARR-061,arrendamento,BTG PACTUAL COMMODITIES SERTRADING,GRUPO BTG PACTUAL,BTG PACTUAL COMMODITIES SERTRADING,,complementar
+ARR-062,arrendamento,Centrais Elétricas Barcarena S.A - CELBA 2,,Centrais Elétricas Barcarena S.A - CELBA 2,,complementar
+ARR-063,arrendamento,COMPANHIA OPERADORA PORTUÁRIA DO ITAQUI - COPI,,COMPANHIA OPERADORA PORTUÁRIA DO ITAQUI - COPI,,complementar
+ARR-064,arrendamento,COMPANHIA SIDERÚRGICA NACIONAL,GRUPO VICUNHA,COMPANHIA SIDERÚRGICA NACIONAL|COMPANHIA SIDERÚRGICA NACIONAL - CSN,,complementar
+ARR-065,arrendamento,CONGONHAS MINÉRIOS,,CONGONHAS MINÉRIOS,,complementar
+ARR-066,arrendamento,CONVICON CONTÊINERES DE VILA DO CONDE,GRUPO SANTOS BRASIL,CONVICON CONTÊINERES DE VILA DO CONDE,,complementar
+ARR-067,arrendamento,COPAPE - TERMINAIS E ARMAZÉNS GERAIS,,COPAPE - TERMINAIS E ARMAZÉNS GERAIS,,complementar
+ARR-068,arrendamento,CORREDOR LOGÍSTICA E INFRAESTRUTURA,,CORREDOR LOGÍSTICA E INFRAESTRUTURA,,complementar
+ARR-069,arrendamento,COSAN OPERADORA PORTUÁRIA,,COSAN OPERADORA PORTUÁRIA,,complementar
+ARR-070,arrendamento,COTRIGUAÇU COOPERATIVA CENTRAL,,COTRIGUAÇU COOPERATIVA CENTRAL,,complementar
+ARR-071,arrendamento,FORTEPAR OPERAÇÕES PORTUÁRIAS,GRUPO FTSPAR,FORTEPAR OPERAÇÕES PORTUÁRIAS,,complementar
+ARR-072,arrendamento,FOSPAR,MOSAIC,FOSPAR,,complementar
+ARR-073,arrendamento,GLENCORE SERVIÇOS E COMÉRCIO DE PRODUTOS AGRÍCOLAS,,GLENCORE SERVIÇOS E COMÉRCIO DE PRODUTOS AGRÍCOLAS,,complementar
+ARR-074,arrendamento,GRANEL QUÍMICA,,GRANEL QUÍMICA,,complementar
+ARR-075,arrendamento,Intersal,,Intersal,,complementar
+ARR-076,arrendamento,ITACEL - TERMINAL DE CELULOSE DE ITAQUI,,ITACEL - TERMINAL DE CELULOSE DE ITAQUI,,complementar
+ARR-077,arrendamento,JBS TERMINAIS,Grupo J&F / JBS,JBS TERMINAIS,,complementar
+ARR-078,arrendamento,LATITUDE LOGISTICA PORTUARIA,,LATITUDE LOGISTICA PORTUARIA,,complementar
+ARR-079,arrendamento,LIBRA TERMINAL,Grupo Libra,LIBRA TERMINAL,,complementar
+ARR-080,arrendamento,LIBRA TERMINAL SANTOS,,LIBRA TERMINAL SANTOS,,complementar
+ARR-081,arrendamento,LIQUIPAR OPERACOES PORTUARIAS,Grupo BSO,LIQUIPAR OPERACOES PORTUARIAS,,complementar
+ARR-082,arrendamento,MULTILOG BRASIL,Grupo Multilog,MULTILOG BRASIL,,complementar
+ARR-083,arrendamento,Navegantes Logística,,Navegantes Logística,,complementar
+ARR-084,arrendamento,Nordeste Logística II,,Nordeste Logística II|Nordeste Logística III|Nordeste Logística,,complementar
+ARR-085,arrendamento,ORIGEM ENERGIA,Prisma Capital / Farallon,ORIGEM ENERGIA,,complementar
+ARR-086,arrendamento,PARANAGUA PORT CHANNEL COMPANY,,PARANAGUA PORT CHANNEL COMPANY|PARANAGUÁ PORT CHANNEL COMPANY,,complementar
+ARR-087,arrendamento,Petróleo Sabba,,Petróleo Sabba,,complementar
+ARR-088,arrendamento,Q-PAR09 OPERADORA PORTUÁRIA,QUADRA CAPITAL,Q-PAR09 OPERADORA PORTUÁRIA,,complementar
+ARR-089,arrendamento,RIO TÚRIA SERVIÇOS LOGÍSTICOS,,RIO TÚRIA SERVIÇOS LOGÍSTICOS,,complementar
+ARR-090,arrendamento,"RODRIMAR S/A TRANSPORTES, EQUIPAMENTOS INDUSTRIAIS E ARMAZÉNS GERAIS",,"RODRIMAR S/A TRANSPORTES, EQUIPAMENTOS INDUSTRIAIS E ARMAZÉNS GERAIS",,complementar
+ARR-091,arrendamento,TECON IMBITUBA,,TECON IMBITUBA,,complementar
+ARR-092,arrendamento,TECON SALVADOR,,TECON SALVADOR,,complementar
+ARR-093,arrendamento,TEQUIMAR VILA DO CONDE LOGÍSTICA PORTUÁRIA,Grupo Ultra,TEQUIMAR VILA DO CONDE LOGÍSTICA PORTUÁRIA,,complementar
+ARR-094,arrendamento,TERGRAN - Terminais de Grãos de Fortaleza,,TERGRAN - Terminais de Grãos de Fortaleza,,complementar
+ARR-095,arrendamento,TERMINAL 12 A,,TERMINAL 12 A,,complementar
+ARR-096,arrendamento,TERMINAL CORREDOR NORTE,,TERMINAL CORREDOR NORTE,,complementar
+ARR-097,arrendamento,TERMINAL DE CONTÊINERES DE PARANAGUÁ S.A. - TCP,CMPort,TERMINAL DE CONTÊINERES DE PARANAGUÁ S.A. - TCP|TERMINAL DE CONTÊINERES DE PARANAGUÁ,,complementar
+ARR-098,arrendamento,TERMINAL DE VILA VELHA S.A. - TVV,Log-In Logística,TERMINAL DE VILA VELHA S.A. - TVV,,complementar
+ARR-099,arrendamento,TERMINAL OESTE DE EXPORTAÇÃO DE GRANÉIS SÓLIDOS,GRUPO FTSPAR,TERMINAL OESTE DE EXPORTAÇÃO DE GRANÉIS SÓLIDOS,,complementar
+ARR-100,arrendamento,TERMINAL PAR14 BTG,,TERMINAL PAR14 BTG,,complementar
+ARR-101,arrendamento,TESC - TERMINAL SANTA CATARINA,Grupo Solaris,TESC - TERMINAL SANTA CATARINA,,complementar
+ARR-102,arrendamento,Timac Agro Indústria e Comércio de Fertilizantes,,Timac Agro Indústria e Comércio de Fertilizantes,,complementar
+ARR-103,arrendamento,Vports Autoridade Portuária,Grupo Vetorial,Vports Autoridade Portuária,,complementar
+TUP-001,tup,Terminal Marítimo de Ponta da Madeira - Vale,Vale,Ponta da Madeira,,provisório (ranking ATP 2025)
+TUP-002,tup,Terminal de Tubarão - Vale,Vale,Terminal de Tubarão|Porto de Tubarão,,provisório (ranking ATP 2025)
+TUP-003,tup,Terminal Aquaviário de Angra dos Reis - Transpetro,Transpetro,Terminal Aquaviário de Angra dos Reis|Tebig,,provisório (ranking ATP 2025)
+TUP-004,tup,Terminal de Petróleo TPET/TOIL - Açu,Açu,Porto do Açu|TPET|TOIL,,provisório (ranking ATP 2025)
+TUP-005,tup,Terminal Aquaviário de São Sebastião - Transpetro,Transpetro,Terminal Aquaviário de São Sebastião,,provisório (ranking ATP 2025)
+TUP-006,tup,Terminal da Ilha Guaíba - TIG - Vale,Vale,Terminal da Ilha Guaíba,,provisório (ranking ATP 2025)
+TUP-007,tup,Porto Sudeste do Brasil S/A,,Porto Sudeste do Brasil S/A|PORTO SUDESTE DO BRASIL,,provisório (ranking ATP 2025)
+TUP-008,tup,Porto do Açu - Terminal de Minério,Terminal de Minério,Porto do Açu|Ferroport,,provisório (ranking ATP 2025)
+TUP-009,tup,Terminal Portuário do Pecém,,Porto do Pecém|Terminal Portuário do Pecém,,provisório (ranking ATP 2025)
+TUP-010,tup,Terminal Aquaviário de Madre de Deus - Transpetro,Transpetro,Terminal Aquaviário de Madre de Deus,,provisório (ranking ATP 2025)
+TUP-011,tup,Terminal Marítimo Ponta Ubu - Samarco,Samarco,Ponta Ubu|Samarco|SAMARCO MINERAÇÃO,,provisório (ranking ATP 2025)
+TUP-012,tup,DP World Santos,,DP World Santos,,provisório (ranking ATP 2025)
+TUP-013,tup,Porto Itapoá Terminais Portuários,,Porto Itapoá|Itapoá Terminais Portuários|ITAPOÁ TERMINAIS PORTUÁRIOS,,provisório (ranking ATP 2025)
+TUP-014,tup,Terminal Aquaviário da Ilha D'Água - Transpetro,Transpetro,Terminal Aquaviário da Ilha D'Água,,provisório (ranking ATP 2025)
+TUP-015,tup,Terminal Portuário Privativo do Alumar,,Terminal do Alumar|Alumar|CONSÓRCIO DE ALUMÍNIO DO MARANHÃO,,provisório (ranking ATP 2025)
+TUP-016,tup,Terminal Integrador Port. Luiz Antonio Mesquita - TIPLAM - VLI,VLI,TIPLAM|Terminal Luiz Antonio Mesquita,,provisório (ranking ATP 2025)
+TUP-017,tup,Terminal Trombetas - MRN,MRN,Terminal Trombetas|Mineração Rio do Norte,,provisório (ranking ATP 2025)
+TUP-018,tup,Terminal Graneleiro Hermasa,,Terminal Graneleiro Hermasa,,provisório (ranking ATP 2025)
+TUP-019,tup,Terminal Aquaviário de Osório - Transpetro,Transpetro,Terminal Aquaviário de Osório,,provisório (ranking ATP 2025)
+TUP-020,tup,Portonave - Terminais Portuários de Navegantes,Terminais Portuários de Navegantes,Portonave|PORTONAVE,,provisório (ranking ATP 2025)
+TUP-021,tup,Terminal Aquaviário de São Francisco do Sul - Transpetro,Transpetro,Terminal Aquaviário de São Francisco do Sul,,provisório (ranking ATP 2025)
+TUP-022,tup,Terminal de Praia Mole - Vale,Vale,Terminal de Praia Mole|Porto de Praia Mole,,provisório (ranking ATP 2025)
+TUP-023,tup,Terminal Portuário Graneleiro de Barcarena - Unitapajós,Unitapajós,Terminal Portuário Graneleiro de Barcarena,,provisório (ranking ATP 2025)
+TUP-024,tup,Porto Chibatão,,Porto Chibatão,,provisório (ranking ATP 2025)
+TUP-025,tup,3R OPERAÇÕES MARÍTIMAS,,3R OPERAÇÕES MARÍTIMAS,,complementar
+TUP-026,tup,Ageo Novo Remanso,GRUPO EBT,Ageo Novo Remanso,,complementar
+TUP-027,tup,Aliseo Empreendimentos e Participações,,Aliseo Empreendimentos e Participações,,complementar
+TUP-028,tup,AMAGGI EXPORTAÇÃO E IMPORTAÇÃO,,AMAGGI EXPORTAÇÃO E IMPORTAÇÃO,,complementar
+TUP-029,tup,Atlântico Sul Empreendimentos e Participações,,Atlântico Sul Empreendimentos e Participações,,complementar
+TUP-030,tup,Bahia Mineração S.A. - BAMIN,,Bahia Mineração S.A. - BAMIN,,complementar
+TUP-031,tup,BARRA DO RIO TERMINAL PORTUÁRIO,,BARRA DO RIO TERMINAL PORTUÁRIO,,complementar
+TUP-032,tup,Cargill Agrícola,,Cargill Agrícola,,complementar
+TUP-033,tup,CATTALINI TERMINAIS MARÍTIMOS,,CATTALINI TERMINAIS MARÍTIMOS,,complementar
+TUP-034,tup,HIDROVIAS DO BRASIL MIRITITUBA,,HIDROVIAS DO BRASIL MIRITITUBA,,complementar
+TUP-035,tup,IMETAME LOGÍSTICA,,IMETAME LOGÍSTICA,,complementar
+TUP-036,tup,IPIRANGA PRODUTOS DE PETRÓLEO,,IPIRANGA PRODUTOS DE PETRÓLEO,,complementar
+TUP-037,tup,ITAOCA TERMINAL MARÍTIMO,,ITAOCA TERMINAL MARÍTIMO|ITAOCA TERMINAL MARÍTMO,,complementar
+TUP-038,tup,LC Terminais Potuários,,LC Terminais Potuários,,complementar
+TUP-039,tup,LIBRA TERMINAL RIO,,LIBRA TERMINAL RIO,,complementar
+TUP-040,tup,LLX MINAS-RIO LOGÍSTICA COMERCIAL EXPORTADORA,,LLX MINAS-RIO LOGÍSTICA COMERCIAL EXPORTADORA,,complementar
+TUP-041,tup,LLX SUDESTE OPERAÇÕES PORTUÁRIAS,,LLX SUDESTE OPERAÇÕES PORTUÁRIAS,,complementar
+TUP-042,tup,Petrocity Portos,,Petrocity Portos|PETROCITY PORTOS,,complementar
+TUP-043,tup,PORTO CENTRAL COMPLEXO INDUSTRIAL PORTUÁRIO,,PORTO CENTRAL COMPLEXO INDUSTRIAL PORTUÁRIO,,complementar
+TUP-044,tup,Porto Pontal do Paraná Importação e Exportação,,Porto Pontal do Paraná Importação e Exportação,,complementar
+TUP-045,tup,Portocel - Terminal Especializado de Barra do Riacho,,Portocel - Terminal Especializado de Barra do Riacho,,complementar
+TUP-046,tup,PÉROLA,,PÉROLA,,complementar
+TUP-047,tup,SALUS INFRAESTRUTURA PORTUÁRIA,Grupo VLI,SALUS INFRAESTRUTURA PORTUÁRIA,,complementar
+TUP-048,tup,TECON RIO GRANDE,,TECON RIO GRANDE,,complementar
+TUP-049,tup,TERMINAL AMAZONIA PARA,,TERMINAL AMAZONIA PARA,,complementar
+TUP-050,tup,TERMINAL DE COMBUSTÍVEIS MARÍTIMOS DO AÇU,Prumo Logística,TERMINAL DE COMBUSTÍVEIS MARÍTIMOS DO AÇU,,complementar
+TUP-051,tup,TERMINAL GRANELEIRO DA BABITONGA - TGB,,TERMINAL GRANELEIRO DA BABITONGA - TGB|TGB - TERMINAL GRANELEIRO DA BABITONGA,,complementar
+TUP-052,tup,TERMINAL MARÍTIMO LUIZ FOGLIATTO,,TERMINAL MARÍTIMO LUIZ FOGLIATTO,,complementar
+TUP-053,tup,TERMINAL MULTIMODAL DE GRÃOS E FERTILIZANTES,Rumo / CHS Agronegócio,TERMINAL MULTIMODAL DE GRÃOS E FERTILIZANTES|TERMINAL MULTIMODAL DEGRAOS E FERTILIZANTES,,complementar
+TUP-054,tup,TERMINAL PARA CONTÊINERES DA MARGEM DIREITA,,TERMINAL PARA CONTÊINERES DA MARGEM DIREITA,,complementar
+TUP-055,tup,TERMINAL PORTUÁRIO COTEGIPE,,TERMINAL PORTUÁRIO COTEGIPE,,complementar
+TUP-056,tup,TERMINAL PORTUÁRIO NOVO REMANSO,,TERMINAL PORTUÁRIO NOVO REMANSO,,complementar
+TUP-057,tup,TGPM - TERMINAL PORTUÁRIO,,TGPM - TERMINAL PORTUÁRIO,,complementar
+TUP-058,tup,TGSC - TERMINAL DE GRANÉIS DE SANTA CATARINA,,TGSC - TERMINAL DE GRANÉIS DE SANTA CATARINA|TGSC TERMINAL DE GRANÉIS DE SANTA CATARINA,,complementar
+TUP-059,tup,TUP PORTO SÃO LUÍS S.A. (WPR São Luis Gestão de Portos e Terminais LTDA),,TUP PORTO SÃO LUÍS S.A. (WPR São Luis Gestão de Portos e Terminais LTDA),,complementar
+TUP-060,tup,ULTRAFÉRTIL,,ULTRAFÉRTIL,,complementar
+TUP-061,tup,UTE GNA 1 GERAÇÃO DE ENERGIA S.A. (TERMINAL DE REGASEIFICAÇÃO DO PORTO DO AÇU),,UTE GNA 1 GERAÇÃO DE ENERGIA S.A. (TERMINAL DE REGASEIFICAÇÃO DO PORTO DO AÇU),,complementar
+TUP-062,tup,VALE,,VALE,,complementar
+TUP-063,tup,VETORIAL LOGÍSTICA,,VETORIAL LOGÍSTICA,,complementar
+TUP-064,tup,VIBRA ENERGIA,VIBRA ENERGIA,VIBRA ENERGIA,,complementar
+TUP-065,tup,WTORRE ERG EMPREENDIMENTOS NAVAIS E PORTUÁRIOS,,WTORRE ERG EMPREENDIMENTOS NAVAIS E PORTUÁRIOS,,complementar

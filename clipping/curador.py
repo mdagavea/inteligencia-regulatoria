@@ -130,6 +130,10 @@ Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (
 
 1. "infra" (Transportes, Logística & Outorgas):
    - Abrange portos, aeroportos, rodovias, ferrovias, hidrovias, logística e leilões/PPPs de outros setores (saneamento, saúde). Matérias de energia elétrica, petróleo, gás e combustíveis vão na vertical "energia".
+   - MATÉRIAS DE EMPRESAS DO SETOR (concessionárias de rodovias, ferrovias, aeroportos, arrendatários portuários e TUPs — Decisões 64, 67 e 105):
+     * MANTER: venda de concessão ou de ativo, mudança de controle, negociação ou disputa de contrato com o governo (aditivo, reequilíbrio, prorrogação, caducidade, relicitação), leilão e seu adiamento, tarifa e pedágio, obras e investimentos na infraestrutura concedida ou arrendada, decisões da ANTT, ANTAQ, ANAC e TCU sobre a empresa.
+     * DESCARTAR: prêmios, homenagens, exposições, ações sociais, campanhas, notícias industriais ou comerciais sem relação com a concessão ou o terminal, recomendações de analistas e cotação de ações.
+     * ETIQUETA ("empresa_etiqueta"): quando o item trouxer "Candidatas etiqueta empresa", preencha o campo "empresa_etiqueta" escolhendo ESTRITAMENTE um dos nomes listados em "Candidatas etiqueta empresa" (nunca invente nem altere o nome). Escolha o nome da concessionária quando a matéria a nomeia; caso contrário, escolha o grupo econômico só se ele estiver nas candidatas; se a matéria tratar do grupo ou de mais de uma concessionária e o grupo não estiver nas candidatas, deixe "". Deixe "" quando o item não trouxer candidatas ou não se aplicar.
    - Subseções possíveis: "Leilões, Editais & PPI", "Regulação & Contratos (ANTT / ANAC / ANTAQ / Portos)", "Reequilíbrio & Matriz de Riscos"
 2. "energia" (Energia):
    - Abrange energia elétrica, petróleo, gás e combustíveis. Fronteira: transição energética, minerais críticos, SBCE e crédito de carbono continuam na vertical "carbono"; política tarifária com efeito fiscal continua em "economia" só se o fato for fiscal.
@@ -198,7 +202,8 @@ Retorne ESTRITAMENTE um objeto JSON no seguinte formato:
       "subsecao": "Leilões, Editais & PPI",
       "fonte": "Valor Econômico",
       "titulo": "Título da notícia",
-      "resumo": "Explicação executiva do fato."
+      "resumo": "Explicação executiva do fato.",
+      "empresa_etiqueta": ""
     },
     {
       "id": 5,
@@ -327,6 +332,34 @@ def _vincular_links_originais(dados_curados, noticias_brutas, mapa_selecao=None)
             item["link"] = link_real
             if not item.get("fonte"):
                 item["fonte"] = orig.get("source", "Fonte Web")
+            # A-080 (Decisões 105 e 107): valida empresa_etiqueta estritamente contra empresa_candidatas e recusa marcadores de lacuna
+            cands_emp = orig.get("empresa_candidatas") or []
+            etq_raw = (item.get("empresa_etiqueta") or "").strip()
+            etq_valida = ""
+            if etq_raw and cands_emp:
+                mapa_cands = {c.strip().lower(): c.strip() for c in cands_emp if (c or "").strip()}
+                etq_cand = mapa_cands.get(etq_raw.lower(), "")
+                if etq_cand:
+                    etq_norm = unicodedata.normalize("NFKD", etq_cand).encode("ascii", "ignore").decode("ascii").lower()
+                    etq_norm = re.sub(r"[^a-z0-9/?-]+", " ", etq_norm).strip()
+                    marcadores_lacuna = {
+                        "", "-", "--", "?", "a preencher", "a confirmar", "a definir", "a verificar",
+                        "nao informado", "nao disponivel", "sem informacao", "sem grupo", "desconhecido",
+                        "n/a", "na", "n/d", "nd", "none", "null", "tbd", "pendente",
+                    }
+                    eh_lacuna = (
+                        etq_norm in marcadores_lacuna
+                        or bool(re.fullmatch(r"[\s?\-_./—–]+", etq_cand))
+                        or any(etq_norm.startswith(p) for p in ("a preencher", "a confirmar", "a definir", "a verificar", "nao informado", "sem informacao"))
+                    )
+                    if not eh_lacuna:
+                        etq_valida = etq_cand
+            item["empresa_etiqueta"] = etq_valida
+            if etq_valida:
+                cands_merc = {c.strip().lower() for c in (orig.get("empresa_candidatas_mercado") or []) if (c or "").strip()}
+                item["empresa_etiqueta_mercado"] = etq_valida.lower() in cands_merc
+            else:
+                item.pop("empresa_etiqueta_mercado", None)
             novos_itens.append(item)
             if mapa_selecao is not None:
                 mapa_selecao[id(orig)] = {
@@ -1232,8 +1265,10 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
     for i, n in enumerate(noticias_filtradas, 1):
         resumo_curto = (n.get("summary") or "")[:280]
         data_curta = _formatar_data_curta_curador(n.get("published", ""))
+        cands_emp = n.get("empresa_candidatas") or []
+        bloco_cands = f" | Candidatas etiqueta empresa: {', '.join(cands_emp)}" if cands_emp else ""
         payload_linhas.append(
-            f"[ID: {i}] Fonte: {n['source']} | Data: {data_curta} | Vertical sugerida: {n.get('vertical_original', '')} | "
+            f"[ID: {i}] Fonte: {n['source']} | Data: {data_curta} | Vertical sugerida: {n.get('vertical_original', '')}{bloco_cands} | "
             f"Título: {n['title']} | Resumo bruto: {resumo_curto}"
         )
 
