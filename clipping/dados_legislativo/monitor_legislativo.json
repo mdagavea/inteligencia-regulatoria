@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-14T08:14:56",
+  "ultima_coleta": "2026-12-15T06:34:55",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -2984,7 +2984,7 @@
       ],
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-11",
-      "ultima_coleta": "2026-12-14T08:14:56",
+      "ultima_coleta": "2026-12-15T06:34:55",
       "url": "https://www.camara.leg.br/propostas-legislativas/2420615"
     },
     "Câmara:2478421": {
@@ -3066,6 +3066,105 @@
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-14T08:14:56",
       "url": "https://www.camara.leg.br/propostas-legislativas/2664676"
+    },
+    "Senado:7995762": {
+      "casa": "Senado",
+      "id": "7995762",
+      "sigla": "PL",
+      "numero": 5012,
+      "ano": 2020,
+      "identificacao": "PL 5012/2020",
+      "ementa": "Altera a Lei n º 9.986, de 18 de julho de 2000, para dispor sobre a perda de mandato dos Conselheiros e Diretores das agências reguladoras.",
+      "temas": [
+        "agencias_reguladoras"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-14",
+      "ultima_coleta": "2026-12-15T06:34:55",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/145228"
+    },
+    "Câmara:2498294": {
+      "casa": "Câmara",
+      "id": "2498294",
+      "sigla": "PLP",
+      "numero": 98,
+      "ano": 2025,
+      "identificacao": "PLP 98/2025",
+      "ementa": "Institui o Fundo para Aparelhamento e Operacionalização das Atividades da Polícia Rodoviária Federal - FUNPRF, e dá outras providências.",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-14",
+      "ultima_coleta": "2026-12-15T06:34:55",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2498294"
+    },
+    "Câmara:2634537": {
+      "casa": "Câmara",
+      "id": "2634537",
+      "sigla": "PL",
+      "numero": 3232,
+      "ano": 2026,
+      "identificacao": "PL 3232/2026",
+      "ementa": "Institui a Política Nacional de Fiscalização Aérea Remota para a Proteção Animal, de adesão voluntária pelos Estados, pelo Distrito Federal e pelos Municípios, com o objetivo de prevenir e combater os maus-tratos a animais mediante o uso de aeronaves não tripuladas e tecnologias de sensoriamento remoto.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-14",
+      "ultima_coleta": "2026-12-15T06:34:55",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2634537"
+    },
+    "Câmara:2630828": {
+      "casa": "Câmara",
+      "id": "2630828",
+      "sigla": "PL",
+      "numero": 2984,
+      "ano": 2026,
+      "identificacao": "PL 2984/2026",
+      "ementa": "Cria o Programa Nacional de Acordos Indenizatórios por Minerações Desconformes, nas ações que visam o ressarcimento da União pela mineração em desconformidade regulatória.",
+      "temas": [
+        "mineracao"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-14",
+      "ultima_coleta": "2026-12-15T06:34:55",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2630828"
+    },
+    "Câmara:2665207": {
+      "casa": "Câmara",
+      "id": "2665207",
+      "sigla": "RIC",
+      "numero": 3250,
+      "ano": 2026,
+      "identificacao": "RIC 3250/2026",
+      "ementa": "Requer informações ao Ministro de Estado dos Transportes acerca das medidas adotadas pelo Departamento Nacional de Infraestrutura de Transportes (DNIT) para prevenir acidentes envolvendo animais silvestres nas rodovias federais situadas no Estado de Mato Grosso.",
+      "temas": [
+        "transportes_rodovias_ferrovias",
+        "infraestrutura_financiamento"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-14",
+      "ultima_coleta": "2026-12-15T06:34:55",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665207"
+    },
+    "Câmara:2665204": {
+      "casa": "Câmara",
+      "id": "2665204",
+      "sigla": "RIC",
+      "numero": 3248,
+      "ano": 2026,
+      "identificacao": "RIC 3248/2026",
+      "ementa": "Requer ao Senhor Ministro de Estado de Portos e Aeroportos informações sobre a infraestrutura aeroportuária regional, a situação operacional dos aeródromos públicos, os investimentos federais, os programas de aviação regional e a conectividade aérea no Estado de Mato Grosso.",
+      "temas": [
+        "portos_aquaviario",
+        "aviacao_aeroportos",
+        "infraestrutura_financiamento"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-14",
+      "ultima_coleta": "2026-12-15T06:34:55",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665204"
     }
   },
   "eventos": [
@@ -3396,6 +3495,142 @@
       ],
       "url": "https://www.camara.leg.br/propostas-legislativas/2664676",
       "data_coleta": "2026-12-14T08:14:56"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|7995762|2026-12-14|CTFC|Aviso de pauta (reunião em 16/12/2026)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "7995762",
+      "identificacao": "PL 5012/2020",
+      "sigla": "PL",
+      "numero": 5012,
+      "ano": 2020,
+      "ementa": "Altera a Lei n º 9.986, de 18 de julho de 2000, para dispor sobre a perda de mandato dos Conselheiros e Diretores das agências reguladoras.",
+      "evento": "Aviso de pauta (reunião em 16/12/2026)",
+      "data_evento": "2026-12-14",
+      "orgao": "CTFC",
+      "temas": [
+        "agencias_reguladoras"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/145228",
+      "data_coleta": "2026-12-15T06:34:55"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2498294|2026-12-14|CFT|Parecer do relator (com substitutivo, pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2498294",
+      "identificacao": "PLP 98/2025",
+      "sigla": "PLP",
+      "numero": 98,
+      "ano": 2025,
+      "ementa": "Institui o Fundo para Aparelhamento e Operacionalização das Atividades da Polícia Rodoviária Federal - FUNPRF, e dá outras providências.",
+      "evento": "Parecer do relator (com substitutivo, pela aprovação)",
+      "data_evento": "2026-12-14",
+      "orgao": "CFT",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2498294",
+      "data_coleta": "2026-12-15T06:34:55"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2420615|2026-12-14|CCJC|Parecer do relator (com substitutivo, pela constitucionalidade)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2420615",
+      "identificacao": "PL 722/2024",
+      "sigla": "PL",
+      "numero": 722,
+      "ano": 2024,
+      "ementa": "Institui a Visão Zero, como parte da estratégia da elaboração de políticas, planos, programas e ações relacionadas à mobilidade urbana, trânsito e transporte no país.",
+      "evento": "Parecer do relator (com substitutivo, pela constitucionalidade)",
+      "data_evento": "2026-12-14",
+      "orgao": "CCJC",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2420615",
+      "data_coleta": "2026-12-15T06:34:55"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2634537|2026-12-14|CVT|Parecer do relator (com substitutivo, pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2634537",
+      "identificacao": "PL 3232/2026",
+      "sigla": "PL",
+      "numero": 3232,
+      "ano": 2026,
+      "ementa": "Institui a Política Nacional de Fiscalização Aérea Remota para a Proteção Animal, de adesão voluntária pelos Estados, pelo Distrito Federal e pelos Municípios, com o objetivo de prevenir e combater os maus-tratos a animais mediante o uso de aeronaves não tripuladas e tecnologias de sensoriamento remoto.",
+      "evento": "Parecer do relator (com substitutivo, pela aprovação)",
+      "data_evento": "2026-12-14",
+      "orgao": "CVT",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2634537",
+      "data_coleta": "2026-12-15T06:34:55"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2630828|2026-12-14|CME|Parecer do relator (com substitutivo, pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2630828",
+      "identificacao": "PL 2984/2026",
+      "sigla": "PL",
+      "numero": 2984,
+      "ano": 2026,
+      "ementa": "Cria o Programa Nacional de Acordos Indenizatórios por Minerações Desconformes, nas ações que visam o ressarcimento da União pela mineração em desconformidade regulatória.",
+      "evento": "Parecer do relator (com substitutivo, pela aprovação)",
+      "data_evento": "2026-12-14",
+      "orgao": "CME",
+      "temas": [
+        "mineracao"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2630828",
+      "data_coleta": "2026-12-15T06:34:55"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2665207|2026-12-14|Mesa Diretora|Requerimento de informação (MPor/MT)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2665207",
+      "identificacao": "RIC 3250/2026",
+      "sigla": "RIC",
+      "numero": 3250,
+      "ano": 2026,
+      "ementa": "Requer informações ao Ministro de Estado dos Transportes acerca das medidas adotadas pelo Departamento Nacional de Infraestrutura de Transportes (DNIT) para prevenir acidentes envolvendo animais silvestres nas rodovias federais situadas no Estado de Mato Grosso.",
+      "evento": "Requerimento de informação (MPor/MT)",
+      "data_evento": "2026-12-14",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "transportes_rodovias_ferrovias",
+        "infraestrutura_financiamento"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665207",
+      "data_coleta": "2026-12-15T06:34:55"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2665204|2026-12-14|Mesa Diretora|Requerimento de informação (MPor/MT)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2665204",
+      "identificacao": "RIC 3248/2026",
+      "sigla": "RIC",
+      "numero": 3248,
+      "ano": 2026,
+      "ementa": "Requer ao Senhor Ministro de Estado de Portos e Aeroportos informações sobre a infraestrutura aeroportuária regional, a situação operacional dos aeródromos públicos, os investimentos federais, os programas de aviação regional e a conectividade aérea no Estado de Mato Grosso.",
+      "evento": "Requerimento de informação (MPor/MT)",
+      "data_evento": "2026-12-14",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "portos_aquaviario",
+        "aviacao_aeroportos",
+        "infraestrutura_financiamento"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665204",
+      "data_coleta": "2026-12-15T06:34:55"
     }
   ]
 }
