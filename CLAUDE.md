@@ -39,7 +39,7 @@ Este repositório unifica dois sistemas autônomos de inteligência executiva da
 ## 2. Como Funciona a Execução Diária na Nuvem (GitHub Actions)
 
 * **Workflow Principal:** [`.github/workflows/clipping_diario_nuvem.yml`](.github/workflows/clipping_diario_nuvem.yml)
-* **Agendamento e Gatilho Efetivo:** O gatilho efetivo é o **despertador das 08:10 BRT** (`clipping/executar_automatico.bat` / Apps Script, A-063), que aciona o workflow após o Radar local (08:00), o Valor (08:00) e o DOU no INLABS; o `cron` do GitHub Actions (08:10, 09:03 e 10:18 BRT, seg–sex, dentro da faixa 06:30–12:00 BRT) atua como salvaguarda.
+* **Agendamento e Gatilho Efetivo:** O gatilho efetivo é o **despertador das 08:10 BRT** (`clipping/executar_automatico.bat` / Apps Script, A-063), que aciona o workflow após o Radar local (08:00), o Valor (08:00) e o DOU no INLABS; o `cron` do GitHub Actions (08:10, 09:03 e 10:18 BRT, seg–sex, dentro da faixa 08:00–12:00 BRT desde 15/12/2026, decisão 99; antes 06:30) atua como salvaguarda.
 * **Secrets configurados no GitHub (`Settings -> Secrets and variables -> Actions`):**
   - `GEMINI_API_KEY`: Reativada em 05/11/2026 para a curadoria diária do clipping.
   - `GMAIL_USER`: Conta Gmail para leitura Atom de newsletters e envio SMTP.

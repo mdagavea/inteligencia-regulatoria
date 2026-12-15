@@ -55,12 +55,14 @@ jobs:
           FORCAR="${{ github.event.inputs.forcar_reexecucao }}"
           # Trava de horario (08/12/2026): o agendamento do GitHub chegou a atrasar 14 horas
           # (a execucao das 10:18 de 07/12 rodou as 00:01 de 08/12 e enviou a edicao de 08/12
-          # com coleta da meia-noite). Execucao agendada fora da faixa 06:30-12:00 (Brasilia)
+          # com coleta da meia-noite). Execucao agendada fora da faixa 08:00-12:00 (Brasilia)
           # encerra sem gerar nada. Disparo manual e despertador (workflow_dispatch) seguem livres.
+          # 15/12/2026 (decisao de Marcos, n. 99): inicio da faixa passa de 06:30 para 08:00. Um agendamento
+          # atrasado ~21 h rodou as 06:30 de 15/12 e gerou a edicao antes do Valor (08:00) e do horario de 08:10.
           HM=$(date +%H%M)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ $((10#$HM)) -lt 630 ] || [ $((10#$HM)) -gt 1200 ]; }; then
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ $((10#$HM)) -lt 800 ] || [ $((10#$HM)) -gt 1200 ]; }; then
             echo "ja_existe=true" >> $GITHUB_OUTPUT
-            echo "Execucao agendada fora da faixa 06:30-12:00 (agora ${HM}, horario de Brasilia). Encerrando sem gerar edicao."
+            echo "Execucao agendada fora da faixa 08:00-12:00 (agora ${HM}, horario de Brasilia). Encerrando sem gerar edicao."
           elif [ -f "historico/.email_enviado_${HOJE}" ] && [ "$FORCAR" != "true" ]; then
             echo "ja_existe=true" >> $GITHUB_OUTPUT
             echo "Edicao de hoje (${HOJE}) ja foi gerada e e-mail ja enviado. Encerrando sem duplicidade."
