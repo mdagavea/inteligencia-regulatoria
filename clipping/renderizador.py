@@ -1843,7 +1843,7 @@ def render_secao_agenda(agenda):
     <section id="agenda-proximos-dias" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #2F8291;">
       <div class="card-header">
         <div class="card-header-left">
-          <h2 class="card-title">🗓️ Agenda dos próximos dias — STF, TCU e Congresso{titulo_data}</h2>
+          <h2 class="card-title">🗓️ Agenda Institucional e Regulatória{titulo_data}</h2>
         </div>
         <span class="item-count-badge">{badge}</span>
       </div>
@@ -1906,7 +1906,7 @@ def render_secao_agenda_email(agenda, incluir_detalhes=True):
     titulo_data = f" ({janela_br})" if janela_br else ""
     return (
         '<div class="card" style="border-top:4px solid #2F8291;">'
-        f'<h3 class="vh" style="color:#2F8291;">🗓️ Agenda dos próximos dias — STF, TCU e Congresso{titulo_data}</h3>'
+        f'<h3 class="vh" style="color:#2F8291;">🗓️ Agenda Institucional e Regulatória{titulo_data}</h3>'
         f'{"".join(partes)}</div>'
     )
 

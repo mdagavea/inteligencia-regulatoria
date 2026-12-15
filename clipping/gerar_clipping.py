@@ -167,7 +167,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             "requerimentos": [],
         }
 
-    print("\n[3.7/5] Coletando Agenda dos próximos 7 dias (STF, TCU e Congresso, sem IA)...")
+    print("\n[3.7/5] Coletando Agenda dos próximos 7 dias (STF, TCU, Congresso, Executivo e DOU, sem IA)...")
     try:
         import coletor_agenda
         agenda = coletor_agenda.coletar_agenda_proximos_dias(
@@ -175,12 +175,20 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             atos_do_dia=atos_do_dia,
         )
         m_ag = agenda.get("metricas") or {}
+        exec_org = m_ag.get("executivo_por_orgao") or {}
+        exec_det = ", ".join(f"{k} {v}" for k, v in exec_org.items())
+        exec_bloco = f"Executivo {m_ag.get('govbr_setor', 0)}" + (f" [{exec_det}]" if exec_det else "")
         print(
             f"   -> Agenda ({agenda.get('janela_br', '')}): {m_ag.get('total_eventos', 0)} evento(s) "
-            f"(STF {m_ag.get('stf', 0)}, TCU {m_ag.get('tcu', 0)}, Câmara {m_ag.get('camara', 0)}, Senado {m_ag.get('senado', 0)})."
+            f"(STF {m_ag.get('stf', 0)}, TCU {m_ag.get('tcu', 0)}, Câmara {m_ag.get('camara', 0)}, "
+            f"Senado {m_ag.get('senado', 0)}, {exec_bloco}, DOU {m_ag.get('dou_sessoes', 0)})."
         )
         if agenda.get("aviso_falha"):
             print(f"   [Aviso Agenda] {agenda['aviso_falha']}")
+        coletor_agenda.anexar_agenda_no_diagnostico(
+            PASTA_PROJETO / "diagnostico" / f"diagnostico_{hoje_iso}.json",
+            agenda,
+        )
     except Exception as e:
         print(f"   [Aviso Agenda] Falha ao coletar Agenda dos próximos dias: {e}")
         agenda = {
@@ -191,6 +199,14 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             "aviso_falha": f"Falha na consulta à Agenda dos próximos dias ({e})",
             "eventos": [],
         }
+        try:
+            import coletor_agenda as _ca_err
+            _ca_err.anexar_agenda_no_diagnostico(
+                PASTA_PROJETO / "diagnostico" / f"diagnostico_{hoje_iso}.json",
+                agenda,
+            )
+        except Exception:
+            pass
 
     print("\n[4/5] Gerando Dashboard HTML 2x2...")
     caminho_data, caminho_atual = renderizador.gerar_html_dashboard(

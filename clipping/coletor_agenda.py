@@ -1323,6 +1323,160 @@ def _classificar_tipo_evento_setor(titulo: str, descricao: str = "") -> tuple[st
     return None, "sem_tipo_evento"
 
 
+_ALVOS_ANTAQ_LEITURA_CORPO = (
+    "/antaq/++api++/pt-br/assuntos/leiloes",
+    "/antaq/++api++/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento",
+)
+MAX_PAGINAS_ANTAQ_CORPO = 12
+
+
+def _url_api_antaq(url_item: str) -> str:
+    if not url_item or "/++api++/" in url_item:
+        return url_item
+    return url_item.replace("/antaq/pt-br/", "/antaq/++api++/pt-br/", 1)
+
+
+def _extrair_texto_celula_volto(celula: Any) -> str:
+    partes: list[str] = []
+
+    def _walk(obj: Any) -> None:
+        if isinstance(obj, dict):
+            if "text" in obj and isinstance(obj["text"], str):
+                partes.append(obj["text"])
+            for k, v in obj.items():
+                if k != "text":
+                    _walk(v)
+        elif isinstance(obj, list):
+            for el in obj:
+                _walk(el)
+
+    _walk(celula)
+    return " ".join(" ".join(partes).split())
+
+
+def _extrair_linhas_corpo_govbr_json(obj: dict[str, Any]) -> list[str]:
+    """Extrai texto puro (sem HTML) de páginas Plone/Volto do gov.br (text.data, blocks, tabelas de cronograma)."""
+    linhas: list[str] = []
+
+    txt = obj.get("text")
+    if isinstance(txt, dict) and isinstance(txt.get("data"), str):
+        limpo = _limpar_html(txt["data"])
+        if limpo:
+            linhas.extend(limpo.splitlines())
+    elif isinstance(txt, str) and txt.strip():
+        limpo = _limpar_html(txt)
+        if limpo:
+            linhas.extend(limpo.splitlines())
+
+    def _walk_blocks(bloco_map: Any) -> None:
+        if not isinstance(bloco_map, dict):
+            return
+        for bval in bloco_map.values():
+            if not isinstance(bval, dict):
+                continue
+            # Tabela de cronograma (mantém rótulo + data na mesma linha)
+            tab = bval.get("table")
+            if isinstance(tab, dict) and isinstance(tab.get("rows"), list):
+                for row in tab["rows"]:
+                    if not isinstance(row, dict) or not isinstance(row.get("cells"), list):
+                        continue
+                    cols = [_extrair_texto_celula_volto(c) for c in row["cells"]]
+                    cols = [c for c in cols if c]
+                    if cols:
+                        linhas.append(" | ".join(cols))
+            # Bloco HTML bruto
+            if isinstance(bval.get("html"), str) and bval["html"].strip():
+                limpo = _limpar_html(bval["html"])
+                if limpo:
+                    linhas.extend(limpo.splitlines())
+            # Bloco Slate plaintext
+            if isinstance(bval.get("plaintext"), str) and bval["plaintext"].strip():
+                linhas.extend(_limpar_html(bval["plaintext"]).splitlines())
+            # Sub-blocos (abas, colunas, acordeões)
+            if isinstance(bval.get("blocks"), dict):
+                _walk_blocks(bval["blocks"])
+            if isinstance(bval.get("data"), dict) and isinstance(bval["data"].get("blocks"), dict):
+                _walk_blocks(bval["data"]["blocks"])
+
+    _walk_blocks(obj.get("blocks"))
+    # Remove duplicatas preservando ordem
+    return list(dict.fromkeys(ln.strip() for ln in linhas if ln and ln.strip()))
+
+
+def _extrair_data_evento_corpo_antaq(
+    linhas_corpo: list[str],
+    dt_pub: str,
+) -> tuple[str | None, str, str]:
+    """
+    Extrai a data do EVENTO (sessão pública de leilão ou audiência pública) do corpo da página
+    da ANTAQ, distinguindo-a de prazos de contribuição, obtenção de edital ou entrega de propostas
+    (Decisão 91, A-092).
+    """
+    if not linhas_corpo:
+        return None, "", "sem_data_evento_corpo"
+
+    termos_prazo = (
+        "periodo de recebimento",
+        "recebimento de contribuic",
+        "contribuicoes poderao ser dirigidas",
+        "periodo de contribuic",
+        "obtencao do edital",
+        "entrega de propostas",
+        "entrega dos envelopes",
+        "pedidos de esclarecimento",
+        "impugnacao",
+        "publicacao do edital",
+        "inscric",
+        "credenciamento",
+        "apresentacao realizada",
+        "apresentacao ",
+        "despacho selc",
+        "deliberacao-dg",
+        "reuniao ordinaria",
+    )
+    termos_evento = (
+        "realizara leilao no dia",
+        "sessao publica do leilao",
+        "sessao publica",
+        "leilao na b3",
+        "audiencia publica presencial",
+        "audiencia publica virtual",
+        "realizacao da audiencia",
+        "data da audiencia",
+    )
+
+    so_prazo = False
+    candidatos_evento: list[tuple[str, str, str]] = []
+
+    for ln in linhas_corpo:
+        ln_norm = cl.normalizar_texto(ln)
+        if not ln_norm:
+            continue
+        eh_prazo = any(p in ln_norm for p in termos_prazo) or bool(
+            re.search(r"\bno periodo de\s+\d{1,2}/\d{1,2}", ln_norm)
+        )
+        eh_evento = any(e in ln_norm for e in termos_evento)
+        if eh_prazo and not eh_evento:
+            if re.search(r"\b\d{1,2}/\d{1,2}(?:/202\d)?\b", ln_norm):
+                so_prazo = True
+            continue
+        if eh_evento:
+            d_ev, h_ev, m_dt = extrair_data_evento_texto(ln, dt_pub or datetime.date.today().isoformat(), permitir_passado=True)
+            if d_ev:
+                candidatos_evento.append((d_ev, h_ev, f"corpo_antaq:{m_dt}"))
+
+    if candidatos_evento:
+        # Se houver mais de uma sessão (ex.: virtual + presencial), escolhe a mais próxima/futura ou a última cronológica
+        hoje_iso = datetime.date.today().isoformat()
+        futuros = [c for c in candidatos_evento if c[0] >= hoje_iso]
+        escolhido = min(futuros, key=lambda c: c[0]) if futuros else max(candidatos_evento, key=lambda c: c[0])
+        return escolhido
+
+    if so_prazo:
+        return None, "", "somente_prazo_contribuicoes"
+    return None, "", "sem_data_evento_corpo"
+
+
 def coletar_eventos_govbr_setor(
     data_inicio: str,
     data_fim: str,
@@ -1332,7 +1486,8 @@ def coletar_eventos_govbr_setor(
     """
     Coleta eventos públicos futuros (leilões, assinaturas, seminários, audiências e reuniões de diretoria)
     das buscas JSON oficiais do gov.br (MPOR, MT, ANTAQ, ANAC) e das páginas de leilões/audiências da ANTAQ
-    (A-087, Decisões 80 e 88). Espaçamento >= 3,5 s em gov.br; para imediatamente em HTTP 429 naquela fonte.
+    (A-087, Decisões 80 e 88; leitura do corpo ANTAQ pela A-092, Decisão 91).
+    Espaçamento >= 3,5 s em gov.br; para imediatamente em HTTP 429 naquela fonte.
     """
     cfg = cfg or cl.carregar_termos()
     sess = sess or cl._criar_sessao()
@@ -1351,9 +1506,17 @@ def coletar_eventos_govbr_setor(
     total_lidos = 0
     sem_data_count = 0
     orgaos_ok = 0
+    paginas_antaq_abertas = 0
+    parou_por_429 = False
 
     for sigla, nome_org, url_api in alvos:
+        if parou_por_429:
+            break
         st, txt, err = _http_get_govbr_json(url_api, sess=sess, timeout=18)
+        if st == 429:
+            parou_por_429 = True
+            avisos.append(f"{sigla} ({url_api.split('/')[-1].split('?')[0]}): {err}")
+            break
         if err or st != 200 or not txt:
             avisos.append(f"{sigla} ({url_api.split('/')[-1].split('?')[0]}): {err or f'HTTP {st}'}")
             continue
@@ -1364,13 +1527,15 @@ def coletar_eventos_govbr_setor(
             continue
 
         orgaos_ok += 1
+        eh_alvo_antaq_corpo = any(suf in url_api for suf in _ALVOS_ANTAQ_LEITURA_CORPO)
         items = data.get("items") or []
         for it in items:
             if not isinstance(it, dict):
                 continue
             tit = (it.get("title") or "").strip()
             desc = (it.get("description") or "").strip()
-            lk = (it.get("@id") or "").replace("/++api++", "")
+            aid_bruto = (it.get("@id") or "").strip()
+            lk = aid_bruto.replace("/++api++", "")
             dt_pub = (it.get("effective") or it.get("created") or it.get("modified") or "")[:10]
             if not tit or not dt_pub:
                 continue
@@ -1382,8 +1547,32 @@ def coletar_eventos_govbr_setor(
                 continue
 
             data_ev, hora_ev, mot_dt = extrair_data_evento_texto(f"{tit}. {desc}", dt_pub)
+            if (
+                not data_ev
+                and eh_alvo_antaq_corpo
+                and not parou_por_429
+                and (it.get("@type") or "") != "File"
+                and aid_bruto
+                and paginas_antaq_abertas < MAX_PAGINAS_ANTAQ_CORPO
+            ):
+                url_item_api = _url_api_antaq(aid_bruto)
+                paginas_antaq_abertas += 1
+                st_p, txt_p, err_p = _http_get_govbr_json(url_item_api, sess=sess, timeout=18)
+                if st_p == 429:
+                    parou_por_429 = True
+                    avisos.append(f"{sigla} (corpo ANTAQ): {err_p}")
+                elif st_p == 200 and txt_p:
+                    try:
+                        obj_p = json.loads(txt_p)
+                        linhas_p = _extrair_linhas_corpo_govbr_json(obj_p)
+                        data_ev, hora_ev, mot_dt = _extrair_data_evento_corpo_antaq(linhas_p, dt_pub)
+                    except Exception:
+                        mot_dt = "sem_data_evento_corpo"
+                else:
+                    mot_dt = "sem_data_evento_corpo"
+
             if not data_ev:
-                if mot_dt == "sem_data_evento":
+                if mot_dt in ("sem_data_evento", "sem_data_evento_corpo", "somente_prazo_contribuicoes"):
                     sem_data_count += 1
                 descartados.append({"orgao": sigla, "titulo": tit, "motivo": mot_dt})
                 continue
@@ -1435,6 +1624,7 @@ def coletar_eventos_govbr_setor(
         "fora_por_comissao": [],
         "total_lidos": total_lidos,
         "sem_data_count": sem_data_count,
+        "paginas_antaq_abertas": paginas_antaq_abertas,
     }
 
 
@@ -1757,6 +1947,13 @@ def coletar_agenda_proximos_dias(
 
     fora_por_comissao = (res_camara.get("fora_por_comissao") or []) + (res_senado.get("fora_por_comissao") or [])
 
+    # Decisão 92 (A-093): contagem de eventos do Executivo por órgão (MPOR, MT, ANTAQ, ANAC e demais)
+    executivo_por_orgao: dict[str, int] = {"MPOR": 0, "MT": 0, "ANTAQ": 0, "ANAC": 0}
+    if res_govbr:
+        for ev_g in res_govbr.get("eventos") or []:
+            sig = str(ev_g.get("orgao_sigla") or ev_g.get("casa") or "OUTRO").strip() or "OUTRO"
+            executivo_por_orgao[sig] = executivo_por_orgao.get(sig, 0) + 1
+
     return {
         "disponivel": alguma_disponivel,
         "parcial": alguma_disponivel and bool(avisos_falha),
@@ -1776,7 +1973,53 @@ def coletar_agenda_proximos_dias(
             "tcu": len(res_tcu.get("eventos") or []),
             "stf": len(res_stf.get("eventos") or []),
             "govbr_setor": len(res_govbr.get("eventos") or []) if res_govbr else 0,
+            "executivo_por_orgao": executivo_por_orgao,
             "dou_sessoes": len(res_dou.get("eventos") or []) if res_dou else 0,
             "fora_por_comissao": len(fora_por_comissao),
+            "paginas_antaq_abertas": int(res_govbr.get("paginas_antaq_abertas") or 0) if res_govbr else 0,
         },
     }
+
+
+def anexar_agenda_no_diagnostico(caminho_diag: Path | str, agenda: dict[str, Any]) -> bool:
+    """Atualiza a chave 'agenda' em diagnostico_AAAA-MM-DD.json (se o arquivo existir; Decisão 92, A-093)."""
+    try:
+        arq = Path(caminho_diag)
+        if not arq.is_file():
+            return False
+        dados = json.loads(arq.read_text(encoding="utf-8"))
+        m = (agenda or {}).get("metricas") or {}
+        avisos_brutos = (agenda or {}).get("avisos_falha") or []
+        if not avisos_brutos and (agenda or {}).get("aviso_falha"):
+            avisos_brutos = [str(agenda["aviso_falha"])]
+        avisos_limpos = [
+            re.sub(r"[\w.+-]+@[\w.-]+", "[redigido]", str(a)).strip()[:240]
+            for a in avisos_brutos
+            if str(a).strip()
+        ]
+        exec_org_raw = m.get("executivo_por_orgao") or {}
+        exec_org = {str(k): int(v or 0) for k, v in exec_org_raw.items()}
+        dados["agenda"] = {
+            "disponivel": bool((agenda or {}).get("disponivel")),
+            "parcial": bool((agenda or {}).get("parcial")),
+            "janela_br": str((agenda or {}).get("janela_br") or ""),
+            "total_eventos": int(m.get("total_eventos") or 0),
+            "novos": int(m.get("novos") or 0),
+            "por_bloco": {
+                "stf": int(m.get("stf") or 0),
+                "tcu": int(m.get("tcu") or 0),
+                "camara": int(m.get("camara") or 0),
+                "senado": int(m.get("senado") or 0),
+                "executivo": int(m.get("govbr_setor") or 0),
+                "dou": int(m.get("dou_sessoes") or 0),
+            },
+            "executivo_por_orgao": exec_org,
+            "dou_sessoes": int(m.get("dou_sessoes") or 0),
+            "fora_por_comissao": int(m.get("fora_por_comissao") or 0),
+            "paginas_antaq_abertas": int(m.get("paginas_antaq_abertas") or 0),
+            "avisos": avisos_limpos,
+        }
+        arq.write_bytes((json.dumps(dados, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+        return True
+    except Exception:
+        return False
