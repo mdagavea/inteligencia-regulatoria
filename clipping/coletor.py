@@ -1872,6 +1872,179 @@ def _registrar_metrica_busca_aberta(chave_reg, query_str, itens):
         }
 
 
+# Bloco 5b — Sites especializados de seguros (Decisões 97 e 103, A-095)
+SEGUROS_SITES_ESPECIALIZADOS = [
+    ("cqcs.com.br", 4),
+    ("fenacor.org.br", 3),
+    ("revistacobertura.com.br", 2),
+]
+
+SEGUROS_SITES_TERMOS_QUERY = (
+    '("Marco Legal dos Seguros" OR "Lei 15.040" OR SUSEP OR CNSP '
+    'OR "seguro-garantia" OR "seguro garantia" OR resseguro OR "grandes riscos")'
+)
+
+_SEGUROS_SITES_EXCLUSOES = (
+    "homenage",
+    "premio",
+    "premia",
+    "trofeu",
+    "medalha",
+    "merito segurador",
+    "contrata",
+    "nomeia",
+    "novo diretor",
+    "nova diretora",
+    "novo superintendente",
+    "nova gerente",
+    "novo gerente",
+    "diretor comercial",
+    "campanha",
+    "best friday",
+    "natal solidario",
+    "gptw",
+    "marcas mais admiradas",
+    "aceita inscricoes",
+    "novos postos de trabalho",
+    "licenca remunerada",
+)
+
+
+def _normalizar_titulo_seguros_site(titulo: str, source: str = "") -> str:
+    """Normaliza título removendo sufixo ' - Veículo', acentos e pontuação para deduplicação (A-095)."""
+    t = (titulo or "").strip()
+    if source and t.lower().endswith(f" - {source.strip().lower()}"):
+        t = t[: -(len(source.strip()) + 3)].strip()
+    else:
+        t = re.sub(
+            r"\s+[-–|]\s+(?:CQCS|Revista Cobertura|Fenacor|Notícias do Seguro|CNseg|Valor Econômico|Estadão|Folha.*)$",
+            "",
+            t,
+            flags=re.I,
+        ).strip()
+    tn = _normalizar_texto_vip(t)
+    return re.sub(r"[^a-z0-9]+", " ", tn).strip()
+
+
+def _titulo_seguros_site_repetido(tn: str, vistos_norm: list) -> bool:
+    if not tn:
+        return False
+    from difflib import SequenceMatcher
+    for v in vistos_norm:
+        if not v:
+            continue
+        if tn == v:
+            return True
+        if len(tn) >= 25 and len(v) >= 25 and (tn in v or v in tn):
+            return True
+        if SequenceMatcher(None, tn, v).ratio() >= 0.78:
+            return True
+    return False
+
+
+def _excluido_seguros_site(titulo: str) -> str:
+    """Retorna o termo de exclusão própria casado no título normalizado, ou '' se não barrado."""
+    tn = _normalizar_texto_vip(titulo)
+    for termo in _SEGUROS_SITES_EXCLUSOES:
+        if termo in tn:
+            return termo
+    return ""
+
+
+def fetch_seguros_sites_especializados(
+    when="24h",
+    margem_horas=None,
+    titulos_existentes=None,
+    max_busca_por_dominio=10,
+):
+    """
+    Bloco 5b (Decisões 97 e 103, A-095): busca dedicada por domínio nos 3 sites especializados
+    de seguros (cqcs, fenacor, revistacobertura) via Google News RSS, com:
+      (a) exclusão própria no título (_SEGUROS_SITES_EXCLUSOES);
+      (b) pré-filtro _classificar_item_noticias_do_seguro (somente leitura);
+      (c) deduplicação por título normalizado contra coleta prévia e entre os 3 sites;
+      (d) ordenação por pontuação do pré-filtro + data e corte pelo máximo diário do domínio.
+    Falha em um site gera aviso, registra no diagnóstico e segue sem derrubar a coleta.
+    """
+    vistos_norm = [
+        _normalizar_titulo_seguros_site(t)
+        for t in (titulos_existentes or [])
+        if (t or "").strip()
+    ]
+    coletados_todos = []
+
+    for dominio, max_dia in SEGUROS_SITES_ESPECIALIZADOS:
+        slug = dominio.split(".")[0]
+        chave_diag = f"seguros_sites_{slug}"
+        q_dom = f"site:{dominio} {SEGUROS_SITES_TERMOS_QUERY}"
+        lidos = 0
+        barrados_exclusao = 0
+        barrados_prefiltro = 0
+        repetidos = 0
+        cortados_limite = 0
+        falha_str = None
+        selecionados = []
+
+        try:
+            brutos = fetch_google_news(
+                q_dom,
+                when=when,
+                max_results=max_busca_por_dominio,
+                margem_horas=margem_horas,
+                vertical_tag="seguros",
+            )
+            lidos = len(brutos)
+            candidatos = []
+            for it in brutos:
+                tit = (it.get("title") or "").strip()
+                res = (it.get("summary") or "").strip()
+                src = (it.get("source") or "").strip()
+                # (a) exclusão própria no título
+                if _excluido_seguros_site(tit):
+                    barrados_exclusao += 1
+                    continue
+                # (b) pré-filtro do Notícias do Seguro (inalterado)
+                passou_pf, score_pf = _classificar_item_noticias_do_seguro(tit, res, "")
+                if not passou_pf:
+                    barrados_prefiltro += 1
+                    continue
+                # (c) deduplicação por título normalizado
+                tn = _normalizar_titulo_seguros_site(tit, src)
+                if _titulo_seguros_site_repetido(tn, vistos_norm):
+                    repetidos += 1
+                    continue
+                candidatos.append((score_pf, it.get("data_publicacao") or "", tn, it))
+
+            # (d) ordenação por pontuação do pré-filtro e data, aplicando limite diário do domínio
+            candidatos.sort(key=lambda c: (c[0], c[1]), reverse=True)
+            aprovados = candidatos[:max_dia]
+            cortados_limite = max(0, len(candidatos) - len(aprovados))
+
+            for _, _, tn, it in aprovados:
+                it["vertical_original"] = "seguros"
+                vistos_norm.append(tn)
+                selecionados.append(it)
+                coletados_todos.append(it)
+        except Exception as e:
+            falha_str = f"{type(e).__name__}"
+            print(f"   [Aviso] Busca {chave_diag} falhou ({falha_str}); seguindo com demais fontes.")
+
+        ULTIMO_DIAGNOSTICO_VIP[chave_diag] = {
+            "vip_vagas_com_tema": len(selecionados),
+            "vip_vagas_total": lidos,
+            "consulta": q_dom,
+            "lidos": lidos,
+            "barrados_exclusao": barrados_exclusao,
+            "barrados_prefiltro": barrados_prefiltro,
+            "repetidos": repetidos,
+            "cortados_limite": cortados_limite,
+            "entraram": len(selecionados),
+            "falha": falha_str,
+        }
+
+    return coletados_todos
+
+
 def fetch_all_raw_news(when="24h"):
     """
     Varre todas as 5 verticais estratégicas combinando:
@@ -2059,6 +2232,15 @@ def fetch_all_raw_news(when="24h"):
     # 5. Portal Notícias do Seguro (CNseg) — Vertical Seguros (Decisão 84, A-089)
     itens_ns = fetch_noticias_do_seguro(margem_horas=margem_dia, max_itens=3, limpar_status=False)
     adicionar_itens(itens_ns, "seguros")
+
+    # 5b. Sites especializados de seguros — Vertical Seguros (Decisões 97 e 103, A-095)
+    titulos_ja_coletados = [it.get("title", "") for it in coleta]
+    itens_sites_seg = fetch_seguros_sites_especializados(
+        when=when,
+        margem_horas=margem_dia,
+        titulos_existentes=titulos_ja_coletados,
+    )
+    adicionar_itens(itens_sites_seg, "seguros")
 
     return coleta
 
