@@ -2367,13 +2367,59 @@ def _montar_lotes_consulta_empresas(empresas_grupo: list, grupo: str = "", max_t
     return lotes
 
 
+def _classificar_termo_mercado_ativo(emp: dict, termo: str, freq_mercado_grupo: dict, freq_ge_grupo: dict):
+    """
+    Classifica um termo de `termos_mercado` sobre as colunas do CSV (A-099), sem lista fixa de grupos:
+      - R1: igual a `nome_de_uso` ou a algum item de `termos_busca` -> 'ativo'
+      - R2: aparece em mais de uma linha do grupo ou em `grupo_economico` -> 'operador_ou_grupo'
+      - R3: prefixo próprio de `nome_de_uso` (omite identificador do ativo) -> 'operador_ou_grupo'
+      - R4a/R4b: termo (ou seus tokens distintivos fora de palavras genéricas do setor) contido em
+        `nome_de_uso` fora do prefixo -> 'ativo'
+      - R5: sem âncora em `nome_de_uso` -> 'nao_resolvido' (tratado conservadoramente como operador)
+    """
+    palavras_genericas_setor = {
+        "airport", "airports", "aeroporto", "aeroportos",
+        "rodovia", "rodovias", "ferrovia", "ferrovias",
+        "estrada", "ferro", "terminal", "terminais",
+        "porto", "portos", "logistica", "concessionaria",
+        "brasil", "do", "da", "de", "dos", "das", "e", "a", "o",
+    }
+    tn = _normalizar_texto_vip(termo).strip()
+    nome_n = _normalizar_texto_vip(emp.get("nome_de_uso") or "").strip()
+    buscas_n = [
+        _normalizar_texto_vip(b).strip()
+        for b in (emp.get("termos_busca") or [])
+        if (b or "").strip()
+    ]
+    if not tn:
+        return "nao_resolvido", "R5: termo vazio"
+    if tn == nome_n or tn in buscas_n:
+        return "ativo", "R1: igual a nome_de_uso ou termos_busca"
+    if freq_mercado_grupo.get(tn, 0) > 1 or freq_ge_grupo.get(tn, 0) > 0:
+        return "operador_ou_grupo", "R2: aparece em mais de uma linha do grupo ou em grupo_economico"
+    if nome_n.startswith(tn + " "):
+        return "operador_ou_grupo", "R3: prefixo de nome_de_uso que omite identificador do ativo"
+    if re.search(rf"\b{re.escape(tn)}\b", nome_n):
+        return "ativo", "R4a: termo contido em nome_de_uso fora do prefixo"
+    nome_tokens = re.findall(r"[a-z0-9]+", nome_n)
+    termo_tokens = re.findall(r"[a-z0-9]+", tn)
+    distintivos = [tok for tok in termo_tokens if len(tok) >= 3 and tok not in palavras_genericas_setor]
+    if (
+        distintivos
+        and all(tok in nome_tokens for tok in distintivos)
+        and nome_tokens[: len(distintivos)] != distintivos
+    ):
+        return "ativo", "R4b: token distintivo presente em nome_de_uso fora do prefixo"
+    return "nao_resolvido", "R5: sem ancora em nome_de_uso (conservador: operador)"
+
+
 def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo: list):
     """
     Identifica empresas do grupo no título/resumo, resolvendo colisões entre modais, e retorna:
       (casadas, candidatas, candidatas_mercado)
-    onde `candidatas` inclui tanto a(s) concessionária(s) casada(s) quanto o(s) grupo(s) econômico(s)
-    lidos da coluna `grupo_economico` do CSV (Decisão 105), e `candidatas_mercado` marca quais
-    rótulos são nomes de imprensa (Decisão 67).
+    onde `candidatas` inclui apenas concessionárias casadas por nome específico ou termo de mercado
+    do próprio ativo e grupo(s) econômico(s) válidos da coluna `grupo_economico` do CSV (Decisões
+    105, 107 e A-099), e `candidatas_mercado` marca quais rótulos são nomes de imprensa (Decisão 67).
     """
     texto_norm = _normalizar_texto_vip(f"{titulo} {resumo}")
     if not texto_norm:
@@ -2381,6 +2427,21 @@ def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo
 
     sinal_aero = bool(re.search(r"\b(aeroporto|aeroportos|anac|terminal aereo|congonhas|guarulhos|galeao|viracopos|confins|brasilia|salvador|fortaleza|florianopolis|porto alegre|recife|curitiba|goiania|belem|manaus)\b", texto_norm))
     sinal_rod = bool(re.search(r"\b(rodovia|rodovias|estrada|pedagio|free flow|antt|duplicacao|autopista|br-\d|sp-\d|concessionaria de rodovia)\b", texto_norm))
+
+    freq_mercado_grupo = {}
+    freq_ge_grupo = {}
+    for emp_ref in empresas_grupo:
+        vistos_m_ref = set()
+        for tm_ref in (emp_ref.get("termos_mercado") or []):
+            tn_ref = _normalizar_texto_vip(tm_ref).strip()
+            if tn_ref and tn_ref not in vistos_m_ref:
+                vistos_m_ref.add(tn_ref)
+                freq_mercado_grupo[tn_ref] = freq_mercado_grupo.get(tn_ref, 0) + 1
+        ge_ref = _normalizar_texto_vip(
+            _limpar_marcador_grupo_economico(emp_ref.get("grupo_economico") or "")
+        ).strip()
+        if ge_ref:
+            freq_ge_grupo[ge_ref] = freq_ge_grupo.get(ge_ref, 0) + 1
 
     casadas_especificas = []
     casadas_por_grupo = []
@@ -2394,11 +2455,19 @@ def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo
         ge = _limpar_marcador_grupo_economico(emp.get("grupo_economico") or "")
         eh_rotulo_mercado = "nome de imprensa" in (emp.get("rotulo") or "").lower()
 
-        # Testa primeiro termos específicos (nome_de_uso e termos_busca) vs termos genéricos de grupo/mercado
+        # Separa termos específicos do ativo (nome_de_uso, termos_busca e termos_mercado classificados
+        # como 'ativo') de termos de operador/grupo (A-099).
         termos_especificos = [nome] + list(emp.get("termos_busca") or [])
-        termos_mercado = list(emp.get("termos_mercado") or [])
+        termos_mercado_ativo = []
+        termos_mercado_grupo = []
+        for tm in (emp.get("termos_mercado") or []):
+            classe_tm, _ = _classificar_termo_mercado_ativo(emp, tm, freq_mercado_grupo, freq_ge_grupo)
+            if classe_tm == "ativo":
+                termos_mercado_ativo.append(tm)
+            else:
+                termos_mercado_grupo.append(tm)
         if ge:
-            termos_mercado.append(ge)
+            termos_mercado_grupo.append(ge)
 
         def _casa_termo(termo: str) -> bool:
             tn = _normalizar_texto_vip(termo)
@@ -2415,8 +2484,10 @@ def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo
                 return bool(re.search(rf"\b{re.escape(tn)}\b", texto_norm))
             return tn in texto_norm
 
-        bateu_especifico = any(_casa_termo(t) for t in termos_especificos)
-        bateu_mercado = False if bateu_especifico else any(_casa_termo(t) for t in termos_mercado)
+        bateu_especifico = any(_casa_termo(t) for t in termos_especificos) or any(
+            _casa_termo(t) for t in termos_mercado_ativo
+        )
+        bateu_mercado = False if bateu_especifico else any(_casa_termo(t) for t in termos_mercado_grupo)
 
         if bateu_especifico or bateu_mercado:
             if nome not in vistos_nome:
@@ -2434,9 +2505,11 @@ def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo
                     mercado_set.add(ge)
 
     casadas = (casadas_especificas + casadas_por_grupo)[:5]
-    # Candidatas para a etiqueta da IA: concessionárias nomeadas explicitamente + grupos econômicos + demais casadas
+    # Candidatas para a etiqueta da IA (A-099): concessionárias nomeadas explicitamente (ou por termo
+    # de ativo) + grupos econômicos válidos da coluna grupo_economico. Casamento só por operador/grupo
+    # fica em casadas_por_grupo (para busca/diagnóstico), mas não entra em candidatas.
     candidatas = []
-    for c in casadas_especificas + grupos_econ + casadas_por_grupo:
+    for c in casadas_especificas + grupos_econ:
         if c and c not in candidatas:
             candidatas.append(c)
     candidatas = candidatas[:8]
