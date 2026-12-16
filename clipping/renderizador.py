@@ -1650,6 +1650,31 @@ def _formatar_data_congresso(data_iso: str) -> str:
     return str(data_iso or "")
 
 
+def _obter_blocos_exibicao_congresso(congresso):
+    """A-102: retorna (blocos_cfg, total_exibidos, texto_fora) usando 'exibicao' quando presente ou fallback legado."""
+    exib = congresso.get("exibicao")
+    if isinstance(exib, dict):
+        props = exib.get("proposicoes") or []
+        reqs_ex = exib.get("requerimentos_exibidos") or []
+        fora_cfg = exib.get("requerimentos_fora_contagem") or congresso.get("requerimentos_fora_contagem") or {}
+        texto_fora = str(fora_cfg.get("texto_resumo") or "").strip()
+        blocos = [
+            ("Proposições em movimentação", props),
+            ("Requerimentos e fiscalização", reqs_ex),
+        ]
+        return blocos, len(props) + len(reqs_ex), texto_fora
+
+    tram = congresso.get("tramitacao") or []
+    novas = congresso.get("novas") or []
+    reqs = congresso.get("requerimentos") or []
+    blocos = [
+        ("Tramitação", tram),
+        ("Novas proposições", novas),
+        ("Requerimentos e fiscalização", reqs),
+    ]
+    return blocos, len(tram) + len(novas) + len(reqs), ""
+
+
 def render_secao_congresso(congresso):
     """Renderiza a seção 'Congresso' (Câmara e Senado) no painel web, após 'Atos do dia'."""
     if congresso is None:
@@ -1657,10 +1682,9 @@ def render_secao_congresso(congresso):
     disponivel = bool(congresso.get("disponivel", False))
     aviso_falha = _esc_html_ato(congresso.get("aviso_falha") or "")
     janela_br = _esc_html_ato(congresso.get("janela_br") or "")
-    tram = congresso.get("tramitacao") or []
-    novas = congresso.get("novas") or []
-    reqs = congresso.get("requerimentos") or []
-    total = len(tram) + len(novas) + len(reqs)
+    blocos_cfg, total, texto_fora = _obter_blocos_exibicao_congresso(congresso)
+    usa_exibicao = isinstance(congresso.get("exibicao"), dict)
+    limite_em = 400 if usa_exibicao else 240
 
     partes = []
     if not disponivel:
@@ -1676,17 +1700,12 @@ def render_secao_congresso(congresso):
                 f'<div class="empty-note" style="padding:10px 14px;margin-bottom:12px;color:#8A5A12;'
                 f'background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ Aviso de fonte: {aviso_falha}</div>'
             )
-        if total == 0:
+        if total == 0 and not texto_fora:
             partes.append(
                 '<div class="empty-note" style="padding:12px 16px;">Sem movimentação dos temas acompanhados na véspera.</div>'
             )
             badge = "0 itens"
         else:
-            blocos_cfg = [
-                ("Tramitação", tram),
-                ("Novas proposições", novas),
-                ("Requerimentos e fiscalização", reqs),
-            ]
             for titulo_bloco, itens_bloco in blocos_cfg:
                 if not itens_bloco:
                     continue
@@ -1694,13 +1713,20 @@ def render_secao_congresso(congresso):
                 for it in itens_bloco:
                     casa = _esc_html_ato(it.get("casa") or "")
                     ident = _esc_html_ato(it.get("identificacao") or "")
-                    em = _esc_html_ato(_truncar_ementa_congresso(it.get("ementa") or "", 240))
+                    texto_base = it.get("texto_oficial") or it.get("ementa") or ""
+                    em = _esc_html_ato(_truncar_ementa_congresso(texto_base, limite_em))
                     ev = _esc_html_ato(it.get("evento") or "")
                     dt_br = _esc_html_ato(_formatar_data_congresso(it.get("data_evento") or ""))
                     org = _esc_html_ato(it.get("orgao") or "")
+                    ant = _esc_html_ato(it.get("anteriores_resumo") or "")
                     lk = _esc_html_ato(it.get("url") or "#")
                     meta_org = f" · {org}" if org else ""
                     meta_ev = f"{ev} · {dt_br}" if dt_br else ev
+                    ant_html = (
+                        f'<div style="font-size:11.5px;color:#6B6457;margin-top:2px;">antes: {ant}</div>'
+                        if ant
+                        else ""
+                    )
                     itens_html.append(f"""
               <div class="news-item" style="margin-bottom:10px;">
                 <div class="news-meta">
@@ -1708,6 +1734,7 @@ def render_secao_congresso(congresso):
                   <span style="font-size:11.5px;color:#5B5548;font-weight:600;">{meta_ev}{meta_org}</span>
                 </div>
                 <a class="news-link" href="{lk}" target="_blank" rel="noopener noreferrer">{ident}</a>
+                {ant_html}
                 <p class="news-desc" style="margin-top:3px;">{em}</p>
               </div>""")
                 partes.append(f"""
@@ -1715,6 +1742,11 @@ def render_secao_congresso(congresso):
               <div class="subsection-title">{titulo_bloco} ({len(itens_bloco)})</div>
               {''.join(itens_html)}
             </div>""")
+            if texto_fora:
+                partes.append(
+                    f'<div class="empty-note" style="padding:8px 12px;margin-top:6px;font-size:12px;color:#6B6457;">'
+                    f'{_esc_html_ato(texto_fora)}</div>'
+                )
             badge = f"{total} ite{'ns' if total != 1 else 'm'}"
 
     titulo_data = f" ({janela_br})" if janela_br else ""
@@ -1739,10 +1771,7 @@ def render_secao_congresso_email(congresso, incluir_ementa=True):
     disponivel = bool(congresso.get("disponivel", False))
     aviso_falha = _esc_html_ato(congresso.get("aviso_falha") or "")
     janela_br = _esc_html_ato(congresso.get("janela_br") or "")
-    tram = congresso.get("tramitacao") or []
-    novas = congresso.get("novas") or []
-    reqs = congresso.get("requerimentos") or []
-    total = len(tram) + len(novas) + len(reqs)
+    blocos_cfg, total, texto_fora = _obter_blocos_exibicao_congresso(congresso)
 
     partes = []
     if not disponivel:
@@ -1751,34 +1780,37 @@ def render_secao_congresso_email(congresso, incluir_ementa=True):
     else:
         if aviso_falha:
             partes.append(f'<div style="font-size:12.5px;color:#8A5A12;margin-bottom:8px;">⚠️ Aviso de fonte: {aviso_falha}</div>')
-        if total == 0:
+        if total == 0 and not texto_fora:
             partes.append('<div style="font-size:13px;color:#6B6457;">Sem movimentação dos temas acompanhados na véspera.</div>')
         else:
-            for titulo_bloco, itens_bloco in (
-                ("Tramitação", tram),
-                ("Novas proposições", novas),
-                ("Requerimentos e fiscalização", reqs),
-            ):
+            for titulo_bloco, itens_bloco in blocos_cfg:
                 if not itens_bloco:
                     continue
                 linhas = []
                 for it in itens_bloco:
                     casa = _esc_html_ato(it.get("casa") or "")
                     ident = _esc_html_ato(it.get("identificacao") or "")
-                    em = _esc_html_ato(_truncar_ementa_congresso(it.get("ementa") or "", 180)) if incluir_ementa else ""
+                    texto_base = it.get("texto_oficial") or it.get("ementa") or ""
+                    em = _esc_html_ato(_truncar_ementa_congresso(texto_base, 180)) if incluir_ementa else ""
                     ev = _esc_html_ato(it.get("evento") or "")
                     dt_br = _esc_html_ato(_formatar_data_congresso(it.get("data_evento") or ""))
                     org = _esc_html_ato(it.get("orgao") or "")
+                    ant = _esc_html_ato(it.get("anteriores_resumo") or "")
                     lk = _esc_html_ato(it.get("url") or "#")
                     meta_org = f" · {org}" if org else ""
                     meta_ev = f"{ev} · {dt_br}" if dt_br else ev
+                    ant_span = f' <span class="am">(antes: {ant})</span>' if ant else ""
                     em_div = f'<div class="ae">{em}</div>' if em else ""
                     linhas.append(
                         f'<div class="ato" style="border-left-color:#6B2D46;">'
                         f'<a href="{lk}" class="al">[{casa}] {ident}</a> '
-                        f'<span class="am">{meta_ev}{meta_org}</span>{em_div}</div>'
+                        f'<span class="am">{meta_ev}{meta_org}</span>{ant_span}{em_div}</div>'
                     )
                 partes.append(f'<div class="ao">{titulo_bloco} ({len(itens_bloco)})</div>' + "".join(linhas))
+            if texto_fora:
+                partes.append(
+                    f'<div style="font-size:12px;color:#6B6457;margin-top:8px;">{_esc_html_ato(texto_fora)}</div>'
+                )
 
     titulo_data = f" ({janela_br})" if janela_br else ""
     return (

@@ -175,6 +175,11 @@ def _eh_ministerio_alvo(texto: str, cfg: dict[str, Any]) -> bool:
     return any(_casa_exato(tn, normalizar_texto(m)) for m in (cfg.get("ministerios_alvo") or []))
 
 
+def _eh_agencia_alvo(texto: str, cfg: dict[str, Any]) -> bool:
+    tn = normalizar_texto(texto)
+    return any(_casa_exato(tn, normalizar_texto(a)) for a in (cfg.get("agencias_alvo") or []))
+
+
 def _eh_pedido_fiscalizacao(texto: str, sigla: str, cfg: dict[str, Any]) -> bool:
     """Identifica exclusivamente PFC ou pedidos de fiscalização/auditoria dirigidos ao TCU (art. 71 CF / art. 90 RISF)."""
     sig = sigla.upper()
@@ -1121,6 +1126,296 @@ def _formatar_janela_br(data_inicio: str, data_fim: str) -> str:
     return d1 if d1 == d2 else f"{d1[:5]} a {d2}"
 
 
+def _classificar_requerimento_exibicao(item: dict[str, Any], cfg: dict[str, Any]) -> tuple[bool, str]:
+    """
+    A-102 (Decisão de Marcos, 16/12/2026): define se um requerimento entra na exibição ou vira contagem.
+    Entram:
+      1) pedido de fiscalização/auditoria ao TCU ou PFC (já filtrados por tema na coleta);
+      2) requerimento dirigido ao MPOR, ao MT ou às agências do setor (ANTT, ANTAQ, ANAC),
+         incluindo audiência pública que convide ministro ou dirigente desses órgãos.
+    Os demais saem da lista e viram contagem por categoria.
+    """
+    ementa = str(item.get("ementa") or "")
+    sigla = str(item.get("sigla") or "")
+    evento = str(item.get("evento") or "")
+    ev_n = normalizar_texto(evento)
+
+    eh_fisc = (
+        _eh_pedido_fiscalizacao(ementa, sigla, cfg)
+        or sigla.upper() == "PFC"
+        or "pedido ao tcu" in ev_n
+        or "fiscalizacao ao tcu" in ev_n
+        or "proposta de fiscalizacao e controle" in ev_n
+    )
+    if eh_fisc:
+        return True, ""
+
+    eh_min = _eh_ministerio_alvo(ementa, cfg)
+    eh_ag = _eh_agencia_alvo(ementa, cfg)
+    if eh_min or eh_ag:
+        return True, ""
+
+    if _eh_audiencia_publica(ementa) or "audiencia publica" in ev_n:
+        return False, "de audiência pública"
+    if _eh_requerimento_informacao(ementa, sigla) or "requerimento de informacao" in ev_n:
+        return False, "de informação a outros ministérios"
+    return False, "outros requerimentos"
+
+
+def _escolher_texto_oficial(
+    ementa: str,
+    ementa_detalhada: str = "",
+    explicacao_ementa: str = "",
+) -> tuple[str, str]:
+    """
+    Escolhe o texto oficial mais completo (sem IA):
+      1) ementaDetalhada (Câmara), quando existir e não for apenas 'Altera a Lei nº ...' mais curta que a ementa;
+      2) explicacaoEmenta (Senado), quando existir;
+      3) ementa original.
+    Retorna (texto_escolhido, fonte).
+    """
+    em = " ".join(str(ementa or "").split())
+    det = " ".join(str(ementa_detalhada or "").split())
+    exp = " ".join(str(explicacao_ementa or "").split())
+
+    if det and det.lower() != em.lower():
+        eh_so_altera_lei = bool(re.match(r"^altera\s+a\s+lei\s+n[ºo°]?\b", det, re.I)) and len(det) <= len(em)
+        if not eh_so_altera_lei:
+            return det, "ementaDetalhada"
+    if exp and exp.lower() != em.lower():
+        return exp, "explicacaoEmenta"
+    return em, "ementa"
+
+
+def _enriquecer_campos_oficiais_exibicao(
+    sess: requests.Session | None,
+    grupos: list[dict[str, Any]],
+    pausa_seg: float = 1.0,
+    cache_oficiais: dict[tuple[str, str], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """
+    Consulta os campos oficiais (Câmara: ementaDetalhada/keywords; Senado: conteudo.explicacaoEmenta)
+    apenas para as proposições que entram em exibição, sem mutar tramitacao/novas/requerimentos.
+    """
+    stats = {"chamadas_camara": 0, "chamadas_senado": 0, "com_ementa_detalhada": 0, "com_explicacao_senado": 0, "erros": 0}
+    cache_local: dict[tuple[str, str], dict[str, Any]] = dict(cache_oficiais or {})
+    erros_consec = {"Câmara": 0, "Senado": 0}
+    ultima_chamada = {"Câmara": 0.0, "Senado": 0.0}
+
+    for g in grupos:
+        casa = str(g.get("casa") or "")
+        pid = str(g.get("id") or "")
+        chave = (casa, pid)
+        em = str(g.get("ementa") or "")
+        det_info = cache_local.get(chave)
+
+        if det_info is None and sess is not None and pid and erros_consec.get(casa, 0) < 3:
+            agora = time.time()
+            espera = pausa_seg - (agora - ultima_chamada.get(casa, 0.0))
+            if ultima_chamada.get(casa, 0.0) > 0 and espera > 0:
+                time.sleep(espera)
+            try:
+                if casa == "Câmara":
+                    stats["chamadas_camara"] += 1
+                    ultima_chamada["Câmara"] = time.time()
+                    r = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}", tentativas=2, timeout=30)
+                    dados = (r.get("dados") if isinstance(r, dict) else None) or {}
+                    if str(dados.get("id") or "") == pid:
+                        erros_consec["Câmara"] = 0
+                        det_info = {
+                            "ementaDetalhada": " ".join(str(dados.get("ementaDetalhada") or "").split()),
+                            "keywords": " ".join(str(dados.get("keywords") or "").split()),
+                            "explicacaoEmenta": "",
+                        }
+                        cache_local[chave] = det_info
+                elif casa == "Senado":
+                    stats["chamadas_senado"] += 1
+                    ultima_chamada["Senado"] = time.time()
+                    dp = _get_json(sess, f"{SENADO_API}/processo/{pid}", tentativas=2, timeout=30)
+                    if isinstance(dp, dict) and str(dp.get("id") or "") == pid:
+                        erros_consec["Senado"] = 0
+                        conteudo = dp.get("conteudo") or {}
+                        doc = dp.get("documento") or {}
+                        det_info = {
+                            "ementaDetalhada": "",
+                            "keywords": " ".join(str(doc.get("indexacao") or "").split()),
+                            "explicacaoEmenta": " ".join(str(conteudo.get("explicacaoEmenta") or "").split()),
+                        }
+                        cache_local[chave] = det_info
+            except Exception:
+                stats["erros"] += 1
+                erros_consec[casa] = erros_consec.get(casa, 0) + 1
+
+        em_det = (det_info or {}).get("ementaDetalhada") or ""
+        exp_sen = (det_info or {}).get("explicacaoEmenta") or ""
+        kw = (det_info or {}).get("keywords") or ""
+        texto_of, fonte_of = _escolher_texto_oficial(em, em_det, exp_sen)
+
+        if fonte_of == "ementaDetalhada":
+            stats["com_ementa_detalhada"] += 1
+        elif fonte_of == "explicacaoEmenta":
+            stats["com_explicacao_senado"] += 1
+
+        g["texto_oficial"] = texto_of
+        g["fonte_texto_oficial"] = fonte_of
+        if em_det:
+            g["ementa_detalhada"] = em_det
+        if exp_sen:
+            g["explicacao_ementa"] = exp_sen
+        if kw:
+            g["keywords"] = kw
+
+    return stats
+
+
+def _agrupar_lista_por_proposicao(itens: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    Agrupa eventos da mesma proposição (casa + identificação) em uma única linha,
+    mostrando o último passo do período e resumindo os anteriores em 'anteriores_resumo'.
+    """
+    por_chave: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    ordem_chaves: list[tuple[str, str]] = []
+    for it in itens:
+        chave = (str(it.get("casa") or ""), str(it.get("identificacao") or ""))
+        if chave not in por_chave:
+            por_chave[chave] = []
+            ordem_chaves.append(chave)
+        por_chave[chave].append(it)
+
+    grupos: list[dict[str, Any]] = []
+    for chave in ordem_chaves:
+        evs = por_chave[chave]
+        # Ordena do mais antigo para o mais recente; na mesma data, 'novas' (Proposição apresentada) vem antes de tramitação
+        evs_ord = sorted(
+            evs,
+            key=lambda x: (
+                str(x.get("data_evento") or ""),
+                0 if x.get("bloco") == "novas" else 1,
+                str(x.get("evento") or ""),
+            ),
+        )
+        ultimo = evs_ord[-1]
+        anteriores_partes: list[str] = []
+        vistos_ant: set[str] = set()
+        for ant in reversed(evs_ord[:-1]):
+            ev_a = str(ant.get("evento") or "").strip()
+            org_a = str(ant.get("orgao") or "").strip()
+            rot = f"{ev_a} ({org_a})" if (org_a and org_a != ultimo.get("orgao")) else ev_a
+            if rot and rot not in vistos_ant:
+                vistos_ant.add(rot)
+                anteriores_partes.append(rot)
+
+        temas_unidos: list[str] = []
+        for e in evs_ord:
+            for t in e.get("temas") or []:
+                if t not in temas_unidos:
+                    temas_unidos.append(t)
+
+        grupos.append({
+            "casa": ultimo.get("casa", ""),
+            "id": str(ultimo.get("id") or ""),
+            "sigla": ultimo.get("sigla", ""),
+            "numero": ultimo.get("numero", 0),
+            "ano": ultimo.get("ano", 0),
+            "identificacao": ultimo.get("identificacao", ""),
+            "ementa": ultimo.get("ementa", ""),
+            "texto_oficial": ultimo.get("ementa", ""),
+            "fonte_texto_oficial": "ementa",
+            "evento": ultimo.get("evento", ""),
+            "data_evento": ultimo.get("data_evento", ""),
+            "orgao": ultimo.get("orgao", ""),
+            "anteriores_resumo": ", ".join(anteriores_partes),
+            "eventos_agrupados": len(evs_ord),
+            "bloco_origem": "novas" if all(e.get("bloco") == "novas" for e in evs_ord) else ultimo.get("bloco", "tramitacao"),
+            "temas": temas_unidos,
+            "url": ultimo.get("url", ""),
+        })
+
+    grupos.sort(
+        key=lambda x: (str(x.get("data_evento") or ""), str(x.get("casa") or ""), str(x.get("identificacao") or "")),
+        reverse=True,
+    )
+    return grupos
+
+
+def agrupar_congresso_para_exibicao(
+    tramitacao: list[dict[str, Any]],
+    novas: list[dict[str, Any]],
+    requerimentos: list[dict[str, Any]],
+    cfg: dict[str, Any],
+    sess: requests.Session | None = None,
+    enriquecer_oficiais: bool = True,
+    pausa_seg: float = 1.0,
+    cache_oficiais: dict[tuple[str, str], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """
+    A-102: monta a visão agrupada e filtrada para exibição (painel e e-mail) sem alterar
+    as listas brutas tramitacao, novas e requerimentos que alimentam a base do Boletim.
+    """
+    proposicoes = _agrupar_lista_por_proposicao(list(tramitacao) + list(novas))
+
+    reqs_dentro_raw: list[dict[str, Any]] = []
+    reqs_fora_itens: list[dict[str, Any]] = []
+    contagem_fora: Counter = Counter()
+    for it in requerimentos:
+        entra, cat_fora = _classificar_requerimento_exibicao(it, cfg)
+        if entra:
+            reqs_dentro_raw.append(it)
+        else:
+            contagem_fora[cat_fora] += 1
+            reqs_fora_itens.append({
+                "casa": it.get("casa", ""),
+                "id": str(it.get("id") or ""),
+                "identificacao": it.get("identificacao", ""),
+                "evento": it.get("evento", ""),
+                "orgao": it.get("orgao", ""),
+                "data_evento": it.get("data_evento", ""),
+                "ementa": it.get("ementa", ""),
+                "categoria_fora": cat_fora,
+            })
+
+    requerimentos_exibidos = _agrupar_lista_por_proposicao(reqs_dentro_raw)
+
+    stats_oficiais = {"chamadas_camara": 0, "chamadas_senado": 0, "com_ementa_detalhada": 0, "com_explicacao_senado": 0, "erros": 0}
+    if enriquecer_oficiais:
+        stats_oficiais = _enriquecer_campos_oficiais_exibicao(
+            sess,
+            proposicoes + requerimentos_exibidos,
+            pausa_seg=pausa_seg,
+            cache_oficiais=cache_oficiais,
+        )
+
+    total_fora = sum(contagem_fora.values())
+    partes_fora = [f"{qtd} {cat}" for cat, qtd in contagem_fora.most_common()]
+    if total_fora == 1:
+        texto_fora = f"Outro 1 requerimento fora do recorte: {', '.join(partes_fora)}."
+    elif total_fora > 1:
+        texto_fora = f"Outros {total_fora} requerimentos fora do recorte: {', '.join(partes_fora)}."
+    else:
+        texto_fora = ""
+
+    requerimentos_fora_contagem = {
+        "total": total_fora,
+        "por_categoria": dict(contagem_fora),
+        "texto_resumo": texto_fora,
+    }
+
+    repeticoes_eliminadas = (
+        (len(tramitacao) + len(novas) - len(proposicoes))
+        + (len(reqs_dentro_raw) - len(requerimentos_exibidos))
+    )
+
+    return {
+        "proposicoes": proposicoes,
+        "requerimentos_exibidos": requerimentos_exibidos,
+        "requerimentos_fora_contagem": requerimentos_fora_contagem,
+        "requerimentos_fora_itens": reqs_fora_itens,
+        "repeticoes_eliminadas": repeticoes_eliminadas,
+        "total_linhas_exibidas": len(proposicoes) + len(requerimentos_exibidos),
+        "campos_oficiais_stats": stats_oficiais,
+    }
+
+
 def coletar_congresso_do_dia(
     data_ref: datetime.date | None = None,
     data_inicio: str | None = None,
@@ -1191,6 +1486,15 @@ def coletar_congresso_do_dia(
         falhas.append(f"Senado indisponível ({status_fontes['senado']['erro']})")
 
     agora_iso = datetime.datetime.now().isoformat(timespec="seconds")
+    exibicao = agrupar_congresso_para_exibicao(
+        tramitacao,
+        novas,
+        requerimentos,
+        cfg,
+        sess=sess,
+        enriquecer_oficiais=True,
+        pausa_seg=1.0,
+    )
     resultado = {
         "disponivel": status_fontes["camara"]["ok"] or status_fontes["senado"]["ok"],
         "parcial": bool(falhas) and (status_fontes["camara"]["ok"] or status_fontes["senado"]["ok"]),
@@ -1203,6 +1507,8 @@ def coletar_congresso_do_dia(
         "tramitacao": tramitacao,
         "novas": novas,
         "requerimentos": requerimentos,
+        "exibicao": exibicao,
+        "requerimentos_fora_contagem": exibicao["requerimentos_fora_contagem"],
         "descartados_contagem": dict(descartados),
         "metricas": {
             "total_itens": len(tramitacao) + len(novas) + len(requerimentos),

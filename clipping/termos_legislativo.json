@@ -377,6 +377,14 @@
     "ministro dos transportes",
     "ministro de estado dos transportes"
   ],
+  "agencias_alvo": [
+    "antt",
+    "agencia nacional de transportes terrestres",
+    "antaq",
+    "agencia nacional de transportes aquaviarios",
+    "anac",
+    "agencia nacional de aviacao civil"
+  ],
   "padroes_fiscalizacao": [
     "tribunal de contas da uniao",
     "tcu",
