@@ -1485,6 +1485,7 @@ ORDEM_ORGAOS_ATOS_DIA = [
     "ANTAQ",
     "ANAC",
     "ANP",
+    "Presidência da República",
     "Ministério de Portos e Aeroportos",
     "Ministério dos Transportes",
     "Programa de Parcerias de Investimentos (PPI)",
@@ -1615,7 +1616,8 @@ def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
             linhas_a = []
             for a in grupos[org]:
                 tit = _esc_html_ato(a.get("titulo", ""))
-                em = _esc_html_ato(a.get("ementa", "")) if incluir_ementa else ""
+                texto_em_email = a.get("resumo_email") or a.get("ementa", "")
+                em = _esc_html_ato(texto_em_email) if incluir_ementa else ""
                 lk = _esc_html_ato(a.get("link", "#"))
                 marca = _esc_html_ato(a.get("marca", ""))
                 marca_span = f' <span class="am">{marca}</span>' if marca else ""

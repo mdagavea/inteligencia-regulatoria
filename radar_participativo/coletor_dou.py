@@ -1655,8 +1655,8 @@ def executar_varredura_consultas_modo_sombra(datas: List[str] = None, gravar_acu
 
 
 # ==============================================================================
-# A-055 / DECISÃO 54 / A-077 (DECISÃO 59): LISTA FECHADA DE ATOS DO DIA NO DOU
-# Aprovada por Marcos em 27/11/2026 (nº 35), 08/12/2026 (nº 54) e 09/12/2026 (nº 59).
+# A-055 / DECISÃO 54 / A-077 (DECISÃO 59) / A-100 (DECISÃO 119): LISTA FECHADA DE ATOS DO DIA NO DOU
+# Aprovada por Marcos em 27/11/2026 (nº 35), 08/12/2026 (nº 54), 09/12/2026 (nº 59) e 16/12/2026 (nº 119).
 # Editar somente aqui ao ajustar órgãos ou tipos de ato.
 # ==============================================================================
 LISTA_FECHADA_ATOS_DO_DIA = {
@@ -1689,7 +1689,21 @@ LISTA_FECHADA_ATOS_DO_DIA = {
             "unidade regional",
             "administração e finanças",
         ],
-        "excluir_tipos": ["acórdão", "acordao"],
+        "excluir_tipos": [],
+        # A-100 (Decisão 119): acórdãos da ANTAQ entram nos Atos do dia quando o objeto casa filtro_acordaos_antaq.json
+        # ou os termos extras abaixo, sem alterar o filtro do radar.
+        "acordaos_usar_filtro_radar": True,
+        "acordaos_inclusao_extra_regex": {
+            "tup_tlo_wacc": (
+                r"terminal\s+de\s+uso\s+privado|\btup\b|contrato\s+de\s+ades[aã]o|"
+                r"termo\s+de\s+libera[cç][aã]o\s+de\s+opera[cç][aã]o|\btlo\b|"
+                r"\bwacc\b|custo\s+m[eé]dio\s+ponderado\s+de\s+capital"
+            ),
+        },
+        "acordaos_exclusao_extra_regex": {
+            "erro_material_plural": r"erros?\s+materiai?s?",
+            "processo_fiscalizacao": r"processos?\s+de\s+fiscaliza[cç][aã]o",
+        },
         # A-077 Rodadas 2 e 3 (Decisão 66): excluir deliberações da SOG de autorização de EBN / Termo de Autorização sem termo portuário
         "excluir_sog_ebn_regex": (
             r"empresa\s+brasileira\s+de\s+navega[cç][aã]o|\bebn\b|"
@@ -1747,6 +1761,23 @@ LISTA_FECHADA_ATOS_DO_DIA = {
             r"\blc\s*n?[ºo°]?\s*214/2025\b|"
             r"reforma\s+tribut[aá]ria"
         ),
+        # A-100 (Decisão 119): Portarias Regulatórias (DAVSEC / segurança da aviação civil) da SIA
+        "subunidade_infra_aeroportuaria": [
+            "superintendência de infraestrutura aeroportuária",
+            "superintendencia de infraestrutura aeroportuaria",
+        ],
+        "tipos_infra_aeroportuaria": ["portaria"],
+        "termos_infra_aeroportuaria_regex": (
+            r"portaria\s+regulat[oó]ria|\bdavsec\b|"
+            r"diretriz\s+de\s+seguran[cç]a\s+da\s+avia[cç][aã]o\s+civil|"
+            r"inspe[cç][aã]o\s+de\s+seguran[cç]a|"
+            r"seguran[cç]a\s+da\s+avia[cç][aã]o\s+civil\s+contra\s+atos\s+de\s+interfer[eê]ncia\s+il[ií]cita"
+        ),
+        "excluir_infra_aeroportuaria_regex": (
+            r"aprovar\s+o\s+programa\s+de\s+seguran[cç]a\s+aeroportu[aá]ria|"
+            r"inscri[cç][aã]o\s+de\s+aer[oó]dromo|altera[cç][aã]o\s+cadastral|"
+            r"exclus[aã]o\s+de\s+aer[oó]dromo|certificado\s+operacional\s+de\s+aeroporto"
+        ),
     },
     "ANP": {
         "orgao_exibicao": "ANP",
@@ -1791,6 +1822,20 @@ LISTA_FECHADA_ATOS_DO_DIA = {
         "hierarquia_conselho": ["programa de parcerias de investimentos", "cppi"],
         "hierarquia_decreto": ["atos do poder executivo", "presidência da república"],
         "regex_qualificacao_ppi": r"qualific\w*.*(?:ppi|parcerias\s+de\s+investimentos)|(?:ppi|parcerias\s+de\s+investimentos).*qualific\w*",
+    },
+    # A-100 (Decisão 119): Decretos numerados da Presidência da República sobre infraestrutura de transportes
+    "PRESIDENCIA_DECRETOS": {
+        "orgao_exibicao": "Presidência da República",
+        "hierarquia_contem": ["atos do poder executivo", "presidência da república"],
+        "titulo_regex": r"^decreto\s+n[ºo°]\s*\d",
+        "excluir_inicio_ementa_regex": r"^\(publicado\s+no\s+dou",
+        "termos_obrigatorios_regex": (
+            r"\bportos?\s+(?:organizados?|p[uú]blicos?|mar[ií]timos?|fluviais?)\b|"
+            r"\bsetor\s+portu[aá]ri\w*\b|\bportu[aá]ri[oa]s?\b|"
+            r"\baeroport\w*\b|\baer[oó]drom\w*\b|\bavia[cç][aã]o\s+civil\b|\btransporte\s+a[eé]reo\b|"
+            r"\bhidrovi\w*\b|\bferrovi\w*\b|\brodovi\w*\s+federa(?:l|is)\b|"
+            r"\bconcess[aã]o\s+rodovi[aá]ria\b|\bmalha\s+(?:ferrovi[aá]ria|rodovi[aá]ria)\b"
+        ),
     },
     # A-077 (Decisão 59): Seção 3 — extratos de acordos dos próprios ministérios (MT e MPOR)
     "MPOR_MT_SECAO3": {
@@ -1845,9 +1890,63 @@ _REGEX_CPF_ATO = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\bCPF\b", re.I)
 _REGEX_SEI_ATO = re.compile(r"\b\d{5}\.\d{6}/\d{4}-\d{2}\b|\bSEI\b", re.I)
 
 
-def _sanitizar_ementa_ato_dia(titulo: str, content: str) -> Tuple[str, bool]:
+def _extrair_objeto_acordao_antaq(texto_completo: str, content: str = "") -> Tuple[str, bool]:
+    """
+    Extrai a frase do objeto de um acórdão da ANTAQ ('tratam d[eaoas]+ ... ACORDAM'),
+    com a mesma expressão do radar. Retorna (objeto, achou_tratam_de).
+    Quando não encontra 'tratam de', usa a primeira linha (sem cabeçalho de processo/interessado/relator).
+    """
+    txt = re.sub(r"\s+", " ", (texto_completo or content or "").strip())
+    m_obj = re.search(
+        r"tratam\s+d[eaoas]+\s+(.*?)(?=,\s*ACORDAM|\.\s*ACORDAM|\s*ACORDAM|$)",
+        txt,
+        re.I,
+    )
+    if m_obj:
+        obj = re.sub(r"[\.,]?\s*ACORDAM.*$", "", m_obj.group(1), flags=re.I).strip()
+        if obj:
+            return obj, True
+    fb = extrair_primeira_linha(content or txt)
+    # Remove cabeçalhos numerados (1. Processo / 2. Interessado / 3. Relator / 4. Unidade Técnica) para não vazar nome de pessoa física
+    fb_limpo = re.sub(
+        r"^.*?\b(?:5\.\s*Ac[oó]rd[aã]o\s*:|ACORDAM\b)",
+        "",
+        fb,
+        flags=re.I,
+    ).strip(" -–:.")
+    if fb_limpo and len(fb_limpo) >= 12:
+        return fb_limpo, False
+    fb_sem_meta = re.sub(
+        r"\b(?:1\.\s*Processo|2\.\s*Interessad[oa]s?|3\.\s*Relator[a]?|4\.\s*Unidade\s+T[eé]cnica)\s*:[^0-9]*?(?=\b[2-5]\.|$)",
+        " ",
+        fb,
+        flags=re.I,
+    )
+    fb_sem_meta = re.sub(r"\s{2,}", " ", fb_sem_meta).strip(" -–:.")
+    return fb_sem_meta, False
+
+
+def _truncar_fim_palavra(texto: str, limite: int, sufixo: str = "...") -> str:
+    """Trunca texto em limite de caracteres sem cortar no meio de palavra."""
+    t = re.sub(r"\s+", " ", (texto or "").strip())
+    if len(t) <= limite:
+        return t
+    corte = max(1, limite - len(sufixo))
+    pedaco = t[:corte]
+    if " " in pedaco and (corte < len(t) and not t[corte].isspace()):
+        pedaco = pedaco.rsplit(" ", 1)[0]
+    pedaco = pedaco.rstrip(" ,;:-–")
+    return pedaco + sufixo
+
+
+def _sanitizar_ementa_ato_dia(
+    titulo: str,
+    content: str,
+    eh_acordao_antaq: bool = False,
+) -> Tuple[str, bool]:
     """
     Extrai ementa/primeira linha literal removendo ou omitindo trechos com CNPJ, CPF ou número/menção SEI.
+    Para acórdãos da ANTAQ (A-100 / Decisão 119), usa a frase do objeto sem processo/interessado/relator.
     Retorna (ementa_limpa, teve_dado_sensivel_removido).
     """
     txt = re.sub(r"\s+", " ", (content or "").strip())
@@ -1855,40 +1954,44 @@ def _sanitizar_ementa_ato_dia(titulo: str, content: str) -> Tuple[str, bool]:
         txt = txt[len(titulo):].strip(" -–:.")
 
     ementa = ""
-    # A-077 Rodada 2: prioriza ementa explícita antes do preâmbulo ou o Art. 1º após delibera:/resolve:/decide:
-    # (evita que extrair_objeto_ementa_literal capture datas citadas no meio de atos longos sem 'resolve:', como a Deliberação ANTT 341/2026)
-    m_pre = re.search(
-        r"\b(?:[OA]\s+(?:SUPERINTENDENTE|DIRETORIA|DIRETOR|MINISTR[OA]|SECRET[ÁA]RI[OA]|PRESIDENTE)|"
-        r"A\s+Diretoria\s+Colegiada)\b",
-        txt,
-        re.I,
-    )
-    if m_pre and m_pre.start() >= 15:
-        cand_em = txt[:m_pre.start()].strip(" -–:.")
-        if len(cand_em) >= 15 and not re.match(r"^(?:Processo|No\s+uso)\b", cand_em, re.I):
-            ementa = cand_em
+    if eh_acordao_antaq:
+        obj_ac, _ = _extrair_objeto_acordao_antaq(txt, txt)
+        if obj_ac and len(obj_ac.strip(" .")) >= 12:
+            ementa = obj_ac
+    else:
+        # A-077 Rodada 2 / A-100 (VICE-PRESIDENTE): prioriza ementa explícita antes do preâmbulo ou o Art. 1º após delibera:/resolve:/decide:
+        m_pre = re.search(
+            r"\b(?:[OA]\s+(?:SUPERINTENDENTE|DIRETORIA|DIRETOR|MINISTR[OA]|SECRET[ÁA]RI[OA]|(?:VICE-)?PRESIDENTE)|"
+            r"A\s+Diretoria\s+Colegiada)\b",
+            txt,
+            re.I,
+        )
+        if m_pre and m_pre.start() >= 15:
+            cand_em = txt[:m_pre.start()].strip(" -–:.")
+            if len(cand_em) >= 15 and not re.match(r"^(?:Processo|No\s+uso)\b", cand_em, re.I):
+                ementa = cand_em
 
-    if not ementa:
-        m_disp = re.search(r"\b(?:delibera|resolve|decide)\s*:\s*(.+)", txt, re.I)
-        if m_disp:
-            resto = m_disp.group(1).strip()
-            m_fim = re.search(r"(?:\.?\s*Art\.\s*2[ºo°]|\.?\s*Par[áa]grafo\s+[úu]nico)", resto, re.I)
-            cand_art = resto[:m_fim.start()].strip() if m_fim else resto[:320].strip()
-            if len(cand_art) >= 15:
-                ementa = cand_art
+        if not ementa:
+            m_disp = re.search(r"\b(?:delibera|resolve|decide)\s*:\s*(.+)", txt, re.I)
+            if m_disp:
+                resto = m_disp.group(1).strip()
+                m_fim = re.search(r"(?:\.?\s*Art\.\s*2[ºo°]|\.?\s*Par[áa]grafo\s+[úu]nico)", resto, re.I)
+                cand_art = resto[:m_fim.start()].strip() if m_fim else resto[:320].strip()
+                if len(cand_art) >= 15:
+                    ementa = cand_art
 
-    if not ementa or len(ementa.strip(" .")) < 12:
-        ementa = extrair_objeto_ementa_literal(txt) if txt else ""
-    if not ementa or len(ementa.strip(" .")) < 12:
-        ementa = extrair_primeira_linha(txt) if txt else ""
+        if not ementa or len(ementa.strip(" .")) < 12:
+            ementa = extrair_objeto_ementa_literal(txt) if txt else ""
+        if not ementa or len(ementa.strip(" .")) < 12:
+            ementa = extrair_primeira_linha(txt) if txt else ""
 
-    # Se a extração trouxe o preâmbulo inteiro com número de processo/CNPJ, tenta pegar após 'resolve:' / 'delibera:'
-    if _REGEX_CNPJ_ATO.search(ementa) or _REGEX_CPF_ATO.search(ementa) or _REGEX_SEI_ATO.search(ementa):
-        m_art = re.search(r"(?:resolve|delibera|autoriza|aprova|torna\s+p[uú]blic\w+|concede)\s*:?\s*(.+)", txt, re.I)
-        if m_art:
-            cand = m_art.group(1).strip()
-            if len(cand) >= 12 and not (_REGEX_CNPJ_ATO.search(cand) or _REGEX_CPF_ATO.search(cand) or _REGEX_SEI_ATO.search(cand)):
-                ementa = cand[:280].strip()
+        # Se a extração trouxe o preâmbulo inteiro com número de processo/CNPJ, tenta pegar após 'resolve:' / 'delibera:'
+        if _REGEX_CNPJ_ATO.search(ementa) or _REGEX_CPF_ATO.search(ementa) or _REGEX_SEI_ATO.search(ementa):
+            m_art = re.search(r"\b(?:resolve|delibera|autoriza|aprova|torna\s+p[uú]blic\w+|concede)\s*:?\s*(.+)", txt, re.I)
+            if m_art:
+                cand = m_art.group(1).strip()
+                if len(cand) >= 12 and not (_REGEX_CNPJ_ATO.search(cand) or _REGEX_CPF_ATO.search(cand) or _REGEX_SEI_ATO.search(cand)):
+                    ementa = _truncar_fim_palavra(cand, 280, "...")
 
     teve_sensivel = bool(
         _REGEX_CNPJ_ATO.search(ementa) or _REGEX_CPF_ATO.search(ementa) or _REGEX_SEI_ATO.search(ementa)
@@ -1900,7 +2003,13 @@ def _sanitizar_ementa_ato_dia(titulo: str, content: str) -> Tuple[str, bool]:
         limpo = _REGEX_CNPJ_ATO.sub("", limpo)
         limpo = _REGEX_CPF_ATO.sub("", limpo)
         limpo = re.sub(r",?\s*(?:Processo\s*(?:n[ºo°]?)?\s*)?\d{5}\.\d{6}/\d{4}-\d{2}\s*[,;.]?", " ", limpo, flags=re.I)
-        limpo = re.sub(r"\bSEI\b[^,.;]*", "", limpo, flags=re.I)
+        limpo = re.sub(r"\(\s*SEI\b[^)]*\)", "", limpo, flags=re.I)
+        limpo = re.sub(r"\bSEI\b[^,.;)]*", "", limpo, flags=re.I)
+        # Limpa parênteses vazios ou órfãos após remoção de SEI/CNPJ/CPF (A-100)
+        limpo = re.sub(r"\(\s*[,;:\.\-]*\s*\)", "", limpo)
+        limpo = re.sub(r"\(\s*([,.;:])", r"\1", limpo)
+        limpo = re.sub(r"\(\s*$", "", limpo)
+        limpo = re.sub(r"\s+([,.;:])", r"\1", limpo)
         limpo = re.sub(r"\s{2,}", " ", limpo).strip(" ,;:-")
         # Verificação final estrita: nunca vaza CNPJ, CPF ou SEI
         if _REGEX_CNPJ_ATO.search(limpo) or _REGEX_CPF_ATO.search(limpo) or _REGEX_SEI_ATO.search(limpo):
@@ -1910,7 +2019,7 @@ def _sanitizar_ementa_ato_dia(titulo: str, content: str) -> Tuple[str, bool]:
     if len(ementa.strip(" .")) < 12:
         return "", teve_sensivel
     if len(ementa) > 280:
-        ementa = ementa[:277].rstrip() + "..."
+        ementa = _truncar_fim_palavra(ementa, 280, "...")
     return ementa, teve_sensivel
 
 
@@ -2082,11 +2191,25 @@ def _montar_ato_dia(
     titulo_limpo = re.sub(r"\s{2,}", " ", titulo_limpo).strip()
 
     texto_para_ementa = it.get("texto_integral") or (it.get("content") or "")
-    ementa_limpa, teve_sensivel = _sanitizar_ementa_ato_dia(titulo_limpo, texto_para_ementa)
-    return {
+    tipo_ato = (it.get("artType") or "").strip()
+    eh_acordao_antaq = (
+        orgao_escolhido == "ANTAQ"
+        and (
+            "acórdão" in tipo_ato.lower()
+            or "acordao" in tipo_ato.lower()
+            or "acórdão" in titulo_limpo.lower()
+            or "acordao" in titulo_limpo.lower()
+        )
+    )
+    ementa_limpa, teve_sensivel = _sanitizar_ementa_ato_dia(
+        titulo_limpo,
+        texto_para_ementa,
+        eh_acordao_antaq=eh_acordao_antaq,
+    )
+    ato_dict = {
         "orgao": orgao_escolhido,
         "orgao_detalhe": (it.get("hierarchyStr") or "").strip(),
-        "tipo": (it.get("artType") or "").strip(),
+        "tipo": tipo_ato,
         "titulo": titulo_limpo,
         "ementa": ementa_limpa,
         "link": url_oficial,
@@ -2095,6 +2218,9 @@ def _montar_ato_dia(
         "id_ato": (it.get("urlTitle") or "").strip(),
         "marca": marca,
     }
+    if eh_acordao_antaq and ementa_limpa:
+        ato_dict["resumo_email"] = _truncar_fim_palavra(ementa_limpa, 160, "…")
+    return ato_dict
 
 
 def _filtrar_itens_secao1_atos_do_dia(
@@ -2112,15 +2238,31 @@ def _filtrar_itens_secao1_atos_do_dia(
     cfg_anp = LISTA_FECHADA_ATOS_DO_DIA["ANP"]
     cfg_min = LISTA_FECHADA_ATOS_DO_DIA["MPOR_MT"]
     cfg_ppi = LISTA_FECHADA_ATOS_DO_DIA["PPI"]
+    cfg_dec = LISTA_FECHADA_ATOS_DO_DIA["PRESIDENCIA_DECRETOS"]
 
     rgx_antt_sup = re.compile(cfg_antt["termos_superintendencia_regex"], re.I)
     rgx_antaq_ebn = re.compile(cfg_antaq["excluir_sog_ebn_regex"], re.I)
     rgx_antaq_port = re.compile(cfg_antaq["proteger_sog_portuario_regex"], re.I)
+    rgx_antaq_ac_inc_extra = {
+        k: re.compile(v, re.I) for k, v in cfg_antaq.get("acordaos_inclusao_extra_regex", {}).items()
+    }
+    rgx_antaq_ac_exc_extra = {
+        k: re.compile(v, re.I) for k, v in cfg_antaq.get("acordaos_exclusao_extra_regex", {}).items()
+    }
     rgx_anac_termos = re.compile(cfg_anac["termos_obrigatorios_regex"], re.I)
     rgx_anac_reg = re.compile(cfg_anac["termos_aviacao_regional_regex"], re.I)
+    rgx_anac_sia_termos = re.compile(cfg_anac["termos_infra_aeroportuaria_regex"], re.I)
+    rgx_anac_sia_exc = re.compile(cfg_anac["excluir_infra_aeroportuaria_regex"], re.I)
     rgx_anp_termos = re.compile(cfg_anp["termos_obrigatorios_regex"], re.I)
     rgx_min_termos = re.compile(cfg_min["termos_obrigatorios_regex"], re.I)
     rgx_ppi_qual = re.compile(cfg_ppi["regex_qualificacao_ppi"], re.I)
+    rgx_dec_tit = re.compile(cfg_dec["titulo_regex"], re.I)
+    rgx_dec_ex_ini = re.compile(cfg_dec["excluir_inicio_ementa_regex"], re.I)
+    rgx_dec_termos = re.compile(cfg_dec["termos_obrigatorios_regex"], re.I)
+    rgx_dec_pre = re.compile(
+        r"\bO\s+(?:VICE-)?PRESIDENTE\s+DA\s+REP[ÚU]BLICA\b|\bD\s*E\s*C\s*R\s*E\s*T\s*A\s*:",
+        re.I,
+    )
 
     atos: List[Dict[str, Any]] = []
     descartados = Counter()
@@ -2165,8 +2307,35 @@ def _filtrar_itens_secao1_atos_do_dia(
         # 2. ANTAQ
         elif any(k in hl for k in cfg_antaq["hierarquia_contem"]):
             orgao_rastreio = "ANTAQ"
+            eh_acordao_antaq = (
+                "acórdão" in tl or "acordao" in tl or "acórdão" in tit_l or "acordao" in tit_l
+            )
             if any(ex in hl for ex in cfg_antaq["excluir_hierarquia"]):
                 motivo_fora = "unidade_regional_ou_fiscalizacao"
+            elif eh_acordao_antaq and cfg_antaq.get("acordaos_usar_filtro_radar"):
+                obj_ac, achou_tratam = _extrair_objeto_acordao_antaq(texto_completo, content)
+                regra_exc = None
+                for e_nome, rgx_e in REGEX_ANTAQ_EXCLUSOES.items():
+                    if rgx_e.search(obj_ac):
+                        regra_exc = e_nome
+                        break
+                if not regra_exc:
+                    for e_nome, rgx_e in rgx_antaq_ac_exc_extra.items():
+                        if rgx_e.search(obj_ac):
+                            regra_exc = e_nome
+                            break
+                if regra_exc:
+                    motivo_fora = f"acordao_excluido_{regra_exc}"
+                else:
+                    casou_inc = any(rgx_a.search(obj_ac) for rgx_a in REGEX_ANTAQ_TEMAS.values()) or any(
+                        rgx_a.search(obj_ac) for rgx_a in rgx_antaq_ac_inc_extra.values()
+                    )
+                    if casou_inc:
+                        orgao_escolhido = cfg_antaq["orgao_exibicao"]
+                        if not achou_tratam:
+                            descartados[(orgao_rastreio, "acordao_fallback_primeira_linha")] += 1
+                    else:
+                        motivo_fora = "acordao_sem_tema" if achou_tratam else "acordao_sem_frase_tratam_de"
             elif any(ex in tl or ex in tit_l for ex in cfg_antaq["excluir_tipos"]):
                 motivo_fora = "acordao_tratado_no_radar"
             else:
@@ -2193,10 +2362,11 @@ def _filtrar_itens_secao1_atos_do_dia(
                 else:
                     motivo_fora = "outro_tipo_ou_subunidade"
 
-        # 3. ANAC (Diretoria + A-077: Portaria da Superintendência de Serviços Aéreos sobre aviação regional / LC 214)
+        # 3. ANAC (Diretoria + A-077: SSA aviação regional + A-100: SIA Portarias Regulatórias / DAVSEC)
         elif any(k in hl for k in cfg_anac["hierarquia_contem"]):
             orgao_rastreio = "ANAC"
             eh_ssa = any(sub in hl for sub in cfg_anac["subunidade_aviacao_regional"])
+            eh_sia = any(sub in hl for sub in cfg_anac.get("subunidade_infra_aeroportuaria", []))
             eh_portaria = (
                 any(tp in tl for tp in cfg_anac["tipos_aviacao_regional"])
                 or any(tit_l.startswith(tp) for tp in cfg_anac["tipos_aviacao_regional"])
@@ -2206,6 +2376,13 @@ def _filtrar_itens_secao1_atos_do_dia(
                     orgao_escolhido = cfg_anac["orgao_exibicao"]
                 else:
                     motivo_fora = "superintendencia_sem_termo_regional"
+            elif eh_sia and eh_portaria:
+                if rgx_anac_sia_exc.search(texto_completo[:900]):
+                    motivo_fora = "sia_excluida_rotina"
+                elif rgx_anac_sia_termos.search(f"{titulo} {texto_completo[:900]}"):
+                    orgao_escolhido = cfg_anac["orgao_exibicao"]
+                else:
+                    motivo_fora = "sia_sem_termo_regulatorio"
             elif any(ex in hl for ex in cfg_anac["excluir_hierarquia"]):
                 motivo_fora = "superintendencia_ou_gerencia"
             elif not (
@@ -2257,6 +2434,32 @@ def _filtrar_itens_secao1_atos_do_dia(
             if ("decreto" in tl or "decreto" in tit_l) and rgx_ppi_qual.search(f"{titulo} {content}"):
                 orgao_rastreio = cfg_ppi["orgao_exibicao"]
                 orgao_escolhido = cfg_ppi["orgao_exibicao"]
+            elif "decreto" in tl or "decreto" in tit_l:
+                orgao_rastreio = cfg_dec["orgao_exibicao"]
+                if not rgx_dec_tit.search(titulo):
+                    motivo_fora = "decreto_sem_numero"
+                else:
+                    resto_dec = (
+                        texto_completo[len(titulo):].strip(" -–:.")
+                        if texto_completo.lower().startswith(titulo.lower())
+                        else texto_completo
+                    )
+                    if rgx_dec_ex_ini.search(resto_dec):
+                        motivo_fora = "decreto_republicacao_anexo"
+                    else:
+                        m_pre_dec = rgx_dec_pre.search(resto_dec)
+                        ementa_dec = (
+                            resto_dec[:m_pre_dec.start()].strip()
+                            if m_pre_dec
+                            else resto_dec[:400].strip()
+                        )
+                        if rgx_dec_termos.search(f"{titulo} {ementa_dec}"):
+                            orgao_escolhido = cfg_dec["orgao_exibicao"]
+                        else:
+                            motivo_fora = "decreto_sem_termo_infra"
+            else:
+                orgao_rastreio = cfg_dec["orgao_exibicao"]
+                motivo_fora = "ato_presidencia_nao_decreto"
 
         if not orgao_escolhido:
             if orgao_rastreio and motivo_fora:
