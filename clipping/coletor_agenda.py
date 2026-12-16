@@ -318,6 +318,8 @@ def coletar_agenda_camara(
             temas = list(cls_ev["temas"])
             termos = list(cls_ev["termos"])
             processos_match: list[dict[str, Any]] = []
+            total_itens_pauta = 0
+            outros_itens_pauta: list[str] = []
 
             # Para reuniões deliberativas em comissão potencialmente permitida, lê /pauta
             eh_delib = "deliberativ" in cl.normalizar_texto(tipo) or "votacao" in cl.normalizar_texto(assunto_full)
@@ -330,13 +332,23 @@ def coletar_agenda_camara(
                     rp = _get_com_retry(sess, f"{CAMARA_API}/eventos/{eid}/pauta", headers=HEADERS_API, timeout=20)
                     if rp.status_code == 200:
                         for item in rp.json().get("dados") or []:
-                            prop = item.get("proposicao_") or item.get("proposicaoRelacionada_") or {}
+                            prop_p = item.get("proposicao_") or {}
+                            prop_rel = item.get("proposicaoRelacionada_") or {}
+                            sig_raw = str(prop_p.get("siglaTipo") or "").strip().upper()
+                            # Quando proposicao_ é parecer/substitutivo (PRL/SBT/EMP/RDT) ou sem ano, a proposição principal está em proposicaoRelacionada_
+                            eh_parecer = sig_raw in ("PRL", "SBT", "EMP", "RDT") or not prop_p.get("ano")
+                            prop = prop_rel if (eh_parecer and prop_rel) else (prop_p or prop_rel)
                             sig_p = str(prop.get("siglaTipo") or "").strip()
                             num_p = prop.get("numero")
                             ano_p = prop.get("ano")
-                            ementa_p = str(prop.get("ementa") or item.get("titulo") or "").strip()
+                            ementa_p = str(prop.get("ementa") or prop_p.get("ementa") or item.get("titulo") or "").strip()
                             ident_p = f"{sig_p} {num_p}/{ano_p}".strip() if (sig_p and num_p and ano_p) else str(item.get("titulo") or "").strip()
+                            total_itens_pauta += 1
                             cls_p = cl.classificar_temas(ementa_p, config=cfg, sigla=sig_p)
+                            if not cls_p["casou"] and prop is prop_rel and prop_p.get("ementa"):
+                                cls_alt = cl.classificar_temas(str(prop_p.get("ementa")), config=cfg, sigla=sig_p)
+                                if cls_alt["casou"]:
+                                    cls_p = cls_alt
                             if cls_p["casou"]:
                                 for tm in cls_p["temas"]:
                                     if tm not in temas:
@@ -350,6 +362,8 @@ def coletar_agenda_camara(
                                     "temas": cls_p["temas"],
                                     "termos": cls_p["termos"],
                                 })
+                            elif ident_p and len(outros_itens_pauta) < 10:
+                                outros_itens_pauta.append(ident_p)
                 except Exception:
                     pass
 
@@ -410,6 +424,8 @@ def coletar_agenda_camara(
                 "tipo": tipo or "Reunião",
                 "assunto": assunto_trunc,
                 "processos": processos_match,
+                "total_itens_pauta": total_itens_pauta,
+                "outros_itens_pauta": outros_itens_pauta,
                 "convidados": convidados[:5],
                 "link": link,
                 "temas": temas,
@@ -495,6 +511,8 @@ def coletar_agenda_senado(
             finalidades: list[str] = []
             convidados: list[str] = []
             processos_match: list[dict[str, Any]] = []
+            total_itens_pauta = 0
+            outros_itens_pauta: list[str] = []
             temas: list[str] = []
             termos: list[str] = []
             motivo_base = "sem_termo"
@@ -520,11 +538,27 @@ def coletar_agenda_senado(
                 for it in _garantir_lista(pt.get("itens")):
                     if not isinstance(it, dict):
                         continue
-                    mat = it.get("materia") or it
-                    ident_m = str(mat.get("descricaoIdentificacao") or it.get("identificacao") or "").strip()
-                    em_m = str(mat.get("ementa") or it.get("ementa") or it.get("descricao") or "").strip()
+                    doma = it.get("doma") if isinstance(it.get("doma"), dict) else {}
+                    mat = it.get("materia") if isinstance(it.get("materia"), dict) else (doma or it)
+                    ident_m = str(
+                        mat.get("descricaoIdentificacao")
+                        or it.get("identificacao")
+                        or it.get("nome")
+                        or doma.get("identificacaoPorExtenso")
+                        or ""
+                    ).strip()
+                    em_m = str(
+                        mat.get("ementa")
+                        or doma.get("ementa")
+                        or it.get("ementa")
+                        or it.get("descricao")
+                        or ""
+                    ).strip()
+                    explic_m = str(doma.get("explicacaoEmenta") or "").strip()
+                    texto_item = f"{em_m} {explic_m}".strip() if explic_m else em_m
                     sig_m = ident_m.split()[0] if ident_m else ""
-                    cls_m = cl.classificar_temas(em_m, config=cfg, sigla=sig_m)
+                    total_itens_pauta += 1
+                    cls_m = cl.classificar_temas(texto_item, config=cfg, sigla=sig_m)
                     if cls_m["casou"]:
                         for tm in cls_m["temas"]:
                             if tm not in temas:
@@ -538,6 +572,8 @@ def coletar_agenda_senado(
                             "temas": cls_m["temas"],
                             "termos": cls_m["termos"],
                         })
+                    elif ident_m and len(outros_itens_pauta) < 10:
+                        outros_itens_pauta.append(ident_m)
 
             tipo_str = " / ".join(tipos_parte) if tipos_parte else str((reu.get("tipo") or {}).get("descricao") if isinstance(reu.get("tipo"), dict) else (reu.get("tipo") or "Reunião"))
             assunto_full = " | ".join(finalidades) if finalidades else str(reu.get("titulo") or reu.get("descricao") or tipo_str)
@@ -632,6 +668,8 @@ def coletar_agenda_senado(
                 "tipo": tipo_str,
                 "assunto": assunto_trunc,
                 "processos": processos_match,
+                "total_itens_pauta": total_itens_pauta,
+                "outros_itens_pauta": outros_itens_pauta,
                 "convidados": convidados[:5],
                 "link": link,
                 "temas": temas,
@@ -654,6 +692,198 @@ def coletar_agenda_senado(
             "fonte": "Senado",
             "disponivel": False,
             "aviso_falha": f"Falha na consulta à agenda do Senado ({e})",
+            "eventos": [],
+            "descartados": [],
+            "fora_por_comissao": [],
+            "brutos": [],
+            "total_lidos": 0,
+        }
+
+
+def coletar_agenda_senado_plenario(
+    data_inicio: str,
+    data_fim: str,
+    cfg: dict[str, Any] | None = None,
+    sess: requests.Session | None = None,
+) -> dict[str, Any]:
+    """Coleta sessões deliberativas do Plenário do Senado via /dadosabertos/plenario/agenda/mes/{YYYYMM01}."""
+    cfg = cfg or cl.carregar_termos()
+    sess = sess or cl._criar_sessao()
+    aprovados: list[dict[str, Any]] = []
+    descartados: list[dict[str, Any]] = []
+    brutos: list[dict[str, Any]] = []
+
+    try:
+        d_ini_obj = datetime.date.fromisoformat(data_inicio)
+        d_fim_obj = datetime.date.fromisoformat(data_fim)
+        meses: list[str] = []
+        cur = datetime.date(d_ini_obj.year, d_ini_obj.month, 1)
+        fim_mes = datetime.date(d_fim_obj.year, d_fim_obj.month, 1)
+        while cur <= fim_mes:
+            meses.append(cur.strftime("%Y%m01"))
+            prox_ano = cur.year + (1 if cur.month == 12 else 0)
+            prox_mes = 1 if cur.month == 12 else (cur.month + 1)
+            cur = datetime.date(prox_ano, prox_mes, 1)
+
+        sessoes_lidas: list[dict[str, Any]] = []
+        for idx_m, mes_str in enumerate(meses):
+            if idx_m > 0:
+                time.sleep(1.0)
+            url = f"{SENADO_API}/plenario/agenda/mes/{mes_str}"
+            resp = _get_com_retry(sess, url, headers=HEADERS_API)
+            if resp.status_code != 200:
+                return {
+                    "fonte": "Senado (Plenário)",
+                    "disponivel": False,
+                    "aviso_falha": f"Senado (/plenario/agenda/mes/{mes_str}) respondeu HTTP {resp.status_code}",
+                    "eventos": [],
+                    "descartados": [],
+                    "fora_por_comissao": [],
+                    "brutos": [],
+                    "total_lidos": 0,
+                }
+            payload = resp.json()
+            sessoes_lidas.extend(
+                _garantir_lista(payload.get("AgendaPlenario", {}).get("Sessoes", {}).get("Sessao"))
+            )
+
+        total_na_janela = 0
+        for s in sessoes_lidas:
+            if not isinstance(s, dict):
+                continue
+            data_iso = str(s.get("Data") or s.get("DataSessao") or "")[:10]
+            if not (data_inicio <= data_iso <= data_fim):
+                continue
+            total_na_janela += 1
+            cod = str(s.get("CodigoSessao") or "").strip()
+            hora = str(s.get("Hora") or s.get("HoraInicio") or "").strip()[:5]
+            tipo_sessao = " ".join(str(s.get("TipoSessao") or "Sessão Plenária").split())
+            situacao = str(s.get("SituacaoSessao") or "").strip()
+            casa_cod = str(s.get("Casa") or "SF").strip().upper()
+            local_sessao = str(s.get("LocalSessao") or "Plenário do Senado Federal").strip()
+            orgao_sigla = "Plenário CN" if casa_cod == "CN" or "conjunta" in cl.normalizar_texto(tipo_sessao) else "Plenário"
+            link = (
+                f"https://www25.senado.leg.br/web/atividade/sessao-plenaria/-/pauta/{cod}"
+                if cod
+                else "https://www25.senado.leg.br/web/atividade/sessao-plenaria"
+            )
+
+            brutos.append({
+                "id": cod,
+                "orgao": orgao_sigla,
+                "data": data_iso,
+                "hora": hora,
+                "tipo": tipo_sessao,
+                "situacao": situacao,
+                "assunto": tipo_sessao,
+                "link": link,
+            })
+
+            if _eh_situacao_cancelada(situacao):
+                descartados.append({
+                    "casa": "Senado",
+                    "orgao": orgao_sigla,
+                    "data": data_iso,
+                    "tipo": tipo_sessao,
+                    "assunto": tipo_sessao,
+                    "motivo": f"situacao:{situacao}",
+                    "link": link,
+                })
+                continue
+
+            mats = _garantir_lista((s.get("Materias") or {}).get("Materia"))
+            if not mats:
+                descartados.append({
+                    "casa": "Senado",
+                    "orgao": orgao_sigla,
+                    "data": data_iso,
+                    "tipo": tipo_sessao,
+                    "assunto": tipo_sessao,
+                    "motivo": "sem_materias_pauta",
+                    "link": link,
+                })
+                continue
+
+            processos_match: list[dict[str, Any]] = []
+            outros_itens_pauta: list[str] = []
+            temas: list[str] = []
+            termos: list[str] = []
+
+            for mat in mats:
+                if not isinstance(mat, dict):
+                    continue
+                sig_m = str(mat.get("SiglaMateria") or "").strip()
+                num_m = str(mat.get("NumeroMateria") or "").lstrip("0") or str(mat.get("NumeroMateria") or "")
+                ano_m = str(mat.get("AnoMateria") or "").strip()
+                ident_m = str(mat.get("DescricaoIdentificacaoMateria") or "").strip()
+                if not ident_m and sig_m and num_m and ano_m:
+                    ident_m = f"{sig_m} {num_m}/{ano_m}"
+                em_m = str(mat.get("Ementa") or mat.get("EmentaMateria") or mat.get("EmentaPapeleta") or "").strip()
+                cls_m = cl.classificar_temas(em_m, config=cfg, sigla=sig_m)
+                if cls_m["casou"]:
+                    for tm in cls_m["temas"]:
+                        if tm not in temas:
+                            temas.append(tm)
+                    for tr in cls_m["termos"]:
+                        if tr not in termos:
+                            termos.append(tr)
+                    processos_match.append({
+                        "identificacao": ident_m or "Matéria em Plenário",
+                        "ementa": cl.truncar_ementa(em_m, 160),
+                        "temas": cls_m["temas"],
+                        "termos": cls_m["termos"],
+                    })
+                elif ident_m and len(outros_itens_pauta) < 10:
+                    outros_itens_pauta.append(ident_m)
+
+            if not temas:
+                descartados.append({
+                    "casa": "Senado",
+                    "orgao": orgao_sigla,
+                    "data": data_iso,
+                    "tipo": tipo_sessao,
+                    "assunto": tipo_sessao,
+                    "motivo": "sem_termo",
+                    "link": link,
+                })
+                continue
+
+            aprovados.append({
+                "id_evento": f"SENADO-PLEN-{cod}",
+                "casa": "Senado",
+                "bloco": "Congresso",
+                "orgao_sigla": orgao_sigla,
+                "orgao_nome": local_sessao,
+                "data": data_iso,
+                "hora": hora,
+                "data_hora": f"{data_iso}T{hora}" if hora else data_iso,
+                "tipo": tipo_sessao.title() if tipo_sessao.isupper() else tipo_sessao,
+                "assunto": f"Pauta do {orgao_sigla} ({len(mats)} matérias)",
+                "processos": processos_match,
+                "total_itens_pauta": len(mats),
+                "outros_itens_pauta": outros_itens_pauta,
+                "convidados": [],
+                "link": link,
+                "temas": temas,
+                "termos_casados": list(dict.fromkeys(termos)),
+                "novo": False,
+            })
+
+        return {
+            "fonte": "Senado (Plenário)",
+            "disponivel": True,
+            "aviso_falha": "",
+            "eventos": aprovados,
+            "descartados": descartados,
+            "fora_por_comissao": [],
+            "brutos": brutos,
+            "total_lidos": total_na_janela,
+        }
+    except Exception as e:
+        return {
+            "fonte": "Senado (Plenário)",
+            "disponivel": False,
+            "aviso_falha": f"Falha na consulta à agenda do Plenário do Senado ({e})",
             "eventos": [],
             "descartados": [],
             "fora_por_comissao": [],
@@ -1132,7 +1362,7 @@ _TIPOS_EVENTO_SETOR = (
     ("Reunião de Diretoria", ("reuniao de diretoria", "reuniao deliberativa", "reuniao ordinaria da diretoria", "diretoria colegiada", "pauta da reuniao")),
     ("Audiência / Sessão Pública", ("audiencia publica", "sessao publica", "consulta publica", "tomada de subsidio", "tomada de subsidios")),
     ("Assinatura / Acordo", ("assinatura", "acordo de cooperacao", "celebra acordo", "celebram acordo", "cerimonia da agenda", "cerimonia de assinatura")),
-    ("Seminário / Evento", ("seminario", "forum", "workshop", "apresenta estudos", "agenda conectar", "congresso")),
+    ("Seminário / Evento", ("seminario", "forum", "workshop", "apresenta estudos", "agenda conectar", "congresso", "lancamento", "sera apresentado", "sera apresentada", "apresentacao do diagnostico")),
 )
 
 _EXCLUSOES_EVENTO_SETOR = (
@@ -1232,6 +1462,23 @@ def extrair_data_evento_texto(texto: str, data_ref_iso: str, permitir_passado: b
             return None, "", "dia_semana_incompativel"
         return d_res.isoformat(), hora, "relativa_semana_dia"
 
+    # 1b. intervalo '<d1> a <d2> de <mes> [de <ano>]' ou 'entre os dias <d1> e <d2> de <mes>'
+    pat_interv = re.search(
+        r"\b(?:entre os dias\s+|dias?\s+)?(\d{1,2})\s*(?:a|e)\s*\d{1,2}\s+de\s+"
+        r"(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
+        r"(?:\s+de\s+(202\d))?\b",
+        tn,
+    )
+    if pat_interv:
+        dia_num = int(pat_interv.group(1))
+        mes_num = _MESES_PT_MAP[pat_interv.group(2)]
+        ano_num = int(pat_interv.group(3)) if pat_interv.group(3) else (ref.year + 1 if mes_num < ref.month - 6 else ref.year)
+        try:
+            d_res = datetime.date(ano_num, mes_num, dia_num)
+            return d_res.isoformat(), hora, "data_intervalo"
+        except ValueError:
+            pass
+
     # 2. 'dia <d> de <mes> [de <ano>]' ou '<d> de <mes> [de <ano>]'
     pat_mes = re.search(
         r"\b(?:dia\s+)?(\d{1,2})\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
@@ -1328,6 +1575,8 @@ _ALVOS_ANTAQ_LEITURA_CORPO = (
     "/antaq/++api++/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento",
 )
 MAX_PAGINAS_ANTAQ_CORPO = 12
+MAX_PAGINAS_MPOR_CORPO = 4
+_GATILHOS_CORPO_MPOR = ("evento vai reunir", "lancamento", "forum")
 
 
 def _url_api_antaq(url_item: str) -> str:
@@ -1492,7 +1741,7 @@ def coletar_eventos_govbr_setor(
     cfg = cfg or cl.carregar_termos()
     sess = sess or cl._criar_sessao()
     alvos = [
-        ("MPOR", "Ministério de Portos e Aeroportos", "https://www.gov.br/portos-e-aeroportos/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
+        ("MPOR", "Ministério de Portos e Aeroportos", "https://www.gov.br/portos-e-aeroportos/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=60"),
         ("MT", "Ministério dos Transportes", "https://www.gov.br/transportes/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
         ("ANTAQ", "Agência Nacional de Transportes Aquaviários", "https://www.gov.br/antaq/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
         ("ANAC", "Agência Nacional de Aviação Civil", "https://www.gov.br/anac/++api++/pt-br/@search?portal_type=News+Item&sort_on=effective&sort_order=descending&b_size=40"),
@@ -1507,6 +1756,7 @@ def coletar_eventos_govbr_setor(
     sem_data_count = 0
     orgaos_ok = 0
     paginas_antaq_abertas = 0
+    paginas_mpor_abertas = 0
     parou_por_429 = False
 
     for sigla, nome_org, url_api in alvos:
@@ -1542,7 +1792,11 @@ def coletar_eventos_govbr_setor(
             total_lidos += 1
 
             tipo_ev, mot_tipo = _classificar_tipo_evento_setor(tit, desc)
-            if not tipo_ev:
+            gatilho_corpo_mpor = (
+                sigla == "MPOR"
+                and any(k in cl.normalizar_texto(f"{tit} {desc}") for k in _GATILHOS_CORPO_MPOR)
+            )
+            if not tipo_ev and not (mot_tipo == "sem_tipo_evento" and gatilho_corpo_mpor):
                 descartados.append({"orgao": sigla, "titulo": tit, "motivo": mot_tipo})
                 continue
 
@@ -1570,6 +1824,41 @@ def coletar_eventos_govbr_setor(
                         mot_dt = "sem_data_evento_corpo"
                 else:
                     mot_dt = "sem_data_evento_corpo"
+            elif (
+                (not data_ev or not tipo_ev)
+                and gatilho_corpo_mpor
+                and ((not data_ev and mot_dt == "sem_data_evento") or (data_ev and data_inicio <= data_ev <= data_fim))
+                and not parou_por_429
+                and aid_bruto
+                and paginas_mpor_abertas < MAX_PAGINAS_MPOR_CORPO
+            ):
+                paginas_mpor_abertas += 1
+                url_mpor_api = (
+                    aid_bruto
+                    if "/++api++/" in aid_bruto
+                    else aid_bruto.replace("/portos-e-aeroportos/pt-br/", "/portos-e-aeroportos/++api++/pt-br/", 1)
+                )
+                st_p, txt_p, err_p = _http_get_govbr_json(url_mpor_api, sess=sess, timeout=18)
+                if st_p == 429:
+                    parou_por_429 = True
+                    avisos.append(f"{sigla} (corpo MPOR): {err_p}")
+                elif st_p == 200 and txt_p:
+                    try:
+                        obj_p = json.loads(txt_p)
+                        linhas_p = _extrair_linhas_corpo_govbr_json(obj_p)
+                        texto_corpo = " ".join(linhas_p[:12])
+                        if not tipo_ev:
+                            tipo_ev, mot_tipo = _classificar_tipo_evento_setor(tit, f"{desc} {texto_corpo}")
+                        if not data_ev:
+                            data_ev, hora_ev, mot_dt_c = extrair_data_evento_texto(texto_corpo, dt_pub)
+                            if data_ev:
+                                mot_dt = f"corpo_mpor:{mot_dt_c}"
+                    except Exception:
+                        pass
+
+            if not tipo_ev:
+                descartados.append({"orgao": sigla, "titulo": tit, "motivo": mot_tipo})
+                continue
 
             if not data_ev:
                 if mot_dt in ("sem_data_evento", "sem_data_evento_corpo", "somente_prazo_contribuicoes"):
@@ -1859,6 +2148,31 @@ def _carregar_ids_agenda_edicao_anterior(
         return set()
 
 
+def _resumir_descartados_por_motivo(fontes: dict[str, Any]) -> dict[str, Any]:
+    """Resume a contagem de descartados por motivo em cada fonte (sem dados pessoais)."""
+    resumo: dict[str, Any] = {}
+    for nome_f, dados_f in (fontes or {}).items():
+        if not isinstance(dados_f, dict):
+            continue
+        desc = dados_f.get("descartados") or []
+        cont_mot: dict[str, int] = {}
+        por_org: dict[str, dict[str, int]] = {}
+        for d in desc:
+            if not isinstance(d, dict):
+                continue
+            mot = str(d.get("motivo") or "outro").strip() or "outro"
+            cont_mot[mot] = cont_mot.get(mot, 0) + 1
+            if nome_f == "govbr_setor":
+                org = str(d.get("orgao") or "OUTRO").strip() or "OUTRO"
+                por_org.setdefault(org, {})
+                por_org[org][mot] = por_org[org].get(mot, 0) + 1
+        bloco_res: dict[str, Any] = {"total": len(desc), "motivos": cont_mot}
+        if por_org:
+            bloco_res["por_orgao"] = por_org
+        resumo[nome_f] = bloco_res
+    return resumo
+
+
 def coletar_agenda_proximos_dias(
     data_inicio: str | None = None,
     data_fim: str | None = None,
@@ -1883,16 +2197,19 @@ def coletar_agenda_proximos_dias(
 
     res_camara = coletar_agenda_camara(d_ini, d_fim, cfg=cfg, sess=sess)
     res_senado = coletar_agenda_senado(d_ini, d_fim, cfg=cfg, sess=sess)
+    time.sleep(1.0)
+    res_senado_plen = coletar_agenda_senado_plenario(d_ini, d_fim, cfg=cfg, sess=sess)
     res_tcu = coletar_agenda_tcu(d_ini, d_fim, cfg=cfg, sess=sess)
     res_stf = coletar_agenda_stf(d_ini, d_fim, cfg=cfg, sess=sess)
 
     fontes: dict[str, Any] = {
         "camara": res_camara,
         "senado": res_senado,
+        "senado_plenario": res_senado_plen,
         "tcu": res_tcu,
         "stf": res_stf,
     }
-    lista_fontes_ordem = [res_stf, res_tcu, res_camara, res_senado]
+    lista_fontes_ordem = [res_stf, res_tcu, res_camara, res_senado, res_senado_plen]
 
     res_govbr = None
     res_dou = None
@@ -1954,6 +2271,8 @@ def coletar_agenda_proximos_dias(
             sig = str(ev_g.get("orgao_sigla") or ev_g.get("casa") or "OUTRO").strip() or "OUTRO"
             executivo_por_orgao[sig] = executivo_por_orgao.get(sig, 0) + 1
 
+    descartados_por_motivo = _resumir_descartados_por_motivo(fontes)
+
     return {
         "disponivel": alguma_disponivel,
         "parcial": alguma_disponivel and bool(avisos_falha),
@@ -1964,12 +2283,15 @@ def coletar_agenda_proximos_dias(
         "aviso_falha": " | ".join(avisos_falha),
         "eventos": eventos,
         "fora_por_comissao": fora_por_comissao,
+        "descartados_por_motivo": descartados_por_motivo,
         "por_fonte": fontes,
         "metricas": {
             "total_eventos": len(eventos),
             "novos": sum(1 for e in eventos if e.get("novo")),
             "camara": len(res_camara.get("eventos") or []),
-            "senado": len(res_senado.get("eventos") or []),
+            "senado": len(res_senado.get("eventos") or []) + len(res_senado_plen.get("eventos") or []),
+            "senado_comissoes": len(res_senado.get("eventos") or []),
+            "senado_plenario": len(res_senado_plen.get("eventos") or []),
             "tcu": len(res_tcu.get("eventos") or []),
             "stf": len(res_stf.get("eventos") or []),
             "govbr_setor": len(res_govbr.get("eventos") or []) if res_govbr else 0,
@@ -2018,6 +2340,7 @@ def anexar_agenda_no_diagnostico(caminho_diag: Path | str, agenda: dict[str, Any
             "fora_por_comissao": int(m.get("fora_por_comissao") or 0),
             "paginas_antaq_abertas": int(m.get("paginas_antaq_abertas") or 0),
             "avisos": avisos_limpos,
+            "descartados_por_motivo": (agenda or {}).get("descartados_por_motivo") or {},
         }
         arq.write_bytes((json.dumps(dados, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
         return True

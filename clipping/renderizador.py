@@ -1884,15 +1884,22 @@ def render_secao_agenda(agenda):
                     meta_partes = [p for p in (hora, org_sig, tipo) if p]
                     meta_str = " · ".join(meta_partes)
                     procs = ev.get("processos") or []
+                    total_pauta = int(ev.get("total_itens_pauta") or 0)
+                    outros_pauta = ev.get("outros_itens_pauta") or []
                     procs_html = ""
                     if procs:
                         linhas_p = [
                             f"<li><strong>{_esc_html_ato(p.get('identificacao') or '')}</strong>: "
                             f"{_esc_html_ato(_truncar_ementa_congresso(p.get('ementa') or '', 150))}</li>"
-                            for p in procs[:5]
+                            for p in procs
                         ]
-                        mais_p = f"<li>+{len(procs) - 5} processo(s)/matéria(s) na pauta</li>" if len(procs) > 5 else ""
-                        procs_html = f'<ul style="margin:4px 0 0 18px;padding:0;font-size:12px;color:#4B463D;">{"".join(linhas_p)}{mais_p}</ul>'
+                        n_outros = max(0, total_pauta - len(procs)) if total_pauta > len(procs) else len(outros_pauta)
+                        outros_li = ""
+                        if n_outros > 0:
+                            amostra = ", ".join(_esc_html_ato(x) for x in outros_pauta[:4])
+                            sufixo = f" (ex.: {amostra})" if amostra else ""
+                            outros_li = f'<li style="color:#6B6457;">+ outros {n_outros} item(ns) na pauta{sufixo}</li>'
+                        procs_html = f'<ul style="margin:4px 0 0 18px;padding:0;font-size:12px;color:#4B463D;">{"".join(linhas_p)}{outros_li}</ul>'
                     convs = ev.get("convidados") or []
                     conv_html = ""
                     if convs:
@@ -1969,7 +1976,12 @@ def render_secao_agenda_email(agenda, incluir_detalhes=True):
                         procs = ev.get("processos") or []
                         if procs:
                             p_txt = "; ".join(_esc_html_ato(p.get("identificacao") or "") for p in procs[:4])
-                            detalhe_div = f'<div class="ae">Pauta: {p_txt}</div>'
+                            total_pauta = int(ev.get("total_itens_pauta") or 0)
+                            n_extra_match = max(0, len(procs) - 4)
+                            n_outros = max(0, total_pauta - len(procs)) if total_pauta > len(procs) else 0
+                            n_rest = n_extra_match + n_outros
+                            suf_p = f" (+{n_rest} na pauta)" if n_rest > 0 else ""
+                            detalhe_div = f'<div class="ae">Pauta: {p_txt}{suf_p}</div>'
                         elif ev.get("convidados"):
                             c_txt = _esc_html_ato("; ".join(ev["convidados"][:2]))
                             detalhe_div = f'<div class="ae">Convidados: {c_txt}</div>'

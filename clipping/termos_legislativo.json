@@ -8,7 +8,41 @@
   "comissoes_alvo_audiencia_com_contexto": ["CMADS", "CPOVOS", "CMA"],
   "comissoes_alvo_prefixos": ["CMMPV", "CPMI"],
   "comissoes_alvo_por_tema": {
-    "CMMC": ["carbono", "energia_petroleo_gas", "licenciamento_comunidades"]
+    "CMMC": ["carbono", "energia_petroleo_gas", "licenciamento_comunidades"],
+    "CTFC": [
+      "portos_aquaviario",
+      "aviacao_aeroportos",
+      "transportes_rodovias_ferrovias",
+      "mobilidade_urbana",
+      "agencias_reguladoras",
+      "infraestrutura_financiamento",
+      "ppp_garantias",
+      "energia_petroleo_gas",
+      "saneamento_cidades",
+      "mineracao",
+      "carbono",
+      "seguros",
+      "ativos_virtuais_tokenizacao",
+      "licenciamento_comunidades",
+      "concessoes_servico_publico"
+    ],
+    "CFFC": [
+      "portos_aquaviario",
+      "aviacao_aeroportos",
+      "transportes_rodovias_ferrovias",
+      "mobilidade_urbana",
+      "agencias_reguladoras",
+      "infraestrutura_financiamento",
+      "ppp_garantias",
+      "energia_petroleo_gas",
+      "saneamento_cidades",
+      "mineracao",
+      "carbono",
+      "seguros",
+      "ativos_virtuais_tokenizacao",
+      "licenciamento_comunidades",
+      "concessoes_servico_publico"
+    ]
   },
   "tcu_unidades_setor": [
     "ministerio de portos e aeroportos",
