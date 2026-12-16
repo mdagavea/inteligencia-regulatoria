@@ -1450,7 +1450,7 @@ def gerar_resumo_whatsapp(dados_curados, data_formatada, processos_recentes=None
     ]
     icones = {
         "infra": ("⚓", "Transportes, Logística & Outorgas"),
-        "estatais": ("🏢", "Estatais vinculadas"),
+        "estatais": ("🏢", "Estatais & Autoridades Portuárias"),
         "internacional": ("🌐", "Infraestrutura Internacional"),
         "energia": ("⚡", "Energia"),
         "seguros": ("🛡️", "Seguros & Grandes Riscos"),
@@ -1967,7 +1967,7 @@ def _montar_html_email_compacto(
     """Monta o HTML enxuto do e-mail com estilos no <head> e sem indentação extra."""
     configs = [
         ("infra", "⚓ Transportes, Logística & Outorgas", "#1F3A5F"),
-        ("estatais", "🏢 Estatais vinculadas", "#7A5230"),
+        ("estatais", "🏢 Estatais & Autoridades Portuárias", "#7A5230"),
         ("internacional", "🌐 Infraestrutura Internacional", "#1E5C78"),
         ("energia", "⚡ Energia", "#5B4B8A"),
         ("seguros", "🛡️ Seguros de Grandes Riscos", "#D2694A"),
@@ -2243,7 +2243,7 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
 
     # 2. Demais verticais (exceto tech) em 2 colunas empilhadas e equilibradas por altura estimada (partição ótima exata)
     configs_meio = [
-        ("estatais", "Estatais vinculadas"),
+        ("estatais", "Estatais & Autoridades Portuárias"),
         ("internacional", "Infraestrutura Internacional"),
         ("energia", "Energia"),
         ("seguros", "Seguros de Grandes Riscos"),

@@ -104,6 +104,7 @@ FUSO_BRT = timezone(timedelta(hours=-3))
 ULTIMOS_DESCARTADOS_ANTIGOS = []
 ULTIMO_STATUS_FEEDS_DIRETOS = []
 ULTIMO_DIAGNOSTICO_VIP = {}
+ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS = []
 
 
 def obter_descartados_antigos():
@@ -119,6 +120,11 @@ def obter_status_feeds_diretos():
 def obter_diagnostico_vip():
     """Retorna cópia da métrica de vagas com tema da busca VIP por vertical (A-062)."""
     return {k: dict(v) for k, v in ULTIMO_DIAGNOSTICO_VIP.items()}
+
+
+def obter_diagnostico_estatais_delegadas():
+    """Retorna cópia do diagnóstico por consulta das autoridades portuárias delegadas (A-098)."""
+    return [dict(it) for it in ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS]
 
 
 def _normalizar_texto_vip(s):
@@ -1798,9 +1804,9 @@ def fetch_gmail_newsletters(max_items=12):
 
 def _carregar_queries_estatais(tamanho_bloco=2):
     """
-    Carrega os termos de busca das empresas estatais vinculadas ao MPOR a partir de
-    clipping/termos_estatais.json (gerado de ENTIDADES_MONITORADAS_v2.csv, Decisões 57 e 64),
-    agrupando-os em blocos para compor extra_vip_queries sem termos fixos no código.
+    Carrega os termos de busca das empresas estatais vinculadas ao MPOR (`vinculo == 'vinculada_mpor'`)
+    a partir de clipping/termos_estatais.json (Decisões 57, 64, 106, 108 e 109), agrupando-os em
+    blocos para compor extra_vip_queries sem termos fixos no código.
     """
     caminho = os.path.join(os.path.dirname(os.path.abspath(__file__)), "termos_estatais.json")
     if not os.path.exists(caminho):
@@ -1811,6 +1817,8 @@ def _carregar_queries_estatais(tamanho_bloco=2):
             dados = json.load(f)
         termos = []
         for ent in dados.get("entidades", []):
+            if (ent.get("vinculo") or "vinculada_mpor") != "vinculada_mpor":
+                continue
             t = (ent.get("termos_busca") or "").strip()
             if not t:
                 continue
@@ -1827,6 +1835,243 @@ def _carregar_queries_estatais(tamanho_bloco=2):
     except Exception as e:
         print(f"   [Aviso] Falha ao ler lista de estatais ({caminho}): {type(e).__name__}")
         return []
+
+
+_CONTEXTO_ESTATAIS_DELEGADAS_FATOS = (
+    "(porto OR contrato OR arrendamento OR leilão OR obra OR dragagem OR tarifa OR diretoria OR investimento)"
+)
+
+_CONTEXTO_ESTATAIS_DELEGADAS_APURACAO = (
+    '("Polícia Federal" OR "Ministério Público" OR TCU OR CGU OR inquérito OR fraude OR improbidade OR liminar) '
+    "-tráfico -drogas -cocaína"
+)
+
+
+def _carregar_queries_estatais_delegadas(caminho_json=None):
+    """
+    Monta no máximo 8 consultas curtas (<28 palavras sem contar OR) para as autoridades portuárias
+    delegadas (`vinculo == 'porto_delegado'`) lidas de clipping/termos_estatais.json (Decisões 106,
+    108 e 109, A-098): 5 blocos regionais de fatos concretos + 3 blocos de apuração.
+    Retorna lista de tuplas (tipo, nome, query_str).
+    """
+    caminho = caminho_json or os.path.join(os.path.dirname(os.path.abspath(__file__)), "termos_estatais.json")
+    if not os.path.exists(caminho):
+        return []
+    try:
+        with open(caminho, "r", encoding="utf-8") as f:
+            dados = json.load(f)
+    except Exception as e:
+        print(f"   [Aviso] Falha ao ler autoridades delegadas ({caminho}): {type(e).__name__}")
+        return []
+
+    ordem_fatos = ("sul_pr_rs", "sul_sc", "ne", "se_n_sp_ro", "se_n_ap_am")
+    ordem_apuracao = ("sul_pr_rs", "sul_sc", "ne_se_n")
+    por_bloco_fatos = {b: [] for b in ordem_fatos}
+    por_bloco_apur = {b: [] for b in ordem_apuracao}
+
+    def _limpar_termo(t_raw):
+        t = (t_raw or "").strip()
+        if t.startswith("(") and t.endswith(")"):
+            t = t[1:-1].strip()
+        return t
+
+    for ent in dados.get("entidades", []):
+        if (ent.get("vinculo") or "") != "porto_delegado":
+            continue
+        t = _limpar_termo(ent.get("termos_busca"))
+        if not t:
+            continue
+        bf = (ent.get("bloco_fatos") or "").strip()
+        if bf in por_bloco_fatos:
+            por_bloco_fatos[bf].append(t)
+        ba = (ent.get("bloco_apuracao") or "").strip()
+        if ba in por_bloco_apur:
+            por_bloco_apur[ba].append(t)
+
+    consultas = []
+    for bf in ordem_fatos:
+        termos_b = por_bloco_fatos[bf]
+        if not termos_b:
+            continue
+        q = f"({' OR '.join(termos_b)}) {_CONTEXTO_ESTATAIS_DELEGADAS_FATOS}"
+        consultas.append(("estatais_delegadas_fatos", f"delegadas_fatos_{bf}", q))
+
+    for ba in ordem_apuracao:
+        termos_b = por_bloco_apur[ba]
+        if not termos_b:
+            continue
+        # Em apuração, usa o primeiro termo citado de cada entidade quando o bloco completo passaria de 27 palavras
+        q_full = f"({' OR '.join(termos_b)}) {_CONTEXTO_ESTATAIS_DELEGADAS_APURACAO}"
+        if len([w for w in q_full.split() if w.upper() != "OR"]) < 28:
+            q = q_full
+        else:
+            primarios = [t.split(" OR ")[0].strip() for t in termos_b]
+            q = f"({' OR '.join(primarios)}) {_CONTEXTO_ESTATAIS_DELEGADAS_APURACAO}"
+        consultas.append(("estatais_delegadas_apuracao", f"delegadas_apuracao_{ba}", q))
+
+    return consultas[:8]
+
+
+def fetch_estatais_delegadas_news(
+    when="24h",
+    margem_horas=None,
+    pausa_seg=1.0,
+    max_results=8,
+    consultas_override=None,
+    limpar_diagnostico=True,
+):
+    """
+    Executa as até 8 consultas das autoridades portuárias delegadas (5 fatos + 3 apuração)
+    com pausa de 1 s, isolamento de falha por consulta (HTTP 429/403/503, erro de rede ou feed
+    bozo vazio interrompem apenas as consultas restantes das delegadas) e registro em
+    ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS e ULTIMO_DIAGNOSTICO_VIP (A-098, Decisões 106/108/109).
+    """
+    import time
+
+    if limpar_diagnostico:
+        ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS.clear()
+
+    consultas = list(consultas_override) if consultas_override is not None else _carregar_queries_estatais_delegadas()
+    agora_utc = datetime.now(timezone.utc)
+    margem = margem_horas if margem_horas is not None else calcular_margem_horas(when=when, agora_utc=agora_utc)
+    limite_dt = agora_utc - timedelta(hours=margem)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    }
+
+    resultados = []
+    links_vistos = set()
+    interromper = False
+    motivo_interrupcao = ""
+
+    for idx, item_q in enumerate(consultas):
+        if len(item_q) == 4:
+            tipo_q, nome_q, q_str, url_custom = item_q
+        else:
+            tipo_q, nome_q, q_str = item_q
+            url_custom = None
+
+        if interromper:
+            ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS.append({
+                "nome": nome_q,
+                "tipo": tipo_q,
+                "texto": q_str,
+                "status_http": None,
+                "lidos": 0,
+                "entraram": 0,
+                "erro": motivo_interrupcao,
+                "pulada_por_falha_anterior": True,
+            })
+            continue
+
+        if idx > 0 and pausa_seg and pausa_seg > 0:
+            time.sleep(pausa_seg)
+
+        encoded = urllib.parse.quote(f"{q_str} when:{when}")
+        url = url_custom or f"https://news.google.com/rss/search?q={encoded}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+
+        status_http = None
+        lidos = 0
+        entraram = 0
+        erro_str = None
+        itens_consulta = []
+
+        try:
+            try:
+                resp = requests.get(url, headers=headers, timeout=15)
+                status_http = resp.status_code
+                raw_bytes = resp.content
+            except requests.exceptions.SSLError:
+                resp = requests.get(url, headers=headers, verify=False, timeout=15)
+                status_http = resp.status_code
+                raw_bytes = resp.content
+            if status_http in (403, 429, 503):
+                erro_str = f"HTTP {status_http}"
+                interromper = True
+                motivo_interrupcao = f"pulada apos {erro_str} em {nome_q}"
+                print(f"   [Aviso] Estatais delegadas ({nome_q}): {erro_str}; interrompendo consultas restantes das delegadas.")
+            elif status_http >= 400:
+                erro_str = f"HTTP {status_http}"
+                interromper = True
+                motivo_interrupcao = f"pulada apos {erro_str} em {nome_q}"
+                print(f"   [Aviso] Estatais delegadas ({nome_q}): {erro_str}; interrompendo consultas restantes das delegadas.")
+            else:
+                feed = feedparser.parse(raw_bytes)
+                bozo = bool(getattr(feed, "bozo", False))
+                entries = list(getattr(feed, "entries", []) or [])
+                if bozo and not entries:
+                    bozo_exc = getattr(feed, "bozo_exception", None)
+                    erro_str = f"feed_bozo: {type(bozo_exc).__name__ if bozo_exc else 'desconhecido'}"
+                    interromper = True
+                    motivo_interrupcao = f"pulada apos {erro_str} em {nome_q}"
+                    print(f"   [Aviso] Estatais delegadas ({nome_q}): {erro_str}; interrompendo consultas restantes das delegadas.")
+                else:
+                    lidos = len(entries)
+                    for entry in entries:
+                        source_obj = entry.get("source", {})
+                        source = (source_obj.get("title") or "").strip()
+                        source_href = (source_obj.get("href") or "").lower().strip()
+                        title = (entry.get("title") or "").strip()
+                        if not source and " - " in title:
+                            source = title.split(" - ")[-1].strip()
+                        if source_href and not source_href.startswith("https://"):
+                            continue
+                        if any(dom in source_href for dom in SOCIAL_MEDIA_BLOCKLIST):
+                            continue
+                        if source.lower() in ("instagram", "facebook", "tiktok", "threads"):
+                            continue
+                        src_low = source.lower()
+                        tit_low = title.lower()
+                        if any(b in src_low for b in PUBLI_FONTES_BLOCKLIST):
+                            continue
+                        if any(tit_low.startswith(b) or b in tit_low for b in PUBLI_TITULOS_BLOCKLIST):
+                            continue
+                        link = (entry.get("link") or "").strip()
+                        if not link.startswith("https://news.google.com/"):
+                            continue
+                        published_raw = entry.get("published", "")
+                        dt_pub = parsear_data_publicacao(published_raw)
+                        if dt_pub is not None and dt_pub < limite_dt:
+                            continue
+                        item_dict = {
+                            "title": title,
+                            "link": link,
+                            "published": published_raw,
+                            "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d") if dt_pub else None,
+                            "data_ilegivel": dt_pub is None,
+                            "source": source or "Fonte Web",
+                            "summary": clean_html(entry.get("summary", "")),
+                            "vertical_original": "estatais",
+                            "idioma": "pt",
+                            "eh_pista": False,
+                        }
+                        itens_consulta.append(item_dict)
+                        if link not in links_vistos:
+                            links_vistos.add(link)
+                            resultados.append(item_dict)
+                            entraram += 1
+                        if len(itens_consulta) >= max_results:
+                            break
+        except Exception as e:
+            erro_str = f"{type(e).__name__}: {str(e)[:120]}"
+            interromper = True
+            motivo_interrupcao = f"pulada apos {type(e).__name__} em {nome_q}"
+            print(f"   [Aviso] Estatais delegadas ({nome_q}): {erro_str}; interrompendo consultas restantes das delegadas.")
+
+        _registrar_metrica_busca_aberta(tipo_q, q_str, itens_consulta)
+        ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS.append({
+            "nome": nome_q,
+            "tipo": tipo_q,
+            "texto": q_str,
+            "status_http": status_http,
+            "lidos": lidos,
+            "entraram": entraram,
+            "erro": erro_str,
+            "pulada_por_falha_anterior": False,
+        })
+
+    return resultados
 
 
 # Decisões 100 e 101 (A-096): termos depurados de apuração nas 7 estatais vinculadas
@@ -2972,6 +3217,7 @@ def fetch_all_raw_news(when="24h"):
 
     ULTIMOS_DESCARTADOS_ANTIGOS.clear()
     ULTIMO_DIAGNOSTICO_VIP.clear()
+    ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS.clear()
     margem_dia = calcular_margem_horas(when=when)
     coleta = []
     seen_links = set()
@@ -3090,6 +3336,16 @@ def fetch_all_raw_news(when="24h"):
         titulos_existentes=titulos_ja_coletados_infra,
     )
     adicionar_itens(itens_emp_infra, "infra")
+
+    # 5d. Autoridades portuárias dos portos delegados — Vertical Estatais (Decisões 106, 108 e 109, A-098)
+    # Roda após todas as outras buscas do Google Notícias, com pausa de 1 s e falha isolada.
+    itens_delegadas = fetch_estatais_delegadas_news(
+        when=when,
+        margem_horas=margem_dia,
+        pausa_seg=1.0,
+        limpar_diagnostico=True,
+    )
+    adicionar_itens(itens_delegadas, "estatais")
 
     return coleta
 

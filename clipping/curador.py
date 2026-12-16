@@ -153,13 +153,13 @@ Sua tarefa é analisar o lote de notícias brutas e newsletters coletadas hoje (
 9. "internacional" (Infraestrutura Internacional):
    - Abrange infraestrutura e logística fora do Brasil e rotas/corredores internacionais que afetam o Brasil, com prioridade para portos, aeroportos e hidrovias (foco do MPOR). Traduza títulos e redija os resumos executivos em português quando a fonte estiver em inglês.
    - Subseções possíveis: "Portos & Hidrovias", "Aeroportos", "Ferrovias, Rodovias & Megaprojetos", "Rotas, Fretes & Cadeias Logísticas"
-10. "estatais" (Estatais vinculadas — seção condicional, decisões 57 e 100):
+10. "estatais" (Estatais & Autoridades Portuárias — seção condicional, decisões 57, 100, 106, 108 e 109):
    - Abrange duas frentes, sempre em tom estritamente factual (sem adjetivo nem juízo sobre a gestão das empresas), mantendo título e veículo literais:
-     (a) Fatos concretos das 7 empresas estatais federais vinculadas ao Ministério de Portos e Aeroportos (Infraero, Autoridade Portuária de Santos / Porto de Santos, PortosRio / Companhia Docas do Rio de Janeiro, Codern, Companhia Docas do Ceará, Codeba e Companhia Docas do Pará): operação, contrato, obra, tarifa, governança, incidente, troca de comando e, expressamente, investigações, apurações e decisões judiciais ou de órgãos de controle (Polícia Federal, Ministério Público, TCU, CGU, inquéritos, denúncias, fraudes, improbidade ou liminares).
+     (a) Fatos concretos das entidades portuárias e aeroportuárias públicas acompanhadas — (i) estatais federais vinculadas ao Ministério de Portos e Aeroportos: {{LISTA_VINCULADAS_MPOR}}; e (ii) autoridades portuárias dos portos públicos delegados a estados e municípios: {{LISTA_AUTORIDADES_DELEGADAS}}: operação, contrato, obra, tarifa, governança, incidente, troca de comando e, expressamente, investigações, apurações e decisões judiciais ou de órgãos de controle (Polícia Federal, Ministério Público, TCU, CGU, inquéritos, denúncias, fraudes, improbidade ou liminares).
      (b) Governança e supervisão de estatais federais em geral (subseção própria "Governança & Supervisão de Estatais"): atos, balanços e diretrizes da SEST (Secretaria de Coordenação e Governança das Empresas Estatais), SISEST, resoluções da CGPAR, supervisão ministerial, alterações ou interpretação da Lei das Estatais (Lei 13.303/2016) e auditorias ou decisões estruturais do TCU sobre governança de estatais federais.
-   - FORA DO ESCOPO (DESCARTE como "fora_do_escopo" em "estatais"): investigações, operações policiais, processos ou apurações de estatais fora do Ministério de Portos e Aeroportos (ex.: Petrobras, Correios, Banco do Brasil, Caixa, estatais estaduais ou municipais), salvo se o fato tratar de regra geral de governança ou supervisão no sentido do item (b); também descarte operações policiais/aduaneiras rotineiras em portos ou aeroportos (ex.: apreensão de drogas ou contrabando pela Receita/PF) que não envolvam apuração contra a estatal vinculada.
-   - NÃO DUPLICAÇÃO: notícia alocada em "estatais" NÃO se repete em "infra", "politica" ou "economia"; incidente cibernético em estatal vinculada aparece uma só vez (em "estatais" se for fato da empresa — perdas, retomada, apuração — ou em "tech", nunca em ambas); votação no Congresso focada apenas em agências reguladoras continua em "infra", salvo se o foco principal for a Lei das Estatais / governança de estatais federais. Se não houver notícia no lote, retorne lista vazia [].
-   - Subseções possíveis: "Portos Públicos & Autoridades Portuárias", "Aeroportos (Infraero)", "Governança, Contratos & Incidentes", "Governança & Supervisão de Estatais"
+   - FORA DO ESCOPO (DESCARTE como "fora_do_escopo" em "estatais"): investigações, operações policiais, processos ou apurações de estatais fora do Ministério de Portos e Aeroportos (ex.: Petrobras, Correios, Banco do Brasil, Caixa, estatais estaduais ou municipais que não sejam autoridade portuária delegada da lista), salvo se o fato tratar de regra geral de governança ou supervisão no sentido do item (b); também descarte operações policiais/aduaneiras rotineiras em portos ou aeroportos (ex.: apreensão de drogas ou contrabando pela Receita/PF) que não envolvam apuração contra a estatal vinculada ou a autoridade portuária delegada.
+   - NÃO DUPLICAÇÃO: notícia alocada em "estatais" NÃO se repete em "infra", "politica" ou "economia"; incidente cibernético em estatal vinculada ou autoridade portuária delegada aparece uma só vez (em "estatais" se for fato da empresa — perdas, retomada, apuração — ou em "tech", nunca em ambas); votação no Congresso focada apenas em agências reguladoras continua em "infra", salvo se o foco principal for a Lei das Estatais / governança de estatais federais. Se não houver notícia no lote, retorne lista vazia [].
+   - Subseções possíveis: "Portos Públicos & Autoridades Portuárias" (onde entram também as autoridades portuárias delegadas), "Aeroportos (Infraero)", "Governança, Contratos & Incidentes", "Governança & Supervisão de Estatais"
 
 CRITÉRIOS DE CURADORIA E PRIORIDADE DE FONTES:
 - PRIORIZE SEMPRE os veículos de primeira linha e fontes especializadas: Valor Econômico, Broadcast, Reuters, Estadão, Folha de S.Paulo, O Globo, Agência iNFRA (site aberto), BE News, Abdib, JOTA, Capital Reset / Reset News, CNseg, McKinsey, a16z, Environmental Finance e órgãos oficiais (Gov.br, BNDES, CVM, SUSEP, ANTT, ANTAQ, ANAC, ANEEL, ANP).
@@ -232,6 +232,44 @@ Retorne ESTRITAMENTE um objeto JSON no seguinte formato:
 }
 Na chave "descartados", informe {"id": N, "motivo": "<categoria>"} para cada matéria do lote não selecionada, usando apenas uma destas categorias: "eco_dias_anteriores", "duplicada_mesmo_dia", "fora_do_escopo", "corte_da_vertical", "baixa_relevancia".
 """
+
+
+def _montar_prompt_curadoria_com_estatais():
+    """Injeta no bloco 10 do prompt os nomes das vinculadas e das delegadas lidos de termos_estatais.json (A-098)."""
+    caminho_est = PASTA_CLIPPING / "termos_estatais.json"
+    vinc_nomes = []
+    del_nomes = []
+    try:
+        dados_est = json.loads(caminho_est.read_text(encoding="utf-8"))
+        for ent in dados_est.get("entidades", []):
+            nome_uso = (ent.get("nome_de_uso") or "").strip()
+            ativo = (ent.get("ativo") or "").strip()
+            uf = (ent.get("uf") or "").strip()
+            vinc = (ent.get("vinculo") or "vinculada_mpor").strip()
+            if not nome_uso:
+                continue
+            if vinc == "vinculada_mpor":
+                if ent.get("id") == "EST-003" or "itajai" in (ent.get("termos_busca") or "").lower():
+                    vinc_nomes.append(f"{nome_uso} (inclusive Porto de Itajaí)")
+                elif ent.get("id") == "EST-006":
+                    vinc_nomes.append(f"{nome_uso} / Companhia Docas do Rio de Janeiro")
+                elif ent.get("id") == "EST-007":
+                    vinc_nomes.append(f"{nome_uso} / Porto de Santos")
+                else:
+                    vinc_nomes.append(nome_uso)
+            elif vinc == "porto_delegado":
+                detalhe = f" — {ativo}" if ativo else ""
+                uf_tag = f" ({uf})" if uf else ""
+                del_nomes.append(f"{nome_uso}{uf_tag}{detalhe}")
+    except Exception:
+        pass
+    txt_vinc = ", ".join(vinc_nomes) if vinc_nomes else "estatais federais vinculadas ao MPOR (ver termos_estatais.json)"
+    txt_del = "; ".join(del_nomes) if del_nomes else "autoridades portuárias dos portos públicos delegados (ver termos_estatais.json)"
+    return (
+        PROMPT_CURADORIA
+        .replace("{{LISTA_VINCULADAS_MPOR}}", txt_vinc)
+        .replace("{{LISTA_AUTORIDADES_DELEGADAS}}", txt_del)
+    )
 
 
 def _extrair_id_inteiro(valor_id):
@@ -467,6 +505,7 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
             pass
 
         busca_vip_por_vertical = {}
+        estatais_delegadas_diag = []
         try:
             import coletor
             for vert_k, m_vip in coletor.obter_diagnostico_vip().items():
@@ -474,6 +513,18 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
                     "vip_vagas_com_tema": int(m_vip.get("vip_vagas_com_tema") or 0),
                     "vip_vagas_total": int(m_vip.get("vip_vagas_total") or 0),
                 }
+            if hasattr(coletor, "obter_diagnostico_estatais_delegadas"):
+                for item_d in coletor.obter_diagnostico_estatais_delegadas():
+                    estatais_delegadas_diag.append({
+                        "nome": _sanitizar_texto_diagnostico(item_d.get("nome") or ""),
+                        "tipo": _sanitizar_texto_diagnostico(item_d.get("tipo") or ""),
+                        "texto": _sanitizar_texto_diagnostico(item_d.get("texto") or ""),
+                        "status_http": item_d.get("status_http"),
+                        "lidos": int(item_d.get("lidos") or 0),
+                        "entraram": int(item_d.get("entraram") or 0),
+                        "erro": _sanitizar_texto_diagnostico(item_d.get("erro") or "") or None,
+                        "pulada_por_falha_anterior": bool(item_d.get("pulada_por_falha_anterior", False)),
+                    })
         except Exception:
             pass
 
@@ -496,6 +547,7 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
             "sem_data_legivel": sem_data_legivel,
             "feeds_diretos": feeds_diretos,
             "busca_vip_por_vertical": busca_vip_por_vertical,
+            "estatais_delegadas": estatais_delegadas_diag,
             "contagens_por_destino": contagens_destino,
             "contagens_por_vertical": contagens_vertical,
             "uso_ia": uso_ia_payload,
@@ -1281,7 +1333,8 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
             + "\n".join(memoria_recente[:90])
         )
 
-    prompt_final = f"{PROMPT_CURADORIA}{bloco_memoria}\n\nNOTÍCIAS E NEWSLETTERS BRUTAS DO DIA:\n" + "\n".join(payload_linhas)
+    prompt_base_resolvido = _montar_prompt_curadoria_com_estatais()
+    prompt_final = f"{prompt_base_resolvido}{bloco_memoria}\n\nNOTÍCIAS E NEWSLETTERS BRUTAS DO DIA:\n" + "\n".join(payload_linhas)
 
     # Lista de modelos e temperatura lidos do arquivo único codigo/parametros_ia.json
     modelos_candidatos, temperatura_ia = _carregar_parametros_ia()
