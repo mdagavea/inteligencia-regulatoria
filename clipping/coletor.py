@@ -2413,17 +2413,91 @@ def _classificar_termo_mercado_ativo(emp: dict, termo: str, freq_mercado_grupo: 
     return "nao_resolvido", "R5: sem ancora em nome_de_uso (conservador: operador)"
 
 
+def _extrair_identificadores_ativo_nome(emp: dict, termos_operador: list) -> list:
+    """
+    Deriva o(s) identificador(es) do ativo a partir de `nome_de_uso` (A-099 rodadas 2 e 3), sem lista
+    digitada à mão: extrai cada parte entre parênteses separada por `/` e o restante fora dos
+    parênteses após remover os termos de operador/grupo da linha e palavras genéricas do setor.
+    Regra B (A-099 r3): descarta identificador cujo texto normalizado seja exatamente o nome oficial
+    de uma das 27 unidades da federação (IBGE). Retorna lista vazia se sobrar apenas texto genérico,
+    nome exato de UF ou vazio.
+    """
+    palavras_genericas = {
+        "airport", "airports", "aeroporto", "aeroportos",
+        "rodovia", "rodovias", "autopista", "autopistas",
+        "ferrovia", "ferrovias", "estrada", "ferro",
+        "terminal", "terminais", "logistica", "concessionaria",
+        "brasil", "spe", "do", "da", "de", "dos", "das", "e", "a", "o", "em",
+    }
+    # Lista oficial das 27 unidades da federação do Brasil (normalizadas sem acento).
+    # Fonte: IBGE — Divisão Territorial Brasileira / API de Localidades
+    # (https://servicodados.ibge.gov.br/api/v1/localidades/estados — conferido pelo Claude em 16/12/2026: 27 nomes iguais aos da API).
+    ufs_ibge = {
+        "acre", "alagoas", "amapa", "amazonas", "bahia", "ceara",
+        "distrito federal", "espirito santo", "goias", "maranhao",
+        "mato grosso", "mato grosso do sul", "minas gerais", "para",
+        "paraiba", "parana", "pernambuco", "piaui", "rio de janeiro",
+        "rio grande do norte", "rio grande do sul", "rondonia",
+        "roraima", "santa catarina", "sao paulo", "sergipe", "tocantins",
+    }
+    ops_limpos = []
+    for op in (termos_operador or []):
+        on = re.sub(r"[^a-z0-9]+", " ", _normalizar_texto_vip(op)).strip()
+        if on and on not in ops_limpos:
+            ops_limpos.append(on)
+    # Remove termos maiores antes dos menores (ex.: 'ferrovia norte sul' antes de 'rumo')
+    ops_limpos.sort(key=len, reverse=True)
+
+    def _limpar(frag: str) -> str:
+        fn = re.sub(r"[^a-z0-9]+", " ", _normalizar_texto_vip(frag)).strip()
+        for on in ops_limpos:
+            fn = re.sub(rf"\b{re.escape(on)}\b", " ", fn)
+            fn = re.sub(r"\s+", " ", fn).strip()
+        toks = fn.split()
+        while toks and toks[0] in palavras_genericas:
+            toks.pop(0)
+        while toks and toks[-1] in palavras_genericas:
+            toks.pop()
+        if not toks:
+            return ""
+        significativos = [t for t in toks if t not in palavras_genericas and len(t) >= 3]
+        if not significativos:
+            return ""
+        ident = " ".join(toks)
+        if ident in ufs_ibge:
+            return ""
+        return ident
+
+    nome = emp.get("nome_de_uso") or ""
+    identificadores = []
+    for m in re.finditer(r"\(([^)]+)\)", nome):
+        for parte in m.group(1).split("/"):
+            limpo = _limpar(parte)
+            if limpo and limpo not in identificadores:
+                identificadores.append(limpo)
+
+    fora_par = re.sub(r"\([^)]*\)", " ", nome)
+    limpo_fora = _limpar(fora_par)
+    if limpo_fora and limpo_fora not in identificadores:
+        identificadores.append(limpo_fora)
+
+    return identificadores
+
+
 def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo: list):
     """
     Identifica empresas do grupo no título/resumo, resolvendo colisões entre modais, e retorna:
       (casadas, candidatas, candidatas_mercado)
-    onde `candidatas` inclui apenas concessionárias casadas por nome específico ou termo de mercado
-    do próprio ativo e grupo(s) econômico(s) válidos da coluna `grupo_economico` do CSV (Decisões
-    105, 107 e A-099), e `candidatas_mercado` marca quais rótulos são nomes de imprensa (Decisão 67).
+    onde `candidatas` inclui apenas concessionárias casadas por nome específico, por termo de mercado
+    do próprio ativo ou por combinação inequívoca de operador/grupo + identificador do ativo derivado
+    de `nome_de_uso` (com trava de ambiguidade), além de grupo(s) econômico(s) válidos da coluna
+    `grupo_economico` do CSV (Decisões 105, 107 e A-099 r1/r2), e `candidatas_mercado` marca quais
+    rótulos são nomes de imprensa (Decisão 67).
     """
     texto_norm = _normalizar_texto_vip(f"{titulo} {resumo}")
     if not texto_norm:
         return [], [], []
+    texto_palavras = " " + re.sub(r"[^a-z0-9]+", " ", texto_norm).strip() + " "
 
     sinal_aero = bool(re.search(r"\b(aeroporto|aeroportos|anac|terminal aereo|congonhas|guarulhos|galeao|viracopos|confins|brasilia|salvador|fortaleza|florianopolis|porto alegre|recife|curitiba|goiania|belem|manaus)\b", texto_norm))
     sinal_rod = bool(re.search(r"\b(rodovia|rodovias|estrada|pedagio|free flow|antt|duplicacao|autopista|br-\d|sp-\d|concessionaria de rodovia)\b", texto_norm))
@@ -2449,6 +2523,10 @@ def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo
     mercado_set = set()
     vistos_nome = set()
     vistos_ge = set()
+    # Registra casamentos (op_norm, ident) -> lista de nomes para aplicar a trava de ambiguidade (A-099 r2)
+    candidatos_op_ident = {}
+    # Regra A (A-099 r3): operadores que já tiveram concessão nomeada especificamente na matéria
+    ops_com_especifica = set()
 
     for emp in empresas_grupo:
         nome = emp["nome_de_uso"]
@@ -2487,15 +2565,32 @@ def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo
         bateu_especifico = any(_casa_termo(t) for t in termos_especificos) or any(
             _casa_termo(t) for t in termos_mercado_ativo
         )
-        bateu_mercado = False if bateu_especifico else any(_casa_termo(t) for t in termos_mercado_grupo)
+        ops_casados = [] if bateu_especifico else [t for t in termos_mercado_grupo if _casa_termo(t)]
+        bateu_mercado = bool(ops_casados)
 
         if bateu_especifico or bateu_mercado:
             if nome not in vistos_nome:
                 vistos_nome.add(nome)
                 if bateu_especifico:
                     casadas_especificas.append(nome)
+                    for op_t_esp in termos_mercado_grupo:
+                        op_n_esp = _normalizar_texto_vip(op_t_esp).strip()
+                        if op_n_esp:
+                            ops_com_especifica.add(op_n_esp)
                 else:
                     casadas_por_grupo.append(nome)
+                    idents_ativo = _extrair_identificadores_ativo_nome(emp, termos_mercado_grupo)
+                    idents_casados = [
+                        ident for ident in idents_ativo
+                        if f" {ident} " in texto_palavras
+                    ]
+                    if idents_casados:
+                        for op_t in ops_casados:
+                            op_n = _normalizar_texto_vip(op_t).strip()
+                            for ident in idents_casados:
+                                candidatos_op_ident.setdefault((op_n, ident), [])
+                                if nome not in candidatos_op_ident[(op_n, ident)]:
+                                    candidatos_op_ident[(op_n, ident)].append(nome)
                 if eh_rotulo_mercado:
                     mercado_set.add(nome)
             if ge and ge not in vistos_ge:
@@ -2504,10 +2599,19 @@ def _casar_empresas_no_item(titulo: str, resumo: str, grupo: str, empresas_grupo
                 if eh_rotulo_mercado or _normalizar_texto_vip(ge) in ("motiva", "arteris", "ecorodovias", "epr", "rumo", "vli", "aena", "fraport", "zurich airport", "vinci airports"):
                     mercado_set.add(ge)
 
-    casadas = (casadas_especificas + casadas_por_grupo)[:5]
-    # Candidatas para a etiqueta da IA (A-099): concessionárias nomeadas explicitamente (ou por termo
-    # de ativo) + grupos econômicos válidos da coluna grupo_economico. Casamento só por operador/grupo
-    # fica em casadas_por_grupo (para busca/diagnóstico), mas não entra em candidatas.
+    # A-099 rodadas 2 e 3: promove concessão casada por operador + identificador do ativo, com trava de
+    # ambiguidade e Regra A (se o operador já teve concessão nomeada especificamente, não promove outra).
+    for (op_n, _), nomes_par in candidatos_op_ident.items():
+        if op_n in ops_com_especifica:
+            continue
+        if len(nomes_par) == 1:
+            nome_rec = nomes_par[0]
+            if nome_rec not in casadas_especificas:
+                casadas_especificas.append(nome_rec)
+
+    casadas = (casadas_especificas + [n for n in casadas_por_grupo if n not in casadas_especificas])[:5]
+    # Candidatas para a etiqueta da IA (A-099 r1/r2): concessionárias nomeadas explicitamente (ou por
+    # termo de ativo, ou por operador + identificador inequívoco do ativo) + grupos econômicos válidos.
     candidatas = []
     for c in casadas_especificas + grupos_econ:
         if c and c not in candidatas:
