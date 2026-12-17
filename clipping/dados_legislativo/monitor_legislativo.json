@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-16T08:15:50",
+  "ultima_coleta": "2026-12-17T09:52:17",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -2467,7 +2467,7 @@
       "origem_inclusao": "boletim_nucleo",
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
-      "ultima_coleta": "2026-12-10T11:16:52",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167321"
     },
     "Senado:8797690": {
@@ -2499,7 +2499,7 @@
       "origem_inclusao": "boletim_nucleo",
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
-      "ultima_coleta": "2026-12-10T11:16:52",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167437"
     },
     "Senado:8804636": {
@@ -2579,7 +2579,7 @@
       "origem_inclusao": "boletim_nucleo",
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
-      "ultima_coleta": "2026-12-14T08:14:56",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169641"
     },
     "Senado:8932497": {
@@ -2883,7 +2883,7 @@
       ],
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-10",
-      "ultima_coleta": "2026-12-11T08:14:23",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www.camara.leg.br/propostas-legislativas/2259740"
     },
     "Câmara:2664161": {
@@ -3096,7 +3096,7 @@
       ],
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-14",
-      "ultima_coleta": "2026-12-15T06:34:55",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www.camara.leg.br/propostas-legislativas/2498294"
     },
     "Câmara:2634537": {
@@ -3112,7 +3112,7 @@
       ],
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-14",
-      "ultima_coleta": "2026-12-15T06:34:55",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www.camara.leg.br/propostas-legislativas/2634537"
     },
     "Câmara:2630828": {
@@ -3260,7 +3260,7 @@
       ],
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
-      "ultima_coleta": "2026-12-16T08:15:50",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www.camara.leg.br/propostas-legislativas/2467072"
     },
     "Câmara:2259514": {
@@ -3325,7 +3325,7 @@
       ],
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
-      "ultima_coleta": "2026-12-16T08:15:50",
+      "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www.camara.leg.br/propostas-legislativas/2616941"
     },
     "Câmara:2541470": {
@@ -3876,6 +3876,608 @@
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
       "url": "https://www.camara.leg.br/propostas-legislativas/2665246"
+    },
+    "Senado:9162804": {
+      "casa": "Senado",
+      "id": "9162804",
+      "sigla": "PLP",
+      "numero": 321,
+      "ano": 2026,
+      "identificacao": "PLP 321/2026",
+      "ementa": "Dispõe sobre o tratamento tributário das receitas de empresas decorrentes de Parcerias para o Desenvolvimento Produtivo (PDP) no âmbito do Sistema Único de Saúde e dos recursos de fomento cultural; altera a Lei Complementar n° 214, de 16 de janeiro de 2025, para modificar o regime aplicável ao transporte aéreo brasileiro e ao crédito presumido de Imposto sobre Bens e Serviços (IBS) e Contribuição Social sobre Bens e Serviços (CBS) nas aquisições de resíduos sólidos de coletores incentivados e instituir diferimento dos tributos no fornecimento de resíduos sólidos e de serviços por eles realizados; dispõe sobre a CBS nas operações das entidades beneficiárias da Copa do Mundo Feminina FIFA 2027; exclui incentivos à cultura e ao esporte da redução prevista no art. 4º da Lei Complementar nº 224, de 26 de dezembro de 2025; e dá outras providências.",
+      "temas": [
+        "aviacao_aeroportos",
+        "saneamento_cidades"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177138"
+    },
+    "Senado:8601629": {
+      "casa": "Senado",
+      "id": "8601629",
+      "sigla": "PL",
+      "numero": 5927,
+      "ano": 2023,
+      "identificacao": "PL 5927/2023",
+      "ementa": "Altera a Lei nº 13.576, de 26 de dezembro de 2017, para incentivar e promover a produção de biocombustível no âmbito da agricultura familiar.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/161505"
+    },
+    "Senado:9095000": {
+      "casa": "Senado",
+      "id": "9095000",
+      "sigla": "PL",
+      "numero": 5028,
+      "ano": 2026,
+      "identificacao": "PL 5028/2026",
+      "ementa": "Esta lei dispõe sobre o descomissionamento e o reaproveitamento de instalações utilizadas na exploração e produção de petróleo, gás natural e outros hidrocarbonetos fluidos sob contratos de concessão, de partilha de produção, e de cessão onerosa ou congêneres.",
+      "temas": [
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175438"
+    },
+    "Senado:8563281": {
+      "casa": "Senado",
+      "id": "8563281",
+      "sigla": "PL",
+      "numero": 4881,
+      "ano": 2023,
+      "identificacao": "PL 4881/2023",
+      "ementa": "Altera as Leis nº 10.438, de 26 de abril de 2002, e nº 14.182, de 12 de julho de 2021, para destinar recursos à redução de tarifas de energia elétrica praticada em Estados da Amazônia Legal.",
+      "temas": [
+        "energia_petroleo_gas",
+        "licenciamento_comunidades"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/160396"
+    },
+    "Senado:8899407": {
+      "casa": "Senado",
+      "id": "8899407",
+      "sigla": "PL",
+      "numero": 1707,
+      "ano": 2024,
+      "identificacao": "PL 1707/2024",
+      "ementa": "Altera a Lei nº 4.829, de 5 de novembro de 1965, para autorizar a utilização de recursos do crédito rural por cooperativas de geração compartilhada constituídas por produtores rurais beneficiários do crédito rural do Programa Nacional de Fortalecimento da Agricultura Familiar (Pronaf), a Lei nº 12.087, de 11 de novembro de 2009, para incluir cooperativas de geração compartilhada entre as entidades elegíveis à garantia de risco às operações de crédito do Fundo Garantidor de Operações (FGO), e a Lei nº 14.042, de 19 de agosto de 2020, para reservar valores a serem destinados à concessão de garantias a operações de crédito para cooperativas de geração compartilhada em projetos de construção de usinas de microgeração e de minigeração de energia fotovoltaica; e institui o Programa Nacional de Desenvolvimento de Sistemas Agroflorestais de Base Agroecológica (PROSAFs) e o Programa Nacional de Florestas Produtivas.",
+      "temas": [
+        "ppp_garantias",
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231"
+    },
+    "Câmara:2192414": {
+      "casa": "Câmara",
+      "id": "2192414",
+      "sigla": "PL",
+      "numero": 907,
+      "ano": 2019,
+      "identificacao": "PL 907/2019",
+      "ementa": "Altera o artigo 2° da Lei n° 13.724, de 04 de outubro de 2018, que \"Institui o Programa Bicicletas Brasil (PBB) para incentivar o uso da bicicleta visando à melhoria das condições de mobilidade urbana\".",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2192414"
+    },
+    "Câmara:2239534": {
+      "casa": "Câmara",
+      "id": "2239534",
+      "sigla": "PL",
+      "numero": 725,
+      "ano": 2020,
+      "identificacao": "PL 725/2020",
+      "ementa": "Dispõe sobre a suspensão temporária de cobrança de pedágio em casos de calamidade pública e quarentena nos moldes da Lei 13.979 de 06 de fevereiro de 2020.",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2239534"
+    },
+    "Câmara:2597308": {
+      "casa": "Câmara",
+      "id": "2597308",
+      "sigla": "PL",
+      "numero": 6465,
+      "ano": 2025,
+      "identificacao": "PL 6465/2025",
+      "ementa": "Institui a Política Nacional de Prevenção, Enfrentamento e Combate ao Assédio Sexual e Moral no Transporte Público Coletivo, estabelece deveres aos entes federativos, às concessionárias e permissionárias de transporte, cria obrigações de informação, prevenção, acolhimento e encaminhamento de denúncias, assegura mecanismos padronizados de comunicação e resposta imediata às vítimas, define diretrizes para campanhas permanentes de conscientização, capacitação de trabalhadores do setor e integração com órgãos de segurança pública, com fundamento na proteção da dignidade da pessoa humana, da liberdade de locomoção e dos direitos das mulheres, nos termos da Constituição Federal.",
+      "temas": [
+        "mobilidade_urbana",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2597308"
+    },
+    "Câmara:2318228": {
+      "casa": "Câmara",
+      "id": "2318228",
+      "sigla": "PL",
+      "numero": 621,
+      "ano": 2022,
+      "identificacao": "PL 621/2022",
+      "ementa": "Autoriza a comercialização de combustíveis automotivos pelas cooperativas de motoristas de aplicativos com os seus cooperados.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2318228"
+    },
+    "Câmara:2573579": {
+      "casa": "Câmara",
+      "id": "2573579",
+      "sigla": "PL",
+      "numero": 5289,
+      "ano": 2025,
+      "identificacao": "PL 5289/2025",
+      "ementa": "Dispõe sobre a obrigatoriedade de instalação e manutenção de Pontos de Descanso e Conforto em rodovias sob regime de concessão ou permissão federal e estadual, e estabelece penalidades por seu descumprimento.",
+      "temas": [
+        "transportes_rodovias_ferrovias",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2573579"
+    },
+    "Câmara:2399115": {
+      "casa": "Câmara",
+      "id": "2399115",
+      "sigla": "PL",
+      "numero": 5155,
+      "ano": 2023,
+      "identificacao": "PL 5155/2023",
+      "ementa": "Altera a Lei nº 13.448, de 5 de junho de 2017, para estabelecer que os valores das multas aplicadas a concessionárias de exploração de rodovias sejam aplicados em melhorias da rodovia.",
+      "temas": [
+        "transportes_rodovias_ferrovias",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2399115"
+    },
+    "Câmara:2642687": {
+      "casa": "Câmara",
+      "id": "2642687",
+      "sigla": "PL",
+      "numero": 4989,
+      "ano": 2026,
+      "identificacao": "PL 4989/2026",
+      "ementa": "Dispõe sobre a fiscalização aduaneira de aeronaves privadas em voos internacionais, altera as Leis nºs 10.833, de 29 de dezembro de 2003, e 10.865, de 30 de abril de 2004, e revoga dispositivos do Decreto-Lei nº 37, de 18 de novembro de 1966.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2642687"
+    },
+    "Câmara:2217430": {
+      "casa": "Câmara",
+      "id": "2217430",
+      "sigla": "PL",
+      "numero": 4727,
+      "ano": 2019,
+      "identificacao": "PL 4727/2019",
+      "ementa": "Dispõe sobre a obrigatoriedade das empresas que operam o serviço de transporte público em obedecer à capacidade máxima de lotação e dá outras providências.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2217430"
+    },
+    "Câmara:2214323": {
+      "casa": "Câmara",
+      "id": "2214323",
+      "sigla": "PL",
+      "numero": 4368,
+      "ano": 2019,
+      "identificacao": "PL 4368/2019",
+      "ementa": "Dispõe sobre a obrigatoriedade de contratação de seguro pelas empresas que alugam patinetes.",
+      "temas": [
+        "seguros"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2214323"
+    },
+    "Câmara:2213984": {
+      "casa": "Câmara",
+      "id": "2213984",
+      "sigla": "PL",
+      "numero": 4299,
+      "ano": 2019,
+      "identificacao": "PL 4299/2019",
+      "ementa": "Altera a lei nº 8.001, de 13 de março de 1990, para dispor sobre a destinação de recursos da Compensação Financeira pela Exploração de Recursos Minerais (CFEM).",
+      "temas": [
+        "mineracao"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2213984"
+    },
+    "Câmara:2638938": {
+      "casa": "Câmara",
+      "id": "2638938",
+      "sigla": "PL",
+      "numero": 3643,
+      "ano": 2026,
+      "identificacao": "PL 3643/2026",
+      "ementa": "Altera o Código Penal e a legislação penal especial para estabelecer causas de aumento de pena aos crimes praticados com emprego de aeronave remotamente pilotada, veículo aéreo não tripulado ou sistema remoto equivalente.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2638938"
+    },
+    "Câmara:2373185": {
+      "casa": "Câmara",
+      "id": "2373185",
+      "sigla": "PL",
+      "numero": 3473,
+      "ano": 2023,
+      "identificacao": "PL 3473/2023",
+      "ementa": "\"Altera a Lei nº 9.427, de 26 de dezembro de 1996, para permitir que a Agência Nacional de Energia Elétrica (ANEEL) localize um imóvel ou cliente através do endereço fornecido, em vez de depender apenas do código de identificação.\"",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2373185"
+    },
+    "Câmara:2636044": {
+      "casa": "Câmara",
+      "id": "2636044",
+      "sigla": "PL",
+      "numero": 3382,
+      "ano": 2026,
+      "identificacao": "PL 3382/2026",
+      "ementa": "Regulamenta o uso de automação, algoritmos e inteligência artificial em processos de fiscalização e na lavratura de autos de infração por órgãos e agências reguladoras federais; proíbe autuação unicamente fundamentada em decisão automatizada; exige revisão humana qualificada anterior à autuação formal; impõe obrigações de transparência, auditabilidade e notificação preventiva ao administrado; institui comitê consultivo para validação e acompanhamento de modelos; determina a publicação anual de indicadores de qualidade das fiscalizações assistidas por automação; disciplina sanções administrativas em caso de uso indevido; altera dispositivos das Leis nº 9.784/1999, nº 12.527/2011 e nº 13.709/2018; e dá outras providências.",
+      "temas": [
+        "agencias_reguladoras"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2636044"
+    },
+    "Câmara:2201533": {
+      "casa": "Câmara",
+      "id": "2201533",
+      "sigla": "PL",
+      "numero": 2789,
+      "ano": 2019,
+      "identificacao": "PL 2789/2019",
+      "ementa": "Modifica a Lei nº 8.001, de 13 de março de 1990, para ajustar alíquotas da Compensação Financeira pela Exploração de Recursos Minerais (CFEM) e instituir fundo para ações emergenciais decorrentes de desastres causados por empreendimento minerário, e dá outras providências.",
+      "temas": [
+        "mineracao"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2201533"
+    },
+    "Câmara:2200816": {
+      "casa": "Câmara",
+      "id": "2200816",
+      "sigla": "PL",
+      "numero": 2760,
+      "ano": 2019,
+      "identificacao": "PL 2760/2019",
+      "ementa": "Altera a Lei nº 8.987, de 13 de fevereiro de 1995, que dispõe sobre o regime de concessão e permissão da prestação de serviço público previsto no art. 175 da Constituição Federal.",
+      "temas": [
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2200816"
+    },
+    "Câmara:2521141": {
+      "casa": "Câmara",
+      "id": "2521141",
+      "sigla": "PL",
+      "numero": 2753,
+      "ano": 2025,
+      "identificacao": "PL 2753/2025",
+      "ementa": "Dispõe sobre normas relativas ao transporte de combustíveis por produtores rurais, altera dispositivos da Lei nº 8.176, de 8 de fevereiro de 1991, e dá outras providências.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2521141"
+    },
+    "Câmara:2439928": {
+      "casa": "Câmara",
+      "id": "2439928",
+      "sigla": "PL",
+      "numero": 2322,
+      "ano": 2024,
+      "identificacao": "PL 2322/2024",
+      "ementa": "Isenta motocicletas em geral sejam: mototáxis, motoboys entre outras modalidades do pagamento de pedágios em todas as rodovias federais e estaduais do território nacional.",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2439928"
+    },
+    "Câmara:2482690": {
+      "casa": "Câmara",
+      "id": "2482690",
+      "sigla": "PL",
+      "numero": 221,
+      "ano": 2025,
+      "identificacao": "PL 221/2025",
+      "ementa": "Institui o Fundo Nacional de Energias Renováveis em Pequenas Propriedades Rurais (FNERP) e estabelece mecanismos de financiamento para a implantação de sistemas de geração de energia solar e eólica no setor agropecuário.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2482690"
+    },
+    "Câmara:2286620": {
+      "casa": "Câmara",
+      "id": "2286620",
+      "sigla": "PL",
+      "numero": 2166,
+      "ano": 2021,
+      "identificacao": "PL 2166/2021",
+      "ementa": "Dispõe sobre criação e regulamentação do Transporte Aéreo Remunerado Individual de Passageiros, TARP.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2286620"
+    },
+    "Câmara:2502877": {
+      "casa": "Câmara",
+      "id": "2502877",
+      "sigla": "PL",
+      "numero": 1969,
+      "ano": 2025,
+      "identificacao": "PL 1969/2025",
+      "ementa": "Dispõe sobre a inclusão na Lei nº 9.610, de 19 de fevereiro de 1998, da regulação da titularidade, autoria, registro, proteção e responsabilidade civil relativa às obras intelectuais geradas por sistemas de Inteligência Artificial (IA).",
+      "temas": [
+        "seguros"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2502877"
+    },
+    "Câmara:2331573": {
+      "casa": "Câmara",
+      "id": "2331573",
+      "sigla": "PL",
+      "numero": 1922,
+      "ano": 2022,
+      "identificacao": "PL 1922/2022",
+      "ementa": "Altera a Lei n.º 11.445, de 5 de janeiro de 2007 (Lei de Saneamento Básico), para garantir o acesso à água potável e ao esgotamento sanitário como direitos humanos, e dá outras providências.",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2331573"
+    },
+    "Câmara:2244942": {
+      "casa": "Câmara",
+      "id": "2244942",
+      "sigla": "PL",
+      "numero": 1692,
+      "ano": 2020,
+      "identificacao": "PL 1692/2020",
+      "ementa": "Dispõe sobre o transporte público municipal, intermunicipal e interestadual, e dá outras providências",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2244942"
+    },
+    "Câmara:2497660": {
+      "casa": "Câmara",
+      "id": "2497660",
+      "sigla": "PL",
+      "numero": 1685,
+      "ano": 2025,
+      "identificacao": "PL 1685/2025",
+      "ementa": "Dispõe sobre a inclusão na Lei nº 9.610, de 19 de fevereiro de 1998, da regulação da titularidade, autoria, registro, proteção e responsabilidade civil relativas às obras intelectuais geradas por sistemas de Inteligência Artificial (IA).",
+      "temas": [
+        "seguros"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2497660"
+    },
+    "Câmara:2244158": {
+      "casa": "Câmara",
+      "id": "2244158",
+      "sigla": "PL",
+      "numero": 1634,
+      "ano": 2020,
+      "identificacao": "PL 1634/2020",
+      "ementa": "Altera a Lei n º 7.565, de 19 de dezembro de 1986 - Código Brasileiro de Aeronáutica, para determinar a obrigatoriedade de uma malha aérea mínima que contemple todos os Estados da Federação em casos de calamidade pública decretada pela União.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2244158"
+    },
+    "Câmara:2613749": {
+      "casa": "Câmara",
+      "id": "2613749",
+      "sigla": "PL",
+      "numero": 1627,
+      "ano": 2026,
+      "identificacao": "PL 1627/2026",
+      "ementa": "Institui, no âmbito da Política Nacional de Mobilidade Urbana, o Programa Transporte Seguro para Elas, destinado à promoção de espaços seguros de prevenção à violência, ao assédio e a outras formas de abuso contra mulheres no serviço de transporte coletivo público de passageiros, e dá outras providências.",
+      "temas": [
+        "mobilidade_urbana",
+        "seguros"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2613749"
+    },
+    "Câmara:2492143": {
+      "casa": "Câmara",
+      "id": "2492143",
+      "sigla": "PL",
+      "numero": 1384,
+      "ano": 2025,
+      "identificacao": "PL 1384/2025",
+      "ementa": "Dispõe sobre coeficiente de redução das alíquotas da Contribuição para o PIS/Pasep e da Cofins em operações com biocombustíveis produzidos a partir de espécies geneticamente modificadas e dá outras providências.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2492143"
+    },
+    "Câmara:2487065": {
+      "casa": "Câmara",
+      "id": "2487065",
+      "sigla": "PL",
+      "numero": 1000,
+      "ano": 2025,
+      "identificacao": "PL 1000/2025",
+      "ementa": "Institui a Lei de Incentivo à Economia Azul na Baía de Guanabara, com o objetivo de promover o desenvolvimento sustentável, a recuperação ambiental e a exploração econômica sustentável da Baía, fomentando atividades de turismo ecológico, aquicultura sustentável, biotecnologia marinha, geração de energia renovável e reciclagem de resíduos.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2487065"
+    },
+    "Câmara:2416196": {
+      "casa": "Câmara",
+      "id": "2416196",
+      "sigla": "PDL",
+      "numero": 560,
+      "ano": 2023,
+      "identificacao": "PDL 560/2023",
+      "ementa": "Susta o Decreto nº 11.835, de 20 de dezembro de 2023, que altera o Decreto nº 5.177, de 12 de agosto de 2004, o Decreto nº 6.353, de 16 de janeiro de 2008, e o Decreto nº 10.707, de 28 de maio de 2021, para dispor sobre a Câmara de Comercialização de Energia Elétrica - CCEE.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2416196"
+    },
+    "Câmara:2441093": {
+      "casa": "Câmara",
+      "id": "2441093",
+      "sigla": "PDL",
+      "numero": 304,
+      "ano": 2024,
+      "identificacao": "PDL 304/2024",
+      "ementa": "Susta, de forma parcial, efeitos de dispositivos da Resolução nº 6.033, de 21 de dezembro de 2023, da Agência Nacional de Transportes Terrestres (ANTT), que dispõe sobre a regulamentação da prestação do serviço regular de transporte rodoviário coletivo interestadual de passageiros, sob o regime de autorização.",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2441093"
+    },
+    "Senado:9161880": {
+      "casa": "Senado",
+      "id": "9161880",
+      "sigla": "PL",
+      "numero": 6346,
+      "ano": 2026,
+      "identificacao": "PL 6346/2026",
+      "ementa": "Altera a Lei nº 14.478, de 21 de dezembro de 2022, para estabelecer condições para a cooperação técnica com entidades privadas no apoio à autorização e à supervisão de prestadoras de serviços de ativos virtuais.",
+      "temas": [
+        "ativos_virtuais_tokenizacao"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177090"
+    },
+    "Câmara:2666714": {
+      "casa": "Câmara",
+      "id": "2666714",
+      "sigla": "RIC",
+      "numero": 3290,
+      "ano": 2026,
+      "identificacao": "RIC 3290/2026",
+      "ementa": "Requer o envio de pedido de informações ao Senhor Ministro de Estado da Integração e do Desenvolvimento Regional sobre a atuação da Agência Nacional de Águas e Saneamento Básico, ANA, em relação ao monitoramento da fluoretação da água e às normas de referência para o setor de saneamento básico.",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2666714"
+    },
+    "Câmara:2666469": {
+      "casa": "Câmara",
+      "id": "2666469",
+      "sigla": "RIC",
+      "numero": 3285,
+      "ano": 2026,
+      "identificacao": "RIC 3285/2026",
+      "ementa": "Requer informações ao Ministro de Estado de Portos e Aeroportos sobre o acordo celebrado entre a Autoridade Portuária de Santos (APS) e a empresa Megara, antiga Libra, para encerramento da cobrança de dívida decorrente de sentença arbitral.",
+      "temas": [
+        "portos_aquaviario",
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-16",
+      "ultima_coleta": "2026-12-17T09:52:17",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2666469"
     }
   },
   "eventos": [
@@ -5327,6 +5929,1193 @@
       ],
       "url": "https://www.camara.leg.br/propostas-legislativas/2665246",
       "data_coleta": "2026-12-16T08:15:50"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|9162804|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "9162804",
+      "identificacao": "PLP 321/2026",
+      "sigla": "PLP",
+      "numero": 321,
+      "ano": 2026,
+      "ementa": "Dispõe sobre o tratamento tributário das receitas de empresas decorrentes de Parcerias para o Desenvolvimento Produtivo (PDP) no âmbito do Sistema Único de Saúde e dos recursos de fomento cultural; altera a Lei Complementar n° 214, de 16 de janeiro de 2025, para modificar o regime aplicável ao transporte aéreo brasileiro e ao crédito presumido de Imposto sobre Bens e Serviços (IBS) e Contribuição Social sobre Bens e Serviços (CBS) nas aquisições de resíduos sólidos de coletores incentivados e instituir diferimento dos tributos no fornecimento de resíduos sólidos e de serviços por eles realizados; dispõe sobre a CBS nas operações das entidades beneficiárias da Copa do Mundo Feminina FIFA 2027; exclui incentivos à cultura e ao esporte da redução prevista no art. 4º da Lei Complementar nº 224, de 26 de dezembro de 2025; e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "aviacao_aeroportos",
+        "saneamento_cidades"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177138",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|9162804|2026-12-16|PLEN|Parecer apresentado (favorável)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "9162804",
+      "identificacao": "PLP 321/2026",
+      "sigla": "PLP",
+      "numero": 321,
+      "ano": 2026,
+      "ementa": "Dispõe sobre o tratamento tributário das receitas de empresas decorrentes de Parcerias para o Desenvolvimento Produtivo (PDP) no âmbito do Sistema Único de Saúde e dos recursos de fomento cultural; altera a Lei Complementar n° 214, de 16 de janeiro de 2025, para modificar o regime aplicável ao transporte aéreo brasileiro e ao crédito presumido de Imposto sobre Bens e Serviços (IBS) e Contribuição Social sobre Bens e Serviços (CBS) nas aquisições de resíduos sólidos de coletores incentivados e instituir diferimento dos tributos no fornecimento de resíduos sólidos e de serviços por eles realizados; dispõe sobre a CBS nas operações das entidades beneficiárias da Copa do Mundo Feminina FIFA 2027; exclui incentivos à cultura e ao esporte da redução prevista no art. 4º da Lei Complementar nº 224, de 26 de dezembro de 2025; e dá outras providências.",
+      "evento": "Parecer apresentado (favorável)",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "aviacao_aeroportos",
+        "saneamento_cidades"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177138",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8798879|2026-12-16|CI|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8798879",
+      "identificacao": "PL 743/2025",
+      "sigla": "PL",
+      "numero": 743,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986 (Código Brasileiro de Aeronáutica), a Lei nº 10.257, de 10 de julho de 2001 (Diretrizes Gerais da Política Urbana), a Lei nº 12.587, de 3 de janeiro de 2012 (Política Nacional de Mobilidade Urbana) e a Lei n°10.636, de 30 de dezembro de 2002 (Destinação dos recursos da CIDE) para prover base legal ao desenvolvimento da regulamentação e à implementação de medidas de incentivo à introdução das aeronaves elétricas de decolagem e pouso vertical como elemento da cadeia de mobilidade urbana no Brasil.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "aviacao_aeroportos",
+        "mobilidade_urbana",
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento",
+        "seguros"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167437",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8798879|2026-12-16|CI|Aviso de pauta (reunião em 16/12/2026)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8798879",
+      "identificacao": "PL 743/2025",
+      "sigla": "PL",
+      "numero": 743,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986 (Código Brasileiro de Aeronáutica), a Lei nº 10.257, de 10 de julho de 2001 (Diretrizes Gerais da Política Urbana), a Lei nº 12.587, de 3 de janeiro de 2012 (Política Nacional de Mobilidade Urbana) e a Lei n°10.636, de 30 de dezembro de 2002 (Destinação dos recursos da CIDE) para prover base legal ao desenvolvimento da regulamentação e à implementação de medidas de incentivo à introdução das aeronaves elétricas de decolagem e pouso vertical como elemento da cadeia de mobilidade urbana no Brasil.",
+      "evento": "Aviso de pauta (reunião em 16/12/2026)",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "aviacao_aeroportos",
+        "mobilidade_urbana",
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento",
+        "seguros"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167437",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8798879|2026-12-16|CI|Parecer apresentado (com substitutivo)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8798879",
+      "identificacao": "PL 743/2025",
+      "sigla": "PL",
+      "numero": 743,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986 (Código Brasileiro de Aeronáutica), a Lei nº 10.257, de 10 de julho de 2001 (Diretrizes Gerais da Política Urbana), a Lei nº 12.587, de 3 de janeiro de 2012 (Política Nacional de Mobilidade Urbana) e a Lei n°10.636, de 30 de dezembro de 2002 (Destinação dos recursos da CIDE) para prover base legal ao desenvolvimento da regulamentação e à implementação de medidas de incentivo à introdução das aeronaves elétricas de decolagem e pouso vertical como elemento da cadeia de mobilidade urbana no Brasil.",
+      "evento": "Parecer apresentado (com substitutivo)",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "aviacao_aeroportos",
+        "mobilidade_urbana",
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento",
+        "seguros"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167437",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8796441|2026-12-16|CTFC|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8796441",
+      "identificacao": "PL 624/2025",
+      "sigla": "PL",
+      "numero": 624,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986 (Código Brasileiro de Aeronáutica), a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), e a Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), para dispor sobre a gratuidade obrigatória para a marcação de assentos para menores de 16 (dezesseis) anos ao lado de um responsável presente em voos domésticos e internacionais da aviação comercial em passagens adquiridas no território nacional ou com empresas aéreas brasileiras.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "CTFC",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167321",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8601629|2026-12-16|CI|Aviso de pauta (reunião em 16/12/2026)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8601629",
+      "identificacao": "PL 5927/2023",
+      "sigla": "PL",
+      "numero": 5927,
+      "ano": 2023,
+      "ementa": "Altera a Lei nº 13.576, de 26 de dezembro de 2017, para incentivar e promover a produção de biocombustível no âmbito da agricultura familiar.",
+      "evento": "Aviso de pauta (reunião em 16/12/2026)",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/161505",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|9095000|2026-12-16|CI|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "9095000",
+      "identificacao": "PL 5028/2026",
+      "sigla": "PL",
+      "numero": 5028,
+      "ano": 2026,
+      "ementa": "Esta lei dispõe sobre o descomissionamento e o reaproveitamento de instalações utilizadas na exploração e produção de petróleo, gás natural e outros hidrocarbonetos fluidos sob contratos de concessão, de partilha de produção, e de cessão onerosa ou congêneres.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175438",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|9095000|2026-12-16|CI|Aviso de pauta (reunião em 16/12/2026)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "9095000",
+      "identificacao": "PL 5028/2026",
+      "sigla": "PL",
+      "numero": 5028,
+      "ano": 2026,
+      "ementa": "Esta lei dispõe sobre o descomissionamento e o reaproveitamento de instalações utilizadas na exploração e produção de petróleo, gás natural e outros hidrocarbonetos fluidos sob contratos de concessão, de partilha de produção, e de cessão onerosa ou congêneres.",
+      "evento": "Aviso de pauta (reunião em 16/12/2026)",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175438",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8563281|2026-12-16|CI|Aviso de pauta (reunião em 16/12/2026)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8563281",
+      "identificacao": "PL 4881/2023",
+      "sigla": "PL",
+      "numero": 4881,
+      "ano": 2023,
+      "ementa": "Altera as Leis nº 10.438, de 26 de abril de 2002, e nº 14.182, de 12 de julho de 2021, para destinar recursos à redução de tarifas de energia elétrica praticada em Estados da Amazônia Legal.",
+      "evento": "Aviso de pauta (reunião em 16/12/2026)",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "energia_petroleo_gas",
+        "licenciamento_comunidades"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/160396",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8563281|2026-12-16|CI|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8563281",
+      "identificacao": "PL 4881/2023",
+      "sigla": "PL",
+      "numero": 4881,
+      "ano": 2023,
+      "ementa": "Altera as Leis nº 10.438, de 26 de abril de 2002, e nº 14.182, de 12 de julho de 2021, para destinar recursos à redução de tarifas de energia elétrica praticada em Estados da Amazônia Legal.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CI",
+      "temas": [
+        "energia_petroleo_gas",
+        "licenciamento_comunidades"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/160396",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8865885|2026-12-16|CCT|Parecer apresentado (favorável)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8865885",
+      "identificacao": "PL 3519/2025",
+      "sigla": "PL",
+      "numero": 3519,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986, para prover base legal à regulamentação do uso de aeronaves autônomas e remotamente pilotadas no Brasil, e a Lei nº 10.973, de 2 de dezembro de 2004, para dar prioridade, pelo período mínimo de 2026 a 2030, ao incentivo à inovação e à pesquisa científica e tecnológica ligada às aeronaves autônomas e remotamente pilotadas.",
+      "evento": "Parecer apresentado (favorável)",
+      "data_evento": "2026-12-16",
+      "orgao": "CCT",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169641",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8865885|2026-12-16|CCT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8865885",
+      "identificacao": "PL 3519/2025",
+      "sigla": "PL",
+      "numero": 3519,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 7.565, de 19 de dezembro de 1986, para prover base legal à regulamentação do uso de aeronaves autônomas e remotamente pilotadas no Brasil, e a Lei nº 10.973, de 2 de dezembro de 2004, para dar prioridade, pelo período mínimo de 2026 a 2030, ao incentivo à inovação e à pesquisa científica e tecnológica ligada às aeronaves autônomas e remotamente pilotadas.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CCT",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169641",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8899407|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8899407",
+      "identificacao": "PL 1707/2024",
+      "sigla": "PL",
+      "numero": 1707,
+      "ano": 2024,
+      "ementa": "Altera a Lei nº 4.829, de 5 de novembro de 1965, para autorizar a utilização de recursos do crédito rural por cooperativas de geração compartilhada constituídas por produtores rurais beneficiários do crédito rural do Programa Nacional de Fortalecimento da Agricultura Familiar (Pronaf), a Lei nº 12.087, de 11 de novembro de 2009, para incluir cooperativas de geração compartilhada entre as entidades elegíveis à garantia de risco às operações de crédito do Fundo Garantidor de Operações (FGO), e a Lei nº 14.042, de 19 de agosto de 2020, para reservar valores a serem destinados à concessão de garantias a operações de crédito para cooperativas de geração compartilhada em projetos de construção de usinas de microgeração e de minigeração de energia fotovoltaica; e institui o Programa Nacional de Desenvolvimento de Sistemas Agroflorestais de Base Agroecológica (PROSAFs) e o Programa Nacional de Florestas Produtivas.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "ppp_garantias",
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Senado|8899407|2026-12-16|PLEN|Parecer apresentado (com substitutivo)",
+      "bloco": "tramitacao",
+      "casa": "Senado",
+      "id": "8899407",
+      "identificacao": "PL 1707/2024",
+      "sigla": "PL",
+      "numero": 1707,
+      "ano": 2024,
+      "ementa": "Altera a Lei nº 4.829, de 5 de novembro de 1965, para autorizar a utilização de recursos do crédito rural por cooperativas de geração compartilhada constituídas por produtores rurais beneficiários do crédito rural do Programa Nacional de Fortalecimento da Agricultura Familiar (Pronaf), a Lei nº 12.087, de 11 de novembro de 2009, para incluir cooperativas de geração compartilhada entre as entidades elegíveis à garantia de risco às operações de crédito do Fundo Garantidor de Operações (FGO), e a Lei nº 14.042, de 19 de agosto de 2020, para reservar valores a serem destinados à concessão de garantias a operações de crédito para cooperativas de geração compartilhada em projetos de construção de usinas de microgeração e de minigeração de energia fotovoltaica; e institui o Programa Nacional de Desenvolvimento de Sistemas Agroflorestais de Base Agroecológica (PROSAFs) e o Programa Nacional de Florestas Produtivas.",
+      "evento": "Parecer apresentado (com substitutivo)",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "ppp_garantias",
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2498294|2026-12-16|CFT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2498294",
+      "identificacao": "PLP 98/2025",
+      "sigla": "PLP",
+      "numero": 98,
+      "ano": 2025,
+      "ementa": "Institui o Fundo para Aparelhamento e Operacionalização das Atividades da Polícia Rodoviária Federal - FUNPRF, e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CFT",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2498294",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2192414|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2192414",
+      "identificacao": "PL 907/2019",
+      "sigla": "PL",
+      "numero": 907,
+      "ano": 2019,
+      "ementa": "Altera o artigo 2° da Lei n° 13.724, de 04 de outubro de 2018, que \"Institui o Programa Bicicletas Brasil (PBB) para incentivar o uso da bicicleta visando à melhoria das condições de mobilidade urbana\".",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2192414",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2192414|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2192414",
+      "identificacao": "PL 907/2019",
+      "sigla": "PL",
+      "numero": 907,
+      "ano": 2019,
+      "ementa": "Altera o artigo 2° da Lei n° 13.724, de 04 de outubro de 2018, que \"Institui o Programa Bicicletas Brasil (PBB) para incentivar o uso da bicicleta visando à melhoria das condições de mobilidade urbana\".",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2192414",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2239534|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2239534",
+      "identificacao": "PL 725/2020",
+      "sigla": "PL",
+      "numero": 725,
+      "ano": 2020,
+      "ementa": "Dispõe sobre a suspensão temporária de cobrança de pedágio em casos de calamidade pública e quarentena nos moldes da Lei 13.979 de 06 de fevereiro de 2020.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2239534",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2597308|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2597308",
+      "identificacao": "PL 6465/2025",
+      "sigla": "PL",
+      "numero": 6465,
+      "ano": 2025,
+      "ementa": "Institui a Política Nacional de Prevenção, Enfrentamento e Combate ao Assédio Sexual e Moral no Transporte Público Coletivo, estabelece deveres aos entes federativos, às concessionárias e permissionárias de transporte, cria obrigações de informação, prevenção, acolhimento e encaminhamento de denúncias, assegura mecanismos padronizados de comunicação e resposta imediata às vítimas, define diretrizes para campanhas permanentes de conscientização, capacitação de trabalhadores do setor e integração com órgãos de segurança pública, com fundamento na proteção da dignidade da pessoa humana, da liberdade de locomoção e dos direitos das mulheres, nos termos da Constituição Federal.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "mobilidade_urbana",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2597308",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2318228|2026-12-16|CME|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2318228",
+      "identificacao": "PL 621/2022",
+      "sigla": "PL",
+      "numero": 621,
+      "ano": 2022,
+      "ementa": "Autoriza a comercialização de combustíveis automotivos pelas cooperativas de motoristas de aplicativos com os seus cooperados.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2318228",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2573579|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2573579",
+      "identificacao": "PL 5289/2025",
+      "sigla": "PL",
+      "numero": 5289,
+      "ano": 2025,
+      "ementa": "Dispõe sobre a obrigatoriedade de instalação e manutenção de Pontos de Descanso e Conforto em rodovias sob regime de concessão ou permissão federal e estadual, e estabelece penalidades por seu descumprimento.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "transportes_rodovias_ferrovias",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2573579",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2399115|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2399115",
+      "identificacao": "PL 5155/2023",
+      "sigla": "PL",
+      "numero": 5155,
+      "ano": 2023,
+      "ementa": "Altera a Lei nº 13.448, de 5 de junho de 2017, para estabelecer que os valores das multas aplicadas a concessionárias de exploração de rodovias sejam aplicados em melhorias da rodovia.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "transportes_rodovias_ferrovias",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2399115",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2642687|2026-12-16|CDE|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2642687",
+      "identificacao": "PL 4989/2026",
+      "sigla": "PL",
+      "numero": 4989,
+      "ano": 2026,
+      "ementa": "Dispõe sobre a fiscalização aduaneira de aeronaves privadas em voos internacionais, altera as Leis nºs 10.833, de 29 de dezembro de 2003, e 10.865, de 30 de abril de 2004, e revoga dispositivos do Decreto-Lei nº 37, de 18 de novembro de 1966.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "CDE",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2642687",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2217430|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2217430",
+      "identificacao": "PL 4727/2019",
+      "sigla": "PL",
+      "numero": 4727,
+      "ano": 2019,
+      "ementa": "Dispõe sobre a obrigatoriedade das empresas que operam o serviço de transporte público em obedecer à capacidade máxima de lotação e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2217430",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2217430|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2217430",
+      "identificacao": "PL 4727/2019",
+      "sigla": "PL",
+      "numero": 4727,
+      "ano": 2019,
+      "ementa": "Dispõe sobre a obrigatoriedade das empresas que operam o serviço de transporte público em obedecer à capacidade máxima de lotação e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2217430",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2214323|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2214323",
+      "identificacao": "PL 4368/2019",
+      "sigla": "PL",
+      "numero": 4368,
+      "ano": 2019,
+      "ementa": "Dispõe sobre a obrigatoriedade de contratação de seguro pelas empresas que alugam patinetes.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "seguros"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2214323",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2214323|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2214323",
+      "identificacao": "PL 4368/2019",
+      "sigla": "PL",
+      "numero": 4368,
+      "ano": 2019,
+      "ementa": "Dispõe sobre a obrigatoriedade de contratação de seguro pelas empresas que alugam patinetes.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "seguros"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2214323",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2213984|2026-12-16|CFT|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2213984",
+      "identificacao": "PL 4299/2019",
+      "sigla": "PL",
+      "numero": 4299,
+      "ano": 2019,
+      "ementa": "Altera a lei nº 8.001, de 13 de março de 1990, para dispor sobre a destinação de recursos da Compensação Financeira pela Exploração de Recursos Minerais (CFEM).",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "CFT",
+      "temas": [
+        "mineracao"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2213984",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2467072|2026-12-16|CME|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2467072",
+      "identificacao": "PL 4257/2024",
+      "sigla": "PL",
+      "numero": 4257,
+      "ano": 2024,
+      "ementa": "Proíbe o exercício da atividade de formulador de gasolina e óleo diesel por pessoa jurídica ainda não autorizada pela Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2467072",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2638938|2026-12-16|CSPCCO|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2638938",
+      "identificacao": "PL 3643/2026",
+      "sigla": "PL",
+      "numero": 3643,
+      "ano": 2026,
+      "ementa": "Altera o Código Penal e a legislação penal especial para estabelecer causas de aumento de pena aos crimes praticados com emprego de aeronave remotamente pilotada, veículo aéreo não tripulado ou sistema remoto equivalente.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CSPCCO",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2638938",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2373185|2026-12-16|CME|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2373185",
+      "identificacao": "PL 3473/2023",
+      "sigla": "PL",
+      "numero": 3473,
+      "ano": 2023,
+      "ementa": "\"Altera a Lei nº 9.427, de 26 de dezembro de 1996, para permitir que a Agência Nacional de Energia Elétrica (ANEEL) localize um imóvel ou cliente através do endereço fornecido, em vez de depender apenas do código de identificação.\"",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2373185",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2636044|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2636044",
+      "identificacao": "PL 3382/2026",
+      "sigla": "PL",
+      "numero": 3382,
+      "ano": 2026,
+      "ementa": "Regulamenta o uso de automação, algoritmos e inteligência artificial em processos de fiscalização e na lavratura de autos de infração por órgãos e agências reguladoras federais; proíbe autuação unicamente fundamentada em decisão automatizada; exige revisão humana qualificada anterior à autuação formal; impõe obrigações de transparência, auditabilidade e notificação preventiva ao administrado; institui comitê consultivo para validação e acompanhamento de modelos; determina a publicação anual de indicadores de qualidade das fiscalizações assistidas por automação; disciplina sanções administrativas em caso de uso indevido; altera dispositivos das Leis nº 9.784/1999, nº 12.527/2011 e nº 13.709/2018; e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "agencias_reguladoras"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2636044",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2636044|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2636044",
+      "identificacao": "PL 3382/2026",
+      "sigla": "PL",
+      "numero": 3382,
+      "ano": 2026,
+      "ementa": "Regulamenta o uso de automação, algoritmos e inteligência artificial em processos de fiscalização e na lavratura de autos de infração por órgãos e agências reguladoras federais; proíbe autuação unicamente fundamentada em decisão automatizada; exige revisão humana qualificada anterior à autuação formal; impõe obrigações de transparência, auditabilidade e notificação preventiva ao administrado; institui comitê consultivo para validação e acompanhamento de modelos; determina a publicação anual de indicadores de qualidade das fiscalizações assistidas por automação; disciplina sanções administrativas em caso de uso indevido; altera dispositivos das Leis nº 9.784/1999, nº 12.527/2011 e nº 13.709/2018; e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "agencias_reguladoras"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2636044",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2634537|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2634537",
+      "identificacao": "PL 3232/2026",
+      "sigla": "PL",
+      "numero": 3232,
+      "ano": 2026,
+      "ementa": "Institui a Política Nacional de Fiscalização Aérea Remota para a Proteção Animal, de adesão voluntária pelos Estados, pelo Distrito Federal e pelos Municípios, com o objetivo de prevenir e combater os maus-tratos a animais mediante o uso de aeronaves não tripuladas e tecnologias de sensoriamento remoto.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2634537",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2201533|2026-12-16|CFT|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2201533",
+      "identificacao": "PL 2789/2019",
+      "sigla": "PL",
+      "numero": 2789,
+      "ano": 2019,
+      "ementa": "Modifica a Lei nº 8.001, de 13 de março de 1990, para ajustar alíquotas da Compensação Financeira pela Exploração de Recursos Minerais (CFEM) e instituir fundo para ações emergenciais decorrentes de desastres causados por empreendimento minerário, e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "CFT",
+      "temas": [
+        "mineracao"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2201533",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2200816|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2200816",
+      "identificacao": "PL 2760/2019",
+      "sigla": "PL",
+      "numero": 2760,
+      "ano": 2019,
+      "ementa": "Altera a Lei nº 8.987, de 13 de fevereiro de 1995, que dispõe sobre o regime de concessão e permissão da prestação de serviço público previsto no art. 175 da Constituição Federal.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2200816",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2521141|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2521141",
+      "identificacao": "PL 2753/2025",
+      "sigla": "PL",
+      "numero": 2753,
+      "ano": 2025,
+      "ementa": "Dispõe sobre normas relativas ao transporte de combustíveis por produtores rurais, altera dispositivos da Lei nº 8.176, de 8 de fevereiro de 1991, e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2521141",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2439928|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2439928",
+      "identificacao": "PL 2322/2024",
+      "sigla": "PL",
+      "numero": 2322,
+      "ano": 2024,
+      "ementa": "Isenta motocicletas em geral sejam: mototáxis, motoboys entre outras modalidades do pagamento de pedágios em todas as rodovias federais e estaduais do território nacional.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2439928",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2482690|2026-12-16|CMADS|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2482690",
+      "identificacao": "PL 221/2025",
+      "sigla": "PL",
+      "numero": 221,
+      "ano": 2025,
+      "ementa": "Institui o Fundo Nacional de Energias Renováveis em Pequenas Propriedades Rurais (FNERP) e estabelece mecanismos de financiamento para a implantação de sistemas de geração de energia solar e eólica no setor agropecuário.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CMADS",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2482690",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2286620|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2286620",
+      "identificacao": "PL 2166/2021",
+      "sigla": "PL",
+      "numero": 2166,
+      "ano": 2021,
+      "ementa": "Dispõe sobre criação e regulamentação do Transporte Aéreo Remunerado Individual de Passageiros, TARP.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2286620",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2502877|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2502877",
+      "identificacao": "PL 1969/2025",
+      "sigla": "PL",
+      "numero": 1969,
+      "ano": 2025,
+      "ementa": "Dispõe sobre a inclusão na Lei nº 9.610, de 19 de fevereiro de 1998, da regulação da titularidade, autoria, registro, proteção e responsabilidade civil relativa às obras intelectuais geradas por sistemas de Inteligência Artificial (IA).",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "seguros"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2502877",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2502877|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2502877",
+      "identificacao": "PL 1969/2025",
+      "sigla": "PL",
+      "numero": 1969,
+      "ano": 2025,
+      "ementa": "Dispõe sobre a inclusão na Lei nº 9.610, de 19 de fevereiro de 1998, da regulação da titularidade, autoria, registro, proteção e responsabilidade civil relativa às obras intelectuais geradas por sistemas de Inteligência Artificial (IA).",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "seguros"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2502877",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2331573|2026-12-16|PLEN|Parecer do relator (com substitutivo, pela rejeição)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2331573",
+      "identificacao": "PL 1922/2022",
+      "sigla": "PL",
+      "numero": 1922,
+      "ano": 2022,
+      "ementa": "Altera a Lei n.º 11.445, de 5 de janeiro de 2007 (Lei de Saneamento Básico), para garantir o acesso à água potável e ao esgotamento sanitário como direitos humanos, e dá outras providências.",
+      "evento": "Parecer do relator (com substitutivo, pela rejeição)",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2331573",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2331573|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2331573",
+      "identificacao": "PL 1922/2022",
+      "sigla": "PL",
+      "numero": 1922,
+      "ano": 2022,
+      "ementa": "Altera a Lei n.º 11.445, de 5 de janeiro de 2007 (Lei de Saneamento Básico), para garantir o acesso à água potável e ao esgotamento sanitário como direitos humanos, e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2331573",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2616941|2026-12-16|CME|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2616941",
+      "identificacao": "PL 1875/2026",
+      "sigla": "PL",
+      "numero": 1875,
+      "ano": 2026,
+      "ementa": "Altera a Lei nº 12.305, de 2 de agosto de 2010, que institui a Política Nacional de Resíduos Sólidos, para incluir a definição de reciclagem bioenergética como modalidade autônoma de reciclagem.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CME",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2616941",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2244942|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2244942",
+      "identificacao": "PL 1692/2020",
+      "sigla": "PL",
+      "numero": 1692,
+      "ano": 2020,
+      "ementa": "Dispõe sobre o transporte público municipal, intermunicipal e interestadual, e dá outras providências",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2244942",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2244942|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2244942",
+      "identificacao": "PL 1692/2020",
+      "sigla": "PL",
+      "numero": 1692,
+      "ano": 2020,
+      "ementa": "Dispõe sobre o transporte público municipal, intermunicipal e interestadual, e dá outras providências",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2244942",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2497660|2026-12-16|PLEN|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2497660",
+      "identificacao": "PL 1685/2025",
+      "sigla": "PL",
+      "numero": 1685,
+      "ano": 2025,
+      "ementa": "Dispõe sobre a inclusão na Lei nº 9.610, de 19 de fevereiro de 1998, da regulação da titularidade, autoria, registro, proteção e responsabilidade civil relativas às obras intelectuais geradas por sistemas de Inteligência Artificial (IA).",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "seguros"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2497660",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2497660|2026-12-16|PLEN|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2497660",
+      "identificacao": "PL 1685/2025",
+      "sigla": "PL",
+      "numero": 1685,
+      "ano": 2025,
+      "ementa": "Dispõe sobre a inclusão na Lei nº 9.610, de 19 de fevereiro de 1998, da regulação da titularidade, autoria, registro, proteção e responsabilidade civil relativas às obras intelectuais geradas por sistemas de Inteligência Artificial (IA).",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-16",
+      "orgao": "PLEN",
+      "temas": [
+        "seguros"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2497660",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2244158|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2244158",
+      "identificacao": "PL 1634/2020",
+      "sigla": "PL",
+      "numero": 1634,
+      "ano": 2020,
+      "ementa": "Altera a Lei n º 7.565, de 19 de dezembro de 1986 - Código Brasileiro de Aeronáutica, para determinar a obrigatoriedade de uma malha aérea mínima que contemple todos os Estados da Federação em casos de calamidade pública decretada pela União.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2244158",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2613749|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2613749",
+      "identificacao": "PL 1627/2026",
+      "sigla": "PL",
+      "numero": 1627,
+      "ano": 2026,
+      "ementa": "Institui, no âmbito da Política Nacional de Mobilidade Urbana, o Programa Transporte Seguro para Elas, destinado à promoção de espaços seguros de prevenção à violência, ao assédio e a outras formas de abuso contra mulheres no serviço de transporte coletivo público de passageiros, e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "mobilidade_urbana",
+        "seguros"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2613749",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2492143|2026-12-16|CME|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2492143",
+      "identificacao": "PL 1384/2025",
+      "sigla": "PL",
+      "numero": 1384,
+      "ano": 2025,
+      "ementa": "Dispõe sobre coeficiente de redução das alíquotas da Contribuição para o PIS/Pasep e da Cofins em operações com biocombustíveis produzidos a partir de espécies geneticamente modificadas e dá outras providências.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2492143",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2487065|2026-12-16|CMADS|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2487065",
+      "identificacao": "PL 1000/2025",
+      "sigla": "PL",
+      "numero": 1000,
+      "ano": 2025,
+      "ementa": "Institui a Lei de Incentivo à Economia Azul na Baía de Guanabara, com o objetivo de promover o desenvolvimento sustentável, a recuperação ambiental e a exploração econômica sustentável da Baía, fomentando atividades de turismo ecológico, aquicultura sustentável, biotecnologia marinha, geração de energia renovável e reciclagem de resíduos.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CMADS",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2487065",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2416196|2026-12-16|CME|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2416196",
+      "identificacao": "PDL 560/2023",
+      "sigla": "PDL",
+      "numero": 560,
+      "ano": 2023,
+      "ementa": "Susta o Decreto nº 11.835, de 20 de dezembro de 2023, que altera o Decreto nº 5.177, de 12 de agosto de 2004, o Decreto nº 6.353, de 16 de janeiro de 2008, e o Decreto nº 10.707, de 28 de maio de 2021, para dispor sobre a Câmara de Comercialização de Energia Elétrica - CCEE.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2416196",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2259740|2026-12-16|CME|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2259740",
+      "identificacao": "PDL 362/2020",
+      "sigla": "PDL",
+      "numero": 362,
+      "ano": 2020,
+      "ementa": "Susta a Resolução Homologatória no 2.750, de 6 de agosto de 2020, da Agência Nacional de Energia Elétrica Aneel.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CME",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2259740",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2441093|2026-12-16|CVT|Aprovação em deliberação",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2441093",
+      "identificacao": "PDL 304/2024",
+      "sigla": "PDL",
+      "numero": 304,
+      "ano": 2024,
+      "ementa": "Susta, de forma parcial, efeitos de dispositivos da Resolução nº 6.033, de 21 de dezembro de 2023, da Agência Nacional de Transportes Terrestres (ANTT), que dispõe sobre a regulamentação da prestação do serviço regular de transporte rodoviário coletivo interestadual de passageiros, sob o regime de autorização.",
+      "evento": "Aprovação em deliberação",
+      "data_evento": "2026-12-16",
+      "orgao": "CVT",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2441093",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "novas|Senado|9162804|2026-12-16|SF|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Senado",
+      "id": "9162804",
+      "identificacao": "PLP 321/2026",
+      "sigla": "PLP",
+      "numero": 321,
+      "ano": 2026,
+      "ementa": "Dispõe sobre o tratamento tributário das receitas de empresas decorrentes de Parcerias para o Desenvolvimento Produtivo (PDP) no âmbito do Sistema Único de Saúde e dos recursos de fomento cultural; altera a Lei Complementar n° 214, de 16 de janeiro de 2025, para modificar o regime aplicável ao transporte aéreo brasileiro e ao crédito presumido de Imposto sobre Bens e Serviços (IBS) e Contribuição Social sobre Bens e Serviços (CBS) nas aquisições de resíduos sólidos de coletores incentivados e instituir diferimento dos tributos no fornecimento de resíduos sólidos e de serviços por eles realizados; dispõe sobre a CBS nas operações das entidades beneficiárias da Copa do Mundo Feminina FIFA 2027; exclui incentivos à cultura e ao esporte da redução prevista no art. 4º da Lei Complementar nº 224, de 26 de dezembro de 2025; e dá outras providências.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-16",
+      "orgao": "SF",
+      "temas": [
+        "aviacao_aeroportos",
+        "saneamento_cidades"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177138",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "novas|Senado|9161880|2026-12-16|SF|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Senado",
+      "id": "9161880",
+      "identificacao": "PL 6346/2026",
+      "sigla": "PL",
+      "numero": 6346,
+      "ano": 2026,
+      "ementa": "Altera a Lei nº 14.478, de 21 de dezembro de 2022, para estabelecer condições para a cooperação técnica com entidades privadas no apoio à autorização e à supervisão de prestadoras de serviços de ativos virtuais.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-16",
+      "orgao": "SF",
+      "temas": [
+        "ativos_virtuais_tokenizacao"
+      ],
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177090",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2666714|2026-12-16|Mesa Diretora|Requerimento de informação (Ministério de Integração e do Desenvolvimento Regional)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2666714",
+      "identificacao": "RIC 3290/2026",
+      "sigla": "RIC",
+      "numero": 3290,
+      "ano": 2026,
+      "ementa": "Requer o envio de pedido de informações ao Senhor Ministro de Estado da Integração e do Desenvolvimento Regional sobre a atuação da Agência Nacional de Águas e Saneamento Básico, ANA, em relação ao monitoramento da fluoretação da água e às normas de referência para o setor de saneamento básico.",
+      "evento": "Requerimento de informação (Ministério de Integração e do Desenvolvimento Regional)",
+      "data_evento": "2026-12-16",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2666714",
+      "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2666469|2026-12-16|Mesa Diretora|Requerimento de informação (MPor/MT)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2666469",
+      "identificacao": "RIC 3285/2026",
+      "sigla": "RIC",
+      "numero": 3285,
+      "ano": 2026,
+      "ementa": "Requer informações ao Ministro de Estado de Portos e Aeroportos sobre o acordo celebrado entre a Autoridade Portuária de Santos (APS) e a empresa Megara, antiga Libra, para encerramento da cobrança de dívida decorrente de sentença arbitral.",
+      "evento": "Requerimento de informação (MPor/MT)",
+      "data_evento": "2026-12-16",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "portos_aquaviario",
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2666469",
+      "data_coleta": "2026-12-17T09:52:17"
     }
   ]
 }
