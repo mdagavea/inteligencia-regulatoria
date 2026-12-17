@@ -461,6 +461,7 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
             "materia_antiga": 0,
             "trava_url": 0,
             "trava_titulo": 0,
+            "desdobramento_liberado": 0,
             "termo_ruido": 0,
             "link_newsletter_bloqueado": 0,
             "descartada_ia": 0,
@@ -484,6 +485,8 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
             dest = reg.get("destino", "")
             if dest in contagens_destino:
                 contagens_destino[dest] += 1
+            if reg.get("desdobramento"):
+                contagens_destino["desdobramento_liberado"] += 1
             if reg.get("data_ilegivel"):
                 sem_data_legivel += 1
             if dest == "selecionada":
@@ -1127,6 +1130,26 @@ def curar_noticias_contingencia_sem_ia(noticias_brutas, _contexto_diagnostico=No
     return resultado
 
 
+_ETAPAS_TITULO_REGEX = {
+    "votacao": re.compile(r"\bvot(a|am|ará|arão|ação)\b|\bpauta\b|\bjulg(a|am|amento)\b|\banalis(a|am)\b"),
+    "adiamento": re.compile(r"\badi(a|am|ou|ada|ado|amento)\b|\bretir(a|am|ou|ada|ado)\b.*\bpauta\b|\bposterg|\bpedido de vista\b|\bvista\b"),
+    "aprovacao": re.compile(r"\baprov(a|am|ou|ada|ado|ação)\b"),
+    "rejeicao": re.compile(r"\brejeit|\bderrub(a|am|ou)\b|\barquiv(a|am|ou|ado|ada)\b"),
+    "suspensao": re.compile(r"\bsusp(ende|endem|endeu|ensa|enso|ensão)\b|\bcancel(a|am|ou|ada|ado|amento)\b|\brevog|\banul(a|am|ou)\b"),
+    "sancao_veto": re.compile(r"\bsancion|\bsanção\b|\bpromulg|\bvet(a|am|ou)\b|\bveto\b"),
+    "prorrogacao": re.compile(r"\bprorrog"),
+    "resultado": re.compile(r"\bvenc(e|em|eu)\b|\barremat|\bconquist(a|am|ou)\b|\bhomolog"),
+}
+
+
+def _etapas_titulo(titulo: str) -> set:
+    """Extrai classes de etapa de um título (sem sufixo de veículo) para distinguir desdobramento de repetição."""
+    base = re.sub(r"\s+-\s+[^-]+$", "", (titulo or "").strip()).lower()
+    if not base:
+        return set()
+    return {classe for classe, padrao in _ETAPAS_TITULO_REGEX.items() if padrao.search(base)}
+
+
 def _filtrar_ruido_pre_ia(noticias_brutas, retornar_registros=False, margem_horas=None, incluir_descartados_coletor=True):
     """
     Aplica o filtro de data (Decisão nº 32: 48h dia comum, 96h segunda), o filtro de termos_filtro.json
@@ -1212,11 +1235,19 @@ def _filtrar_ruido_pre_ia(noticias_brutas, retornar_registros=False, margem_hora
                     melhor_sim = sim
                     melhor_tit = tr
         if tit_n and melhor_sim >= 0.80:
-            descartadas.append((n, "Repetição (título já publicado nos últimos 5 dias)"))
-            reg["destino"] = "trava_titulo"
-            reg["titulo_casado"] = _sanitizar_texto_diagnostico(melhor_tit or "")
-            reg["semelhanca"] = round(melhor_sim, 4)
-            continue
+            etapas_novas = _etapas_titulo(tit_n) - _etapas_titulo(melhor_tit or "")
+            if etapas_novas:
+                reg["desdobramento"] = {
+                    "titulo_casado": _sanitizar_texto_diagnostico(melhor_tit or ""),
+                    "semelhanca": round(melhor_sim, 4),
+                    "etapas_novas": sorted(etapas_novas),
+                }
+            else:
+                descartadas.append((n, "Repetição (título já publicado nos últimos 5 dias)"))
+                reg["destino"] = "trava_titulo"
+                reg["titulo_casado"] = _sanitizar_texto_diagnostico(melhor_tit or "")
+                reg["semelhanca"] = round(melhor_sim, 4)
+                continue
 
         termo_achado = next((t for t in termos_excluir if t in texto), None)
         if termo_achado:
