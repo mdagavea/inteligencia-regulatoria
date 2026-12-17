@@ -170,6 +170,26 @@ def classificar_temas(
     return {"casou": False, "temas": [], "termos": [], "motivo_descarte": motivo}
 
 
+def _verificar_exclusao_operacional(texto: str, cfg: dict[str, Any]) -> str | None:
+    """A-102 r2 (Decisão 134, R8): descarta proposição operacional/consumo/penal, salvo proteção de núcleo."""
+    bloco = cfg.get("exclusoes_operacionais") or {}
+    termos = bloco.get("termos") or []
+    if not termos:
+        return None
+    t_norm = normalizar_texto(texto)
+    if not t_norm:
+        return None
+    for prot in bloco.get("protecao_nucleo") or []:
+        pn = normalizar_texto(prot)
+        if pn and _casa_exato(t_norm, pn):
+            return None
+    for termo in termos:
+        tn = normalizar_texto(termo)
+        if tn and _casa_exato(t_norm, tn):
+            return termo
+    return None
+
+
 def _eh_ministerio_alvo(texto: str, cfg: dict[str, Any]) -> bool:
     tn = normalizar_texto(texto)
     return any(_casa_exato(tn, normalizar_texto(m)) for m in (cfg.get("ministerios_alvo") or []))
@@ -480,6 +500,10 @@ def _coletar_camara(
         ementa = " ".join(str(p.get("ementa") or "").split())
         sigla = str(p.get("siglaTipo") or "")
         pid = str(p["id"])
+        termo_op = _verificar_exclusao_operacional(ementa, cfg)
+        if termo_op:
+            descartados[f"camara_novas:exclusao_operacional:{termo_op}"] += 1
+            continue
         res = classificar_temas(ementa, config=cfg, sigla=sigla)
         # Se mencionou CTB na ementa sem concessão/pedágio, confere indexação oficial (ex.: PL 6117/2026)
         det_cache = None
@@ -634,13 +658,29 @@ def _coletar_camara(
         sigla = str(p.get("siglaTipo") or "")
         na_semente = pid in ids_semente
         na_lista = pid in ids_acompanhamento
+        if sigla != "PFC":
+            termo_op = _verificar_exclusao_operacional(ementa, cfg)
+            if termo_op:
+                descartados[f"camara_tram_tema:exclusao_operacional:{termo_op}"] += 1
+                continue
         res = classificar_temas(ementa, config=cfg, sigla=sigla)
-        # Item 3.5: exclusões valem para tramitação; exceção só para a semente conferida (176)
+        # Item 3.5 + A-102 r2: exclusões valem para tramitação; exceção só para a semente conferida
         if na_semente:
             candidatos_tram.append((p, res["temas"] or ["lista_acompanhamento"], res["termos"], True))
         elif res["casou"] or sigla == "PFC":
             candidatos_tram.append((p, res["temas"], res["termos"], na_lista))
-        elif na_lista and not res["motivo_descarte"].startswith(("exclusao_global:", "exclusao_decisao74:")):
+        elif na_lista and not res["motivo_descarte"].startswith((
+            "exclusao_global:",
+            "exclusao_decisao74:",
+            "exclusao_operacional:",
+            "exclusao_licenciamento_comunidades:",
+            "exclusao_seguros:",
+            "exclusao_saneamento_cidades:",
+            # Decisao 137 (17/12/2026): 'sem_contexto_saneamento_cidades:' NAO bloqueia a lista de
+            # acompanhamento, para nao perder o PLP 321/2026 (ementa oficial so de residuos solidos).
+            "exclusao_ativos_virtuais_tokenizacao:",
+            "sem_contexto_ativos_virtuais_tokenizacao:",
+        )):
             candidatos_tram.append((p, ["lista_acompanhamento"], [], True))
         else:
             descartados[f"camara_tram_tema:{res['motivo_descarte']}"] += 1
@@ -766,6 +806,10 @@ def _coletar_senado(
         url_of = f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{cod}" if cod else "https://www25.senado.leg.br/web/atividade/materias"
 
         if sigla in tipos_novas:
+            termo_op = _verificar_exclusao_operacional(ementa, cfg)
+            if termo_op:
+                descartados[f"senado_novas:exclusao_operacional:{termo_op}"] += 1
+                continue
             res = classificar_temas(ementa, config=cfg, sigla=sigla)
             if not res["casou"]:
                 descartados[f"senado_novas:{res['motivo_descarte']}"] += 1
@@ -893,6 +937,10 @@ def _coletar_senado(
                 else:
                     descartados["senado_req_mov:fora_escopo_req"] += 1
             else:
+                termo_op = _verificar_exclusao_operacional(ementa, cfg)
+                if termo_op:
+                    descartados[f"senado_tram_tema:exclusao_operacional:{termo_op}"] += 1
+                    continue
                 res = classificar_temas(ementa, config=cfg, sigla=sigla_q)
                 if na_semente or res["casou"]:
                     candidatos_sen[pid] = p
@@ -986,6 +1034,10 @@ def _coletar_senado(
                 sufixo_req = ""
             bloco_dest = "requerimentos"
         else:
+            termo_op = _verificar_exclusao_operacional(ementa, cfg)
+            if termo_op:
+                loc_desc[f"senado_tram_final:exclusao_operacional:{termo_op}"] += 1
+                return [], loc_desc
             if not (res["casou"] or na_semente):
                 loc_desc[f"senado_tram_final:{res['motivo_descarte']}"] += 1
                 return [], loc_desc
@@ -1126,13 +1178,69 @@ def _formatar_janela_br(data_inicio: str, data_fim: str) -> str:
     return d1 if d1 == d2 else f"{d1[:5]} a {d2}"
 
 
+def _avaliar_fronteira_requerimento_decisao123(
+    ementa: str,
+    sigla: str,
+    ev_n: str,
+    eh_min: bool,
+    eh_ag: bool,
+    cfg: dict[str, Any],
+) -> tuple[bool, str] | None:
+    """
+    A-102 r2 (Decisão 123): trata os dois casos de fronteira de requerimentos:
+      1) Requerimento ao MT cujo assunto seja trânsito/veículos sai, salvo exceções de concessão/pedágio.
+      2) Requerimento de informação a outro ministério sobre porto, aeroporto, terminal portuário ou hidrovia entra.
+    Retorna (entra, categoria_fora) se a regra de fronteira se aplicar, ou None para seguir o fluxo padrão.
+    """
+    tn = normalizar_texto(ementa)
+
+    # Caso 2: requerimento ao MT sobre trânsito/veículos (sem MPOR, sem agência-alvo, sem concessão/pedágio)
+    if eh_min and not eh_ag:
+        eh_mt = any(
+            _casa_exato(tn, x)
+            for x in ("ministerio dos transportes", "ministro dos transportes", "ministro de estado dos transportes")
+        )
+        eh_mpor = any(
+            _casa_exato(tn, x)
+            for x in (
+                "portos e aeroportos",
+                "ministro de estado de portos e aeroportos",
+                "ministro de portos e aeroportos",
+                "ministerio de portos e aeroportos",
+            )
+        )
+        if eh_mt and not eh_mpor:
+            excecoes_conc = (cfg.get("regras_ctb") or {}).get("excecoes_concessao") or []
+            tem_conc = any(_casa_exato(tn, normalizar_texto(ex)) for ex in excecoes_conc)
+            termos_tr = cfg.get("requerimentos_mt_transito") or []
+            if not tem_conc and any(_casa_exato(tn, normalizar_texto(t)) for t in termos_tr):
+                return False, "de trânsito/veículos ao MT"
+
+    # Caso 1: requerimento de informação a outro ministério sobre porto, aeroporto, terminal portuário ou hidrovia
+    if not eh_min and not eh_ag and (_eh_requerimento_informacao(ementa, sigla) or "requerimento de informacao" in ev_n):
+        termos_setor = (
+            "porto", "portos", "aeroporto", "aeroportos",
+            "terminal portuario", "terminais portuarios",
+            "hidrovia", "hidrovias",
+        )
+        if any(_casa_exato(tn, t) for t in termos_setor):
+            if _casa_exato(tn, "porto seguro") and not any(
+                _casa_exato(tn, t) for t in ("aeroporto", "aeroportos", "terminal portuario", "terminais portuarios", "hidrovia", "hidrovias", "porto organizado")
+            ):
+                return None
+            return True, ""
+
+    return None
+
+
 def _classificar_requerimento_exibicao(item: dict[str, Any], cfg: dict[str, Any]) -> tuple[bool, str]:
     """
-    A-102 (Decisão de Marcos, 16/12/2026): define se um requerimento entra na exibição ou vira contagem.
+    A-102 (Decisões 121 e 123): define se um requerimento entra na exibição ou vira contagem.
     Entram:
       1) pedido de fiscalização/auditoria ao TCU ou PFC (já filtrados por tema na coleta);
-      2) requerimento dirigido ao MPOR, ao MT ou às agências do setor (ANTT, ANTAQ, ANAC),
-         incluindo audiência pública que convide ministro ou dirigente desses órgãos.
+      2) requerimento dirigido ao MPOR, ao MT (exceto trânsito/veículos sem concessão/pedágio) ou às agências do setor (ANTT, ANTAQ, ANAC),
+         incluindo audiência pública que convide ministro ou dirigente desses órgãos;
+      3) requerimento de informação a outro ministério sobre porto, aeroporto, terminal portuário ou hidrovia.
     Os demais saem da lista e viram contagem por categoria.
     """
     ementa = str(item.get("ementa") or "")
@@ -1152,6 +1260,11 @@ def _classificar_requerimento_exibicao(item: dict[str, Any], cfg: dict[str, Any]
 
     eh_min = _eh_ministerio_alvo(ementa, cfg)
     eh_ag = _eh_agencia_alvo(ementa, cfg)
+
+    fronteira = _avaliar_fronteira_requerimento_decisao123(ementa, sigla, ev_n, eh_min, eh_ag, cfg)
+    if fronteira is not None:
+        return fronteira
+
     if eh_min or eh_ag:
         return True, ""
 

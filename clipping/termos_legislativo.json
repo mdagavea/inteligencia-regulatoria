@@ -1,6 +1,6 @@
 {
-  "versao": "1.5",
-  "descricao": "Configuração de temas, termos contextuais, exclusões, comissões-alvo e unidades do TCU (A-057 r3 + A-056 r2, Decisões 55, 56, 62, 63, 68, 73, 74, 75, 76 e 77; blockchain só com contexto e sem apostas, opção b de Marcos em 11/12/2026).",
+  "versao": "1.6",
+  "descricao": "Configuração de temas, termos contextuais, exclusões, comissões-alvo e unidades do TCU (A-057 r3 + A-056 r2, Decisões 55, 56, 62, 63, 68, 73, 74, 75, 76 e 77; blockchain só com contexto e sem apostas, opção b de Marcos em 11/12/2026; A-102 r2: Decisões 123, 124, 134 e 137 — regras R1–R5, R7, R8 e requerimentos de fronteira).",
   "tipos_novas_proposicoes": ["PL", "PLP", "PEC", "MPV", "PDL"],
   "tipos_requerimentos_camara": ["RIC", "REQ", "PFC"],
   "tipos_requerimentos_senado": ["REQ", "RQS"],
@@ -173,7 +173,7 @@
     "saneamento_cidades": {
       "exatos": [
         "saneamento", "saneamento basico", "11.445", "11445", "14.026", "14026",
-        "drenagem urbana", "aguas pluviais", "residuos solidos",
+        "drenagem urbana", "aguas pluviais",
         "esgotamento sanitario", "abastecimento de agua", "agua e esgoto",
         "agencia nacional de aguas"
       ],
@@ -209,7 +209,6 @@
     },
     "ativos_virtuais_tokenizacao": {
       "exatos": [
-        "ativos virtuais", "ativo virtual", "ativos digitais",
         "tokenizacao", "tokenizado", "tokenizados"
       ],
       "prefixos": []
@@ -237,7 +236,7 @@
         "petroleo", "gas natural", "mineracao", "minerais criticos",
         "concessao", "concessoes", "ppp", "parceria publico-privada"
       ],
-      "exclusoes": []
+      "exclusoes": ["porto seguro"]
     },
     {
       "tema": "infraestrutura_financiamento",
@@ -324,7 +323,8 @@
         "beneficio de prestacao continuada", "bpc",
         "aposentadoria", "pensao por morte",
         "auxilio-doenca", "auxilio-acidente", "auxilio-reclusao", "salario-maternidade",
-        "instituto nacional do seguro social", "inss"
+        "instituto nacional do seguro social", "inss",
+        "porto seguro", "trajeto seguro", "transporte seguro", "espacos seguros"
       ]
     },
     {
@@ -340,6 +340,12 @@
       "exclusoes": ["agua mineral", "parque aquatico"]
     },
     {
+      "tema": "saneamento_cidades",
+      "gatilhos": ["residuos solidos"],
+      "contextos": ["concessao", "concessoes", "concessionaria", "concessionarias", "servico publico", "servicos publicos", "aterro", "aterros", "manejo", "saneamento", "saneamento basico", "ppp", "parceria publico-privada"],
+      "exclusoes": ["supermercado", "supermercados", "embalagens reciclaveis", "educacao basica", "catadores", "reciclagem bioenergetica"]
+    },
+    {
       "tema": "portos_aquaviario",
       "gatilhos": ["arrendamento", "arrendamentos"],
       "contextos": ["porto", "portos", "portuario", "portuaria", "terminal", "aeroporto", "ferrovia", "infraestrutura", "12.815", "antaq"],
@@ -349,6 +355,12 @@
       "tema": "ativos_virtuais_tokenizacao",
       "gatilhos": ["blockchain"],
       "contextos": ["ativo", "ativos", "token", "tokens", "tokenizacao", "valores mobiliarios", "mercado de capitais", "financeiro", "financeira", "financeiros", "pagamento", "pagamentos", "registro", "registros", "contrato", "contratos", "credito", "titulo", "titulos", "debenture", "debentures", "infraestrutura", "energia", "carbono", "rastreabilidade", "cartorio", "cartorios", "banco central", "cvm"],
+      "exclusoes": ["aposta", "apostas", "bets", "quota fixa", "loteria", "loterias", "jogos de azar"]
+    },
+    {
+      "tema": "ativos_virtuais_tokenizacao",
+      "gatilhos": ["ativos virtuais", "ativo virtual", "ativos digitais"],
+      "contextos": ["infraestrutura", "debenture", "debentures", "concessao", "concessoes"],
       "exclusoes": ["aposta", "apostas", "bets", "quota fixa", "loteria", "loterias", "jogos de azar"]
     }
   ],
@@ -400,7 +412,34 @@
     "da o nome de",
     "confere o nome de",
     "inscreve o nome de",
-    "livro dos herois"
+    "livro dos herois",
+    "titulo de capital nacional",
+    "capital nacional do",
+    "capital nacional da",
+    "estender a homenagem",
+    "prestar homenagem"
+  ],
+  "exclusoes_operacionais": {
+    "termos": [
+      "marcacao de assento", "marcacao de assentos", "policia rodoviaria federal",
+      "bicicleta", "bicicletas", "assedio", "fiscalizacao aduaneira", "lotacao",
+      "patinete", "patinetes", "aumento de pena", "codigo penal",
+      "transporte de combustivel por produtor rural", "transporte de combustiveis por produtores rurais",
+      "transporte publico municipal"
+    ],
+    "protecao_nucleo": [
+      "pedagio", "pedagios", "free flow", "tarifa", "tarifas", "outorga", "outorgas",
+      "arrendamento", "arrendamentos", "contrato de concessao", "contratos de concessao",
+      "regime de concessao", "concessao rodoviaria", "concessao ferroviaria",
+      "concessao portuaria", "concessao aeroportuaria", "rodovia concedida", "rodovias concedidas",
+      "faixa de dominio", "reequilibrio", "agencia reguladora", "agencias reguladoras",
+      "antt", "anac", "antaq"
+    ]
+  },
+  "requerimentos_mt_transito": [
+    "farol", "farois", "iluminacao veicular", "seguranca viaria", "transito", "veicular",
+    "veiculo", "veiculos", "habilitacao", "cnh", "multa de transito", "infracao de transito",
+    "sinalizacao viaria", "velocidade maxima", "cinto de seguranca", "capacete"
   ],
   "ministerios_alvo": [
     "portos e aeroportos",
