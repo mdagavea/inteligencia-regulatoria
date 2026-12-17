@@ -1,6 +1,9 @@
+import json
 import os
 import sys
+import time
 import webbrowser
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -12,6 +15,26 @@ load_dotenv(PASTA_PROJETO / ".env")
 import coletor
 import curador
 import renderizador
+
+
+def _agora_brt():
+    """Retorna data/hora atual em America/Sao_Paulo (fallback UTC-3)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Sao_Paulo"))
+    except Exception:
+        return datetime.now(timezone(timedelta(hours=-3)))
+
+
+def _salvar_tempos_atomico(caminho: Path, payload: dict):
+    """Grava o arquivo de tempos de forma atômica em UTF-8; falhas nunca derrubam a edição."""
+    try:
+        caminho.parent.mkdir(parents=True, exist_ok=True)
+        tmp = caminho.parent / f".{caminho.name}.{os.getpid()}.tmp"
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp, caminho)
+    except Exception as e:
+        print(f"   [Aviso tempos] Falha ao gravar arquivo de tempos: {e}", flush=True)
 
 def obter_novos_processos_participativos_48h(api_key, em_github_actions=False):
     """Atualiza o Radar Participativo em modo contínuo (incluindo encerrados 72h e contadores) e retorna os lançamentos 48h."""
@@ -51,7 +74,7 @@ def obter_novos_processos_participativos_48h(api_key, em_github_actions=False):
         return [], "https://mdagavea.github.io/inteligencia-regulatoria/radar.html"
 
 
-def coletar_atos_dou_do_dia(aguardar_disponibilidade=True, data_str=None):
+def coletar_atos_dou_do_dia(aguardar_disponibilidade=True, data_str=None, on_tentativa_cb=None):
     """Coleta os atos do DOU (Seção 1, edição extra DO1E e Seção 3) conforme lista fechada (A-077), sem IA, via INLABS."""
     hoje_dou = data_str or coletor.datetime.now().strftime("%d-%m-%Y")
     try:
@@ -67,6 +90,7 @@ def coletar_atos_dou_do_dia(aguardar_disponibilidade=True, data_str=None):
             incluir_edicao_extra=True,
             incluir_secao3=True,
             pastas_historico=[PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"],
+            on_tentativa_cb=on_tentativa_cb,
         )
     except Exception as e:
         print(f"   [Aviso] Falha ao coletar Atos do dia no DOU: {e}")
@@ -106,6 +130,43 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     print("INICIANDO GERADOR DE CLIPPING REGULATORIO & FINANCEIRO")
     print("=" * 60)
 
+    caminho_tempos = PASTA_PROJETO / "diagnostico" / f"tempos_{hoje_iso}.json"
+    t_fluxo_ini = time.monotonic()
+    registro_tempos = {
+        "data": hoje_iso,
+        "ambiente": "nuvem" if em_github_actions else "local",
+        "inicio": _agora_brt().isoformat(timespec="seconds"),
+        "fases": [],
+    }
+    _salvar_tempos_atomico(caminho_tempos, registro_tempos)
+
+    def _iniciar_fase(fase_id: str, nome: str):
+        agora = _agora_brt()
+        reg = {
+            "fase": fase_id,
+            "nome": nome,
+            "inicio": agora.isoformat(timespec="seconds"),
+            "fim": None,
+            "duracao_s": 0.0,
+            "situacao": "em_andamento",
+            "detalhe": {},
+        }
+        registro_tempos["fases"].append(reg)
+        _salvar_tempos_atomico(caminho_tempos, registro_tempos)
+        return reg, time.monotonic(), agora.strftime("%H:%M:%S")
+
+    def _atualizar_fase_detalhe(reg: dict, detalhe: dict):
+        reg["detalhe"] = detalhe
+        _salvar_tempos_atomico(caminho_tempos, registro_tempos)
+
+    def _finalizar_fase(reg: dict, t0: float, situacao: str = "ok", detalhe: dict = None):
+        reg["fim"] = _agora_brt().isoformat(timespec="seconds")
+        reg["duracao_s"] = round(time.monotonic() - t0, 3)
+        reg["situacao"] = situacao
+        if detalhe is not None:
+            reg["detalhe"] = detalhe
+        _salvar_tempos_atomico(caminho_tempos, registro_tempos)
+
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key or api_key.strip() == "":
         print("\n[Aviso] GEMINI_API_KEY não encontrada — executando em modo de contingência determinístico (sem IA).")
@@ -114,36 +175,94 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     # Na segunda-feira (weekday == 0), acumula as últimas 72h (sexta, sábado e domingo)
     eh_segunda = coletor.datetime.now().weekday() == 0
     janela_tempo = "72h" if eh_segunda else "24h"
-    print(f"\n[1/5] Coletando matérias e newsletters nas 5 verticais (janela: {janela_tempo})...")
-    noticias_brutas = coletor.fetch_all_raw_news(when=janela_tempo)
-    print(f"   -> {len(noticias_brutas)} materias brutas encontradas.")
-
-    print("\n[2/5] Processando curadoria e deduplicação com a IA (Gemini)...")
-    dados_curados = curador.curar_noticias_com_gemini(noticias_brutas, api_key=api_key)
-
-    total_curadas = sum(len(itens) for itens in dados_curados.values())
-    print(f"   -> Curadoria concluida: {total_curadas} fatos de impacto selecionados.")
-
-    print("\n[3/5] Verificando lançamentos de hoje/véspera no Brasil Participativo...")
-    processos_48h, caminho_radar_uri = obter_novos_processos_participativos_48h(api_key, em_github_actions=em_github_actions)
-    print(f"   -> {len(processos_48h)} processo(s) participativo(s) relevante(s) nas últimas 48h.")
+    reg_f1, t0_f1, hora_f1 = _iniciar_fase("1", "Coleta")
+    print(f"\n[{hora_f1}] [1/5] Coletando matérias e newsletters nas 5 verticais (janela: {janela_tempo})...", flush=True)
     try:
-        if str(PASTA_RADAR) not in sys.path:
-            sys.path.insert(0, str(PASTA_RADAR))
-        import registro_uso_ia
-        registro_uso_ia.anexar_uso_ia_no_diagnostico(PASTA_PROJETO / "diagnostico" / f"diagnostico_{hoje_iso}.json")
-        registro_uso_ia.imprimir_resumo_uso_ia()
+        noticias_brutas = coletor.fetch_all_raw_news(when=janela_tempo)
+        print(f"   -> {len(noticias_brutas)} materias brutas encontradas.")
+        _finalizar_fase(
+            reg_f1,
+            t0_f1,
+            situacao="ok",
+            detalhe={
+                "materias_brutas": len(noticias_brutas),
+                "google_news": coletor.obter_metricas_google_news(),
+            },
+        )
     except Exception:
-        pass
+        _finalizar_fase(
+            reg_f1,
+            t0_f1,
+            situacao="falha",
+            detalhe={"google_news": coletor.obter_metricas_google_news()},
+        )
+        raise
 
-    print("\n[3.5/5] Coletando Atos do dia no Diário Oficial da União (Seção 1, edição extra e Seção 3, lista fechada)...")
-    atos_do_dia = coletar_atos_dou_do_dia()
-    if atos_do_dia.get("disponivel"):
-        print(f"   -> {len(atos_do_dia.get('atos', []))} ato(s) da lista fechada encontrados no DOU (fonte: {atos_do_dia.get('fonte', 'desconhecida')}).")
-    else:
-        print(f"   [Aviso DOU] {atos_do_dia.get('aviso') or 'Diário Oficial indisponível hoje'}: {atos_do_dia.get('erro', '')}")
+    reg_f2, t0_f2, hora_f2 = _iniciar_fase("2", "Curadoria")
+    print(f"\n[{hora_f2}] [2/5] Processando curadoria e deduplicação com a IA (Gemini)...", flush=True)
+    try:
+        dados_curados = curador.curar_noticias_com_gemini(noticias_brutas, api_key=api_key)
+        total_curadas = sum(len(itens) for itens in dados_curados.values())
+        print(f"   -> Curadoria concluida: {total_curadas} fatos de impacto selecionados.")
+        _finalizar_fase(
+            reg_f2,
+            t0_f2,
+            situacao="ok",
+            detalhe={
+                "fatos_selecionados": total_curadas,
+                "modo": "ia" if api_key else "contingencia",
+            },
+        )
+    except Exception:
+        _finalizar_fase(reg_f2, t0_f2, situacao="falha")
+        raise
 
-    print("\n[3.6/5] Coletando movimentação legislativa no Congresso (Câmara e Senado, sem IA)...")
+    reg_f3, t0_f3, hora_f3 = _iniciar_fase("3", "Brasil Participativo")
+    print(f"\n[{hora_f3}] [3/5] Verificando lançamentos de hoje/véspera no Brasil Participativo...", flush=True)
+    try:
+        processos_48h, caminho_radar_uri = obter_novos_processos_participativos_48h(api_key, em_github_actions=em_github_actions)
+        print(f"   -> {len(processos_48h)} processo(s) participativo(s) relevante(s) nas últimas 48h.")
+        try:
+            if str(PASTA_RADAR) not in sys.path:
+                sys.path.insert(0, str(PASTA_RADAR))
+            import registro_uso_ia
+            registro_uso_ia.anexar_uso_ia_no_diagnostico(PASTA_PROJETO / "diagnostico" / f"diagnostico_{hoje_iso}.json")
+            registro_uso_ia.imprimir_resumo_uso_ia()
+        except Exception:
+            pass
+        _finalizar_fase(reg_f3, t0_f3, situacao="ok", detalhe={"processos_48h": len(processos_48h)})
+    except Exception:
+        _finalizar_fase(reg_f3, t0_f3, situacao="falha")
+        raise
+
+    reg_f35, t0_f35, hora_f35 = _iniciar_fase("3.5", "Diario Oficial")
+    print(f"\n[{hora_f35}] [3.5/5] Coletando Atos do dia no Diário Oficial da União (Seção 1, edição extra e Seção 3, lista fechada)...", flush=True)
+    try:
+        atos_do_dia = coletar_atos_dou_do_dia(
+            on_tentativa_cb=lambda lista: _atualizar_fase_detalhe(reg_f35, {"tempos_tentativas": lista})
+        )
+        if atos_do_dia.get("disponivel"):
+            print(f"   -> {len(atos_do_dia.get('atos', []))} ato(s) da lista fechada encontrados no DOU (fonte: {atos_do_dia.get('fonte', 'desconhecida')}).")
+        else:
+            print(f"   [Aviso DOU] {atos_do_dia.get('aviso') or 'Diário Oficial indisponível hoje'}: {atos_do_dia.get('erro', '')}")
+        _finalizar_fase(
+            reg_f35,
+            t0_f35,
+            situacao="ok",
+            detalhe={
+                "disponivel": bool(atos_do_dia.get("disponivel")),
+                "fonte": atos_do_dia.get("fonte"),
+                "atos": len(atos_do_dia.get("atos", [])),
+                "tentativas": atos_do_dia.get("tentativas", 0),
+                "tempos_tentativas": atos_do_dia.get("tempos_tentativas", []),
+            },
+        )
+    except Exception:
+        _finalizar_fase(reg_f35, t0_f35, situacao="falha")
+        raise
+
+    reg_f36, t0_f36, hora_f36 = _iniciar_fase("3.6", "Congresso")
+    print(f"\n[{hora_f36}] [3.6/5] Coletando movimentação legislativa no Congresso (Câmara e Senado, sem IA)...", flush=True)
     try:
         import coletor_legislativo
         congresso = coletor_legislativo.coletar_congresso_do_dia()
@@ -155,6 +274,17 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
         )
         if congresso.get("aviso_falha"):
             print(f"   [Aviso Congresso] {congresso['aviso_falha']}")
+        _finalizar_fase(
+            reg_f36,
+            t0_f36,
+            situacao="ok",
+            detalhe={
+                "disponivel": bool(congresso.get("disponivel")),
+                "tramitacao": m_cong.get("tramitacao", 0),
+                "novas": m_cong.get("novas", 0),
+                "requerimentos": m_cong.get("requerimentos", 0),
+            },
+        )
     except Exception as e:
         print(f"   [Aviso Congresso] Falha ao coletar Congresso: {e}")
         congresso = {
@@ -166,8 +296,10 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             "novas": [],
             "requerimentos": [],
         }
+        _finalizar_fase(reg_f36, t0_f36, situacao="falha", detalhe={"disponivel": False})
 
-    print("\n[3.7/5] Coletando Agenda dos próximos 7 dias (STF, TCU, Congresso, Executivo e DOU, sem IA)...")
+    reg_f37, t0_f37, hora_f37 = _iniciar_fase("3.7", "Agenda")
+    print(f"\n[{hora_f37}] [3.7/5] Coletando Agenda dos próximos 7 dias (STF, TCU, Congresso, Executivo e DOU, sem IA)...", flush=True)
     try:
         import coletor_agenda
         agenda = coletor_agenda.coletar_agenda_proximos_dias(
@@ -189,6 +321,15 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             PASTA_PROJETO / "diagnostico" / f"diagnostico_{hoje_iso}.json",
             agenda,
         )
+        _finalizar_fase(
+            reg_f37,
+            t0_f37,
+            situacao="ok",
+            detalhe={
+                "disponivel": bool(agenda.get("disponivel")),
+                "total_eventos": m_ag.get("total_eventos", 0),
+            },
+        )
     except Exception as e:
         print(f"   [Aviso Agenda] Falha ao coletar Agenda dos próximos dias: {e}")
         agenda = {
@@ -207,23 +348,30 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             )
         except Exception:
             pass
+        _finalizar_fase(reg_f37, t0_f37, situacao="falha", detalhe={"disponivel": False})
 
-    print("\n[4/5] Gerando Dashboard HTML 2x2...")
-    caminho_data, caminho_atual = renderizador.gerar_html_dashboard(
-        dados_curados,
-        PASTA_PROJETO,
-        processos_recentes=processos_48h,
-        caminho_radar_html=caminho_radar_uri,
-        atos_do_dia=atos_do_dia,
-        congresso=congresso,
-        agenda=agenda,
-    )
-    print(f"   -> Arquivo salvo: {caminho_data}")
-    print(f"   -> Versão atualizada: {caminho_atual}")
-
-    print("\n[5/5] Publicando versão Web e Repositório Histórico no GitHub Pages...")
+    reg_f4, t0_f4, hora_f4 = _iniciar_fase("4", "HTML")
+    print(f"\n[{hora_f4}] [4/5] Gerando Dashboard HTML 2x2...", flush=True)
     try:
-        import json
+        caminho_data, caminho_atual = renderizador.gerar_html_dashboard(
+            dados_curados,
+            PASTA_PROJETO,
+            processos_recentes=processos_48h,
+            caminho_radar_html=caminho_radar_uri,
+            atos_do_dia=atos_do_dia,
+            congresso=congresso,
+            agenda=agenda,
+        )
+        print(f"   -> Arquivo salvo: {caminho_data}")
+        print(f"   -> Versão atualizada: {caminho_atual}")
+        _finalizar_fase(reg_f4, t0_f4, situacao="ok", detalhe={})
+    except Exception:
+        _finalizar_fase(reg_f4, t0_f4, situacao="falha")
+        raise
+
+    reg_f5, t0_f5, hora_f5 = _iniciar_fase("5", "Publicacao")
+    print(f"\n[{hora_f5}] [5/5] Publicando versão Web e Repositório Histórico no GitHub Pages...", flush=True)
+    try:
         import shutil
         hoje = coletor.datetime.now()
         data_fmt = hoje.strftime("%d/%m/%Y")
@@ -281,8 +429,14 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
                 # (o arquivo expunha os destinatarios). O envio oficial ocorre so na nuvem (GitHub Actions).
                 # Para reenviar: Actions > "Clipping Diario e Radar na Nuvem" > Run workflow (forcar = true).
                 print("   -> E-mail nao enviado em execucao local: o envio ocorre apenas no workflow da nuvem.")
+        _finalizar_fase(reg_f5, t0_f5, situacao="ok", detalhe={"em_github_actions": em_github_actions})
     except Exception as e:
         print(f"   [Aviso] Falha ao publicar no GitHub Pages / E-mail: {e}")
+        _finalizar_fase(reg_f5, t0_f5, situacao="falha", detalhe={"em_github_actions": em_github_actions})
+
+    registro_tempos["fim"] = _agora_brt().isoformat(timespec="seconds")
+    registro_tempos["duracao_total_s"] = round(time.monotonic() - t_fluxo_ini, 3)
+    _salvar_tempos_atomico(caminho_tempos, registro_tempos)
 
     if abrir_navegador:
         print("\n[+] Abrindo dashboard no seu navegador padrao...")

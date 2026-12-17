@@ -2,6 +2,7 @@ import os
 import re
 import ssl
 import json
+import time
 import socket
 import imaplib
 import email
@@ -265,77 +266,113 @@ def formatar_data_curta_ia(published_str):
     return dt_utc.astimezone(FUSO_BRT).strftime("%d/%m")
 
 
+_METRICAS_GOOGLE_NEWS = {
+    "chamadas": 0,
+    "tempo_total_s": 0.0,
+    "mais_lenta": None,
+}
+
+
+def resetar_metricas_google_news():
+    """Zera os contadores de tempo das chamadas a fetch_google_news."""
+    _METRICAS_GOOGLE_NEWS["chamadas"] = 0
+    _METRICAS_GOOGLE_NEWS["tempo_total_s"] = 0.0
+    _METRICAS_GOOGLE_NEWS["mais_lenta"] = None
+
+
+def obter_metricas_google_news():
+    """Retorna cópia resumida das métricas de tempo das chamadas a fetch_google_news."""
+    ml = _METRICAS_GOOGLE_NEWS["mais_lenta"]
+    return {
+        "chamadas": int(_METRICAS_GOOGLE_NEWS["chamadas"]),
+        "tempo_total_s": round(float(_METRICAS_GOOGLE_NEWS["tempo_total_s"]), 3),
+        "mais_lenta": dict(ml) if ml else None,
+    }
+
+
 def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, vertical_tag="", idioma="pt"):
     """Coleta notícias no Google News RSS com filtros de tempo, descarte de matérias antigas e bloqueio de redes sociais."""
-    encoded = urllib.parse.quote(f"{query} when:{when}")
-    if str(idioma or "pt").lower() == "en":
-        url = f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en"
-    else:
-        url = f"https://news.google.com/rss/search?q={encoded}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
-    feed = feedparser.parse(url)
-    agora_utc = datetime.now(timezone.utc)
-    margem = margem_horas if margem_horas is not None else calcular_margem_horas(when=when, agora_utc=agora_utc)
-    limite_dt = agora_utc - timedelta(hours=margem)
-    links_antigos_vistos = {it.get("link", "") for it in ULTIMOS_DESCARTADOS_ANTIGOS}
+    t0_gn = time.monotonic()
+    try:
+        encoded = urllib.parse.quote(f"{query} when:{when}")
+        if str(idioma or "pt").lower() == "en":
+            url = f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en"
+        else:
+            url = f"https://news.google.com/rss/search?q={encoded}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+        feed = feedparser.parse(url)
+        agora_utc = datetime.now(timezone.utc)
+        margem = margem_horas if margem_horas is not None else calcular_margem_horas(when=when, agora_utc=agora_utc)
+        limite_dt = agora_utc - timedelta(hours=margem)
+        links_antigos_vistos = {it.get("link", "") for it in ULTIMOS_DESCARTADOS_ANTIGOS}
 
-    items = []
-    for entry in feed.entries:
-        source_obj = entry.get("source", {})
-        source = source_obj.get("title", "")
-        source_href = (source_obj.get("href") or "").lower().strip()
-        title = entry.get("title", "")
-        if not source and " - " in title:
-            source = title.split(" - ")[-1]
+        items = []
+        for entry in feed.entries:
+            source_obj = entry.get("source", {})
+            source = source_obj.get("title", "")
+            source_href = (source_obj.get("href") or "").lower().strip()
+            title = entry.get("title", "")
+            if not source and " - " in title:
+                source = title.split(" - ")[-1]
 
-        # Filtra redes sociais ou origens sem HTTPS válido (sem perder vaga no lote)
-        if source_href and not source_href.startswith("https://"):
-            continue
-        if any(dom in source_href for dom in SOCIAL_MEDIA_BLOCKLIST):
-            continue
-        if source.strip().lower() in ("instagram", "facebook", "tiktok", "threads"):
-            continue
-        # Filtra publieditoriais, informes de RI e chamadas de rádio/newsletter sem perder vaga no lote
-        src_low = source.strip().lower()
-        tit_low = title.strip().lower()
-        if any(b in src_low for b in PUBLI_FONTES_BLOCKLIST):
-            continue
-        if any(tit_low.startswith(b) or b in tit_low for b in PUBLI_TITULOS_BLOCKLIST):
-            continue
+            # Filtra redes sociais ou origens sem HTTPS válido (sem perder vaga no lote)
+            if source_href and not source_href.startswith("https://"):
+                continue
+            if any(dom in source_href for dom in SOCIAL_MEDIA_BLOCKLIST):
+                continue
+            if source.strip().lower() in ("instagram", "facebook", "tiktok", "threads"):
+                continue
+            # Filtra publieditoriais, informes de RI e chamadas de rádio/newsletter sem perder vaga no lote
+            src_low = source.strip().lower()
+            tit_low = title.strip().lower()
+            if any(b in src_low for b in PUBLI_FONTES_BLOCKLIST):
+                continue
+            if any(tit_low.startswith(b) or b in tit_low for b in PUBLI_TITULOS_BLOCKLIST):
+                continue
 
-        link = entry.get("link", "").strip()
-        if not link.startswith("https://news.google.com/"):
-            continue
+            link = entry.get("link", "").strip()
+            if not link.startswith("https://news.google.com/"):
+                continue
 
-        published_raw = entry.get("published", "")
-        dt_pub = parsear_data_publicacao(published_raw)
-        if dt_pub is not None and dt_pub < limite_dt:
-            if link not in links_antigos_vistos:
-                links_antigos_vistos.add(link)
-                ULTIMOS_DESCARTADOS_ANTIGOS.append({
-                    "title": title,
-                    "link": link,
-                    "published": published_raw,
-                    "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d"),
-                    "source": source or "Fonte Web",
-                    "vertical_original": vertical_tag,
-                    "motivo": "materia_antiga",
-                })
-            continue
+            published_raw = entry.get("published", "")
+            dt_pub = parsear_data_publicacao(published_raw)
+            if dt_pub is not None and dt_pub < limite_dt:
+                if link not in links_antigos_vistos:
+                    links_antigos_vistos.add(link)
+                    ULTIMOS_DESCARTADOS_ANTIGOS.append({
+                        "title": title,
+                        "link": link,
+                        "published": published_raw,
+                        "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d"),
+                        "source": source or "Fonte Web",
+                        "vertical_original": vertical_tag,
+                        "motivo": "materia_antiga",
+                    })
+                continue
 
-        items.append({
-            "title": title,
-            "link": link,
-            "published": published_raw,
-            "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d") if dt_pub else None,
-            "data_ilegivel": dt_pub is None,
-            "source": source or "Fonte Web",
-            "summary": clean_html(entry.get("summary", "")),
-            "idioma": str(idioma or "pt").lower(),
-            "eh_pista": False,
-        })
-        if len(items) >= max_results:
-            break
-    return items
+            items.append({
+                "title": title,
+                "link": link,
+                "published": published_raw,
+                "data_publicacao": dt_pub.astimezone(FUSO_BRT).strftime("%Y-%m-%d") if dt_pub else None,
+                "data_ilegivel": dt_pub is None,
+                "source": source or "Fonte Web",
+                "summary": clean_html(entry.get("summary", "")),
+                "idioma": str(idioma or "pt").lower(),
+                "eh_pista": False,
+            })
+            if len(items) >= max_results:
+                break
+        return items
+    finally:
+        dur_gn = time.monotonic() - t0_gn
+        _METRICAS_GOOGLE_NEWS["chamadas"] += 1
+        _METRICAS_GOOGLE_NEWS["tempo_total_s"] += dur_gn
+        ml = _METRICAS_GOOGLE_NEWS["mais_lenta"]
+        if ml is None or dur_gn > ml["duracao_s"]:
+            _METRICAS_GOOGLE_NEWS["mais_lenta"] = {
+                "consulta": str(query)[:160],
+                "duracao_s": round(dur_gn, 3),
+            }
 
 
 _INDICADORES_BLOQUEIO_RSS = (
@@ -3215,6 +3252,7 @@ def fetch_all_raw_news(when="24h"):
         },
     }
 
+    resetar_metricas_google_news()
     ULTIMOS_DESCARTADOS_ANTIGOS.clear()
     ULTIMO_DIAGNOSTICO_VIP.clear()
     ULTIMO_DIAGNOSTICO_ESTATAIS_DELEGADAS.clear()

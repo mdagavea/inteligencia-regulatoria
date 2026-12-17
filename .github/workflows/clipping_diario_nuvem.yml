@@ -84,6 +84,7 @@ jobs:
       - name: Executar Coleta, Curadoria (Gemini/Contingencia) e Renderizacao
         if: steps.check_hoje.outputs.ja_existe != 'true'
         env:
+          PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -91,7 +92,7 @@ jobs:
           INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
           INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
         run: |
-          python clipping/gerar_clipping.py --headless --force
+          python -u clipping/gerar_clipping.py --headless --force
 
       - name: Guardar diagnostico da curadoria como anexo
         if: always() && steps.check_hoje.outputs.ja_existe != 'true'
