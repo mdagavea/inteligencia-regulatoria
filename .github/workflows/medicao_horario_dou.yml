@@ -1,0 +1,92 @@
+name: Medicao do horario do Diario Oficial (A-109)
+
+# A-109 (17/12/2026, decisao de Marcos): mede a que horas a secao 1 do Diario Oficial fica
+# disponivel no INLABS e na pagina publica, vista da rede do GitHub. So mede: nao gera clipping,
+# nao publica pagina, nao envia e-mail e nao grava nada no repositorio (resultado vai como anexo).
+# Tres horarios porque o agendamento do GitHub atrasa; a primeira execucao do dia que terminar
+# com sucesso faz a medicao e as seguintes encerram sem medir.
+
+on:
+  schedule:
+    - cron: "0 8 * * 1-5"    # 05:00 BRT
+    - cron: "0 9 * * 1-5"    # 06:00 BRT
+    - cron: "0 10 * * 1-5"   # 07:00 BRT
+  workflow_dispatch:
+    inputs:
+      max_minutos:
+        description: "Duracao maxima da medicao, em minutos (teste: 5)"
+        required: false
+        default: "340"
+      intervalo_segundos:
+        description: "Intervalo entre verificacoes, em segundos (teste: 60)"
+        required: false
+        default: "600"
+      ate_hora:
+        description: "Hora de termino (teste depois do meio-dia: 23:59)"
+        required: false
+        default: "12:00"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: medicao-horario-dou
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - name: Verificar se a medicao de hoje ja foi feita
+        id: ja
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "feita=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          DESDE=$(date -u -d "$(date +%Y-%m-%d) 00:00 -0300" +%Y-%m-%dT%H:%M:%SZ)
+          N=$(gh run list -R "$GITHUB_REPOSITORY" -w medicao_horario_dou.yml -e schedule --status success \
+                --created ">=$DESDE" --json databaseId --jq "[.[] | select(.databaseId != ${{ github.run_id }})] | length")
+          echo "Execucoes agendadas com sucesso hoje: $N"
+          if [ "$N" -gt 0 ]; then echo "feita=true" >> "$GITHUB_OUTPUT"; else echo "feita=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Checkout do repositorio
+        if: steps.ja.outputs.feita != 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Configurar Python 3.12
+        if: steps.ja.outputs.feita != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencia
+        if: steps.ja.outputs.feita != 'true'
+        run: pip install requests
+
+      - name: Medir horario do Diario Oficial
+        if: steps.ja.outputs.feita != 'true'
+        env:
+          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
+          INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
+          PYTHONUNBUFFERED: "1"
+          MEDICAO_MAX_MIN: ${{ github.event.inputs.max_minutos || '340' }}
+          MEDICAO_INTERVALO_S: ${{ github.event.inputs.intervalo_segundos || '600' }}
+          MEDICAO_ATE: ${{ github.event.inputs.ate_hora || '12:00' }}
+        run: python -u medicao/medir_horario_dou_nuvem.py
+
+      - name: Guardar resultado como anexo
+        if: always() && steps.ja.outputs.feita != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: medicao-horario-dou-${{ github.run_id }}
+          path: medicao/saida/
+          retention-days: 90
+          if-no-files-found: ignore
