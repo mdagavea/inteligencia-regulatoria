@@ -1233,10 +1233,27 @@ def render_bloco(chave_tema, titulo, itens):
       </div>"""
 
 
-def render_faixa_participativo(processos_recentes, caminho_radar_html=None):
+def render_faixa_participativo(processos_recentes, caminho_radar_html=None, aviso_indisponivel=None):
     """Renderiza barra discreta e recolhível no fundo do painel + pílula rápida para o cabeçalho."""
     link_radar = caminho_radar_html or "https://brasilparticipativo.presidencia.gov.br/processes"
     qtd = len(processos_recentes)
+
+    if aviso_indisponivel:
+        aviso_esc = _esc_html_ato(str(aviso_indisponivel))
+        header_pill = f'<a class="participativo-radar-link" href="{link_radar}" target="_blank" rel="noopener noreferrer" title="Abrir Radar de Participação, Estruturação & Leilões">🏛️ Radar: Participação, EVTEAs & Leilões ↗</a>'
+        rodape_strip = f"""
+    <div class="participativo-strip">
+      <div class="participativo-summary" style="cursor:default;">
+        <span class="participativo-title">🏛️ <strong>Radar Integrado DECON/MPor:</strong> <span style="color:#8A5A12;background:#FFF4D6;padding:2px 8px;border-radius:6px;border:1px solid #E6D3A0;">⚠️ {aviso_esc}</span> • Estruturação/EVTEAs & Carteira de Leilões</span>
+        <div class="participativo-actions">
+          <a class="participativo-radar-link" href="{link_radar}#estruturacao" target="_blank" rel="noopener noreferrer">📐 EVTEAs & Contratações ↗</a>
+          <a class="participativo-radar-link" href="{link_radar}#leiloes" target="_blank" rel="noopener noreferrer">🔔 Leilões ↗</a>
+          <a class="participativo-radar-link" href="{link_radar}#sfn" target="_blank" rel="noopener noreferrer">🛡️ SFN, Seguros & Capitais ↗</a>
+          <a class="participativo-radar-link" href="{link_radar}" target="_blank" rel="noopener noreferrer">Abrir Painel Completo ↗</a>
+        </div>
+      </div>
+    </div>"""
+        return header_pill, rodape_strip
 
     if qtd == 0:
         header_pill = f'<a class="participativo-radar-link" href="{link_radar}" target="_blank" rel="noopener noreferrer" title="Abrir Radar de Participação, Estruturação & Leilões">🏛️ Radar: Participação, EVTEAs & Leilões ↗</a>'
@@ -2066,6 +2083,7 @@ def _montar_html_email_compacto(
     agenda=None,
     incluir_ementa_atos=True,
     limites_demais=None,
+    aviso_participativo=None,
 ):
     """Monta o HTML enxuto do e-mail com estilos no <head> e sem indentação extra."""
     configs = [
@@ -2142,7 +2160,14 @@ def _montar_html_email_compacto(
 
     qtd_part = len(processos_recentes or [])
     bloco_part = ""
-    if qtd_part > 0:
+    if aviso_participativo:
+        aviso_part_esc = _esc_html_ato(str(aviso_participativo))
+        bloco_part = (
+            '<div class="part" style="color:#8A5A12;border-left-color:#D2694A;background:#FFF4D6;">'
+            f'⚠️ <strong>Radar Brasil Participativo:</strong> {aviso_part_esc} '
+            '<a href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html" class="part-a">Abrir Painel do Radar ↗</a></div>'
+        )
+    elif qtd_part > 0:
         bloco_part = (
             '<div class="part">🏛️ <strong>Radar Brasil Participativo (Últimas 48h):</strong> '
             f'{qtd_part} novo(s) processo(s) detectado(s). '
@@ -2216,6 +2241,7 @@ def gerar_html_email_resumo(
     congresso=None,
     agenda=None,
     registrar_diagnostico=True,
+    aviso_participativo=None,
 ):
     """Gera o corpo HTML executivo enxuto (Gmail/Outlook) com trava de orçamento em LIMITE_EMAIL_BYTES (92 KB)."""
     global ULTIMO_ORCAMENTO_EMAIL
@@ -2224,6 +2250,7 @@ def gerar_html_email_resumo(
     html, omitidas = _montar_html_email_compacto(
         dados_curados, data_formatada, processos_recentes=processos_recentes,
         atos_do_dia=atos_do_dia, congresso=congresso, agenda=agenda, incluir_ementa_atos=True, limites_demais=None,
+        aviso_participativo=aviso_participativo,
     )
     tam = len(html.encode("utf-8"))
     degrau = 0
@@ -2239,6 +2266,7 @@ def gerar_html_email_resumo(
         html, omitidas = _montar_html_email_compacto(
             dados_curados, data_formatada, processos_recentes=processos_recentes,
             atos_do_dia=atos_do_dia, congresso=congresso, agenda=agenda, incluir_ementa_atos=False, limites_demais=None,
+            aviso_participativo=aviso_participativo,
         )
         tam = len(html.encode("utf-8"))
         degrau = 1
@@ -2267,6 +2295,7 @@ def gerar_html_email_resumo(
             html, omitidas = _montar_html_email_compacto(
                 dados_curados, data_formatada, processos_recentes=processos_recentes,
                 atos_do_dia=atos_do_dia, congresso=congresso, agenda=agenda, incluir_ementa_atos=incluir_em, limites_demais=limites_demais,
+                aviso_participativo=aviso_participativo,
             )
             tam = len(html.encode("utf-8"))
 
@@ -2294,7 +2323,7 @@ def _estimar_altura_vertical(itens):
     return peso
 
 
-def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None, congresso=None, agenda=None):
+def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, caminho_radar_html=None, atos_do_dia=None, congresso=None, agenda=None, aviso_participativo=None):
     """Gera o arquivo HTML com data de hoje, salva no repositório histórico e atualiza clipping_atual.html."""
     hoje = datetime.now()
     hoje_iso = hoje.strftime("%Y-%m-%d")
@@ -2392,7 +2421,11 @@ def gerar_html_dashboard(dados_curados, pasta_saida, processos_recentes=None, ca
     if itens_tech:
         blocos.append(render_bloco("tech", "Tecnologia, IA & Gestão Aplicada", itens_tech))
 
-    header_pill, faixa_html = render_faixa_participativo(processos_recentes or [], caminho_radar_html=caminho_radar_html)
+    header_pill, faixa_html = render_faixa_participativo(
+        processos_recentes or [],
+        caminho_radar_html=caminho_radar_html,
+        aviso_indisponivel=aviso_participativo,
+    )
     secao_atos_html = render_secao_atos_do_dia(atos_do_dia)
     secao_congresso_html = render_secao_congresso(congresso)
     secao_agenda_html = render_secao_agenda(agenda)

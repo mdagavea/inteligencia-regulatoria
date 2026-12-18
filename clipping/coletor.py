@@ -268,23 +268,29 @@ def formatar_data_curta_ia(published_str):
 
 _METRICAS_GOOGLE_NEWS = {
     "chamadas": 0,
+    "falhas": 0,
+    "erros_amostra": [],
     "tempo_total_s": 0.0,
     "mais_lenta": None,
 }
 
 
 def resetar_metricas_google_news():
-    """Zera os contadores de tempo das chamadas a fetch_google_news."""
+    """Zera os contadores de tempo e falhas das chamadas a fetch_google_news."""
     _METRICAS_GOOGLE_NEWS["chamadas"] = 0
+    _METRICAS_GOOGLE_NEWS["falhas"] = 0
+    _METRICAS_GOOGLE_NEWS["erros_amostra"] = []
     _METRICAS_GOOGLE_NEWS["tempo_total_s"] = 0.0
     _METRICAS_GOOGLE_NEWS["mais_lenta"] = None
 
 
 def obter_metricas_google_news():
-    """Retorna cópia resumida das métricas de tempo das chamadas a fetch_google_news."""
+    """Retorna cópia resumida das métricas de tempo e falhas das chamadas a fetch_google_news."""
     ml = _METRICAS_GOOGLE_NEWS["mais_lenta"]
     return {
         "chamadas": int(_METRICAS_GOOGLE_NEWS["chamadas"]),
+        "falhas": int(_METRICAS_GOOGLE_NEWS["falhas"]),
+        "erros_amostra": [dict(e) for e in _METRICAS_GOOGLE_NEWS["erros_amostra"]],
         "tempo_total_s": round(float(_METRICAS_GOOGLE_NEWS["tempo_total_s"]), 3),
         "mais_lenta": dict(ml) if ml else None,
     }
@@ -299,7 +305,29 @@ def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, verti
             url = f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en"
         else:
             url = f"https://news.google.com/rss/search?q={encoded}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
-        feed = feedparser.parse(url)
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        }
+        try:
+            resp = requests.get(url, headers=headers, timeout=15)
+            if resp.status_code >= 400:
+                _METRICAS_GOOGLE_NEWS["falhas"] += 1
+                if len(_METRICAS_GOOGLE_NEWS["erros_amostra"]) < 10:
+                    _METRICAS_GOOGLE_NEWS["erros_amostra"].append(
+                        {"consulta": str(query)[:120], "erro": f"HTTP {resp.status_code}"}
+                    )
+                print(f"   [Aviso] Google Notícias HTTP {resp.status_code} na consulta: {str(query)[:80]}")
+                return []
+            feed = feedparser.parse(resp.content)
+        except Exception as e:
+            _METRICAS_GOOGLE_NEWS["falhas"] += 1
+            if len(_METRICAS_GOOGLE_NEWS["erros_amostra"]) < 10:
+                _METRICAS_GOOGLE_NEWS["erros_amostra"].append(
+                    {"consulta": str(query)[:120], "erro": f"{type(e).__name__}: {str(e)[:120]}"}
+                )
+            print(f"   [Aviso] Google Notícias falhou ({type(e).__name__}) na consulta: {str(query)[:80]}")
+            return []
         agora_utc = datetime.now(timezone.utc)
         margem = margem_horas if margem_horas is not None else calcular_margem_horas(when=when, agora_utc=agora_utc)
         limite_dt = agora_utc - timedelta(hours=margem)
@@ -3270,12 +3298,27 @@ def fetch_all_raw_news(when="24h"):
                 it["vertical_original"] = it.get("vertical_original") or vertical_tag
                 coleta.append(it)
 
+    def _coletar_fonte(nome_fonte, fn):
+        try:
+            return fn() or []
+        except Exception as e:
+            print(f"   [Aviso coleta] Falha na fonte {nome_fonte}: {type(e).__name__}: {e}")
+            return []
+
     # 1. Via Expressa VIP + Varredura Aberta por vertical (VIP ampliado: até 24 VIP + 8 Abertas)
     for key, info in queries.items():
         # 1a. Faixa VIP (Assinaturas & Veículos Prioritários — grupos de até 3 sites sem parênteses + tema, A-062)
-        itens_vip = _buscar_vip_em_grupos(info["vip_query"], when=when, max_results=24, margem_horas=margem_dia, vertical_tag=key)
+        itens_vip = _coletar_fonte(
+            f"vip:{key}",
+            lambda q=info["vip_query"], k=key: _buscar_vip_em_grupos(q, when=when, max_results=24, margem_horas=margem_dia, vertical_tag=k),
+        )
         if len(itens_vip) < 4:
-            itens_vip = _buscar_vip_em_grupos(info["vip_query"], when="72h", max_results=24, margem_horas=margem_dia, vertical_tag=key)
+            itens_vip_72 = _coletar_fonte(
+                f"vip_72h:{key}",
+                lambda q=info["vip_query"], k=key: _buscar_vip_em_grupos(q, when="72h", max_results=24, margem_horas=margem_dia, vertical_tag=k),
+            )
+            if itens_vip_72:
+                itens_vip = itens_vip_72
         adicionar_itens(itens_vip, key)
 
         # 1a-extra. Buscas VIP complementares (ex.: governança de agências reguladoras, estatais)
@@ -3285,13 +3328,24 @@ def fetch_all_raw_news(when="24h"):
             else:
                 chave_ex = f"{key}_extra" if idx_ex == 1 else f"{key}_extra_{idx_ex}"
                 q_extra = item_extra
-            itens_extra = _buscar_vip_em_grupos(q_extra, when=when, max_results=10, margem_horas=margem_dia, vertical_tag=key, chave_metrica=chave_ex)
+            itens_extra = _coletar_fonte(
+                f"vip_extra:{chave_ex}",
+                lambda q=q_extra, k=key, ch=chave_ex: _buscar_vip_em_grupos(q, when=when, max_results=10, margem_horas=margem_dia, vertical_tag=k, chave_metrica=ch),
+            )
             adicionar_itens(itens_extra, key)
 
         # 1b. Faixa Aberta (Descoberta geral)
-        itens_abertos = fetch_google_news(info["query"], when=when, max_results=8, margem_horas=margem_dia, vertical_tag=key)
+        itens_abertos = _coletar_fonte(
+            f"aberta:{key}",
+            lambda q=info["query"], k=key: fetch_google_news(q, when=when, max_results=8, margem_horas=margem_dia, vertical_tag=k),
+        )
         if len(itens_abertos) < 4 and when == "24h":
-            itens_abertos = fetch_google_news(info["query"], when="48h", max_results=8, margem_horas=margem_dia, vertical_tag=key)
+            itens_abertos_48 = _coletar_fonte(
+                f"aberta_48h:{key}",
+                lambda q=info["query"], k=key: fetch_google_news(q, when="48h", max_results=8, margem_horas=margem_dia, vertical_tag=k),
+            )
+            if itens_abertos_48:
+                itens_abertos = itens_abertos_48
         adicionar_itens(itens_abertos, key)
 
         # 1b-extra. Buscas abertas complementares (somente verticais com extra_queries_abertas; Decisões 100 e 101, A-096)
@@ -3338,50 +3392,74 @@ def fetch_all_raw_news(when="24h"):
         ),
     ]
     for q_ded, max_ded, vert_ded in buscas_dedicadas:
-        itens_ded = fetch_google_news(q_ded, when=when, max_results=max_ded, margem_horas=margem_dia, vertical_tag=vert_ded)
+        itens_ded = _coletar_fonte(
+            f"dedicada:{vert_ded}",
+            lambda q=q_ded, m=max_ded, v=vert_ded: fetch_google_news(q, when=when, max_results=m, margem_horas=margem_dia, vertical_tag=v),
+        )
         adicionar_itens(itens_ded, vert_ded)
 
     # 2. Feeds Diretos Especializados (Agência iNFRA=15, BE News=12, Abdib=10, Capital Reset=10, JOTA=10, a16z=6)
-    itens_diretos = fetch_direct_rss_feeds(max_per_feed=10, excluir_verticais=("internacional",), limpar_status=True)
+    itens_diretos = _coletar_fonte(
+        "feeds_diretos",
+        lambda: fetch_direct_rss_feeds(max_per_feed=10, excluir_verticais=("internacional",), limpar_status=True),
+    )
     adicionar_itens(itens_diretos, "direto")
 
     # 3. Newsletters do Gmail via IMAP 993 + Extrator Estruturado Agência iNFRA (com fallback HTTPS 443)
-    itens_gmail = fetch_gmail_imap_newsletters(when=when, max_items=35)
+    itens_gmail = _coletar_fonte(
+        "gmail_newsletters",
+        lambda: fetch_gmail_imap_newsletters(when=when, max_items=35),
+    )
     adicionar_itens(itens_gmail, "gmail")
 
     # 4. Vertical Infraestrutura Internacional (Decisões 79 e 81, A-086): RSS diretos EN + Google News EN/PT + Reconecta (pista)
-    itens_internacional = fetch_internacional_news(when=when, margem_horas=margem_dia, limpar_status=False)
+    itens_internacional = _coletar_fonte(
+        "internacional",
+        lambda: fetch_internacional_news(when=when, margem_horas=margem_dia, limpar_status=False),
+    )
     adicionar_itens(itens_internacional, "internacional")
 
     # 5. Portal Notícias do Seguro (CNseg) — Vertical Seguros (Decisão 84, A-089)
-    itens_ns = fetch_noticias_do_seguro(margem_horas=margem_dia, max_itens=3, limpar_status=False)
+    itens_ns = _coletar_fonte(
+        "noticias_do_seguro",
+        lambda: fetch_noticias_do_seguro(margem_horas=margem_dia, max_itens=3, limpar_status=False),
+    )
     adicionar_itens(itens_ns, "seguros")
 
     # 5b. Sites especializados de seguros — Vertical Seguros (Decisões 97 e 103, A-095)
     titulos_ja_coletados = [it.get("title", "") for it in coleta]
-    itens_sites_seg = fetch_seguros_sites_especializados(
-        when=when,
-        margem_horas=margem_dia,
-        titulos_existentes=titulos_ja_coletados,
+    itens_sites_seg = _coletar_fonte(
+        "seguros_sites_especializados",
+        lambda: fetch_seguros_sites_especializados(
+            when=when,
+            margem_horas=margem_dia,
+            titulos_existentes=titulos_ja_coletados,
+        ),
     )
     adicionar_itens(itens_sites_seg, "seguros")
 
     # 5c. Empresas do setor de transportes — Vertical Infra (Decisões 64 e 67, A-080)
     titulos_ja_coletados_infra = [it.get("title", "") for it in coleta]
-    itens_emp_infra = fetch_infra_empresas_monitoradas(
-        when=when,
-        margem_horas=margem_dia,
-        titulos_existentes=titulos_ja_coletados_infra,
+    itens_emp_infra = _coletar_fonte(
+        "infra_empresas_monitoradas",
+        lambda: fetch_infra_empresas_monitoradas(
+            when=when,
+            margem_horas=margem_dia,
+            titulos_existentes=titulos_ja_coletados_infra,
+        ),
     )
     adicionar_itens(itens_emp_infra, "infra")
 
     # 5d. Autoridades portuárias dos portos delegados — Vertical Estatais (Decisões 106, 108 e 109, A-098)
     # Roda após todas as outras buscas do Google Notícias, com pausa de 1 s e falha isolada.
-    itens_delegadas = fetch_estatais_delegadas_news(
-        when=when,
-        margem_horas=margem_dia,
-        pausa_seg=1.0,
-        limpar_diagnostico=True,
+    itens_delegadas = _coletar_fonte(
+        "estatais_delegadas",
+        lambda: fetch_estatais_delegadas_news(
+            when=when,
+            margem_horas=margem_dia,
+            pausa_seg=1.0,
+            limpar_diagnostico=True,
+        ),
     )
     adicionar_itens(itens_delegadas, "estatais")
 
