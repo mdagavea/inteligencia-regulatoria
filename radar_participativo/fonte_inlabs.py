@@ -308,6 +308,7 @@ def coletar_secao_inlabs(
             "sucesso": False,
             "fonte": "inlabs",
             "credencial_ausente": True,
+            "tipo_falha": "outro",
             "erro": str(e),
             "itens": [],
             "arquivos_xml": 0,
@@ -318,6 +319,7 @@ def coletar_secao_inlabs(
             "sucesso": False,
             "fonte": "inlabs",
             "credencial_ausente": False,
+            "tipo_falha": "acesso",
             "erro": str(e),
             "itens": [],
             "arquivos_xml": 0,
@@ -326,10 +328,17 @@ def coletar_secao_inlabs(
 
     conteudo_zip, status_dl = baixar_zip_inlabs(s, ck, data_iso, secao=sec_upper, timeout=timeout_download)
     if not conteudo_zip:
+        if status_dl.startswith("HTTP 401") or status_dl.startswith("HTTP 403"):
+            tipo_falha = "acesso"
+        elif status_dl.startswith("HTTP 404") or status_dl.startswith("resposta_nao_zip"):
+            tipo_falha = "edicao_ausente"
+        else:
+            tipo_falha = "outro"
         return {
             "sucesso": False,
             "fonte": "inlabs",
             "credencial_ausente": False,
+            "tipo_falha": tipo_falha,
             "erro": f"INLABS {data_iso} {sec_upper}: {status_dl}",
             "itens": [],
             "arquivos_xml": 0,
@@ -343,6 +352,7 @@ def coletar_secao_inlabs(
             "sucesso": False,
             "fonte": "inlabs",
             "credencial_ausente": False,
+            "tipo_falha": "outro",
             "erro": f"Falha ao ler XMLs do ZIP INLABS ({data_iso} {sec_upper}): {e}",
             "itens": [],
             "arquivos_xml": 0,
@@ -353,6 +363,7 @@ def coletar_secao_inlabs(
         "sucesso": True,
         "fonte": "inlabs",
         "credencial_ausente": False,
+        "tipo_falha": None,
         "erro": None,
         "itens": lido["itens"],
         "arquivos_xml": lido["arquivos_xml"],
