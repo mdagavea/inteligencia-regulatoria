@@ -1,10 +1,20 @@
 {
   "ordem_fontes": [
     "inlabs",
-    "leiturajornal"
+    "leiturajornal",
+    "pdf"
   ],
   "clipping_retentativas": 1,
   "clipping_intervalo_segundos": 300,
   "timeout_login_segundos": 60,
-  "timeout_download_segundos": 180
+  "timeout_download_segundos": 180,
+  "pdf_orgaos_alvo": [
+    "Atos do Poder Executivo",
+    "Presidência da República",
+    "Ministério de Minas e Energia",
+    "Ministério de Portos e Aeroportos",
+    "Ministério dos Transportes"
+  ],
+  "pdf_timeout_lista_segundos": 30,
+  "pdf_timeout_download_segundos": 120
 }
