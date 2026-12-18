@@ -25,6 +25,10 @@ on:
         description: "Hora de termino (teste depois do meio-dia: 23:59)"
         required: false
         default: "12:00"
+      fontes:
+        description: "Fontes a verificar, separadas por virgula (teste plano B: pdf)"
+        required: false
+        default: "inlabs,leiturajornal,pdf"
 
 permissions:
   contents: read
@@ -80,6 +84,7 @@ jobs:
           MEDICAO_MAX_MIN: ${{ github.event.inputs.max_minutos || '340' }}
           MEDICAO_INTERVALO_S: ${{ github.event.inputs.intervalo_segundos || '600' }}
           MEDICAO_ATE: ${{ github.event.inputs.ate_hora || '12:00' }}
+          MEDICAO_FONTES: ${{ github.event.inputs.fontes || 'inlabs,leiturajornal,pdf' }}
         run: python -u medicao/medir_horario_dou_nuvem.py
 
       - name: Guardar resultado como anexo
