@@ -168,8 +168,8 @@ def _edicao_vespera_dou_indisponivel(vespera_iso: str, pastas_historico=None) ->
     return False
 
 
-def _anexar_atos_vespera_no_diagnostico(caminho_diag: Path, info_vespera: dict) -> bool:
-    """Registra atos_vespera em diagnostico_AAAA-MM-DD.json, se o arquivo já existir."""
+def _anexar_atos_vespera_no_diagnostico(caminho_diag: Path, info_vespera: dict, fonte_dou: str = None) -> bool:
+    """Registra atos_vespera e fonte_dou em diagnostico_AAAA-MM-DD.json, se o arquivo já existir."""
     try:
         arq = Path(caminho_diag)
         if not arq.is_file():
@@ -177,6 +177,8 @@ def _anexar_atos_vespera_no_diagnostico(caminho_diag: Path, info_vespera: dict) 
         dados = json.loads(arq.read_text(encoding="utf-8"))
         if isinstance(dados, dict):
             dados["atos_vespera"] = dict(info_vespera)
+            if fonte_dou:
+                dados["fonte_dou"] = fonte_dou
             _salvar_tempos_atomico(arq, dados)
             return True
     except Exception:
@@ -514,7 +516,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
                 print(f"   -> Véspera ({info_vespera['data']}): {info_vespera['atos']} ato(s) atrasado(s) recuperado(s).")
             elif info_vespera.get("disponivel") is False:
                 print(f"   [Aviso DOU véspera] {info_vespera['data']} indisponível (tipo_falha={info_vespera.get('tipo_falha')}).")
-            _anexar_atos_vespera_no_diagnostico(caminho_diag, info_vespera)
+            _anexar_atos_vespera_no_diagnostico(caminho_diag, info_vespera, fonte_dou=atos_do_dia.get("fonte"))
             _finalizar_fase(
                 reg_f35,
                 t0_f35,

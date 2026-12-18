@@ -23,6 +23,7 @@ import re
 import json
 import time
 import datetime
+import unicodedata
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -43,16 +44,26 @@ try:
     import fonte_inlabs
 except Exception:
     fonte_inlabs = None
+try:
+    import fonte_pdf_dou
+except Exception:
+    fonte_pdf_dou = None
 
 
 def _carregar_parametros_dou() -> Dict[str, Any]:
     """Lê a ordem das fontes e os tempos de nova tentativa do arquivo de parâmetros."""
     padrao = {
-        "ordem_fontes": ["inlabs", "leiturajornal"],
+        "ordem_fontes": ["inlabs", "leiturajornal", "pdf"],
         "clipping_retentativas": 1,
         "clipping_intervalo_segundos": 300,
         "timeout_login_segundos": 60,
         "timeout_download_segundos": 180,
+        "pdf_orgaos_alvo": [
+            "Ministério de Portos e Aeroportos",
+            "Ministério dos Transportes",
+        ],
+        "pdf_timeout_lista_segundos": 30,
+        "pdf_timeout_download_segundos": 120,
     }
     if not ARQ_PARAMETROS_DOU.exists():
         return padrao
@@ -62,11 +73,16 @@ def _carregar_parametros_dou() -> Dict[str, Any]:
             ordem = dados.get("ordem_fontes")
             if isinstance(ordem, list) and ordem:
                 padrao["ordem_fontes"] = [str(f).strip().lower() for f in ordem if str(f).strip()]
+            orgaos_pdf = dados.get("pdf_orgaos_alvo")
+            if isinstance(orgaos_pdf, list) and orgaos_pdf:
+                padrao["pdf_orgaos_alvo"] = [str(o).strip() for o in orgaos_pdf if str(o).strip()]
             for chave in (
                 "clipping_retentativas",
                 "clipping_intervalo_segundos",
                 "timeout_login_segundos",
                 "timeout_download_segundos",
+                "pdf_timeout_lista_segundos",
+                "pdf_timeout_download_segundos",
             ):
                 if chave in dados:
                     padrao[chave] = int(dados[chave])
@@ -372,6 +388,8 @@ def baixar_ou_carregar_indice_dou(
     timeout: int = 35,
     forcar_atualizacao: bool = False,
     ordem_fontes_override: Optional[List[str]] = None,
+    permitir_pdf: bool = False,
+    tempo_restante_s: Optional[float] = None,
 ) -> Dict[str, Any]:
     secao_lower = secao.lower()
     arq_cache = PASTA_CACHE_DOU / f"dou_{data_str}_{secao_lower}.json"
@@ -400,16 +418,19 @@ def baixar_ou_carregar_indice_dou(
             pass
 
     params = _carregar_parametros_dou()
-    ordem = ordem_fontes_override or params.get("ordem_fontes", ["inlabs", "leiturajornal"])
+    ordem = ordem_fontes_override or params.get("ordem_fontes", ["inlabs", "leiturajornal", "pdf"])
     erros_fontes: List[str] = []
     tipos_falha: List[str] = []
     credencial_ausente = False
+    t0_fontes = time.monotonic()
     medicao_fontes: Dict[str, Any] = {
         "de_cache": False,
         "inlabs_s": None,
         "inlabs_resultado": None,
         "leiturajornal_s": None,
         "leiturajornal_resultado": None,
+        "pdf_s": None,
+        "pdf_resultado": None,
     }
 
     for fonte_nome in ordem:
@@ -471,6 +492,67 @@ def baixar_ou_carregar_indice_dou(
             tipos_falha.append(tf_lj)
             medicao_fontes["leiturajornal_resultado"] = _resumir_erro_curto(res_lj.get("erro") or "falha desconhecida")
             erros_fontes.append(f"leiturajornal: {res_lj.get('erro', 'falha desconhecida')}")
+
+        elif f_norm == "pdf":
+            if not permitir_pdf:
+                continue
+            t0_pdf = time.monotonic()
+            if fonte_pdf_dou is None:
+                medicao_fontes["pdf_s"] = round(time.monotonic() - t0_pdf, 3)
+                medicao_fontes["pdf_resultado"] = "erro: modulo fonte_pdf_dou indisponivel"
+                erros_fontes.append("pdf: módulo fonte_pdf_dou indisponível")
+                tipos_falha.append("outro")
+                continue
+            orgaos_alvo_pdf = list(
+                params.get(
+                    "pdf_orgaos_alvo",
+                    ["Ministério de Portos e Aeroportos", "Ministério dos Transportes"],
+                )
+            )
+            timeout_lista_pdf = int(params.get("pdf_timeout_lista_segundos", 30))
+            timeout_dl_pdf = int(params.get("pdf_timeout_download_segundos", 120))
+            restante_pdf = (
+                max(0.0, float(tempo_restante_s) - (time.monotonic() - t0_fontes))
+                if tempo_restante_s is not None
+                else None
+            )
+            res_pdf = fonte_pdf_dou.coletar_secao_pdf(
+                data_str=data_str,
+                secao=secao_lower,
+                timeout_lista=timeout_lista_pdf,
+                timeout_download=timeout_dl_pdf,
+                orgaos_alvo=orgaos_alvo_pdf,
+                tempo_restante_s=restante_pdf,
+            )
+            medicao_fontes["pdf_s"] = round(time.monotonic() - t0_pdf, 3)
+            if res_pdf.get("sucesso"):
+                medicao_fontes["pdf_resultado"] = "sucesso"
+                resultado = {
+                    "sucesso": True,
+                    "de_cache": False,
+                    "fonte": "pdf",
+                    "parcial": True,
+                    "orgaos_alvo": orgaos_alvo_pdf,
+                    "tentativas": 1,
+                    "falha_acesso": False,
+                    "tipo_falha": None,
+                    "erro": None,
+                    "itens": res_pdf.get("itens", []),
+                    "typeNormDay": {},
+                    "total_paginas_pdf": res_pdf.get("total_paginas_pdf", 0),
+                    "paginas_extraidas": res_pdf.get("paginas_extraidas", 0),
+                }
+                # Plano B (A-113): nunca grava no cache principal lido pelo radar
+                arq_cache_pdf = PASTA_CACHE_DOU / f"dou_{data_str}_{secao_lower}_pdf.json"
+                arq_cache_pdf.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
+                resultado["_medicao_fontes"] = medicao_fontes
+                return resultado
+            tf_pdf = res_pdf.get("tipo_falha") or _classificar_tipo_falha_texto(res_pdf.get("erro"))
+            tipos_falha.append(tf_pdf)
+            medicao_fontes["pdf_resultado"] = _resumir_erro_curto(res_pdf.get("erro") or "falha desconhecida")
+            if res_pdf.get("amostra_resposta"):
+                medicao_fontes["pdf_amostra_resposta"] = res_pdf.get("amostra_resposta")
+            erros_fontes.append(f"pdf: {res_pdf.get('erro', 'falha desconhecida')}")
 
     falha_acesso = (
         bool(tipos_falha)
@@ -2189,17 +2271,35 @@ def _calcular_datas_edicao_extra(
     return datas
 
 
+def _normalizar_titulo_dedup(titulo: str) -> str:
+    """Normaliza título para deduplicação (sem acentos, minúsculas, apenas letras e números)."""
+    s = (titulo or "").replace("°", "o").replace("º", "o").replace("ª", "a")
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
 def _carregar_ids_atos_publicados(
     pastas_historico: Optional[List[Path]],
     data_ref: datetime.date,
     dias_recuo: int = 10,
+    data_execucao: Optional[datetime.date] = None,
 ) -> Tuple[set, set]:
     """
-    Lê edições anteriores do clipping (estritamente < data_ref) e retorna:
-      - ids_atos: conjunto de identificadores `data-ato-id` (urlTitle / INLABS id)
-      - chaves_fallback: conjunto de pares `(href, titulo_lower)` dentro de `#atos-do-dia`
+    Lê edições anteriores do clipping e retorna:
+      - ids_atos: conjunto de identificadores `data-ato-id` (urlTitle / INLABS id), de `d < data_ref`
+      - chaves_fallback: conjunto de pares `(href, titulo_lower)` dentro de `#atos-do-dia` (de `d < data_ref`),
+        e triplas `("__pdf_titulo__", data_dd_mm_aaaa, titulo_normalizado)` para atos com origem PDF
+        (de `d <= data_ref` e `d < data_execucao`, nunca da edição do dia da execução).
     """
     import html as _html_lib
+
+    if data_execucao is None:
+        try:
+            from zoneinfo import ZoneInfo
+            data_execucao = datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+        except Exception:
+            data_execucao = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
 
     ids_atos = set()
     chaves_fallback = set()
@@ -2215,23 +2315,45 @@ def _carregar_ids_atos_publicados(
                 if not m:
                     continue
                 d = datetime.date.fromisoformat(m.group(1))
-                if not (limite_min <= d < data_ref):
+                ler_chaves_gerais = limite_min <= d < data_ref
+                ler_chave_pdf = limite_min <= d <= data_ref and d < data_execucao
+                if not (ler_chaves_gerais or ler_chave_pdf):
                     continue
                 conteudo = arq.read_text(encoding="utf-8", errors="replace")
-                for aid in re.findall(r'data-ato-id="([^"]+)"', conteudo):
-                    if aid.strip():
-                        ids_atos.add(_html_lib.unescape(aid.strip()))
+                if ler_chaves_gerais:
+                    for aid in re.findall(r'data-ato-id="([^"]+)"', conteudo):
+                        if aid.strip():
+                            ids_atos.add(_html_lib.unescape(aid.strip()))
                 m_sec = re.search(r'<section\s+id="atos-do-dia".*?</section>', conteudo, re.S | re.I)
                 if m_sec:
-                    for href, tit in re.findall(
-                        r'<a\s+class="news-link"\s+href="([^"]+)"[^>]*>(.*?)</a>',
-                        m_sec.group(0),
-                        re.S | re.I,
-                    ):
-                        lk_limpo = _html_lib.unescape(href.strip())
-                        tit_limpo = re.sub(r"<[^>]+>", "", _html_lib.unescape(tit)).strip().lower()
-                        if lk_limpo and tit_limpo:
-                            chaves_fallback.add((lk_limpo, tit_limpo))
+                    sec_html = m_sec.group(0)
+                    if ler_chaves_gerais:
+                        for href, tit in re.findall(
+                            r'<a\s+class="news-link"\s+href="([^"]+)"[^>]*>(.*?)</a>',
+                            sec_html,
+                            re.S | re.I,
+                        ):
+                            lk_limpo = _html_lib.unescape(href.strip())
+                            tit_limpo = re.sub(r"<[^>]+>", "", _html_lib.unescape(tit)).strip().lower()
+                            if lk_limpo and tit_limpo:
+                                chaves_fallback.add((lk_limpo, tit_limpo))
+                    # Chave extra (A-113 r2/r2b): só para atos publicados com origem PDF (data-ato-id="pdf-..."),
+                    # lendo d <= data_ref apenas quando d < data_execucao (nunca a edição do próprio dia da execução).
+                    if ler_chave_pdf:
+                        for aid_raw, href, tit in re.findall(
+                            r'data-ato-id="([^"]+)"(?:(?!data-ato-id=).)*?<a\s+class="news-link"\s+href="([^"]+)"[^>]*>(.*?)</a>',
+                            sec_html,
+                            re.S | re.I,
+                        ):
+                            aid_limpo = _html_lib.unescape(aid_raw.strip())
+                            if aid_limpo.lower().startswith("pdf-"):
+                                lk_limpo = _html_lib.unescape(href.strip())
+                                tit_txt = re.sub(r"<[^>]+>", "", _html_lib.unescape(tit)).strip()
+                                tit_norm = _normalizar_titulo_dedup(tit_txt)
+                                m_dt = re.search(r"data=(\d{2}/\d{2}/\d{4})", lk_limpo)
+                                dt_pub = m_dt.group(1).replace("/", "-") if m_dt else d.strftime("%d-%m-%Y")
+                                if tit_norm:
+                                    chaves_fallback.add(("__pdf_titulo__", dt_pub, tit_norm))
         except Exception:
             continue
 
@@ -2550,7 +2672,8 @@ def _filtrar_itens_secao1_atos_do_dia(
             continue
 
         chave_dedup = url_title if url_title else f"{url_oficial}|{tit_l}"
-        if (url_title and url_title in ids_pub) or ((url_oficial, tit_l) in fb_pub):
+        chave_pdf_tit = ("__pdf_titulo__", data_str, _normalizar_titulo_dedup(titulo))
+        if (url_title and url_title in ids_pub) or ((url_oficial, tit_l) in fb_pub) or (chave_pdf_tit in fb_pub):
             descartados[(orgao_escolhido, "ja_publicado_edicao_anterior")] += 1
             continue
         if chave_dedup in vistas:
@@ -2615,7 +2738,8 @@ def _filtrar_itens_secao3_atos_do_dia(
             continue
 
         chave_dedup = url_title if url_title else f"{url_oficial}|{tit_l}"
-        if (url_title and url_title in ids_pub) or ((url_oficial, tit_l) in fb_pub):
+        chave_pdf_tit = ("__pdf_titulo__", data_str, _normalizar_titulo_dedup(titulo))
+        if (url_title and url_title in ids_pub) or ((url_oficial, tit_l) in fb_pub) or (chave_pdf_tit in fb_pub):
             descartados[(nome_min, "ja_publicado_edicao_anterior")] += 1
             continue
         if chave_dedup in vistas:
@@ -2730,7 +2854,12 @@ def coletar_atos_do_dia(
     for tentativa in range(max_retentativas + 1):
         tentativas_feitas = tentativa + 1
         t_tent_ini = time.monotonic()
-        res = baixar_ou_carregar_indice_dou(data_str, sec_lower, forcar_atualizacao=(tentativa > 0))
+        res = baixar_ou_carregar_indice_dou(
+            data_str,
+            sec_lower,
+            forcar_atualizacao=(tentativa > 0),
+            permitir_pdf=True,
+        )
         med = res.get("_medicao_fontes") or {}
         item_tent: Dict[str, Any] = {
             "tentativa": tentativas_feitas,
@@ -2739,6 +2868,8 @@ def coletar_atos_do_dia(
             "inlabs_resultado": med.get("inlabs_resultado"),
             "leiturajornal_s": med.get("leiturajornal_s"),
             "leiturajornal_resultado": med.get("leiturajornal_resultado"),
+            "pdf_s": med.get("pdf_s"),
+            "pdf_resultado": med.get("pdf_resultado"),
             "tipo_falha": None if res.get("sucesso") else res.get("tipo_falha"),
             "pausa_s": 0.0,
             "resultado": "sucesso" if res.get("sucesso") else _resumir_erro_curto(res.get("erro") or "indisponivel"),
@@ -2869,7 +3000,14 @@ def coletar_atos_do_dia(
 
     # A-077 Regra 4: Seção 3 (DO3) do dia — extratos de acordos dos próprios ministérios
     if incluir_secao3:
-        res_s3 = _obter_indice_secao_opcional_inlabs(data_str, "do3")
+        res_s3 = baixar_ou_carregar_indice_dou(
+            data_str,
+            "do3",
+            max_tentativas=1,
+            forcar_atualizacao=False,
+            ordem_fontes_override=["inlabs", "pdf"],
+            permitir_pdf=True,
+        )
         if res_s3.get("sucesso"):
             itens_s3 = res_s3.get("itens") or []
             total_varridos += len(itens_s3)

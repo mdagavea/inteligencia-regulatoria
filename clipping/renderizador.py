@@ -1508,6 +1508,11 @@ ORDEM_ORGAOS_ATOS_DIA = [
     "Programa de Parcerias de Investimentos (PPI)",
 ]
 
+AVISO_FONTE_PDF_DOU = (
+    "Fonte: PDF das seções do Diário Oficial (INLABS indisponível); "
+    "órgão e texto podem ter imprecisão."
+)
+
 
 def _esc_html_ato(texto: str) -> str:
     return (texto or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
@@ -1576,15 +1581,22 @@ def render_secao_atos_do_dia(atos_do_dia):
     atos = atos_do_dia.get("atos") or []
     data_br = _esc_html_ato(atos_do_dia.get("data_br") or "")
 
+    aviso_pdf_html = ""
+    if disponivel and (atos_do_dia.get("fonte") or "").strip().lower() == "pdf":
+        aviso_pdf_html = (
+            f'<div class="empty-note" style="padding:10px 14px;margin-bottom:12px;color:#8A5A12;'
+            f'background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ {_esc_html_ato(AVISO_FONTE_PDF_DOU)}</div>'
+        )
+
     if not disponivel:
         aviso_txt = _esc_html_ato(atos_do_dia.get("aviso") or "Diário Oficial indisponível hoje.")
         corpo = f'<div class="empty-note" style="padding:12px 16px;color:#8A5A12;background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ {aviso_txt}</div>'
         badge = "DOU indisponível"
     elif not atos:
-        corpo = '<div class="empty-note" style="padding:12px 16px;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
+        corpo = aviso_pdf_html + '<div class="empty-note" style="padding:12px 16px;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
         badge = "0 atos"
     else:
-        corpo = _render_blocos_atos_painel(atos)
+        corpo = aviso_pdf_html + _render_blocos_atos_painel(atos)
         badge = f"{len(atos)} ato{'s' if len(atos) != 1 else ''}"
 
     titulo_data = f" ({data_br})" if data_br else ""
@@ -1681,13 +1693,18 @@ def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
         return ""
     disponivel = bool(atos_do_dia.get("disponivel", False))
     atos = atos_do_dia.get("atos") or []
+    aviso_pdf_email = ""
+    if disponivel and (atos_do_dia.get("fonte") or "").strip().lower() == "pdf":
+        aviso_pdf_email = (
+            f'<div style="font-size:12.5px;color:#8A5A12;margin-bottom:8px;">⚠️ {_esc_html_ato(AVISO_FONTE_PDF_DOU)}</div>'
+        )
     if not disponivel:
         aviso_txt = _esc_html_ato(atos_do_dia.get("aviso") or "Diário Oficial indisponível hoje.")
         conteudo = f'<div style="font-size:13px;color:#8A5A12;">⚠️ {aviso_txt}</div>'
     elif not atos:
-        conteudo = '<div style="font-size:13px;color:#6B6457;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
+        conteudo = aviso_pdf_email + '<div style="font-size:13px;color:#6B6457;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
     else:
-        conteudo = _render_blocos_atos_email(atos, incluir_ementa=incluir_ementa)
+        conteudo = aviso_pdf_email + _render_blocos_atos_email(atos, incluir_ementa=incluir_ementa)
 
     bloco_principal = (
         '<div class="card" style="border-top:4px solid #1F3A5F;">'
