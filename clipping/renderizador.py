@@ -1496,6 +1496,61 @@ def _esc_html_ato(texto: str) -> str:
     return (texto or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def _render_blocos_atos_painel(atos):
+    grupos = {}
+    for a in atos:
+        org = a.get("orgao") or "Outros"
+        grupos.setdefault(org, []).append(a)
+    orgaos_ordenados = [o for o in ORDEM_ORGAOS_ATOS_DIA if o in grupos] + [
+        o for o in grupos if o not in ORDEM_ORGAOS_ATOS_DIA
+    ]
+    blocos_org = []
+    for org in orgaos_ordenados:
+        itens_org = []
+        for a in grupos[org]:
+            tit = _esc_html_ato(a.get("titulo", ""))
+            em = _esc_html_ato(a.get("ementa", ""))
+            lk = _esc_html_ato(a.get("link", "#"))
+            tp = _esc_html_ato(a.get("tipo", ""))
+            marca = _esc_html_ato(a.get("marca", ""))
+            id_ato = _esc_html_ato(a.get("id_ato", ""))
+            attr_id = f' data-ato-id="{id_ato}"' if id_ato else ""
+            marca_html = (
+                f' <span style="font-size:11.5px;font-weight:600;color:#8A5A12;">{marca}</span>'
+                if marca
+                else ""
+            )
+            em_html = f'<p class="news-desc" style="margin-top:3px;">{em}</p>' if em else ""
+            itens_org.append(f"""
+              <div class="news-item" style="margin-bottom:8px;"{attr_id}>
+                <div class="news-meta">
+                  <span class="source-tag">{tp or 'Ato DOU'}</span>
+                </div>
+                <a class="news-link" href="{lk}" target="_blank" rel="noopener noreferrer">{tit}</a>{marca_html}
+                {em_html}
+              </div>""")
+        blocos_org.append(f"""
+            <div class="subsection" style="margin-bottom:12px;">
+              <div class="subsection-title">{_esc_html_ato(org)} ({len(grupos[org])})</div>
+              {''.join(itens_org)}
+            </div>""")
+    return "".join(blocos_org)
+
+
+def _data_curta_vespera(atos_vespera: dict) -> str:
+    dc = str(atos_vespera.get("data_curta") or "").strip()
+    if dc:
+        return dc
+    dbr = str(atos_vespera.get("data_br") or "").strip()
+    if len(dbr) >= 5 and dbr[2] == "/":
+        return dbr[:5]
+    diso = str(atos_vespera.get("data") or "").strip()
+    if len(diso) >= 10 and diso[4] == "-":
+        p = diso[:10].split("-")
+        return f"{p[2]}/{p[1]}"
+    return ""
+
+
 def render_secao_atos_do_dia(atos_do_dia):
     """Renderiza a seção 'Atos do dia' (DOU Seção 1, lista fechada) no painel web, agrupada por órgão."""
     if atos_do_dia is None:
@@ -1512,48 +1567,11 @@ def render_secao_atos_do_dia(atos_do_dia):
         corpo = '<div class="empty-note" style="padding:12px 16px;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
         badge = "0 atos"
     else:
-        grupos = {}
-        for a in atos:
-            org = a.get("orgao") or "Outros"
-            grupos.setdefault(org, []).append(a)
-        orgaos_ordenados = [o for o in ORDEM_ORGAOS_ATOS_DIA if o in grupos] + [
-            o for o in grupos if o not in ORDEM_ORGAOS_ATOS_DIA
-        ]
-        blocos_org = []
-        for org in orgaos_ordenados:
-            itens_org = []
-            for a in grupos[org]:
-                tit = _esc_html_ato(a.get("titulo", ""))
-                em = _esc_html_ato(a.get("ementa", ""))
-                lk = _esc_html_ato(a.get("link", "#"))
-                tp = _esc_html_ato(a.get("tipo", ""))
-                marca = _esc_html_ato(a.get("marca", ""))
-                id_ato = _esc_html_ato(a.get("id_ato", ""))
-                attr_id = f' data-ato-id="{id_ato}"' if id_ato else ""
-                marca_html = (
-                    f' <span style="font-size:11.5px;font-weight:600;color:#8A5A12;">{marca}</span>'
-                    if marca
-                    else ""
-                )
-                em_html = f'<p class="news-desc" style="margin-top:3px;">{em}</p>' if em else ""
-                itens_org.append(f"""
-              <div class="news-item" style="margin-bottom:8px;"{attr_id}>
-                <div class="news-meta">
-                  <span class="source-tag">{tp or 'Ato DOU'}</span>
-                </div>
-                <a class="news-link" href="{lk}" target="_blank" rel="noopener noreferrer">{tit}</a>{marca_html}
-                {em_html}
-              </div>""")
-            blocos_org.append(f"""
-            <div class="subsection" style="margin-bottom:12px;">
-              <div class="subsection-title">{_esc_html_ato(org)} ({len(grupos[org])})</div>
-              {''.join(itens_org)}
-            </div>""")
-        corpo = "".join(blocos_org)
+        corpo = _render_blocos_atos_painel(atos)
         badge = f"{len(atos)} ato{'s' if len(atos) != 1 else ''}"
 
     titulo_data = f" ({data_br})" if data_br else ""
-    return f"""
+    secao_principal = f"""
     <section id="atos-do-dia" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #1F3A5F;">
       <div class="card-header">
         <div class="card-header-left">
@@ -1565,6 +1583,28 @@ def render_secao_atos_do_dia(atos_do_dia):
         {corpo}
       </div>
     </section>"""
+
+    atos_vesp = atos_do_dia.get("atos_vespera")
+    if isinstance(atos_vesp, dict) and atos_vesp.get("disponivel") and atos_vesp.get("atos"):
+        lista_v = atos_vesp.get("atos") or []
+        data_curta = _esc_html_ato(_data_curta_vespera(atos_vesp))
+        badge_v = f"{len(lista_v)} ato{'s' if len(lista_v) != 1 else ''}"
+        corpo_v = _render_blocos_atos_painel(lista_v)
+        secao_vesp = f"""
+    <section id="atos-vespera" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #1F3A5F;">
+      <div class="card-header" style="background:#1F3A5F;">
+        <div class="card-header-left">
+          <h2 class="card-title">📜 Atos de {data_curta} que chegaram depois</h2>
+        </div>
+        <span class="item-count-badge" style="color:#1F3A5F;">{badge_v}</span>
+      </div>
+      <div class="card-body">
+        {corpo_v}
+      </div>
+    </section>"""
+        return secao_principal + secao_vesp
+
+    return secao_principal
 
 
 LIMITE_EMAIL_BYTES = 92_000
@@ -1593,6 +1633,31 @@ def _registrar_orcamento_email_no_diagnostico(info: dict):
         pass
 
 
+def _render_blocos_atos_email(atos, incluir_ementa=True):
+    grupos = {}
+    for a in atos:
+        grupos.setdefault(a.get("orgao") or "Outros", []).append(a)
+    orgaos_ordenados = [o for o in ORDEM_ORGAOS_ATOS_DIA if o in grupos] + [
+        o for o in grupos if o not in ORDEM_ORGAOS_ATOS_DIA
+    ]
+    partes = []
+    for org in orgaos_ordenados:
+        linhas_a = []
+        for a in grupos[org]:
+            tit = _esc_html_ato(a.get("titulo", ""))
+            texto_em_email = a.get("resumo_email") or a.get("ementa", "")
+            em = _esc_html_ato(texto_em_email) if incluir_ementa else ""
+            lk = _esc_html_ato(a.get("link", "#"))
+            marca = _esc_html_ato(a.get("marca", ""))
+            marca_span = f' <span class="am">{marca}</span>' if marca else ""
+            em_div = f'<div class="ae">{em}</div>' if em else ""
+            linhas_a.append(
+                f'<div class="ato"><a href="{lk}" class="al">{tit}</a>{marca_span}{em_div}</div>'
+            )
+        partes.append(f'<div class="ao">{_esc_html_ato(org)}</div>' + "".join(linhas_a))
+    return "".join(partes)
+
+
 def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
     """Renderiza a seção 'Atos do dia' no corpo do e-mail corporativo (enxuto; opcionalmente sem ementa longa)."""
     if atos_do_dia is None:
@@ -1605,34 +1670,26 @@ def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
     elif not atos:
         conteudo = '<div style="font-size:13px;color:#6B6457;">Nenhum ato da lista no Diário Oficial de hoje.</div>'
     else:
-        grupos = {}
-        for a in atos:
-            grupos.setdefault(a.get("orgao") or "Outros", []).append(a)
-        orgaos_ordenados = [o for o in ORDEM_ORGAOS_ATOS_DIA if o in grupos] + [
-            o for o in grupos if o not in ORDEM_ORGAOS_ATOS_DIA
-        ]
-        partes = []
-        for org in orgaos_ordenados:
-            linhas_a = []
-            for a in grupos[org]:
-                tit = _esc_html_ato(a.get("titulo", ""))
-                texto_em_email = a.get("resumo_email") or a.get("ementa", "")
-                em = _esc_html_ato(texto_em_email) if incluir_ementa else ""
-                lk = _esc_html_ato(a.get("link", "#"))
-                marca = _esc_html_ato(a.get("marca", ""))
-                marca_span = f' <span class="am">{marca}</span>' if marca else ""
-                em_div = f'<div class="ae">{em}</div>' if em else ""
-                linhas_a.append(
-                    f'<div class="ato"><a href="{lk}" class="al">{tit}</a>{marca_span}{em_div}</div>'
-                )
-            partes.append(f'<div class="ao">{_esc_html_ato(org)}</div>' + "".join(linhas_a))
-        conteudo = "".join(partes)
+        conteudo = _render_blocos_atos_email(atos, incluir_ementa=incluir_ementa)
 
-    return (
+    bloco_principal = (
         '<div class="card" style="border-top:4px solid #1F3A5F;">'
         '<h3 class="vh" style="color:#1F3A5F;">📜 Atos do dia — Diário Oficial da União</h3>'
         f'{conteudo}</div>'
     )
+
+    atos_vesp = atos_do_dia.get("atos_vespera")
+    if isinstance(atos_vesp, dict) and atos_vesp.get("disponivel") and atos_vesp.get("atos"):
+        data_curta = _esc_html_ato(_data_curta_vespera(atos_vesp))
+        conteudo_v = _render_blocos_atos_email(atos_vesp.get("atos") or [], incluir_ementa=incluir_ementa)
+        bloco_vesp = (
+            '<div class="card" style="border-top:4px solid #1F3A5F;">'
+            f'<h3 class="vh" style="color:#1F3A5F;">📜 Atos de {data_curta} que chegaram depois</h3>'
+            f'{conteudo_v}</div>'
+        )
+        return bloco_principal + bloco_vesp
+
+    return bloco_principal
 
 
 def _truncar_ementa_congresso(texto: str, limite: int = 240) -> str:

@@ -49,8 +49,8 @@ def _carregar_parametros_dou() -> Dict[str, Any]:
     """Lê a ordem das fontes e os tempos de nova tentativa do arquivo de parâmetros."""
     padrao = {
         "ordem_fontes": ["inlabs", "leiturajornal"],
-        "clipping_retentativas": 3,
-        "clipping_intervalo_segundos": 600,
+        "clipping_retentativas": 1,
+        "clipping_intervalo_segundos": 300,
         "timeout_login_segundos": 60,
         "timeout_download_segundos": 180,
     }
@@ -292,6 +292,7 @@ def _baixar_indice_leiturajornal(data_str: str, secao_lower: str, max_tentativas
 
     ultimo_erro = None
     ultimo_type_norm = {}
+    ultimo_tipo_falha = "outro"
 
     for tentativa in range(1, max_tentativas + 1):
         try:
@@ -310,16 +311,28 @@ def _baixar_indice_leiturajornal(data_str: str, secao_lower: str, max_tentativas
                         "de_cache": False,
                         "fonte": "leiturajornal",
                         "tentativas": tentativa,
+                        "tipo_falha": None,
                         "erro": None,
                         "itens": itens,
                         "typeNormDay": ultimo_type_norm,
                     }
                 else:
                     ultimo_erro = f"jsonArray vazio (0 atos). typeNormDay: {ultimo_type_norm}"
+                    ultimo_tipo_falha = "edicao_ausente"
             else:
                 ultimo_erro = f"Tentativa {tentativa}: script id='params' não encontrado no HTML"
+                ultimo_tipo_falha = "outro"
+        except urllib.error.HTTPError as e:
+            ultimo_erro = f"Tentativa {tentativa} falhou: HTTP {e.code} {e.reason}"
+            if e.code in (401, 403):
+                ultimo_tipo_falha = "acesso"
+            elif e.code == 404:
+                ultimo_tipo_falha = "edicao_ausente"
+            else:
+                ultimo_tipo_falha = "outro"
         except Exception as e:
             ultimo_erro = f"Tentativa {tentativa} falhou: {e}"
+            ultimo_tipo_falha = "outro"
 
         if tentativa < max_tentativas:
             time.sleep(2 * tentativa)
@@ -329,10 +342,20 @@ def _baixar_indice_leiturajornal(data_str: str, secao_lower: str, max_tentativas
         "de_cache": False,
         "fonte": "leiturajornal" if ultimo_type_norm else None,
         "tentativas": max_tentativas,
+        "tipo_falha": None if ultimo_type_norm else ultimo_tipo_falha,
         "erro": ultimo_erro if not ultimo_type_norm else f"Sem atos na edição ordinária ({secao_lower.upper()}). Extras indicadas: {ultimo_type_norm}",
         "itens": [],
         "typeNormDay": ultimo_type_norm,
     }
+
+
+def _classificar_tipo_falha_texto(msg: Any) -> str:
+    txt = str(msg or "").lower()
+    if any(k in txt for k in ("404", "resposta_nao_zip", "ainda não publicada", "jsonarray vazio")):
+        return "edicao_ausente"
+    if any(k in txt for k in ("401", "403", "login recusado", "falha de rede no login", "#01")):
+        return "acesso"
+    return "outro"
 
 
 def _resumir_erro_curto(msg: Any, limite: int = 140) -> str:
@@ -379,6 +402,7 @@ def baixar_ou_carregar_indice_dou(
     params = _carregar_parametros_dou()
     ordem = ordem_fontes_override or params.get("ordem_fontes", ["inlabs", "leiturajornal"])
     erros_fontes: List[str] = []
+    tipos_falha: List[str] = []
     credencial_ausente = False
     medicao_fontes: Dict[str, Any] = {
         "de_cache": False,
@@ -396,6 +420,7 @@ def baixar_ou_carregar_indice_dou(
                 medicao_fontes["inlabs_s"] = round(time.monotonic() - t0_inl, 3)
                 medicao_fontes["inlabs_resultado"] = "erro: modulo fonte_inlabs indisponivel"
                 erros_fontes.append("inlabs: módulo fonte_inlabs indisponível")
+                tipos_falha.append("outro")
                 continue
             res_inlabs = fonte_inlabs.coletar_secao_inlabs(
                 data_str=data_str,
@@ -411,6 +436,8 @@ def baixar_ou_carregar_indice_dou(
                     "de_cache": False,
                     "fonte": "inlabs",
                     "tentativas": 1,
+                    "falha_acesso": False,
+                    "tipo_falha": None,
                     "erro": None,
                     "itens": res_inlabs.get("itens", []),
                     "typeNormDay": {},
@@ -422,6 +449,8 @@ def baixar_ou_carregar_indice_dou(
                 return resultado
             if res_inlabs.get("credencial_ausente"):
                 credencial_ausente = True
+            tf_inl = res_inlabs.get("tipo_falha") or _classificar_tipo_falha_texto(res_inlabs.get("erro"))
+            tipos_falha.append(tf_inl)
             medicao_fontes["inlabs_resultado"] = _resumir_erro_curto(
                 res_inlabs.get("erro") or ("credencial_ausente" if res_inlabs.get("credencial_ausente") else "falha desconhecida")
             )
@@ -433,17 +462,35 @@ def baixar_ou_carregar_indice_dou(
             medicao_fontes["leiturajornal_s"] = round(time.monotonic() - t0_lj, 3)
             if res_lj.get("sucesso"):
                 medicao_fontes["leiturajornal_resultado"] = "sucesso"
+                res_lj.setdefault("falha_acesso", False)
+                res_lj.setdefault("tipo_falha", None)
                 arq_cache.write_text(json.dumps(res_lj, ensure_ascii=False, indent=2), encoding="utf-8")
                 res_lj["_medicao_fontes"] = medicao_fontes
                 return res_lj
+            tf_lj = res_lj.get("tipo_falha") or _classificar_tipo_falha_texto(res_lj.get("erro"))
+            tipos_falha.append(tf_lj)
             medicao_fontes["leiturajornal_resultado"] = _resumir_erro_curto(res_lj.get("erro") or "falha desconhecida")
             erros_fontes.append(f"leiturajornal: {res_lj.get('erro', 'falha desconhecida')}")
+
+    falha_acesso = (
+        bool(tipos_falha)
+        and all(tf in ("acesso", "outro") for tf in tipos_falha)
+        and ("edicao_ausente" not in tipos_falha)
+    )
+    if "edicao_ausente" in tipos_falha:
+        tipo_falha_resumo = "edicao_ausente"
+    elif "acesso" in tipos_falha:
+        tipo_falha_resumo = "acesso"
+    else:
+        tipo_falha_resumo = "outro"
 
     resultado = {
         "sucesso": False,
         "de_cache": False,
         "fonte": None,
         "credencial_ausente": credencial_ausente,
+        "falha_acesso": falha_acesso,
+        "tipo_falha": tipo_falha_resumo,
         "tentativas": max_tentativas,
         "erro": " | ".join(erros_fontes) if erros_fontes else "Nenhuma fonte do DOU disponível",
         "itens": [],
@@ -2673,8 +2720,8 @@ def coletar_atos_do_dia(
         }
 
     params = _carregar_parametros_dou()
-    max_retentativas = int(params.get("clipping_retentativas", 3)) if aguardar_disponibilidade else 0
-    intervalo_seg = int(params.get("clipping_intervalo_segundos", 600))
+    max_retentativas = int(params.get("clipping_retentativas", 1)) if aguardar_disponibilidade else 0
+    intervalo_seg = int(params.get("clipping_intervalo_segundos", 300))
     dormir = sleep_fn or time.sleep
 
     res: Dict[str, Any] = {}
@@ -2692,6 +2739,7 @@ def coletar_atos_do_dia(
             "inlabs_resultado": med.get("inlabs_resultado"),
             "leiturajornal_s": med.get("leiturajornal_s"),
             "leiturajornal_resultado": med.get("leiturajornal_resultado"),
+            "tipo_falha": None if res.get("sucesso") else res.get("tipo_falha"),
             "pausa_s": 0.0,
             "resultado": "sucesso" if res.get("sucesso") else _resumir_erro_curto(res.get("erro") or "indisponivel"),
             "duracao_total_s": round(time.monotonic() - t_tent_ini, 3),
@@ -2701,6 +2749,7 @@ def coletar_atos_do_dia(
         vai_pausar = (
             not res.get("sucesso")
             and not res.get("credencial_ausente")
+            and not res.get("falha_acesso")
             and tentativa < max_retentativas
         )
         if vai_pausar:
@@ -2744,16 +2793,23 @@ def coletar_atos_do_dia(
 
         if res.get("sucesso"):
             break
-        if res.get("credencial_ausente"):
+        if res.get("credencial_ausente") or res.get("falha_acesso"):
             break
 
     if not res.get("sucesso"):
         cred_ausente = bool(res.get("credencial_ausente"))
-        aviso = (
-            "Diário Oficial indisponível (credencial do INLABS ausente)"
-            if cred_ausente
-            else "Diário Oficial ainda não disponível"
-        )
+        falha_acesso = bool(res.get("falha_acesso"))
+        if cred_ausente:
+            aviso = "Diário Oficial indisponível (credencial do INLABS ausente)"
+        elif falha_acesso:
+            try:
+                from zoneinfo import ZoneInfo
+                hora_brt = datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%H:%M")
+            except Exception:
+                hora_brt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%H:%M")
+            aviso = f"Diário Oficial indisponível (acesso ao INLABS recusado às {hora_brt})"
+        else:
+            aviso = "Diário Oficial ainda não disponível"
         return {
             "disponivel": False,
             "data": data_str,
@@ -2761,6 +2817,8 @@ def coletar_atos_do_dia(
             "erro": res.get("erro") or aviso,
             "aviso": aviso,
             "credencial_ausente": cred_ausente,
+            "falha_acesso": falha_acesso,
+            "tipo_falha": res.get("tipo_falha"),
             "fonte": res.get("fonte"),
             "tentativas": tentativas_feitas,
             "tempos_tentativas": tempos_tentativas,
@@ -2833,6 +2891,8 @@ def coletar_atos_do_dia(
         "data_br": data_str.replace("-", "/"),
         "erro": None,
         "aviso": None,
+        "falha_acesso": False,
+        "tipo_falha": None,
         "fonte": res.get("fonte"),
         "tentativas": tentativas_feitas,
         "tempos_tentativas": tempos_tentativas,

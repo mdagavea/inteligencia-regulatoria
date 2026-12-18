@@ -74,9 +74,68 @@ def obter_novos_processos_participativos_48h(api_key, em_github_actions=False):
         return [], "https://mdagavea.github.io/inteligencia-regulatoria/radar.html"
 
 
-def coletar_atos_dou_do_dia(aguardar_disponibilidade=True, data_str=None, on_tentativa_cb=None):
+def _calcular_vespera_util(data_ref):
+    """Retorna a véspera útil (sexta quando hoje é segunda, sábado ou domingo; dia anterior nos demais)."""
+    wd = data_ref.weekday()
+    if wd == 0:
+        return data_ref - timedelta(days=3)
+    if wd == 6:
+        return data_ref - timedelta(days=2)
+    return data_ref - timedelta(days=1)
+
+
+def _edicao_vespera_dou_indisponivel(vespera_iso: str, pastas_historico=None) -> bool:
+    """Abre historico/clipping_<vespera_iso>.html e retorna True se a seção de Atos tiver aviso de indisponível."""
+    import re
+    nome_arq = f"clipping_{vespera_iso}.html"
+    pastas = pastas_historico if pastas_historico is not None else [PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"]
+    for pasta in pastas:
+        try:
+            arq = Path(pasta) / nome_arq
+            if not arq.is_file():
+                continue
+            html = arq.read_text(encoding="utf-8", errors="replace")
+            m = re.search(r'<section\s+id="atos-do-dia".*?</section>', html, re.S | re.I)
+            if not m:
+                return False
+            bloco = m.group(0).lower()
+            return (
+                "dou indisponível" in bloco
+                or "diário oficial ainda não disponível" in bloco
+                or "diário oficial indisponível" in bloco
+            )
+        except Exception:
+            continue
+    return False
+
+
+def _anexar_atos_vespera_no_diagnostico(caminho_diag: Path, info_vespera: dict) -> bool:
+    """Registra atos_vespera em diagnostico_AAAA-MM-DD.json, se o arquivo já existir."""
+    try:
+        arq = Path(caminho_diag)
+        if not arq.is_file():
+            return False
+        dados = json.loads(arq.read_text(encoding="utf-8"))
+        if isinstance(dados, dict):
+            dados["atos_vespera"] = dict(info_vespera)
+            _salvar_tempos_atomico(arq, dados)
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def coletar_atos_dou_do_dia(
+    aguardar_disponibilidade=True,
+    data_str=None,
+    on_tentativa_cb=None,
+    pastas_historico=None,
+    ids_ja_publicados=None,
+    sleep_fn=None,
+):
     """Coleta os atos do DOU (Seção 1, edição extra DO1E e Seção 3) conforme lista fechada (A-077), sem IA, via INLABS."""
     hoje_dou = data_str or coletor.datetime.now().strftime("%d-%m-%Y")
+    pastas = pastas_historico if pastas_historico is not None else [PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"]
     try:
         if not PASTA_RADAR.exists():
             return {"disponivel": False, "data": hoje_dou, "data_br": hoje_dou.replace("-", "/"), "erro": "Pasta do coletor DOU não encontrada", "aviso": "Diário Oficial indisponível hoje.", "atos": []}
@@ -87,14 +146,85 @@ def coletar_atos_dou_do_dia(aguardar_disponibilidade=True, data_str=None, on_ten
             data_str=hoje_dou,
             secao="do1",
             aguardar_disponibilidade=aguardar_disponibilidade,
+            sleep_fn=sleep_fn,
             incluir_edicao_extra=True,
             incluir_secao3=True,
-            pastas_historico=[PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"],
+            pastas_historico=pastas,
+            ids_ja_publicados=ids_ja_publicados,
             on_tentativa_cb=on_tentativa_cb,
         )
     except Exception as e:
         print(f"   [Aviso] Falha ao coletar Atos do dia no DOU: {e}")
         return {"disponivel": False, "data": hoje_dou, "data_br": hoje_dou.replace("-", "/"), "erro": str(e), "aviso": "Diário Oficial ainda não disponível", "atos": []}
+
+
+def coletar_atos_dou_com_vespera(
+    data_hoje=None,
+    pastas_historico=None,
+    on_tentativa_cb=None,
+    aguardar_disponibilidade=True,
+    sleep_fn=None,
+):
+    """Fase 3.5 (A-104/C1): coleta hoje e, se a véspera útil saiu indisponível e hoje não houve falha de acesso, faz 1 coleta da véspera."""
+    hoje_dt = data_hoje or coletor.datetime.now().date()
+    hoje_dou = hoje_dt.strftime("%d-%m-%Y")
+    vesp_dt = _calcular_vespera_util(hoje_dt)
+    vesp_iso = vesp_dt.strftime("%Y-%m-%d")
+    vesp_dou = vesp_dt.strftime("%d-%m-%Y")
+    vesp_br = vesp_dt.strftime("%d/%m/%Y")
+    vesp_curta = vesp_dt.strftime("%d/%m")
+    pastas = pastas_historico if pastas_historico is not None else [PASTA_PROJETO / "historico", PASTA_PROJETO.parent / "historico"]
+
+    vespera_indisponivel = _edicao_vespera_dou_indisponivel(vesp_iso, pastas_historico=pastas)
+    atos_do_dia = coletar_atos_dou_do_dia(
+        aguardar_disponibilidade=aguardar_disponibilidade,
+        data_str=hoje_dou,
+        on_tentativa_cb=on_tentativa_cb,
+        pastas_historico=pastas,
+        sleep_fn=sleep_fn,
+    )
+
+    info_vespera = {
+        "data": vesp_iso,
+        "disponivel": None,
+        "atos": 0,
+        "tipo_falha": None,
+    }
+    if vespera_indisponivel:
+        if atos_do_dia.get("falha_acesso") or atos_do_dia.get("credencial_ausente"):
+            info_vespera = {
+                "data": vesp_iso,
+                "disponivel": False,
+                "atos": 0,
+                "tipo_falha": atos_do_dia.get("tipo_falha") or "acesso",
+            }
+        else:
+            ids_hoje = {a.get("id_ato") for a in (atos_do_dia.get("atos") or []) if a.get("id_ato")}
+            res_vesp = coletar_atos_dou_do_dia(
+                aguardar_disponibilidade=False,
+                data_str=vesp_dou,
+                pastas_historico=pastas,
+                ids_ja_publicados=ids_hoje or None,
+                sleep_fn=sleep_fn,
+            )
+            atos_v = res_vesp.get("atos") or []
+            disp_v = bool(res_vesp.get("disponivel"))
+            info_vespera = {
+                "data": vesp_iso,
+                "disponivel": disp_v,
+                "atos": len(atos_v),
+                "tipo_falha": None if disp_v else res_vesp.get("tipo_falha"),
+            }
+            if disp_v and atos_v:
+                atos_do_dia["atos_vespera"] = {
+                    "data": vesp_iso,
+                    "data_br": vesp_br,
+                    "data_curta": vesp_curta,
+                    "disponivel": True,
+                    "atos": atos_v,
+                }
+
+    return atos_do_dia, info_vespera
 
 
 def edicao_de_hoje_ja_existe(hoje_iso: str) -> bool:
@@ -238,13 +368,21 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     reg_f35, t0_f35, hora_f35 = _iniciar_fase("3.5", "Diario Oficial")
     print(f"\n[{hora_f35}] [3.5/5] Coletando Atos do dia no Diário Oficial da União (Seção 1, edição extra e Seção 3, lista fechada)...", flush=True)
     try:
-        atos_do_dia = coletar_atos_dou_do_dia(
+        atos_do_dia, info_vespera = coletar_atos_dou_com_vespera(
             on_tentativa_cb=lambda lista: _atualizar_fase_detalhe(reg_f35, {"tempos_tentativas": lista})
         )
         if atos_do_dia.get("disponivel"):
             print(f"   -> {len(atos_do_dia.get('atos', []))} ato(s) da lista fechada encontrados no DOU (fonte: {atos_do_dia.get('fonte', 'desconhecida')}).")
         else:
             print(f"   [Aviso DOU] {atos_do_dia.get('aviso') or 'Diário Oficial indisponível hoje'}: {atos_do_dia.get('erro', '')}")
+        if info_vespera.get("disponivel") is True:
+            print(f"   -> Véspera ({info_vespera['data']}): {info_vespera['atos']} ato(s) atrasado(s) recuperado(s).")
+        elif info_vespera.get("disponivel") is False:
+            print(f"   [Aviso DOU véspera] {info_vespera['data']} indisponível (tipo_falha={info_vespera.get('tipo_falha')}).")
+        _anexar_atos_vespera_no_diagnostico(
+            PASTA_PROJETO / "diagnostico" / f"diagnostico_{hoje_iso}.json",
+            info_vespera,
+        )
         _finalizar_fase(
             reg_f35,
             t0_f35,
@@ -255,6 +393,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
                 "atos": len(atos_do_dia.get("atos", [])),
                 "tentativas": atos_do_dia.get("tentativas", 0),
                 "tempos_tentativas": atos_do_dia.get("tempos_tentativas", []),
+                "atos_vespera": info_vespera,
             },
         )
     except Exception:
