@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-17T09:52:17",
+  "ultima_coleta": "2026-12-18T08:47:36",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -131,7 +131,7 @@
       "origem_inclusao": "v0.2 mobilidade urbana",
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
-      "ultima_coleta": "2026-12-10T11:16:52",
+      "ultima_coleta": "2026-12-18T08:47:36",
       "url": "https://www.camara.leg.br/propostas-legislativas/2644045"
     },
     "Câmara:2655570": {
@@ -4478,6 +4478,507 @@
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
       "url": "https://www.camara.leg.br/propostas-legislativas/2666469"
+    },
+    "Câmara:2599628": {
+      "casa": "Câmara",
+      "id": "2599628",
+      "sigla": "PL",
+      "numero": 7024,
+      "ano": 2025,
+      "identificacao": "PL 7024/2025",
+      "ementa": "Estabelece metas para a substituição progressiva da infraestrutura aérea de redes de energia elétrica e de telecomunicações por infraestrutura subterrânea e dá outras providências.",
+      "temas": [
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2599628"
+    },
+    "Câmara:2643808": {
+      "casa": "Câmara",
+      "id": "2643808",
+      "sigla": "PL",
+      "numero": 5083,
+      "ano": 2026,
+      "identificacao": "PL 5083/2026",
+      "ementa": "Dispõe sobre a obrigatoriedade de emissão, controle e fiscalização do Perfil Profissiográfico Previdenciário (PPP) e do Laudo Técnico das Condições Ambientais do Trabalho (LTCAT) para os médicos-veterinários, inclusive contribuintes individuais, com vistas ao efetivo reconhecimento da atividade especial por exposição a agentes nocivos, e dá outras providências.",
+      "temas": [
+        "ppp_garantias"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2643808"
+    },
+    "Câmara:2463001": {
+      "casa": "Câmara",
+      "id": "2463001",
+      "sigla": "PL",
+      "numero": 3988,
+      "ano": 2024,
+      "identificacao": "PL 3988/2024",
+      "ementa": "Altera a Lei nº 9.427, de 26 de dezembro de 1996, para incluir a obrigatoriedade de as concessionárias e permissionárias de serviço público de distribuição de energia elétrica substituírem redes aéreas de distribuição de energia por redes subterrâneas em cidades com mais de trezentos mil habitantes e dá outras providências.",
+      "temas": [
+        "energia_petroleo_gas",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2463001"
+    },
+    "Câmara:2208328": {
+      "casa": "Câmara",
+      "id": "2208328",
+      "sigla": "PL",
+      "numero": 3564,
+      "ano": 2019,
+      "identificacao": "PL 3564/2019",
+      "ementa": "Altera a Lei nº 12.815, de 05 de junho de 2013, que dispõe sobre a exploração direta e indireta pela União de portos e instalações portuárias e sobre as atividades desempenhadas pelos operadores portuários, e dá outras providências.",
+      "temas": [
+        "portos_aquaviario"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2208328"
+    },
+    "Câmara:2450082": {
+      "casa": "Câmara",
+      "id": "2450082",
+      "sigla": "PL",
+      "numero": 2963,
+      "ano": 2024,
+      "identificacao": "PL 2963/2024",
+      "ementa": "Dispõe sobre as redes de infraestrutura de cabeamento subterrâneo para a transmissão de energia elétrica, de telefonia, de comunicação de dados via fibra óptica, de televisão a cabo e de outros.",
+      "temas": [
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2450082"
+    },
+    "Câmara:2611433": {
+      "casa": "Câmara",
+      "id": "2611433",
+      "sigla": "PL",
+      "numero": 1354,
+      "ano": 2026,
+      "identificacao": "PL 1354/2026",
+      "ementa": "Altera a Lei nº 9.636, de 15 de maio de 1998, para dispor sobre a concessão de direito real de uso de bens imóveis da União em favor de pescadores artesanais e comunidades tradicionais, para fins de moradia e exercício da atividade pesqueira.",
+      "temas": [
+        "licenciamento_comunidades"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2611433"
+    },
+    "Câmara:2667362": {
+      "casa": "Câmara",
+      "id": "2667362",
+      "sigla": "PL",
+      "numero": 6459,
+      "ano": 2026,
+      "identificacao": "PL 6459/2026",
+      "ementa": "Institui linha de crédito, no âmbito do Programa Nacional de Apoio às Microempresas e Empresas de Pequeno Porte (Pronampe), destinada a microempresas e empresas de pequeno porte que atuem como autoescolas, autoriza aporte adicional de recursos no Fundo Garantidor de Operações (FGO) para a garantia dessas operações e estabelece condições diferenciadas de parcelamento de débitos tributários, previdenciários, do Simples Nacional e relativos ao Fundo de Garantia do Tempo de Serviço (FGTS) para essas empresas.",
+      "temas": [
+        "ppp_garantias"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667362"
+    },
+    "Câmara:2667307": {
+      "casa": "Câmara",
+      "id": "2667307",
+      "sigla": "PL",
+      "numero": 6431,
+      "ano": 2026,
+      "identificacao": "PL 6431/2026",
+      "ementa": "Acrescenta o Capítulo IV-A à Lei nº 13.848, de 25 de junho de 2019, para instituir as Câmaras Técnicas Intersetoriais como mecanismo de coordenação vinculante de competências concorrentes entre agências reguladoras federais em matérias transversais.",
+      "temas": [
+        "agencias_reguladoras"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667307"
+    },
+    "Câmara:2667260": {
+      "casa": "Câmara",
+      "id": "2667260",
+      "sigla": "PL",
+      "numero": 6412,
+      "ano": 2026,
+      "identificacao": "PL 6412/2026",
+      "ementa": "Altera a Lei nº 15.432, de 13 de junho de 2026, para instituir regras de promoção da concorrência, contestabilidade, prevenção à concentração econômica e acesso a infraestruturas essenciais nas contratações de operadores de transporte público coletivo.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667260"
+    },
+    "Câmara:2667241": {
+      "casa": "Câmara",
+      "id": "2667241",
+      "sigla": "PL",
+      "numero": 6399,
+      "ano": 2026,
+      "identificacao": "PL 6399/2026",
+      "ementa": "Institui normas nacionais de prevenção do acesso indevido a torres e outras infraestruturas de energia elétrica, estabelece proteção prioritária em áreas habitadas e territórios socialmente vulneráveis e altera a Lei nº 8.987, de 13 de fevereiro de 1995.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667241"
+    },
+    "Câmara:2667436": {
+      "casa": "Câmara",
+      "id": "2667436",
+      "sigla": "RIC",
+      "numero": 3319,
+      "ano": 2026,
+      "identificacao": "RIC 3319/2026",
+      "ementa": "Requer informações ao Exmo. Sr. Ministro de Estado de Minas e Energia acerca da prorrogação, pelo prazo de 30 anos, da concessão do serviço público de distribuição de energia elétrica da Enel Distribuição Rio, especialmente quanto aos fundamentos técnicos e jurídicos da decisão, aos investimentos previstos, às metas de qualidade, aos mecanismos de fiscalização, às sanções contratuais e às garantias de proteção dos consumidores fluminenses.",
+      "temas": [
+        "energia_petroleo_gas",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667436"
+    },
+    "Câmara:2667419": {
+      "casa": "Câmara",
+      "id": "2667419",
+      "sigla": "RIC",
+      "numero": 3317,
+      "ano": 2026,
+      "identificacao": "RIC 3317/2026",
+      "ementa": "Requer informações ao Exmo. Sr. Ministro de Estado das Cidades junto à Agência Nacional de Águas e Saneamento Básico (ANA), acerca dos reajustes tarifários dos serviços públicos de abastecimento de água e esgotamento sanitário no Estado do Rio de Janeiro, especialmente quanto à conformidade com as diretrizes nacionais de regulação, à modicidade tarifária, à apuração de eventuais cobranças indevidas, à recomposição financeira em favor dos consumidores e à observância das obrigações contratuais pelas concessionárias.",
+      "temas": [
+        "saneamento_cidades",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667419"
+    },
+    "Câmara:2667346": {
+      "casa": "Câmara",
+      "id": "2667346",
+      "sigla": "RIC",
+      "numero": 3315,
+      "ano": 2026,
+      "identificacao": "RIC 3315/2026",
+      "ementa": "Solicita ao Senhor Ministro de Estado de Minas e Energia informações sobre a capacidade de execução da Neoenergia S.A. nos empreendimentos de transmissão de energia elétrica, especialmente quanto aos atrasos verificados em contratos anteriores e à sua participação nos Lotes 1 e 7 do Leilão de Transmissão nº 04/2026, com encaminhamento à Agência Nacional de Energia Elétrica – ANEEL para obtenção dos esclarecimentos técnicos pertinentes.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667346"
+    },
+    "Câmara:2667167": {
+      "casa": "Câmara",
+      "id": "2667167",
+      "sigla": "RIC",
+      "numero": 3308,
+      "ano": 2026,
+      "identificacao": "RIC 3308/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Eirunepé no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667167"
+    },
+    "Câmara:2667166": {
+      "casa": "Câmara",
+      "id": "2667166",
+      "sigla": "RIC",
+      "numero": 3307,
+      "ano": 2026,
+      "identificacao": "RIC 3307/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Envira no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667166"
+    },
+    "Câmara:2667164": {
+      "casa": "Câmara",
+      "id": "2667164",
+      "sigla": "RIC",
+      "numero": 3306,
+      "ano": 2026,
+      "identificacao": "RIC 3306/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Fonte Boa no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667164"
+    },
+    "Câmara:2667163": {
+      "casa": "Câmara",
+      "id": "2667163",
+      "sigla": "RIC",
+      "numero": 3305,
+      "ano": 2026,
+      "identificacao": "RIC 3305/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Guajará no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667163"
+    },
+    "Câmara:2667162": {
+      "casa": "Câmara",
+      "id": "2667162",
+      "sigla": "RIC",
+      "numero": 3304,
+      "ano": 2026,
+      "identificacao": "RIC 3304/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Humaitá no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667162"
+    },
+    "Câmara:2667161": {
+      "casa": "Câmara",
+      "id": "2667161",
+      "sigla": "RIC",
+      "numero": 3303,
+      "ano": 2026,
+      "identificacao": "RIC 3303/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Ipixuna no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667161"
+    },
+    "Câmara:2667159": {
+      "casa": "Câmara",
+      "id": "2667159",
+      "sigla": "RIC",
+      "numero": 3302,
+      "ano": 2026,
+      "identificacao": "RIC 3302/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Iranduba no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667159"
+    },
+    "Câmara:2667157": {
+      "casa": "Câmara",
+      "id": "2667157",
+      "sigla": "RIC",
+      "numero": 3301,
+      "ano": 2026,
+      "identificacao": "RIC 3301/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Itacoatiara no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667157"
+    },
+    "Câmara:2667154": {
+      "casa": "Câmara",
+      "id": "2667154",
+      "sigla": "RIC",
+      "numero": 3300,
+      "ano": 2026,
+      "identificacao": "RIC 3300/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Itamarati no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667154"
+    },
+    "Câmara:2667152": {
+      "casa": "Câmara",
+      "id": "2667152",
+      "sigla": "RIC",
+      "numero": 3299,
+      "ano": 2026,
+      "identificacao": "RIC 3299/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Itapiranga no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667152"
+    },
+    "Câmara:2667149": {
+      "casa": "Câmara",
+      "id": "2667149",
+      "sigla": "RIC",
+      "numero": 3298,
+      "ano": 2026,
+      "identificacao": "RIC 3298/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Juruá no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667149"
+    },
+    "Câmara:2667139": {
+      "casa": "Câmara",
+      "id": "2667139",
+      "sigla": "RIC",
+      "numero": 3297,
+      "ano": 2026,
+      "identificacao": "RIC 3297/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Japurá no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667139"
+    },
+    "Câmara:2667138": {
+      "casa": "Câmara",
+      "id": "2667138",
+      "sigla": "RIC",
+      "numero": 3296,
+      "ano": 2026,
+      "identificacao": "RIC 3296/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Jutaí no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667138"
+    },
+    "Câmara:2667137": {
+      "casa": "Câmara",
+      "id": "2667137",
+      "sigla": "RIC",
+      "numero": 3295,
+      "ano": 2026,
+      "identificacao": "RIC 3295/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Lábrea no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667137"
+    },
+    "Câmara:2667136": {
+      "casa": "Câmara",
+      "id": "2667136",
+      "sigla": "RIC",
+      "numero": 3294,
+      "ano": 2026,
+      "identificacao": "RIC 3294/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Manacapuru no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667136"
+    },
+    "Câmara:2667135": {
+      "casa": "Câmara",
+      "id": "2667135",
+      "sigla": "RIC",
+      "numero": 3293,
+      "ano": 2026,
+      "identificacao": "RIC 3293/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Manaquiri no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667135"
+    },
+    "Câmara:2667134": {
+      "casa": "Câmara",
+      "id": "2667134",
+      "sigla": "RIC",
+      "numero": 3292,
+      "ano": 2026,
+      "identificacao": "RIC 3292/2026",
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Manaus no Estado do Amazonas.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667134"
+    },
+    "Câmara:2667158": {
+      "casa": "Câmara",
+      "id": "2667158",
+      "sigla": "REQ",
+      "numero": 4703,
+      "ano": 2026,
+      "identificacao": "REQ 4703/2026",
+      "ementa": "Requer a retirada de tramitação e o arquivamento do Req. Nº 3252/2026 que requer o envio de pedido de informações ao Senhor Ministro de Estado da Integração e do Desenvolvimento Regional sobre a atuação da Agência Nacional de Águas e Saneamento Básico, ANA, em relação ao monitoramento da fluoretação da água e às normas de referência para o setor de saneamento básico.",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-17",
+      "ultima_coleta": "2026-12-18T08:47:36",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667158"
     }
   },
   "eventos": [
@@ -7116,6 +7617,619 @@
       ],
       "url": "https://www.camara.leg.br/propostas-legislativas/2666469",
       "data_coleta": "2026-12-17T09:52:17"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2599628|2026-12-17|CCOM|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2599628",
+      "identificacao": "PL 7024/2025",
+      "sigla": "PL",
+      "numero": 7024,
+      "ano": 2025,
+      "ementa": "Estabelece metas para a substituição progressiva da infraestrutura aérea de redes de energia elétrica e de telecomunicações por infraestrutura subterrânea e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-17",
+      "orgao": "CCOM",
+      "temas": [
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2599628",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2644045|2026-12-17|CVT|Parecer do relator (pela rejeição)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2644045",
+      "identificacao": "PL 5123/2026",
+      "sigla": "PL",
+      "numero": 5123,
+      "ano": 2026,
+      "ementa": "Institui o Programa Nacional de Mobilidade Inclusiva da Pessoa com Deficiência (Passe Livre PcD Brasil) e estabelece mecanismos de integração, simplificação e cofinanciamento de benefícios tarifários no transporte público coletivo.",
+      "evento": "Parecer do relator (pela rejeição)",
+      "data_evento": "2026-12-17",
+      "orgao": "CVT",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2644045",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2643808|2026-12-17|CSAUDE|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2643808",
+      "identificacao": "PL 5083/2026",
+      "sigla": "PL",
+      "numero": 5083,
+      "ano": 2026,
+      "ementa": "Dispõe sobre a obrigatoriedade de emissão, controle e fiscalização do Perfil Profissiográfico Previdenciário (PPP) e do Laudo Técnico das Condições Ambientais do Trabalho (LTCAT) para os médicos-veterinários, inclusive contribuintes individuais, com vistas ao efetivo reconhecimento da atividade especial por exposição a agentes nocivos, e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-17",
+      "orgao": "CSAUDE",
+      "temas": [
+        "ppp_garantias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2643808",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2463001|2026-12-17|CCOM|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2463001",
+      "identificacao": "PL 3988/2024",
+      "sigla": "PL",
+      "numero": 3988,
+      "ano": 2024,
+      "ementa": "Altera a Lei nº 9.427, de 26 de dezembro de 1996, para incluir a obrigatoriedade de as concessionárias e permissionárias de serviço público de distribuição de energia elétrica substituírem redes aéreas de distribuição de energia por redes subterrâneas em cidades com mais de trezentos mil habitantes e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-17",
+      "orgao": "CCOM",
+      "temas": [
+        "energia_petroleo_gas",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2463001",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2208328|2026-12-17|CVT|Parecer do relator (com substitutivo, pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2208328",
+      "identificacao": "PL 3564/2019",
+      "sigla": "PL",
+      "numero": 3564,
+      "ano": 2019,
+      "ementa": "Altera a Lei nº 12.815, de 05 de junho de 2013, que dispõe sobre a exploração direta e indireta pela União de portos e instalações portuárias e sobre as atividades desempenhadas pelos operadores portuários, e dá outras providências.",
+      "evento": "Parecer do relator (com substitutivo, pela aprovação)",
+      "data_evento": "2026-12-17",
+      "orgao": "CVT",
+      "temas": [
+        "portos_aquaviario"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2208328",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2450082|2026-12-17|CCOM|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2450082",
+      "identificacao": "PL 2963/2024",
+      "sigla": "PL",
+      "numero": 2963,
+      "ano": 2024,
+      "ementa": "Dispõe sobre as redes de infraestrutura de cabeamento subterrâneo para a transmissão de energia elétrica, de telefonia, de comunicação de dados via fibra óptica, de televisão a cabo e de outros.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-17",
+      "orgao": "CCOM",
+      "temas": [
+        "energia_petroleo_gas",
+        "infraestrutura_financiamento"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2450082",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2611433|2026-12-17|CAPADR|Parecer do relator (com substitutivo, pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2611433",
+      "identificacao": "PL 1354/2026",
+      "sigla": "PL",
+      "numero": 1354,
+      "ano": 2026,
+      "ementa": "Altera a Lei nº 9.636, de 15 de maio de 1998, para dispor sobre a concessão de direito real de uso de bens imóveis da União em favor de pescadores artesanais e comunidades tradicionais, para fins de moradia e exercício da atividade pesqueira.",
+      "evento": "Parecer do relator (com substitutivo, pela aprovação)",
+      "data_evento": "2026-12-17",
+      "orgao": "CAPADR",
+      "temas": [
+        "licenciamento_comunidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2611433",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "novas|Câmara|2667362|2026-12-17|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2667362",
+      "identificacao": "PL 6459/2026",
+      "sigla": "PL",
+      "numero": 6459,
+      "ano": 2026,
+      "ementa": "Institui linha de crédito, no âmbito do Programa Nacional de Apoio às Microempresas e Empresas de Pequeno Porte (Pronampe), destinada a microempresas e empresas de pequeno porte que atuem como autoescolas, autoriza aporte adicional de recursos no Fundo Garantidor de Operações (FGO) para a garantia dessas operações e estabelece condições diferenciadas de parcelamento de débitos tributários, previdenciários, do Simples Nacional e relativos ao Fundo de Garantia do Tempo de Serviço (FGTS) para essas empresas.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-17",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "ppp_garantias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667362",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "novas|Câmara|2667307|2026-12-17|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2667307",
+      "identificacao": "PL 6431/2026",
+      "sigla": "PL",
+      "numero": 6431,
+      "ano": 2026,
+      "ementa": "Acrescenta o Capítulo IV-A à Lei nº 13.848, de 25 de junho de 2019, para instituir as Câmaras Técnicas Intersetoriais como mecanismo de coordenação vinculante de competências concorrentes entre agências reguladoras federais em matérias transversais.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-17",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "agencias_reguladoras"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667307",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "novas|Câmara|2667260|2026-12-17|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2667260",
+      "identificacao": "PL 6412/2026",
+      "sigla": "PL",
+      "numero": 6412,
+      "ano": 2026,
+      "ementa": "Altera a Lei nº 15.432, de 13 de junho de 2026, para instituir regras de promoção da concorrência, contestabilidade, prevenção à concentração econômica e acesso a infraestruturas essenciais nas contratações de operadores de transporte público coletivo.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-17",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667260",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "novas|Câmara|2667241|2026-12-17|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2667241",
+      "identificacao": "PL 6399/2026",
+      "sigla": "PL",
+      "numero": 6399,
+      "ano": 2026,
+      "ementa": "Institui normas nacionais de prevenção do acesso indevido a torres e outras infraestruturas de energia elétrica, estabelece proteção prioritária em áreas habitadas e territórios socialmente vulneráveis e altera a Lei nº 8.987, de 13 de fevereiro de 1995.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-17",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667241",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667436|2026-12-17|Mesa Diretora|Requerimento de informação (Ministério de Minas e Energia)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667436",
+      "identificacao": "RIC 3319/2026",
+      "sigla": "RIC",
+      "numero": 3319,
+      "ano": 2026,
+      "ementa": "Requer informações ao Exmo. Sr. Ministro de Estado de Minas e Energia acerca da prorrogação, pelo prazo de 30 anos, da concessão do serviço público de distribuição de energia elétrica da Enel Distribuição Rio, especialmente quanto aos fundamentos técnicos e jurídicos da decisão, aos investimentos previstos, às metas de qualidade, aos mecanismos de fiscalização, às sanções contratuais e às garantias de proteção dos consumidores fluminenses.",
+      "evento": "Requerimento de informação (Ministério de Minas e Energia)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "energia_petroleo_gas",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667436",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667419|2026-12-17|Mesa Diretora|Requerimento de informação (Ministério de Cidades junto à Agência Nacional de Águas e Saneamento Básico (ANA))",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667419",
+      "identificacao": "RIC 3317/2026",
+      "sigla": "RIC",
+      "numero": 3317,
+      "ano": 2026,
+      "ementa": "Requer informações ao Exmo. Sr. Ministro de Estado das Cidades junto à Agência Nacional de Águas e Saneamento Básico (ANA), acerca dos reajustes tarifários dos serviços públicos de abastecimento de água e esgotamento sanitário no Estado do Rio de Janeiro, especialmente quanto à conformidade com as diretrizes nacionais de regulação, à modicidade tarifária, à apuração de eventuais cobranças indevidas, à recomposição financeira em favor dos consumidores e à observância das obrigações contratuais pelas concessionárias.",
+      "evento": "Requerimento de informação (Ministério de Cidades junto à Agência Nacional de Águas e Saneamento Básico (ANA))",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "saneamento_cidades",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667419",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667346|2026-12-17|Mesa Diretora|Requerimento de informação (Ministério de Minas e Energia)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667346",
+      "identificacao": "RIC 3315/2026",
+      "sigla": "RIC",
+      "numero": 3315,
+      "ano": 2026,
+      "ementa": "Solicita ao Senhor Ministro de Estado de Minas e Energia informações sobre a capacidade de execução da Neoenergia S.A. nos empreendimentos de transmissão de energia elétrica, especialmente quanto aos atrasos verificados em contratos anteriores e à sua participação nos Lotes 1 e 7 do Leilão de Transmissão nº 04/2026, com encaminhamento à Agência Nacional de Energia Elétrica – ANEEL para obtenção dos esclarecimentos técnicos pertinentes.",
+      "evento": "Requerimento de informação (Ministério de Minas e Energia)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667346",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667167|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667167",
+      "identificacao": "RIC 3308/2026",
+      "sigla": "RIC",
+      "numero": 3308,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Eirunepé no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667167",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667166|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667166",
+      "identificacao": "RIC 3307/2026",
+      "sigla": "RIC",
+      "numero": 3307,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Envira no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667166",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667164|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667164",
+      "identificacao": "RIC 3306/2026",
+      "sigla": "RIC",
+      "numero": 3306,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Fonte Boa no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667164",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667163|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667163",
+      "identificacao": "RIC 3305/2026",
+      "sigla": "RIC",
+      "numero": 3305,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Guajará no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667163",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667162|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667162",
+      "identificacao": "RIC 3304/2026",
+      "sigla": "RIC",
+      "numero": 3304,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Humaitá no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667162",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667161|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667161",
+      "identificacao": "RIC 3303/2026",
+      "sigla": "RIC",
+      "numero": 3303,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Ipixuna no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667161",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667159|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667159",
+      "identificacao": "RIC 3302/2026",
+      "sigla": "RIC",
+      "numero": 3302,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Iranduba no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667159",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667157|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667157",
+      "identificacao": "RIC 3301/2026",
+      "sigla": "RIC",
+      "numero": 3301,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Itacoatiara no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667157",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667154|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667154",
+      "identificacao": "RIC 3300/2026",
+      "sigla": "RIC",
+      "numero": 3300,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Itamarati no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667154",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667152|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667152",
+      "identificacao": "RIC 3299/2026",
+      "sigla": "RIC",
+      "numero": 3299,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Itapiranga no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667152",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667149|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667149",
+      "identificacao": "RIC 3298/2026",
+      "sigla": "RIC",
+      "numero": 3298,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Juruá no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667149",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667139|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667139",
+      "identificacao": "RIC 3297/2026",
+      "sigla": "RIC",
+      "numero": 3297,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Japurá no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667139",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667138|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667138",
+      "identificacao": "RIC 3296/2026",
+      "sigla": "RIC",
+      "numero": 3296,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Jutaí no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667138",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667137|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667137",
+      "identificacao": "RIC 3295/2026",
+      "sigla": "RIC",
+      "numero": 3295,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Lábrea no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667137",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667136|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667136",
+      "identificacao": "RIC 3294/2026",
+      "sigla": "RIC",
+      "numero": 3294,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Manacapuru no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667136",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667135|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667135",
+      "identificacao": "RIC 3293/2026",
+      "sigla": "RIC",
+      "numero": 3293,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Manaquiri no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667135",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667134|2026-12-17|Mesa Diretora|Requerimento de informação (outro Ministério)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667134",
+      "identificacao": "RIC 3292/2026",
+      "sigla": "RIC",
+      "numero": 3292,
+      "ano": 2026,
+      "ementa": "Requer informações sobre programas, investimentos e projetos federais de mobilidade urbana, transporte coletivo e acessibilidade no município de Manaus no Estado do Amazonas.",
+      "evento": "Requerimento de informação (outro Ministério)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667134",
+      "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667158|2026-12-17|Mesa Diretora|Requerimento de informação (Ministério de Integração e do Desenvolvimento Regional)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667158",
+      "identificacao": "REQ 4703/2026",
+      "sigla": "REQ",
+      "numero": 4703,
+      "ano": 2026,
+      "ementa": "Requer a retirada de tramitação e o arquivamento do Req. Nº 3252/2026 que requer o envio de pedido de informações ao Senhor Ministro de Estado da Integração e do Desenvolvimento Regional sobre a atuação da Agência Nacional de Águas e Saneamento Básico, ANA, em relação ao monitoramento da fluoretação da água e às normas de referência para o setor de saneamento básico.",
+      "evento": "Requerimento de informação (Ministério de Integração e do Desenvolvimento Regional)",
+      "data_evento": "2026-12-17",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667158",
+      "data_coleta": "2026-12-18T08:47:36"
     }
   ]
 }
