@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-18T08:47:36",
+  "ultima_coleta": "2026-12-21T08:16:49",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -4979,6 +4979,71 @@
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
       "url": "https://www.camara.leg.br/propostas-legislativas/2667158"
+    },
+    "Câmara:2499158": {
+      "casa": "Câmara",
+      "id": "2499158",
+      "sigla": "PL",
+      "numero": 1793,
+      "ano": 2025,
+      "identificacao": "PL 1793/2025",
+      "ementa": "Altera a Lei nº 12.212, de 20 de janeiro de 2010, para estender a isenção da tarifa de energia elétrica a idosos e pessoas com Transtorno do Espectro Autista (TEA), cadastrados em programas de transferência de renda, desde que o consumo mensal não ultrapasse 80 kWh.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-18",
+      "ultima_coleta": "2026-12-21T08:16:49",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2499158"
+    },
+    "Câmara:2667579": {
+      "casa": "Câmara",
+      "id": "2667579",
+      "sigla": "PLP",
+      "numero": 361,
+      "ano": 2026,
+      "identificacao": "PLP 361/2026",
+      "ementa": "Autoriza a União a participar do Fundo Nacional de Mobilidade Urbana e dá outras providências.",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-18",
+      "ultima_coleta": "2026-12-21T08:16:49",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667579"
+    },
+    "Câmara:2667467": {
+      "casa": "Câmara",
+      "id": "2667467",
+      "sigla": "PL",
+      "numero": 6467,
+      "ano": 2026,
+      "identificacao": "PL 6467/2026",
+      "ementa": "Institui a Política Nacional de Previsibilidade Regulatória para os Combustíveis Renováveis do Ciclo Diesel, estabelece mecanismos de estabilidade regulatória para a ampliação gradual da participação de biodiesel, diesel verde e da parcela renovável do diesel coprocessado no óleo diesel comercializado no País e dá outras providências.",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-18",
+      "ultima_coleta": "2026-12-21T08:16:49",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667467"
+    },
+    "Câmara:2667450": {
+      "casa": "Câmara",
+      "id": "2667450",
+      "sigla": "RIC",
+      "numero": 3321,
+      "ano": 2026,
+      "identificacao": "RIC 3321/2026",
+      "ementa": "Requer informações ao Excelentíssimo Senhor Ministro de Estado de Minas e Energia acerca dos critérios técnicos, indicadores de qualidade, metas contratuais e obrigações de investimento que fundamentaram a prorrogação da concessão da Enel Distribuição Rio por 30 anos (até 2056), bem como sobre as providências adotadas diante das novas interrupções no fornecimento de energia elétrica em Magé e no Noroeste Fluminense.",
+      "temas": [
+        "energia_petroleo_gas",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-18",
+      "ultima_coleta": "2026-12-21T08:16:49",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667450"
     }
   },
   "eventos": [
@@ -8230,6 +8295,83 @@
       ],
       "url": "https://www.camara.leg.br/propostas-legislativas/2667158",
       "data_coleta": "2026-12-18T08:47:36"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2499158|2026-12-18|CIDOSO|Parecer do relator (com substitutivo, pela aprovação)",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2499158",
+      "identificacao": "PL 1793/2025",
+      "sigla": "PL",
+      "numero": 1793,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 12.212, de 20 de janeiro de 2010, para estender a isenção da tarifa de energia elétrica a idosos e pessoas com Transtorno do Espectro Autista (TEA), cadastrados em programas de transferência de renda, desde que o consumo mensal não ultrapasse 80 kWh.",
+      "evento": "Parecer do relator (com substitutivo, pela aprovação)",
+      "data_evento": "2026-12-18",
+      "orgao": "CIDOSO",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2499158",
+      "data_coleta": "2026-12-21T08:16:49"
+    },
+    {
+      "chave_evento": "novas|Câmara|2667579|2026-12-18|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2667579",
+      "identificacao": "PLP 361/2026",
+      "sigla": "PLP",
+      "numero": 361,
+      "ano": 2026,
+      "ementa": "Autoriza a União a participar do Fundo Nacional de Mobilidade Urbana e dá outras providências.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-18",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "mobilidade_urbana"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667579",
+      "data_coleta": "2026-12-21T08:16:49"
+    },
+    {
+      "chave_evento": "novas|Câmara|2667467|2026-12-18|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2667467",
+      "identificacao": "PL 6467/2026",
+      "sigla": "PL",
+      "numero": 6467,
+      "ano": 2026,
+      "ementa": "Institui a Política Nacional de Previsibilidade Regulatória para os Combustíveis Renováveis do Ciclo Diesel, estabelece mecanismos de estabilidade regulatória para a ampliação gradual da participação de biodiesel, diesel verde e da parcela renovável do diesel coprocessado no óleo diesel comercializado no País e dá outras providências.",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-18",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "energia_petroleo_gas"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667467",
+      "data_coleta": "2026-12-21T08:16:49"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2667450|2026-12-18|MESA|Requerimento de informação (Ministério de Minas e Energia)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2667450",
+      "identificacao": "RIC 3321/2026",
+      "sigla": "RIC",
+      "numero": 3321,
+      "ano": 2026,
+      "ementa": "Requer informações ao Excelentíssimo Senhor Ministro de Estado de Minas e Energia acerca dos critérios técnicos, indicadores de qualidade, metas contratuais e obrigações de investimento que fundamentaram a prorrogação da concessão da Enel Distribuição Rio por 30 anos (até 2056), bem como sobre as providências adotadas diante das novas interrupções no fornecimento de energia elétrica em Magé e no Noroeste Fluminense.",
+      "evento": "Requerimento de informação (Ministério de Minas e Energia)",
+      "data_evento": "2026-12-18",
+      "orgao": "MESA",
+      "temas": [
+        "energia_petroleo_gas",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667450",
+      "data_coleta": "2026-12-21T08:16:49"
     }
   ]
 }
