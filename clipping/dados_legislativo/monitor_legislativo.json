@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-21T08:16:49",
+  "ultima_coleta": "2026-12-23T08:16:52",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -5044,6 +5044,123 @@
       "data_inclusao": "2026-12-18",
       "ultima_coleta": "2026-12-21T08:16:49",
       "url": "https://www.camara.leg.br/propostas-legislativas/2667450"
+    },
+    "Câmara:2586618": {
+      "casa": "Câmara",
+      "id": "2586618",
+      "sigla": "PL",
+      "numero": 5907,
+      "ano": 2025,
+      "identificacao": "PL 5907/2025",
+      "ementa": "Institui a Lei de Créditos de Carbono Comunitários, que reconhece, habilita e regula a geração, a certificação, o registro e a comercialização de créditos de carbono por comunidades rurais e urbanas de baixa renda, com foco em práticas sustentáveis certificadas, co-benefícios socioambientais e distribuição justa de receitas, integrando o Sistema Nacional de Redução de Emissões de Gases de Efeito Estufa, e dá outras providências.",
+      "temas": [
+        "carbono"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-22",
+      "ultima_coleta": "2026-12-23T08:16:52",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2586618"
+    },
+    "Câmara:2640728": {
+      "casa": "Câmara",
+      "id": "2640728",
+      "sigla": "PL",
+      "numero": 4053,
+      "ano": 2026,
+      "identificacao": "PL 4053/2026",
+      "ementa": "Altera a Lei nº 10.880, de 9 de junho de 2004, para instituir o fator multiplicador no repasse do Programa Nacional de Apoio ao Transporte do Escolar (PNATE) para territórios quilombolas e de difícil acesso.",
+      "temas": [
+        "licenciamento_comunidades"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-22",
+      "ultima_coleta": "2026-12-23T08:16:52",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640728"
+    },
+    "Câmara:2524316": {
+      "casa": "Câmara",
+      "id": "2524316",
+      "sigla": "PL",
+      "numero": 2819,
+      "ano": 2025,
+      "identificacao": "PL 2819/2025",
+      "ementa": "Altera a Lei nº 10.233, de 2001, para dispor sobre a escolha de assentos por mulheres, no serviço de transporte rodoviário interestadual e internacional de passageiros.",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "origem_inclusao": "coleta_tramitacao",
+      "data_inclusao": "2026-12-22",
+      "ultima_coleta": "2026-12-23T08:16:52",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2524316"
+    },
+    "Câmara:2668235": {
+      "casa": "Câmara",
+      "id": "2668235",
+      "sigla": "PL",
+      "numero": 6837,
+      "ano": 2026,
+      "identificacao": "PL 6837/2026",
+      "ementa": "Altera a Lei nº 11.445, de 5 de janeiro de 2007, para estabelecer o abatimento proporcional e o desconto compensatório na cobrança pelo serviço público de abastecimento de água em caso de interrupção do fornecimento",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-22",
+      "ultima_coleta": "2026-12-23T08:16:52",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668235"
+    },
+    "Câmara:2668228": {
+      "casa": "Câmara",
+      "id": "2668228",
+      "sigla": "PL",
+      "numero": 6830,
+      "ano": 2026,
+      "identificacao": "PL 6830/2026",
+      "ementa": "Dispõe sobre Combustível Sustentável de Navegação, sobre o Programa Nacional de Descarbonização do Transporte Aquaviário (PNDTA), o Programa Nacional de Corredores Marítimos Verdes (PNCMV) e o Programa Nacional de Fomento à Produção de Combustíveis Renováveis Avançados (PNCRA).",
+      "temas": [
+        "portos_aquaviario",
+        "transportes_rodovias_ferrovias",
+        "energia_petroleo_gas",
+        "carbono"
+      ],
+      "origem_inclusao": "coleta_novas",
+      "data_inclusao": "2026-12-22",
+      "ultima_coleta": "2026-12-23T08:16:52",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668228"
+    },
+    "Câmara:2668237": {
+      "casa": "Câmara",
+      "id": "2668237",
+      "sigla": "RIC",
+      "numero": 3340,
+      "ano": 2026,
+      "identificacao": "RIC 3340/2026",
+      "ementa": "Solicitação de Informações à Ministra de Estado da Gestão e da Inovação em Serviços Públicos, Esther Dweck, sobre a situação dominial do imóvel do antigo Aeroporto Municipal Hugo Werner, em Mafra/SC, sua doação ao Instituto Federal Catarinense e as providências da Secretaria do Patrimônio da União diante da ocupação iniciada em 30 de novembro de 2026.",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-22",
+      "ultima_coleta": "2026-12-23T08:16:52",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668237"
+    },
+    "Câmara:2668231": {
+      "casa": "Câmara",
+      "id": "2668231",
+      "sigla": "RIC",
+      "numero": 3338,
+      "ano": 2026,
+      "identificacao": "RIC 3338/2026",
+      "ementa": "Requer informações ao Exmo. Sr. Ministro de Estado de Minas e Energia, no âmbito de suas competências e junto a demais órgãos competentes, informações detalhadas acerca do processo de prorrogação das concessões de geração de energia elétrica da Light Energia S.A., abrangendo o Complexo Hidrelétrico de Lajes e as usinas de Ilha dos Pombos e Santa Branca, especialmente quanto ao cumprimento das obrigações contratuais, à capacidade econômico-financeira da concessionária, aos investimentos obrigatórios e às garantias de segurança hídrica e continuidade do abastecimento de água da Região Metropolitana do Rio de Janeiro.",
+      "temas": [
+        "energia_petroleo_gas",
+        "saneamento_cidades",
+        "concessoes_servico_publico"
+      ],
+      "origem_inclusao": "coleta_requerimentos",
+      "data_inclusao": "2026-12-22",
+      "ultima_coleta": "2026-12-23T08:16:52",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668231"
     }
   },
   "eventos": [
@@ -8372,6 +8489,144 @@
       ],
       "url": "https://www.camara.leg.br/propostas-legislativas/2667450",
       "data_coleta": "2026-12-21T08:16:49"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2586618|2026-12-22|CDHMIR|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2586618",
+      "identificacao": "PL 5907/2025",
+      "sigla": "PL",
+      "numero": 5907,
+      "ano": 2025,
+      "ementa": "Institui a Lei de Créditos de Carbono Comunitários, que reconhece, habilita e regula a geração, a certificação, o registro e a comercialização de créditos de carbono por comunidades rurais e urbanas de baixa renda, com foco em práticas sustentáveis certificadas, co-benefícios socioambientais e distribuição justa de receitas, integrando o Sistema Nacional de Redução de Emissões de Gases de Efeito Estufa, e dá outras providências.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-22",
+      "orgao": "CDHMIR",
+      "temas": [
+        "carbono"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2586618",
+      "data_coleta": "2026-12-23T08:16:52"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2640728|2026-12-22|CDHMIR|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2640728",
+      "identificacao": "PL 4053/2026",
+      "sigla": "PL",
+      "numero": 4053,
+      "ano": 2026,
+      "ementa": "Altera a Lei nº 10.880, de 9 de junho de 2004, para instituir o fator multiplicador no repasse do Programa Nacional de Apoio ao Transporte do Escolar (PNATE) para territórios quilombolas e de difícil acesso.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-22",
+      "orgao": "CDHMIR",
+      "temas": [
+        "licenciamento_comunidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640728",
+      "data_coleta": "2026-12-23T08:16:52"
+    },
+    {
+      "chave_evento": "tramitacao|Câmara|2524316|2026-12-22|CMULHER|Designação de relator",
+      "bloco": "tramitacao",
+      "casa": "Câmara",
+      "id": "2524316",
+      "identificacao": "PL 2819/2025",
+      "sigla": "PL",
+      "numero": 2819,
+      "ano": 2025,
+      "ementa": "Altera a Lei nº 10.233, de 2001, para dispor sobre a escolha de assentos por mulheres, no serviço de transporte rodoviário interestadual e internacional de passageiros.",
+      "evento": "Designação de relator",
+      "data_evento": "2026-12-22",
+      "orgao": "CMULHER",
+      "temas": [
+        "transportes_rodovias_ferrovias"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2524316",
+      "data_coleta": "2026-12-23T08:16:52"
+    },
+    {
+      "chave_evento": "novas|Câmara|2668235|2026-12-22|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2668235",
+      "identificacao": "PL 6837/2026",
+      "sigla": "PL",
+      "numero": 6837,
+      "ano": 2026,
+      "ementa": "Altera a Lei nº 11.445, de 5 de janeiro de 2007, para estabelecer o abatimento proporcional e o desconto compensatório na cobrança pelo serviço público de abastecimento de água em caso de interrupção do fornecimento",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-22",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "saneamento_cidades"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668235",
+      "data_coleta": "2026-12-23T08:16:52"
+    },
+    {
+      "chave_evento": "novas|Câmara|2668228|2026-12-22|Plenário / Mesa|Proposição apresentada",
+      "bloco": "novas",
+      "casa": "Câmara",
+      "id": "2668228",
+      "identificacao": "PL 6830/2026",
+      "sigla": "PL",
+      "numero": 6830,
+      "ano": 2026,
+      "ementa": "Dispõe sobre Combustível Sustentável de Navegação, sobre o Programa Nacional de Descarbonização do Transporte Aquaviário (PNDTA), o Programa Nacional de Corredores Marítimos Verdes (PNCMV) e o Programa Nacional de Fomento à Produção de Combustíveis Renováveis Avançados (PNCRA).",
+      "evento": "Proposição apresentada",
+      "data_evento": "2026-12-22",
+      "orgao": "Plenário / Mesa",
+      "temas": [
+        "portos_aquaviario",
+        "transportes_rodovias_ferrovias",
+        "energia_petroleo_gas",
+        "carbono"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668228",
+      "data_coleta": "2026-12-23T08:16:52"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2668237|2026-12-22|Mesa Diretora|Requerimento de informação (Ministério de Gestão e da Inovação em Serviços Públicos)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2668237",
+      "identificacao": "RIC 3340/2026",
+      "sigla": "RIC",
+      "numero": 3340,
+      "ano": 2026,
+      "ementa": "Solicitação de Informações à Ministra de Estado da Gestão e da Inovação em Serviços Públicos, Esther Dweck, sobre a situação dominial do imóvel do antigo Aeroporto Municipal Hugo Werner, em Mafra/SC, sua doação ao Instituto Federal Catarinense e as providências da Secretaria do Patrimônio da União diante da ocupação iniciada em 30 de novembro de 2026.",
+      "evento": "Requerimento de informação (Ministério de Gestão e da Inovação em Serviços Públicos)",
+      "data_evento": "2026-12-22",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "aviacao_aeroportos"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668237",
+      "data_coleta": "2026-12-23T08:16:52"
+    },
+    {
+      "chave_evento": "requerimentos|Câmara|2668231|2026-12-22|Mesa Diretora|Requerimento de informação (Ministério de Minas e Energia)",
+      "bloco": "requerimentos",
+      "casa": "Câmara",
+      "id": "2668231",
+      "identificacao": "RIC 3338/2026",
+      "sigla": "RIC",
+      "numero": 3338,
+      "ano": 2026,
+      "ementa": "Requer informações ao Exmo. Sr. Ministro de Estado de Minas e Energia, no âmbito de suas competências e junto a demais órgãos competentes, informações detalhadas acerca do processo de prorrogação das concessões de geração de energia elétrica da Light Energia S.A., abrangendo o Complexo Hidrelétrico de Lajes e as usinas de Ilha dos Pombos e Santa Branca, especialmente quanto ao cumprimento das obrigações contratuais, à capacidade econômico-financeira da concessionária, aos investimentos obrigatórios e às garantias de segurança hídrica e continuidade do abastecimento de água da Região Metropolitana do Rio de Janeiro.",
+      "evento": "Requerimento de informação (Ministério de Minas e Energia)",
+      "data_evento": "2026-12-22",
+      "orgao": "Mesa Diretora",
+      "temas": [
+        "energia_petroleo_gas",
+        "saneamento_cidades",
+        "concessoes_servico_publico"
+      ],
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668231",
+      "data_coleta": "2026-12-23T08:16:52"
     }
   ]
 }
