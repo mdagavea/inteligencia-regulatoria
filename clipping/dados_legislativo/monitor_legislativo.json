@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-24T08:16:25",
+  "ultima_coleta": "2026-12-28T08:16:04",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
