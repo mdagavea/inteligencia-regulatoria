@@ -18,7 +18,7 @@ import re
 import time
 import unicodedata
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +34,28 @@ HEADERS_API = {
 PASTA_CLIPPING = Path(__file__).resolve().parent
 CAMINHO_TERMOS_PADRAO = PASTA_CLIPPING / "termos_legislativo.json"
 CAMINHO_BASE_PADRAO = PASTA_CLIPPING / "dados_legislativo" / "monitor_legislativo.json"
+CAMINHO_SEMENTES_FIXAS_PADRAO = PASTA_CLIPPING / "dados_legislativo" / "sementes_fixas.json"
+
+# A-115 (Decisão 154): orçamento de tempo por casa (120 s Câmara + 120 s Senado + 30 s enriquecimento <= 270 s < 300 s da A-106)
+TIMEOUT_CHAMADA_PADRAO_S = 15.0
+TENTATIVAS_CHAMADA_PADRAO = 2
+PAUSA_RETRY_BASE_S = 1.0
+ORCAMENTO_CASA_PADRAO_S = 120.0
+ORCAMENTO_ENRIQUECIMENTO_PADRAO_S = 30.0
+
+
+class OrcamentoCasaExcedido(TimeoutError):
+    """Levantada quando uma casa legislativa estoura seu orçamento de tempo."""
+
+
+def _verificar_prazo(prazo_monotonic: float | None, contexto: str = "casa") -> float | None:
+    """Retorna o tempo restante até o prazo ou levanta OrcamentoCasaExcedido se esgotado."""
+    if prazo_monotonic is None:
+        return None
+    restante = prazo_monotonic - time.monotonic()
+    if restante <= 0:
+        raise OrcamentoCasaExcedido(f"tempo-limite do orçamento de {contexto} excedido")
+    return restante
 
 
 def normalizar_texto(texto: str) -> str:
@@ -300,35 +322,64 @@ def _criar_sessao() -> requests.Session:
     return s
 
 
-def _get_json(sess: requests.Session, url: str, params: dict[str, Any] | None = None, tentativas: int = 3, timeout: int = 45) -> Any:
+def _get_json(
+    sess: requests.Session,
+    url: str,
+    params: dict[str, Any] | None = None,
+    tentativas: int = TENTATIVAS_CHAMADA_PADRAO,
+    timeout: float = TIMEOUT_CHAMADA_PADRAO_S,
+    prazo_monotonic: float | None = None,
+) -> Any:
     ultimo_erro: Exception | None = None
     for k in range(tentativas):
+        restante = _verificar_prazo(prazo_monotonic, "consulta")
+        timeout_efetivo = min(float(timeout), restante) if restante is not None else float(timeout)
         try:
-            resp = sess.get(url, params=params, timeout=timeout)
+            resp = sess.get(url, params=params, timeout=timeout_efetivo)
             if resp.status_code in (429, 500, 502, 503, 504):
                 ultimo_erro = RuntimeError(f"HTTP {resp.status_code}")
                 if k < tentativas - 1:
-                    time.sleep(2.0 * (k + 1))
+                    pausa = PAUSA_RETRY_BASE_S * (k + 1)
+                    if prazo_monotonic is not None and (prazo_monotonic - time.monotonic()) <= pausa:
+                        raise OrcamentoCasaExcedido("tempo-limite do orçamento de consulta excedido")
+                    time.sleep(pausa)
                     continue
                 resp.raise_for_status()
             resp.raise_for_status()
             return resp.json()
+        except OrcamentoCasaExcedido:
+            raise
         except Exception as e:
             ultimo_erro = e
             if k < tentativas - 1:
-                time.sleep(2.0 * (k + 1))
+                pausa = PAUSA_RETRY_BASE_S * (k + 1)
+                if prazo_monotonic is not None and (prazo_monotonic - time.monotonic()) <= pausa:
+                    raise OrcamentoCasaExcedido("tempo-limite do orçamento de consulta excedido") from e
+                time.sleep(pausa)
     raise RuntimeError(f"Falha ao consultar {url}: {ultimo_erro}")
 
 
-def extrair_texto_documento(sess: requests.Session, url: str, timeout: int = 45) -> tuple[str, bool]:
+def extrair_texto_documento(
+    sess: requests.Session,
+    url: str,
+    timeout: float = TIMEOUT_CHAMADA_PADRAO_S,
+    tentativas: int = TENTATIVAS_CHAMADA_PADRAO,
+    prazo_monotonic: float | None = None,
+) -> tuple[str, bool]:
     """Baixa documento oficial (PDF ou HTML) e extrai texto puro como dado (sem executar conteúdo)."""
     if not url:
         return "", False
-    for k in range(3):
+    for k in range(tentativas):
+        restante = _verificar_prazo(prazo_monotonic, "documento")
+        timeout_efetivo = min(float(timeout), restante) if restante is not None else float(timeout)
         try:
-            resp = sess.get(url, headers={"User-Agent": HEADERS_API["User-Agent"]}, timeout=timeout)
+            resp = sess.get(url, headers={"User-Agent": HEADERS_API["User-Agent"]}, timeout=timeout_efetivo)
             if resp.status_code in (429, 502, 503, 504):
-                time.sleep(2.0 * (k + 1))
+                if k < tentativas - 1:
+                    pausa = PAUSA_RETRY_BASE_S * (k + 1)
+                    if prazo_monotonic is not None and (prazo_monotonic - time.monotonic()) <= pausa:
+                        raise OrcamentoCasaExcedido("tempo-limite do orçamento de documento excedido")
+                    time.sleep(pausa)
                 continue
             if resp.status_code != 200 or not resp.content:
                 return "", False
@@ -356,9 +407,14 @@ def extrair_texto_documento(sess: requests.Session, url: str, timeout: int = 45)
                 except Exception:
                     return "", False
             return " ".join(raw.decode("utf-8", errors="ignore").split()), True
+        except OrcamentoCasaExcedido:
+            raise
         except Exception:
-            if k < 2:
-                time.sleep(2.0 * (k + 1))
+            if k < tentativas - 1:
+                pausa = PAUSA_RETRY_BASE_S * (k + 1)
+                if prazo_monotonic is not None and (prazo_monotonic - time.monotonic()) <= pausa:
+                    raise OrcamentoCasaExcedido("tempo-limite do orçamento de documento excedido")
+                time.sleep(pausa)
     return "", False
 
 
@@ -454,13 +510,19 @@ def _classificar_evento_senado(descricao: str) -> tuple[str, str] | None:
     return None
 
 
-def _listar_camara_paginado(sess: requests.Session, params: dict[str, Any], max_paginas: int = 25) -> list[dict[str, Any]]:
+def _listar_camara_paginado(
+    sess: requests.Session,
+    params: dict[str, Any],
+    max_paginas: int = 25,
+    prazo_monotonic: float | None = None,
+) -> list[dict[str, Any]]:
     saida: list[dict[str, Any]] = []
     for pag in range(1, max_paginas + 1):
+        _verificar_prazo(prazo_monotonic, "Câmara")
         p = dict(params)
         p.setdefault("itens", 100)
         p["pagina"] = pag
-        r = _get_json(sess, f"{CAMARA_API}/proposicoes", params=p)
+        r = _get_json(sess, f"{CAMARA_API}/proposicoes", params=p, prazo_monotonic=prazo_monotonic)
         dados = r.get("dados") if isinstance(r, dict) else []
         if not isinstance(dados, list):
             raise RuntimeError("Resposta inesperada da API da Câmara (campo 'dados' ausente ou inválido)")
@@ -478,6 +540,7 @@ def _coletar_camara(
     ids_semente: set[str],
     ids_acompanhamento: set[str],
     descartados: Counter,
+    prazo_monotonic: float | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     novas: list[dict[str, Any]] = []
     tramitacao: list[dict[str, Any]] = []
@@ -495,8 +558,10 @@ def _coletar_camara(
             "ordem": "ASC",
             "ordenarPor": "id",
         },
+        prazo_monotonic=prazo_monotonic,
     )
     for p in lista_novas:
+        _verificar_prazo(prazo_monotonic, "Câmara")
         ementa = " ".join(str(p.get("ementa") or "").split())
         sigla = str(p.get("siglaTipo") or "")
         pid = str(p["id"])
@@ -509,9 +574,11 @@ def _coletar_camara(
         det_cache = None
         if not res["casou"] and res["motivo_descarte"] == "exclusao_decisao74:ctb_sem_concessao":
             try:
-                det_cache = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}").get("dados") or {}
+                det_cache = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}", prazo_monotonic=prazo_monotonic).get("dados") or {}
                 kw = str(det_cache.get("keywords") or "")
                 res = classificar_temas(ementa, indexacao=kw, config=cfg, sigla=sigla)
+            except OrcamentoCasaExcedido:
+                raise
             except Exception:
                 pass
         if not res["casou"]:
@@ -523,8 +590,10 @@ def _coletar_camara(
             dt_ap = str(det_cache.get("dataApresentacao") or data_inicio)[:10]
         elif data_inicio != data_fim:
             try:
-                det = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}").get("dados") or {}
+                det = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}", prazo_monotonic=prazo_monotonic).get("dados") or {}
                 dt_ap = str(det.get("dataApresentacao") or data_inicio)[:10]
+            except OrcamentoCasaExcedido:
+                raise
             except Exception:
                 dt_ap = data_inicio
         novas.append({
@@ -554,8 +623,10 @@ def _coletar_camara(
             "ordem": "ASC",
             "ordenarPor": "id",
         },
+        prazo_monotonic=prazo_monotonic,
     )
     for p in lista_req:
+        _verificar_prazo(prazo_monotonic, "Câmara")
         ementa = " ".join(str(p.get("ementa") or "").split())
         sigla = str(p.get("siglaTipo") or "")
         pid = str(p["id"])
@@ -577,13 +648,17 @@ def _coletar_camara(
 
         if eh_fisc or eh_aud or data_inicio != data_fim:
             try:
-                det = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}").get("dados") or {}
+                det = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}", prazo_monotonic=prazo_monotonic).get("dados") or {}
                 dt_ap = str(det.get("dataApresentacao") or data_inicio)[:10]
                 keywords = str(det.get("keywords") or "")
                 st = det.get("statusProposicao") or {}
                 orgao_req = st.get("siglaOrgao") or orgao_req
                 if eh_fisc and det.get("urlInteiroTeor"):
-                    texto_integral, texto_integral_lido = extrair_texto_documento(sess, det["urlInteiroTeor"])
+                    texto_integral, texto_integral_lido = extrair_texto_documento(
+                        sess, det["urlInteiroTeor"], prazo_monotonic=prazo_monotonic
+                    )
+            except OrcamentoCasaExcedido:
+                raise
             except Exception:
                 pass
 
@@ -650,6 +725,7 @@ def _coletar_camara(
             "ordem": "ASC",
             "ordenarPor": "id",
         },
+        prazo_monotonic=prazo_monotonic,
     )
     candidatos_tram: list[tuple[dict[str, Any], list[str], list[str], bool]] = []
     for p in lista_mov:
@@ -695,21 +771,26 @@ def _coletar_camara(
                 sess,
                 f"{CAMARA_API}/proposicoes/{pid}/tramitacoes",
                 params={"dataInicio": data_inicio, "dataFim": data_fim},
+                prazo_monotonic=prazo_monotonic,
             )
             trams = r.get("dados") if isinstance(r, dict) else []
+        except OrcamentoCasaExcedido:
+            raise
         except Exception:
             return [], Counter({"camara_tram_erro": 1})
 
         # Se for PFC sem tema na ementa, tenta texto integral
         if sigla == "PFC" and not temas_c:
             try:
-                det = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}").get("dados") or {}
-                txt_int, _ = extrair_texto_documento(sess, det.get("urlInteiroTeor") or "")
+                det = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}", prazo_monotonic=prazo_monotonic).get("dados") or {}
+                txt_int, _ = extrair_texto_documento(sess, det.get("urlInteiroTeor") or "", prazo_monotonic=prazo_monotonic)
                 res_int = classificar_temas(ementa, indexacao=str(det.get("keywords") or ""), texto_integral=txt_int, config=cfg, sigla=sigla)
                 if not res_int["casou"]:
                     return [], Counter({"camara_pfc_tram:sem_tema": 1})
                 temas_c = res_int["temas"]
                 termos_c = res_int["termos"]
+            except OrcamentoCasaExcedido:
+                raise
             except Exception:
                 return [], Counter({"camara_pfc_tram:erro": 1})
 
@@ -750,14 +831,25 @@ def _coletar_camara(
             }
         return list(por_chave.values()), loc_desc
 
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        for itens_ev, c_desc in ex.map(_inspecionar_tram_camara, candidatos_tram):
+    ex = ThreadPoolExecutor(max_workers=6)
+    futs = [ex.submit(_inspecionar_tram_camara, cand) for cand in candidatos_tram]
+    estourou_prazo = False
+    try:
+        restante = _verificar_prazo(prazo_monotonic, "Câmara") if futs else None
+        for fut in as_completed(futs, timeout=restante):
+            itens_ev, c_desc = fut.result()
             descartados.update(c_desc)
             for it in itens_ev:
                 if it["bloco"] == "requerimentos":
                     requerimentos.append(it)
                 else:
                     tramitacao.append(it)
+            _verificar_prazo(prazo_monotonic, "Câmara")
+    except (FuturesTimeoutError, OrcamentoCasaExcedido) as e:
+        estourou_prazo = True
+        raise OrcamentoCasaExcedido("tempo-limite do orçamento de Câmara excedido") from e
+    finally:
+        ex.shutdown(wait=not estourou_prazo, cancel_futures=estourou_prazo)
 
     return {"novas": novas, "tramitacao": tramitacao, "requerimentos": requerimentos}
 
@@ -777,6 +869,7 @@ def _coletar_senado(
     ids_semente: set[str],
     ids_acompanhamento: set[str],
     descartados: Counter,
+    prazo_monotonic: float | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     novas: list[dict[str, Any]] = []
     tramitacao: list[dict[str, Any]] = []
@@ -785,11 +878,12 @@ def _coletar_senado(
     tipos_req = set(cfg.get("tipos_requerimentos_senado") or ["REQ", "RQS"])
 
     # (a) Proposições e requerimentos novos apresentados na janela
+    _verificar_prazo(prazo_monotonic, "Senado")
     lista_ap = _get_json(
         sess,
         f"{SENADO_API}/processo",
         params={"dataInicioApresentacao": data_inicio, "dataFimApresentacao": data_fim},
-        timeout=60,
+        prazo_monotonic=prazo_monotonic,
     )
     if not isinstance(lista_ap, list):
         raise RuntimeError("Resposta inesperada do Senado em /processo (dataInicioApresentacao)")
@@ -844,11 +938,15 @@ def _coletar_senado(
             indexacao = ""
             if eh_fisc:
                 try:
-                    det = _get_json(sess, f"{SENADO_API}/processo/{pid}")
+                    det = _get_json(sess, f"{SENADO_API}/processo/{pid}", prazo_monotonic=prazo_monotonic)
                     doc = det.get("documento") or {}
                     indexacao = str(doc.get("indexacao") or "")
                     if doc.get("url"):
-                        texto_integral, texto_integral_lido = extrair_texto_documento(sess, doc["url"])
+                        texto_integral, texto_integral_lido = extrair_texto_documento(
+                            sess, doc["url"], prazo_monotonic=prazo_monotonic
+                        )
+                except OrcamentoCasaExcedido:
+                    raise
                 except Exception:
                     pass
             res = classificar_temas(ementa, indexacao=indexacao, texto_integral=texto_integral, config=cfg, sigla=sigla)
@@ -905,11 +1003,12 @@ def _coletar_senado(
 
     candidatos_sen: dict[str, dict[str, Any]] = {}
     for sigla_q in sorted(siglas_consulta):
+        _verificar_prazo(prazo_monotonic, "Senado")
         lista_s = _get_json(
             sess,
             f"{SENADO_API}/processo",
             params={"numdias": numdias, "sigla": sigla_q},
-            timeout=60,
+            prazo_monotonic=prazo_monotonic,
         )
         if not isinstance(lista_s, list):
             continue
@@ -956,7 +1055,9 @@ def _coletar_senado(
         na_semente = pid in ids_semente
         na_lista = pid in ids_acompanhamento
         try:
-            det = _get_json(sess, f"{SENADO_API}/processo/{pid}")
+            det = _get_json(sess, f"{SENADO_API}/processo/{pid}", prazo_monotonic=prazo_monotonic)
+        except OrcamentoCasaExcedido:
+            raise
         except Exception:
             return [], Counter({"senado_detalhe_erro": 1})
 
@@ -996,7 +1097,9 @@ def _coletar_senado(
         texto_integral = ""
         texto_integral_lido = False
         if eh_req and eh_fisc and doc.get("url"):
-            texto_integral, texto_integral_lido = extrair_texto_documento(sess, doc["url"])
+            texto_integral, texto_integral_lido = extrair_texto_documento(
+                sess, doc["url"], prazo_monotonic=prazo_monotonic
+            )
 
         res = classificar_temas(ementa, indexacao=indexacao, texto_integral=texto_integral, config=cfg, sigla=sigla)
 
@@ -1075,16 +1178,87 @@ def _coletar_senado(
             })
         return itens_out, loc_desc
 
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        for itens_ev, c_desc in ex.map(_inspecionar_processo_senado, candidatos_sen.values()):
+    ex = ThreadPoolExecutor(max_workers=6)
+    futs = [ex.submit(_inspecionar_processo_senado, p_res) for p_res in candidatos_sen.values()]
+    estourou_prazo = False
+    try:
+        restante = _verificar_prazo(prazo_monotonic, "Senado") if futs else None
+        for fut in as_completed(futs, timeout=restante):
+            itens_ev, c_desc = fut.result()
             descartados.update(c_desc)
             for it in itens_ev:
                 if it["bloco"] == "requerimentos":
                     requerimentos.append(it)
                 else:
                     tramitacao.append(it)
+            _verificar_prazo(prazo_monotonic, "Senado")
+    except (FuturesTimeoutError, OrcamentoCasaExcedido) as e:
+        estourou_prazo = True
+        raise OrcamentoCasaExcedido("tempo-limite do orçamento de Senado excedido") from e
+    finally:
+        ex.shutdown(wait=not estourou_prazo, cancel_futures=estourou_prazo)
 
     return {"novas": novas, "tramitacao": tramitacao, "requerimentos": requerimentos}
+
+
+def carregar_sementes_fixas(caminho: Path | None = None) -> list[dict[str, Any]]:
+    """Carrega a lista versionada de sementes fixas (Decisão 154 / A-115)."""
+    arq = Path(caminho) if caminho else CAMINHO_SEMENTES_FIXAS_PADRAO
+    if not arq.exists():
+        return []
+    try:
+        dados = json.loads(arq.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    if isinstance(dados, dict):
+        itens = dados.get("sementes") or []
+    elif isinstance(dados, list):
+        itens = dados
+    else:
+        return []
+    return [it for it in itens if isinstance(it, dict)]
+
+
+def _incorporar_sementes_fixas(base: dict[str, Any], sementes: list[dict[str, Any]]) -> int:
+    """Incorpora sementes fixas à lista_acompanhamento com origem_inclusao='decisao_marcos' e semente_conferida=True."""
+    lista = base.setdefault("lista_acompanhamento", {})
+    incorporadas = 0
+    for s in sementes:
+        casa = str(s.get("casa") or "").strip()
+        pid = str(s.get("id") or "").strip()
+        if not casa or not pid:
+            continue
+        chave = f"{casa}:{pid}"
+        if chave not in lista:
+            lista[chave] = {
+                "casa": casa,
+                "id": pid,
+                "sigla": str(s.get("sigla") or ""),
+                "numero": int(s.get("numero") or 0),
+                "ano": int(s.get("ano") or 0),
+                "identificacao": str(s.get("identificacao") or ""),
+                "ementa": str(s.get("ementa") or ""),
+                "data_apresentacao": str(s.get("data_apresentacao") or ""),
+                "situacao_conferencia": str(s.get("decisao") or "semente_fixa"),
+                "origem_inclusao": "decisao_marcos",
+                "semente_conferida": True,
+                "data_inclusao": str(s.get("data_inclusao") or ""),
+                "ultima_coleta": "",
+                "ultimo_evento_coletado": "",
+                "ultima_verificacao": "",
+                "url": str(s.get("url") or ""),
+                "motivo_semente": str(s.get("motivo") or ""),
+                "decisao": str(s.get("decisao") or ""),
+            }
+            incorporadas += 1
+        else:
+            lista[chave]["semente_conferida"] = True
+            lista[chave]["origem_inclusao"] = "decisao_marcos"
+            if s.get("motivo"):
+                lista[chave].setdefault("motivo_semente", str(s.get("motivo")))
+            if s.get("decisao"):
+                lista[chave].setdefault("decisao", str(s.get("decisao")))
+    return incorporadas
 
 
 def carregar_base_legislativo(caminho: Path | None = None) -> dict[str, Any]:
@@ -1117,11 +1291,27 @@ def _atualizar_base_com_coleta(base: dict[str, Any], resultado: dict[str, Any]) 
     eventos = base.setdefault("eventos", [])
     chaves_existentes = {e.get("chave_evento") for e in eventos if isinstance(e, dict)}
 
+    # A-115 (Decisão 154): grava ultima_verificacao apenas para projetos das casas consultadas com sucesso
+    status_fontes = resultado.get("status_fontes") or {}
+    casas_ok: set[str] = set()
+    if (status_fontes.get("camara") or {}).get("ok"):
+        casas_ok.add("Câmara")
+    if (status_fontes.get("senado") or {}).get("ok"):
+        casas_ok.add("Senado")
+
+    for item in lista.values():
+        if not isinstance(item, dict):
+            continue
+        if item.get("casa") in casas_ok:
+            item["ultima_verificacao"] = agora
+            if "ultimo_evento_coletado" not in item:
+                item["ultimo_evento_coletado"] = item.get("ultima_coleta", "")
+
     for bloco in ("tramitacao", "novas", "requerimentos"):
         for it in resultado.get(bloco) or []:
             chave_prop = f"{it['casa']}:{it['id']}"
             if chave_prop not in lista:
-                lista[chave_prop] = {
+                novo_item = {
                     "casa": it["casa"],
                     "id": str(it["id"]),
                     "sigla": it.get("sigla", ""),
@@ -1133,10 +1323,17 @@ def _atualizar_base_com_coleta(base: dict[str, Any], resultado: dict[str, Any]) 
                     "origem_inclusao": f"coleta_{bloco}",
                     "data_inclusao": it.get("data_evento", ""),
                     "ultima_coleta": agora,
+                    "ultimo_evento_coletado": agora,
                     "url": it.get("url", ""),
                 }
+                if it["casa"] in casas_ok:
+                    novo_item["ultima_verificacao"] = agora
+                lista[chave_prop] = novo_item
             else:
                 lista[chave_prop]["ultima_coleta"] = agora
+                lista[chave_prop]["ultimo_evento_coletado"] = agora
+                if it["casa"] in casas_ok:
+                    lista[chave_prop]["ultima_verificacao"] = agora
 
             chave_ev = f"{bloco}|{it['casa']}|{it['id']}|{it.get('data_evento')}|{it.get('orgao')}|{it.get('evento')}"
             if chave_ev not in chaves_existentes:
@@ -1305,6 +1502,7 @@ def _enriquecer_campos_oficiais_exibicao(
     grupos: list[dict[str, Any]],
     pausa_seg: float = 1.0,
     cache_oficiais: dict[tuple[str, str], dict[str, Any]] | None = None,
+    prazo_monotonic: float | None = None,
 ) -> dict[str, Any]:
     """
     Consulta os campos oficiais (Câmara: ementaDetalhada/keywords; Senado: conteudo.explicacaoEmenta)
@@ -1314,6 +1512,7 @@ def _enriquecer_campos_oficiais_exibicao(
     cache_local: dict[tuple[str, str], dict[str, Any]] = dict(cache_oficiais or {})
     erros_consec = {"Câmara": 0, "Senado": 0}
     ultima_chamada = {"Câmara": 0.0, "Senado": 0.0}
+    orcamento_esgotado = False
 
     for g in grupos:
         casa = str(g.get("casa") or "")
@@ -1322,42 +1521,63 @@ def _enriquecer_campos_oficiais_exibicao(
         em = str(g.get("ementa") or "")
         det_info = cache_local.get(chave)
 
-        if det_info is None and sess is not None and pid and erros_consec.get(casa, 0) < 3:
-            agora = time.time()
-            espera = pausa_seg - (agora - ultima_chamada.get(casa, 0.0))
-            if ultima_chamada.get(casa, 0.0) > 0 and espera > 0:
-                time.sleep(espera)
-            try:
-                if casa == "Câmara":
-                    stats["chamadas_camara"] += 1
-                    ultima_chamada["Câmara"] = time.time()
-                    r = _get_json(sess, f"{CAMARA_API}/proposicoes/{pid}", tentativas=2, timeout=30)
-                    dados = (r.get("dados") if isinstance(r, dict) else None) or {}
-                    if str(dados.get("id") or "") == pid:
-                        erros_consec["Câmara"] = 0
-                        det_info = {
-                            "ementaDetalhada": " ".join(str(dados.get("ementaDetalhada") or "").split()),
-                            "keywords": " ".join(str(dados.get("keywords") or "").split()),
-                            "explicacaoEmenta": "",
-                        }
-                        cache_local[chave] = det_info
-                elif casa == "Senado":
-                    stats["chamadas_senado"] += 1
-                    ultima_chamada["Senado"] = time.time()
-                    dp = _get_json(sess, f"{SENADO_API}/processo/{pid}", tentativas=2, timeout=30)
-                    if isinstance(dp, dict) and str(dp.get("id") or "") == pid:
-                        erros_consec["Senado"] = 0
-                        conteudo = dp.get("conteudo") or {}
-                        doc = dp.get("documento") or {}
-                        det_info = {
-                            "ementaDetalhada": "",
-                            "keywords": " ".join(str(doc.get("indexacao") or "").split()),
-                            "explicacaoEmenta": " ".join(str(conteudo.get("explicacaoEmenta") or "").split()),
-                        }
-                        cache_local[chave] = det_info
-            except Exception:
-                stats["erros"] += 1
-                erros_consec[casa] = erros_consec.get(casa, 0) + 1
+        if det_info is None and not orcamento_esgotado and sess is not None and pid and erros_consec.get(casa, 0) < 3:
+            if prazo_monotonic is not None and time.monotonic() >= prazo_monotonic:
+                orcamento_esgotado = True
+            else:
+                agora = time.time()
+                espera = pausa_seg - (agora - ultima_chamada.get(casa, 0.0))
+                if ultima_chamada.get(casa, 0.0) > 0 and espera > 0:
+                    if prazo_monotonic is not None and (prazo_monotonic - time.monotonic()) <= espera:
+                        orcamento_esgotado = True
+                    else:
+                        time.sleep(espera)
+            if not orcamento_esgotado:
+                try:
+                    if casa == "Câmara":
+                        stats["chamadas_camara"] += 1
+                        ultima_chamada["Câmara"] = time.time()
+                        r = _get_json(
+                            sess,
+                            f"{CAMARA_API}/proposicoes/{pid}",
+                            tentativas=TENTATIVAS_CHAMADA_PADRAO,
+                            timeout=TIMEOUT_CHAMADA_PADRAO_S,
+                            prazo_monotonic=prazo_monotonic,
+                        )
+                        dados = (r.get("dados") if isinstance(r, dict) else None) or {}
+                        if str(dados.get("id") or "") == pid:
+                            erros_consec["Câmara"] = 0
+                            det_info = {
+                                "ementaDetalhada": " ".join(str(dados.get("ementaDetalhada") or "").split()),
+                                "keywords": " ".join(str(dados.get("keywords") or "").split()),
+                                "explicacaoEmenta": "",
+                            }
+                            cache_local[chave] = det_info
+                    elif casa == "Senado":
+                        stats["chamadas_senado"] += 1
+                        ultima_chamada["Senado"] = time.time()
+                        dp = _get_json(
+                            sess,
+                            f"{SENADO_API}/processo/{pid}",
+                            tentativas=TENTATIVAS_CHAMADA_PADRAO,
+                            timeout=TIMEOUT_CHAMADA_PADRAO_S,
+                            prazo_monotonic=prazo_monotonic,
+                        )
+                        if isinstance(dp, dict) and str(dp.get("id") or "") == pid:
+                            erros_consec["Senado"] = 0
+                            conteudo = dp.get("conteudo") or {}
+                            doc = dp.get("documento") or {}
+                            det_info = {
+                                "ementaDetalhada": "",
+                                "keywords": " ".join(str(doc.get("indexacao") or "").split()),
+                                "explicacaoEmenta": " ".join(str(conteudo.get("explicacaoEmenta") or "").split()),
+                            }
+                            cache_local[chave] = det_info
+                except OrcamentoCasaExcedido:
+                    orcamento_esgotado = True
+                except Exception:
+                    stats["erros"] += 1
+                    erros_consec[casa] = erros_consec.get(casa, 0) + 1
 
         em_det = (det_info or {}).get("ementaDetalhada") or ""
         exp_sen = (det_info or {}).get("explicacaoEmenta") or ""
@@ -1460,6 +1680,7 @@ def agrupar_congresso_para_exibicao(
     enriquecer_oficiais: bool = True,
     pausa_seg: float = 1.0,
     cache_oficiais: dict[tuple[str, str], dict[str, Any]] | None = None,
+    prazo_monotonic: float | None = None,
 ) -> dict[str, Any]:
     """
     A-102: monta a visão agrupada e filtrada para exibição (painel e e-mail) sem alterar
@@ -1496,6 +1717,7 @@ def agrupar_congresso_para_exibicao(
             proposicoes + requerimentos_exibidos,
             pausa_seg=pausa_seg,
             cache_oficiais=cache_oficiais,
+            prazo_monotonic=prazo_monotonic,
         )
 
     total_fora = sum(contagem_fora.values())
@@ -1536,6 +1758,8 @@ def coletar_congresso_do_dia(
     caminho_termos: Path | None = None,
     caminho_base: Path | None = None,
     salvar_base: bool = True,
+    caminho_sementes_fixas: Path | None = None,
+    orcamento_casa_s: float = ORCAMENTO_CASA_PADRAO_S,
 ) -> dict[str, Any]:
     """Executa a coleta diária (ou de janela informada) na Câmara e no Senado e atualiza a base do Boletim."""
     if not data_inicio or not data_fim:
@@ -1545,6 +1769,7 @@ def coletar_congresso_do_dia(
 
     cfg = carregar_termos(caminho_termos)
     base = carregar_base_legislativo(caminho_base)
+    _incorporar_sementes_fixas(base, carregar_sementes_fixas(caminho_sementes_fixas))
     lista_acomp = base.get("lista_acompanhamento") or {}
     ids_cam = {str(v.get("id")) for v in lista_acomp.values() if v.get("casa") == "Câmara"}
     ids_sen = {str(v.get("id")) for v in lista_acomp.values() if v.get("casa") == "Senado"}
@@ -1566,13 +1791,27 @@ def coletar_congresso_do_dia(
     res_cam = {"novas": [], "tramitacao": [], "requerimentos": []}
     res_sen = {"novas": [], "tramitacao": [], "requerimentos": []}
 
+    prazo_cam = time.monotonic() + float(orcamento_casa_s) if orcamento_casa_s is not None else None
     try:
-        res_cam = _coletar_camara(sess, data_inicio, data_fim, cfg, ids_semente_cam, ids_cam, descartados)
+        res_cam = _coletar_camara(
+            sess, data_inicio, data_fim, cfg, ids_semente_cam, ids_cam, descartados,
+            prazo_monotonic=prazo_cam,
+        )
+    except OrcamentoCasaExcedido:
+        # A-115: texto ao leitor aprovado por Marcos em 28/12/2026
+        status_fontes["camara"] = {"ok": False, "erro": f"não respondeu em {float(orcamento_casa_s):g} s"}
     except Exception as e:
         status_fontes["camara"] = {"ok": False, "erro": str(e)}
 
+    prazo_sen = time.monotonic() + float(orcamento_casa_s) if orcamento_casa_s is not None else None
     try:
-        res_sen = _coletar_senado(sess, data_inicio, data_fim, cfg, ids_semente_sen, ids_sen, descartados)
+        res_sen = _coletar_senado(
+            sess, data_inicio, data_fim, cfg, ids_semente_sen, ids_sen, descartados,
+            prazo_monotonic=prazo_sen,
+        )
+    except OrcamentoCasaExcedido:
+        # A-115: texto ao leitor aprovado por Marcos em 28/12/2026
+        status_fontes["senado"] = {"ok": False, "erro": f"não respondeu em {float(orcamento_casa_s):g} s"}
     except Exception as e:
         status_fontes["senado"] = {"ok": False, "erro": str(e)}
 
@@ -1599,6 +1838,7 @@ def coletar_congresso_do_dia(
         falhas.append(f"Senado indisponível ({status_fontes['senado']['erro']})")
 
     agora_iso = datetime.datetime.now().isoformat(timespec="seconds")
+    prazo_enriq = time.monotonic() + float(ORCAMENTO_ENRIQUECIMENTO_PADRAO_S)
     exibicao = agrupar_congresso_para_exibicao(
         tramitacao,
         novas,
@@ -1607,6 +1847,7 @@ def coletar_congresso_do_dia(
         sess=sess,
         enriquecer_oficiais=True,
         pausa_seg=1.0,
+        prazo_monotonic=prazo_enriq,
     )
     resultado = {
         "disponivel": status_fontes["camara"]["ok"] or status_fontes["senado"]["ok"],

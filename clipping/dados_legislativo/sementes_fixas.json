@@ -1,0 +1,34 @@
+{
+  "versao_esquema": "1.0",
+  "descricao": "Sementes fixas incorporadas à lista de acompanhamento do Congresso por decisão de Marcos.",
+  "sementes": [
+    {
+      "casa": "Câmara",
+      "id": "2270012",
+      "sigla": "PL",
+      "numero": 406,
+      "ano": 2021,
+      "identificacao": "PL 406/2021",
+      "ementa": "Altera a Lei nº 12.815, de 2013, e a Lei nº 10.233, de 2001, para dispor a respeito da integração de portos organizados e terminais portuários de uso privado ao sistema nacional de vias terrestres.",
+      "data_apresentacao": "2021-02-10",
+      "motivo": "Portos organizados e terminais portuários de uso privado no sistema nacional de vias terrestres.",
+      "decisao": "decisão de Marcos, 28/12/2026 (decisão 154)",
+      "data_inclusao": "2026-12-28",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2270012"
+    },
+    {
+      "casa": "Câmara",
+      "id": "2485830",
+      "sigla": "PL",
+      "numero": 733,
+      "ano": 2025,
+      "identificacao": "PL 733/2025",
+      "ementa": "Dispõe sobre o Sistema Portuário Brasileiro, regula a exploração dos portos, as atividades de operação portuária, o trabalho portuário e dá outras providências.",
+      "data_apresentacao": "2025-02-28",
+      "motivo": "Nova Lei dos Portos (Sistema Portuário Brasileiro).",
+      "decisao": "decisão de Marcos, 28/12/2026 (decisão 154)",
+      "data_inclusao": "2026-12-28",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2485830"
+    }
+  ]
+}
