@@ -3,6 +3,7 @@ import re
 import ssl
 import json
 import time
+import threading
 import socket
 import imaplib
 import email
@@ -22,6 +23,9 @@ from dotenv import load_dotenv
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 load_dotenv()
+
+# Decisão 151 (A-114): intervalo mínimo (s) entre o início de chamadas consecutivas ao Google Notícias (HTTP 429).
+INTERVALO_MIN_GOOGLE_NEWS_S = 1.0
 
 VIP_SITES_LIST = [
     "valor.globo.com",
@@ -266,11 +270,15 @@ def formatar_data_curta_ia(published_str):
     return dt_utc.astimezone(FUSO_BRT).strftime("%d/%m")
 
 
+_LOCK_GOOGLE_NEWS = threading.Lock()
+_ULTIMA_CHAMADA_GOOGLE_NEWS_TS = None
+
 _METRICAS_GOOGLE_NEWS = {
     "chamadas": 0,
     "falhas": 0,
     "erros_amostra": [],
     "tempo_total_s": 0.0,
+    "espera_total_s": 0.0,
     "mais_lenta": None,
 }
 
@@ -281,6 +289,7 @@ def resetar_metricas_google_news():
     _METRICAS_GOOGLE_NEWS["falhas"] = 0
     _METRICAS_GOOGLE_NEWS["erros_amostra"] = []
     _METRICAS_GOOGLE_NEWS["tempo_total_s"] = 0.0
+    _METRICAS_GOOGLE_NEWS["espera_total_s"] = 0.0
     _METRICAS_GOOGLE_NEWS["mais_lenta"] = None
 
 
@@ -292,12 +301,18 @@ def obter_metricas_google_news():
         "falhas": int(_METRICAS_GOOGLE_NEWS["falhas"]),
         "erros_amostra": [dict(e) for e in _METRICAS_GOOGLE_NEWS["erros_amostra"]],
         "tempo_total_s": round(float(_METRICAS_GOOGLE_NEWS["tempo_total_s"]), 3),
+        "espera_total_s": round(float(_METRICAS_GOOGLE_NEWS["espera_total_s"]), 3),
         "mais_lenta": dict(ml) if ml else None,
     }
 
 
+ULTIMA_FALHA_GOOGLE_NEWS = None
+
+
 def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, vertical_tag="", idioma="pt"):
     """Coleta notícias no Google News RSS com filtros de tempo, descarte de matérias antigas e bloqueio de redes sociais."""
+    global ULTIMA_FALHA_GOOGLE_NEWS, _ULTIMA_CHAMADA_GOOGLE_NEWS_TS
+    ULTIMA_FALHA_GOOGLE_NEWS = None
     t0_gn = time.monotonic()
     try:
         encoded = urllib.parse.quote(f"{query} when:{when}")
@@ -309,22 +324,36 @@ def fetch_google_news(query, when="24h", max_results=6, margem_horas=None, verti
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
             "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
         }
+        with _LOCK_GOOGLE_NEWS:
+            agora_gn = time.monotonic()
+            if _ULTIMA_CHAMADA_GOOGLE_NEWS_TS is not None:
+                restante_gn = INTERVALO_MIN_GOOGLE_NEWS_S - (agora_gn - _ULTIMA_CHAMADA_GOOGLE_NEWS_TS)
+                if restante_gn > 0:
+                    time.sleep(restante_gn)
+                    agora_depois_gn = time.monotonic()
+                    _METRICAS_GOOGLE_NEWS["espera_total_s"] += max(0.0, agora_depois_gn - agora_gn)
+                    agora_gn = agora_depois_gn
+            _ULTIMA_CHAMADA_GOOGLE_NEWS_TS = agora_gn
         try:
             resp = requests.get(url, headers=headers, timeout=15)
             if resp.status_code >= 400:
+                erro_gn = f"HTTP {resp.status_code}"
+                ULTIMA_FALHA_GOOGLE_NEWS = erro_gn
                 _METRICAS_GOOGLE_NEWS["falhas"] += 1
                 if len(_METRICAS_GOOGLE_NEWS["erros_amostra"]) < 10:
                     _METRICAS_GOOGLE_NEWS["erros_amostra"].append(
-                        {"consulta": str(query)[:120], "erro": f"HTTP {resp.status_code}"}
+                        {"consulta": str(query)[:120], "erro": erro_gn}
                     )
                 print(f"   [Aviso] Google Notícias HTTP {resp.status_code} na consulta: {str(query)[:80]}")
                 return []
             feed = feedparser.parse(resp.content)
         except Exception as e:
+            erro_gn = f"{type(e).__name__}: {str(e)[:120]}"
+            ULTIMA_FALHA_GOOGLE_NEWS = erro_gn
             _METRICAS_GOOGLE_NEWS["falhas"] += 1
             if len(_METRICAS_GOOGLE_NEWS["erros_amostra"]) < 10:
                 _METRICAS_GOOGLE_NEWS["erros_amostra"].append(
-                    {"consulta": str(query)[:120], "erro": f"{type(e).__name__}: {str(e)[:120]}"}
+                    {"consulta": str(query)[:120], "erro": erro_gn}
                 )
             print(f"   [Aviso] Google Notícias falhou ({type(e).__name__}) na consulta: {str(query)[:80]}")
             return []
@@ -2303,6 +2332,8 @@ def fetch_seguros_sites_especializados(
                 margem_horas=margem_horas,
                 vertical_tag="seguros",
             )
+            if ULTIMA_FALHA_GOOGLE_NEWS:
+                falha_str = str(ULTIMA_FALHA_GOOGLE_NEWS)[:160]
             lidos = len(brutos)
             candidatos = []
             for it in brutos:

@@ -94,6 +94,14 @@ def _sanitizar_texto_diagnostico(texto: str) -> str:
     return limpo.strip()
 
 
+def _formatar_resumo_entrada_diagnostico(summary) -> str:
+    """Formata o resumo de entrada para o diagnóstico: os mesmos 280 caracteres enviados à IA (decisão de Marcos, 28/12/2026), sanitizado e sem quebras de linha."""
+    if not summary or not isinstance(summary, str):
+        return ""
+    sem_quebras = summary.replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+    return _sanitizar_texto_diagnostico(sem_quebras)[:280].strip()
+
+
 def _sanitizar_link_diagnostico(url: str) -> str:
     """Remove account_id e qualquer e-mail/'@' da URL antes de gravar no diagnóstico."""
     if not url or not isinstance(url, str):
@@ -512,10 +520,24 @@ def _salvar_diagnostico_curadoria(itens_diagnostico: list, modelo_ia, contingenc
         try:
             import coletor
             for vert_k, m_vip in coletor.obter_diagnostico_vip().items():
-                busca_vip_por_vertical[_sanitizar_texto_diagnostico(vert_k)] = {
+                chave_san = _sanitizar_texto_diagnostico(vert_k)
+                reg_vip = {
                     "vip_vagas_com_tema": int(m_vip.get("vip_vagas_com_tema") or 0),
                     "vip_vagas_total": int(m_vip.get("vip_vagas_total") or 0),
                 }
+                if chave_san.startswith("seguros_sites_"):
+                    falha_raw = m_vip.get("falha")
+                    falha_san = _sanitizar_texto_diagnostico(str(falha_raw)) or None if falha_raw else None
+                    reg_vip.update({
+                        "lidos": int(m_vip.get("lidos") or 0),
+                        "barrados_exclusao": int(m_vip.get("barrados_exclusao") or 0),
+                        "barrados_prefiltro": int(m_vip.get("barrados_prefiltro") or 0),
+                        "repetidos": int(m_vip.get("repetidos") or 0),
+                        "cortados_limite": int(m_vip.get("cortados_limite") or 0),
+                        "entraram": int(m_vip.get("entraram") or 0),
+                        "falha": falha_san,
+                    })
+                busca_vip_por_vertical[chave_san] = reg_vip
             if hasattr(coletor, "obter_diagnostico_estatais_delegadas"):
                 for item_d in coletor.obter_diagnostico_estatais_delegadas():
                     estatais_delegadas_diag.append({
@@ -1528,6 +1550,7 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
             reg = mapa_obj_reg.get(id(n))
             if reg is None:
                 continue
+            reg["resumo_entrada"] = _formatar_resumo_entrada_diagnostico(n.get("summary"))
             sel = mapa_selecao.get(id(n))
             if sel:
                 reg["destino"] = "selecionada"

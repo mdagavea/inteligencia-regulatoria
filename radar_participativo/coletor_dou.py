@@ -1977,6 +1977,30 @@ LISTA_FECHADA_ATOS_DO_DIA = {
             r"\bppi\b|parcerias\s+de\s+investimentos|\bdeb[eê]ntures?\b|\breidi\b"
         ),
     },
+    # A-112: Bloco informativo enxuto — portarias que aprovam projeto como prioritário para debêntures
+    "DEBENTURES_OUTROS_MINISTERIOS": {
+        "orgaos_mapa": [
+            ("ministério das cidades", "Ministério das Cidades"),
+            ("ministerio das cidades", "Ministério das Cidades"),
+            ("ministério de minas e energia", "Ministério de Minas e Energia"),
+            ("ministerio de minas e energia", "Ministério de Minas e Energia"),
+            ("ministério das comunicações", "Ministério das Comunicações"),
+            ("ministerio das comunicacoes", "Ministério das Comunicações"),
+            (
+                "ministério da integração e do desenvolvimento regional",
+                "Ministério da Integração e do Desenvolvimento Regional",
+            ),
+            (
+                "ministerio da integracao e do desenvolvimento regional",
+                "Ministério da Integração e do Desenvolvimento Regional",
+            ),
+        ],
+        "excluir_hierarquia": [
+            "agência nacional",
+            "agencia nacional",
+        ],
+        "tipos_permitidos": ["portaria"],
+    },
     "PPI": {
         "orgao_exibicao": "Programa de Parcerias de Investimentos (PPI)",
         "hierarquia_conselho": ["programa de parcerias de investimentos", "cppi"],
@@ -2437,6 +2461,7 @@ def _filtrar_itens_secao1_atos_do_dia(
     cfg_anac = LISTA_FECHADA_ATOS_DO_DIA["ANAC"]
     cfg_anp = LISTA_FECHADA_ATOS_DO_DIA["ANP"]
     cfg_min = LISTA_FECHADA_ATOS_DO_DIA["MPOR_MT"]
+    cfg_deb_outros = LISTA_FECHADA_ATOS_DO_DIA["DEBENTURES_OUTROS_MINISTERIOS"]
     cfg_ppi = LISTA_FECHADA_ATOS_DO_DIA["PPI"]
     cfg_dec = LISTA_FECHADA_ATOS_DO_DIA["PRESIDENCIA_DECRETOS"]
 
@@ -2484,6 +2509,8 @@ def _filtrar_itens_secao1_atos_do_dia(
         orgao_escolhido = None
         motivo_fora = None
         orgao_rastreio = None
+        ato_informativo = False
+        empresa_informativa = ""
 
         # 1. ANTT (Diretoria Colegiada + A-077: Decisões de superintendências com termos estruturais)
         if any(k in hl for k in cfg_antt["hierarquia_contem"]):
@@ -2661,6 +2688,32 @@ def _filtrar_itens_secao1_atos_do_dia(
                 orgao_rastreio = cfg_dec["orgao_exibicao"]
                 motivo_fora = "ato_presidencia_nao_decreto"
 
+        # 7. A-112: Bloco informativo enxuto — portarias que aprovam projeto como prioritário (debêntures)
+        elif any(k in hl for k, _ in cfg_deb_outros["orgaos_mapa"]):
+            nome_min_deb = next(nome for k, nome in cfg_deb_outros["orgaos_mapa"] if k in hl)
+            orgao_rastreio = nome_min_deb
+            eh_portaria_deb = (
+                any(tp in tl for tp in cfg_deb_outros["tipos_permitidos"])
+                or any(tit_l.startswith(tp) for tp in cfg_deb_outros["tipos_permitidos"])
+            )
+            if any(ex in hl for ex in cfg_deb_outros["excluir_hierarquia"]):
+                motivo_fora = "orgao_vinculado_outro_ministerio"
+            elif not eh_portaria_deb:
+                motivo_fora = "tipo_fora_da_lista_debentures"
+            else:
+                dados_reidi_deb = extrair_dados_reidi_enquadramento(it, texto_completo, data_str, "do1", "")
+                if dados_reidi_deb.get("tipo") == "prioritário":
+                    orgao_escolhido = nome_min_deb
+                    ato_informativo = True
+                    pj_raw = (dados_reidi_deb.get("pessoa_juridica") or "").strip()
+                    if pj_raw:
+                        pj_raw = _REGEX_CNPJ_ATO.sub("", pj_raw)
+                        pj_raw = _REGEX_CPF_ATO.sub("", pj_raw)
+                        pj_raw = _REGEX_SEI_ATO.sub("", pj_raw)
+                        empresa_informativa = re.sub(r"\s{2,}", " ", pj_raw).strip(" ,;-")
+                else:
+                    motivo_fora = "nao_eh_projeto_prioritario"
+
         if not orgao_escolhido:
             if orgao_rastreio and motivo_fora:
                 descartados[(orgao_rastreio, motivo_fora)] += 1
@@ -2682,6 +2735,11 @@ def _filtrar_itens_secao1_atos_do_dia(
 
         ato = _montar_ato_dia(it, orgao_escolhido, data_str, marca=marca)
         if ato is not None:
+            if ato_informativo:
+                ato["informativo"] = True
+                ato["categoria_informativa"] = "debentures_outros_ministerios"
+                if empresa_informativa:
+                    ato["empresa"] = empresa_informativa
             atos.append(ato)
 
     return atos, descartados

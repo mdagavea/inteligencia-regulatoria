@@ -1,4 +1,5 @@
 import os
+import re
 from datetime import datetime
 
 # Aviso de projeto piloto (exibido na pagina, no e-mail e no radar): faixa no topo = so a 1a frase; texto completo no rodape.
@@ -1508,6 +1509,13 @@ ORDEM_ORGAOS_ATOS_DIA = [
     "Programa de Parcerias de Investimentos (PPI)",
 ]
 
+ORDEM_OUTROS_MINISTERIOS_DEBENTURES = [
+    "Ministério das Cidades",
+    "Ministério de Minas e Energia",
+    "Ministério das Comunicações",
+    "Ministério da Integração e do Desenvolvimento Regional",
+]
+
 AVISO_FONTE_PDF_DOU = (
     "Fonte: PDF das seções do Diário Oficial (INLABS indisponível); "
     "órgão e texto podem ter imprecisão."
@@ -1518,9 +1526,142 @@ def _esc_html_ato(texto: str) -> str:
     return (texto or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def _render_blocos_atos_painel(atos):
+def _truncar_rotulo_curto(texto: str, limite: int = 90) -> str:
+    limpa = " ".join(str(texto or "").split()).strip(" ,;-")
+    if len(limpa) <= limite:
+        return limpa
+    corte = limpa[: limite - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return (corte or limpa[: limite - 1]) + "…"
+
+
+def _rotulo_ato_informativo_debentures(ato: dict) -> str:
+    """Extrai o nome do projeto (ou da empresa, se o projeto não vier no título/ementa) para o bloco enxuto."""
+    titulo = str(ato.get("titulo") or "").strip()
+    ementa = str(ato.get("ementa") or "").strip()
+    empresa = str(ato.get("empresa") or "").strip()
+    base = f"{titulo} {ementa}".strip()
+
+    if not empresa and base:
+        for padrao_emp in (
+            r"propost[oa]\s+pel[oa]\s+([A-ZÀ-Ú0-9][^;\(\)]{3,110}?)(?:\s*\(|,\s*(?:CNPJ|inscrit|nos\s+termos|para\s+fins|com\s+sede)|;|\.\s|\.$|$)",
+            r"apresentad[oa]\s+pel[oa]\s+([A-ZÀ-Ú0-9][^;\(\)]{3,110}?)(?:\s*\(|,\s*(?:CNPJ|inscrit|nos\s+termos|para\s+fins|com\s+sede)|;|\.\s|\.$|$)",
+            r"titularidade\s+d[aeo]\s+(?:empresa\s+)?([A-ZÀ-Ú0-9][^;\(\)]{3,110}?)(?:\s*\(|,\s*(?:CNPJ|inscrit|nos\s+termos|para\s+fins|com\s+sede)|;|\.\s|\.$|$)",
+            r"da\s+empresa\s+([A-ZÀ-Ú0-9][^;\(\)]{3,110}?)(?:\s*\(|,\s*(?:CNPJ|inscrit|nos\s+termos|para\s+fins|com\s+sede)|;|\.\s|\.$|$)",
+            r"pessoa\s+jur[íi]dica\s+([A-ZÀ-Ú0-9][^;\(\)]{3,110}?)(?:\s*\(|,\s*(?:CNPJ|inscrit|nos\s+termos|para\s+fins|com\s+sede)|;|\.\s|\.$|$)",
+        ):
+            m_emp = re.search(padrao_emp, base, re.I)
+            if m_emp:
+                cand_emp = m_emp.group(1).strip(" ,;-")
+                if re.search(r"\bS\.A$", cand_emp, re.I):
+                    cand_emp += "."
+                empresa = cand_emp
+                break
+
+    projeto = ""
+    if base:
+        m_den = re.search(
+            r"denominad[oa]s?\s+[\"“']?([^\"”';\.\(\)]+?)(?=[\"”']?(?:,|\.|;|\(|\s+de\s+titularidade|\s+propost[oa]|\s+apresentad[oa]|\s+localizad[oa]|\s+para\s+fins|$))",
+            base,
+            re.I,
+        )
+        if m_den and len(m_den.group(1).strip()) > 3:
+            projeto = m_den.group(1).strip(" ,;-.\"'“”")
+
+    if not projeto and ementa:
+        m_proj = re.search(
+            r"\b(?:do|o)\s+(?!projeto\s+priorit[áa]rio\b)(Projeto(?:\s+[^\.,;\(\)]{3,110}?)?)(?=\s+propost[oa]\s+pel|\s+apresentad[oa]\s+pel|\s+de\s+titularidade|\s+da\s+empresa|\s+para\s+fins|\s+nos\s+termos|,|\.|;|\(|$)",
+            ementa,
+            re.I,
+        )
+        if m_proj:
+            cand = m_proj.group(1).strip(" ,;-.")
+            eh_generico = bool(
+                re.match(
+                    r"^projeto(?:\s+de\s+investimento)?(?:\s+(?:em|na\s+área\s+de|no\s+setor\s+de)\s+(?:infraestrutura\s+(?:de\s+)?)?[\wÀ-ú\s]{3,45})?$",
+                    cand,
+                    re.I,
+                )
+            )
+            if cand and (not eh_generico or not empresa):
+                projeto = cand
+
+    escolhido = projeto or empresa or titulo or "Portaria"
+    return _truncar_rotulo_curto(escolhido, 90)
+
+
+def _agrupar_atos_informativos_debentures(atos_info):
     grupos = {}
-    for a in atos:
+    for a in atos_info:
+        org = a.get("orgao") or "Outros"
+        grupos.setdefault(org, []).append(a)
+    orgaos_ordenados = [o for o in ORDEM_OUTROS_MINISTERIOS_DEBENTURES if o in grupos] + [
+        o for o in grupos if o not in ORDEM_OUTROS_MINISTERIOS_DEBENTURES
+    ]
+    return [(org, grupos[org]) for org in orgaos_ordenados]
+
+
+def _render_bloco_informativo_debentures_painel(atos_info):
+    if not atos_info:
+        return ""
+    linhas = []
+    for org, lista in _agrupar_atos_informativos_debentures(atos_info):
+        links = []
+        for a in lista:
+            rotulo = _esc_html_ato(_rotulo_ato_informativo_debentures(a))
+            lk = _esc_html_ato(a.get("link", "#"))
+            tit_title = _esc_html_ato(a.get("titulo", ""))
+            id_ato = _esc_html_ato(a.get("id_ato", ""))
+            attr_id = f' data-ato-id="{id_ato}"' if id_ato else ""
+            attr_title = f' title="{tit_title}"' if tit_title else ""
+            marca = _esc_html_ato(a.get("marca", ""))
+            marca_txt = f" {marca}" if marca else ""
+            links.append(
+                f'<a href="{lk}" target="_blank" rel="noopener noreferrer" '
+                f'style="color:#1F3A5F;text-decoration:underline;"{attr_id}{attr_title}>{rotulo}</a>{marca_txt}'
+            )
+        linhas.append(
+            f'<div style="font-size:13px;line-height:1.45;margin:3px 0;color:#2C2B28;">'
+            f'<strong>{_esc_html_ato(org)} ({len(lista)}):</strong> '
+            f'{" · ".join(links)}</div>'
+        )
+    return (
+        '<div class="subsection" data-bloco-informativo="debentures-outros-ministerios" '
+        'style="margin-top:14px;padding:10px 12px;background:#FAF6ED;border:1px solid #E2D5BE;'
+        'border-left:3px solid #8A7350;border-radius:6px;">'
+        '<div class="subsection-title" style="margin-bottom:6px;color:#6B5314;">'
+        'Debêntures incentivadas — outros ministérios (informativo)</div>'
+        f'{"".join(linhas)}</div>'
+    )
+
+
+def _render_bloco_informativo_debentures_email(atos_info):
+    if not atos_info:
+        return ""
+    linhas = []
+    for org, lista in _agrupar_atos_informativos_debentures(atos_info):
+        links = []
+        for a in lista:
+            rotulo = _esc_html_ato(_rotulo_ato_informativo_debentures(a))
+            lk = _esc_html_ato(a.get("link", "#"))
+            marca = _esc_html_ato(a.get("marca", ""))
+            marca_txt = f" {marca}" if marca else ""
+            links.append(f'<a href="{lk}">{rotulo}</a>{marca_txt}')
+        linhas.append(
+            f'<div class="ail"><strong>{_esc_html_ato(org)} ({len(lista)}):</strong> '
+            f'{" · ".join(links)}</div>'
+        )
+    return (
+        '<div class="ai" data-bloco-informativo="debentures-outros-ministerios">'
+        '<div class="ait">Debêntures — outros ministérios (informativo)</div>'
+        f'{"".join(linhas)}</div>'
+    )
+
+
+def _render_blocos_atos_painel(atos):
+    atos_principais = [a for a in atos if not a.get("informativo")]
+    atos_informativos = [a for a in atos if a.get("informativo")]
+    grupos = {}
+    for a in atos_principais:
         org = a.get("orgao") or "Outros"
         grupos.setdefault(org, []).append(a)
     orgaos_ordenados = [o for o in ORDEM_ORGAOS_ATOS_DIA if o in grupos] + [
@@ -1556,7 +1697,7 @@ def _render_blocos_atos_painel(atos):
               <div class="subsection-title">{_esc_html_ato(org)} ({len(grupos[org])})</div>
               {''.join(itens_org)}
             </div>""")
-    return "".join(blocos_org)
+    return "".join(blocos_org) + _render_bloco_informativo_debentures_painel(atos_informativos)
 
 
 def _data_curta_vespera(atos_vespera: dict) -> str:
@@ -1663,8 +1804,10 @@ def _registrar_orcamento_email_no_diagnostico(info: dict):
 
 
 def _render_blocos_atos_email(atos, incluir_ementa=True):
+    atos_principais = [a for a in atos if not a.get("informativo")]
+    atos_informativos = [a for a in atos if a.get("informativo")]
     grupos = {}
-    for a in atos:
+    for a in atos_principais:
         grupos.setdefault(a.get("orgao") or "Outros", []).append(a)
     orgaos_ordenados = [o for o in ORDEM_ORGAOS_ATOS_DIA if o in grupos] + [
         o for o in grupos if o not in ORDEM_ORGAOS_ATOS_DIA
@@ -1684,7 +1827,7 @@ def _render_blocos_atos_email(atos, incluir_ementa=True):
                 f'<div class="ato"><a href="{lk}" class="al">{tit}</a>{marca_span}{em_div}</div>'
             )
         partes.append(f'<div class="ao">{_esc_html_ato(org)}</div>' + "".join(linhas_a))
-    return "".join(partes)
+    return "".join(partes) + _render_bloco_informativo_debentures_email(atos_informativos)
 
 
 def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
@@ -2226,6 +2369,10 @@ def _montar_html_email_compacto(
         ".al{font-size:13.5px;font-weight:bold;color:#1F3A5F;text-decoration:none}"
         ".am{font-size:12px;color:#8A5A12;font-weight:normal}"
         ".ae{font-size:12.5px;color:#3B3A36;margin-top:2px;line-height:1.4}"
+        ".ai{margin-top:10px;padding:8px 10px;background:#FAF6ED;border:1px solid #E2D5BE;border-left:3px solid #8A7350;border-radius:6px;font-size:12px;line-height:1.45}"
+        ".ait{font-size:11px;font-weight:bold;color:#6B5314;text-transform:uppercase;margin-bottom:4px}"
+        ".ail{margin:2px 0}"
+        ".ai a{color:#1F3A5F;text-decoration:underline}"
         ".part{background:#FAF6ED;border:1px solid #CDB892;border-left:4px solid #1F3A5F;border-radius:8px;padding:12px 16px;margin-top:16px;font-size:13px;color:#1F3A5F}"
         ".part-a{color:#D2694A;font-weight:bold;margin-left:8px;text-decoration:none}"
         ".ft{text-align:center;font-size:11px;color:#6B6457;margin-top:18px;padding-top:10px;border-top:1px dotted #CDB892}"
