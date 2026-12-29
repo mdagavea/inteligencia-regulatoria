@@ -61,7 +61,7 @@
     },
     {
       "nome": "energia",
-      "ativo": false,
+      "ativo": true,
       "orgaos": [
         "Agência Nacional de Energia Elétrica",
         "ANEEL",
@@ -74,7 +74,7 @@
     },
     {
       "nome": "petroleo",
-      "ativo": false,
+      "ativo": true,
       "orgaos": [
         "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis",
         "ANP"
@@ -82,7 +82,7 @@
     },
     {
       "nome": "mineracao",
-      "ativo": false,
+      "ativo": true,
       "orgaos": [
         "Agência Nacional de Mineração",
         "ANM"
@@ -90,13 +90,16 @@
     },
     {
       "nome": "meio_ambiente",
-      "ativo": false,
+      "ativo": true,
       "orgaos": [
         "Ministério do Meio Ambiente",
         "Instituto Brasileiro do Meio Ambiente",
         "IBAMA",
         "Instituto Chico Mendes",
         "ICMBio"
+      ],
+      "excluir_termos": [
+        "Reserva Particular do Patrimônio Natural"
       ]
     }
   ]

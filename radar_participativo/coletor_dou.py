@@ -3261,7 +3261,7 @@ def _chave_orgao_dou3(hierarchy_str: str) -> str:
 
 
 def _normalizar_numero_ano_dou3(num_str: str) -> str:
-    m = re.search(r"(\d{1,5})\s*/\s*(?:([A-Z]{2,10})\s*/\s*)?(\d{4})", str(num_str or ""), re.I)
+    m = re.search(r"(?<![\d.])(\d{1,5})\s*/\s*(?:([A-Z]{2,10})\s*/\s*)?(\d{4})(?![\d-])", str(num_str or ""), re.I)
     if not m:
         return ""
     setor = f"{m.group(2).upper()}/" if m.group(2) else ""
@@ -3316,13 +3316,57 @@ def _identificar_seguimento_dou3(art_type: str, titulo: str, inicio_texto: str) 
     return None
 
 
+_NUM_EXTENSO_DIAS_DOU3 = {
+    "dez": 10, "quinze": 15, "vinte": 20, "trinta": 30, "quarenta": 40, "quarenta e cinco": 45,
+    "sessenta": 60, "setenta e cinco": 75, "noventa": 90, "cento e vinte": 120,
+}
+
+
+def _prazo_dias_da_publicacao_dou3(texto: str, data_edicao: str) -> Optional[datetime.date]:
+    """Duração da CONSULTA em dias contados da publicação, com número em algarismo ou por extenso."""
+    nums = "|".join(sorted(_NUM_EXTENSO_DIAS_DOU3, key=len, reverse=True))
+    m = re.search(
+        rf"(?:consulta\s+p[uú]blica|contribui[çc][oõ]es)[^.;]{{0,90}}?\b(?:per[ií]odo\s+de|dura[çc][aã]o\s+de|prazo\s+de|[ée]\s+de)\s+"
+        rf"(\d{{1,3}}|{nums})(?:\s*\([^)]*\))?\s+dias\s*,?\s+(?:contados?|a\s+contar)\s+(?:a\s+partir\s+)?d[ae]\s+(?:data\s+d[ae]\s+)?(?:sua\s+)?publica",
+        texto, re.I,
+    )
+    pub = _parse_data_dou(data_edicao)
+    if not m or not pub:
+        return None
+    n = m.group(1).lower()
+    fim = pub + datetime.timedelta(days=int(n) if n.isdigit() else _NUM_EXTENSO_DIAS_DOU3[n])
+    return fim + datetime.timedelta(days={5: 2, 6: 1}.get(fim.weekday(), 0))
+
+
 def _extrair_prazo_dou3(txt_completo: str, data_edicao: str) -> Tuple[str, Optional[datetime.date], str]:
+    """Prazo de contribuição; data anterior à publicação é erro do ato ou de leitura e vira 'ver ato'."""
+    txt, dt, tipo = _extrair_prazo_bruto_dou3(txt_completo, data_edicao)
+    pub = _parse_data_dou(data_edicao)
+    if dt and pub and dt < pub:
+        return "ver ato", None, "sem_data"
+    return txt, dt, tipo
+
+
+def _extrair_prazo_bruto_dou3(txt_completo: str, data_edicao: str) -> Tuple[str, Optional[datetime.date], str]:
     """
     Extrai o prazo usando as regras existentes (extrair_frase_literal_prazo_sombra +
     calcular_data_final_prazo_sombra) e datas explícitas escritas em frases de encerramento/período.
     Nunca inventa data: se não escrita nem calculável pelas regras existentes, retorna ('ver ato', None, 'sem_data').
     """
-    texto = str(txt_completo or "")
+    texto = re.sub(r"\s+", " ", str(txt_completo or ""))
+    # A seção da audiência traz a data-limite de INSCRIÇÃO, que não é o prazo de contribuição
+    texto = re.split(r"\bIII\s*[-–.]\s*DA\s+AUDI[EÊ]NCIA", texto)[0]
+    if not re.search(r"leia-se", texto, re.I):
+        dt_dias = _prazo_dias_da_publicacao_dou3(texto, data_edicao)
+        if dt_dias:
+            return dt_dias.strftime("%d/%m/%Y"), dt_dias, "calculada"
+    m_de_para = re.search(
+        r"prorroga[^.;]{0,120}?\bde\s+\d{1,2}[ºo]?\s+de\s+[a-zç]+\s+de\s+\d{4}\s+para\s+(\d{1,2}[ºo]?\s+de\s+[a-zç]+\s+de\s+\d{4})", texto, re.I,
+    )
+    if m_de_para:
+        dt_fim, tipo_p = calcular_data_final_prazo_sombra(m_de_para.group(1), data_edicao)
+        if dt_fim is not None:
+            return dt_fim.strftime("%d/%m/%Y"), dt_fim, tipo_p
     frase = extrair_frase_literal_prazo_sombra(texto)
     if frase and frase.strip().lower() != "ver ato":
         dt_fim, tipo_p = calcular_data_final_prazo_sombra(frase, data_edicao)
@@ -3369,18 +3413,18 @@ def _extrair_objeto_literal_dou3(titulo: str, txt_completo: str) -> str:
     tit_clean = _sanitizar_texto_dou3(titulo)
     if tit_clean and txt.lower().startswith(tit_clean.lower()):
         txt = txt[len(tit_clean):].strip(" -–:.")
-    # Tenta capturar trecho "Objeto: ..." quando explícito
+    # "Assunto: ..." / "Objeto: ..." declarados no ato têm prioridade
+    m_dec = re.search(r"\b(?:Assunto|Objeto)\s*:\s*(.{20,}?)(?=\s*(?:I\s*[-–.]\s*DOS\s+OBJETIVOS|Modalidade\s*:|ACESSO\s*:)|$)", txt, re.I)
+    if m_dec:
+        trecho = m_dec.group(1).strip()
+        return trecho[:320].rstrip() + ("..." if len(trecho) > 320 else "")
     # Pula o preâmbulo legal: o trecho exibido começa no verbo do ato (texto continua literal)
     m_ato = re.search(
-        r"\b(?:Submeter?\s+[àa]\s+consulta|Prorrogar\s+|Fica\s+aberta?\s+|Tornar?\s+p[uú]blic[oa]\s+|Comunica\s+que\s+|Realizar\s+)",
+        r"\b(?:Submeter?\s+[àa]\s+consulta|Prorrogar\s+|Fica\s+aberta?\s+|Tornar?\s+p[uú]blic[oa]\s+|[Cc]omunica\s+(?:que|a\s+abertura)\s+|Realizar\s+|torna\s+p[uú]blica\s+a\s+|est[áa]\s+analisando\s+a\s+proposta|convida\s+|informa\s+que\b|decidiu\s+pela\s+prorroga)",
         txt[:1500],
     )
     if m_ato:
         txt = txt[m_ato.start():]
-    m_obj = re.search(r"\bObjeto\s*:?\s*([^\n]{20,380})", txt, re.I)
-    if m_obj:
-        trecho = m_obj.group(1).strip()
-        return trecho[:320].rstrip() + ("..." if len(trecho) > 320 else "")
     return txt[:320].rstrip() + ("..." if len(txt) > 320 else "")
 
 
@@ -3414,6 +3458,8 @@ def executar_varredura_consultas_dou3(
     descartados: List[Dict[str, Any]] = []
     descartados_por_motivo: Counter = Counter()
     falhas: List[Dict[str, str]] = []
+    cancelados: List[Dict[str, Any]] = []
+    termos_excluir = [t for g in grupos for t in (g.get("excluir_termos") or [])]
 
     def _registrar_descarte(data_ed: str, h: str, art_type: str, titulo: str, url: str, motivo: str):
         descartados_por_motivo[motivo] += 1
@@ -3494,6 +3540,18 @@ def executar_varredura_consultas_dou3(
             tipo_cons, num_cons = _extrair_tipo_e_numero_consulta_dou3(art_type, titulo, inicio_texto)
             orgao_chave = _chave_orgao_dou3(h)
             chave_item = (orgao_chave, _normalizar_texto_dou3(tipo_cons), num_cons) if num_cons else None
+            if any(_normalizar_texto_dou3(t) in _normalizar_texto_dou3(txt_completo[:900]) for t in termos_excluir):
+                _registrar_descarte(d, h, art_type, titulo, url_oficial, "termo_excluido_na_configuracao")
+                continue
+            # Consulta cancelada, suspensa ou revogada sai da lista de abertas
+            if re.search(r"cancelamento|suspens[aã]o|revoga[çc][aã]o", titulo, re.I):
+                if chave_item:
+                    antigo = itens_por_chave.pop(chave_item, None)
+                    if antigo is not None:
+                        itens_ordem = [i for i in itens_ordem if i is not antigo]
+                    cancelados.append({"orgao_chave": orgao_chave, "tipo": tipo_cons, "numero": num_cons, "url": url_oficial, "titulo": titulo, "data": data_pub_br})
+                _registrar_descarte(d, h, art_type, titulo, url_oficial, "consulta_cancelada")
+                continue
             tipo_seguimento = _identificar_seguimento_dou3(art_type, titulo, inicio_texto)
             prazo_txt, data_fim_dt, tipo_prazo = _extrair_prazo_dou3(txt_completo, d)
 
@@ -3635,6 +3693,7 @@ def executar_varredura_consultas_dou3(
         "descartados": descartados,
         "descartados_por_motivo": dict(descartados_por_motivo),
         "falhas": falhas,
+        "cancelados": cancelados,
         "datas_varridas": datas,
     }
 

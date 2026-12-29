@@ -450,6 +450,11 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         falha_dou3 = bool(res_dou3.get("falhas"))
         avisos_dou3_brutos = res_dou3.get("itens") or []
         avisos_dou3, removidos_dou3 = coletor_dou.deduplicar_avisos_dou3_contra_aba1(avisos_dou3_brutos, dossies)
+        _, cancelados_aba1 = coletor_dou.deduplicar_avisos_dou3_contra_aba1(res_dou3.get("cancelados") or [], dossies)
+        ids_cancelados = {str(r["cartao_aba1_id"]) for r in cancelados_aba1}
+        if ids_cancelados:
+            dossies = [d for d in dossies if str(d.get("id") or "") not in ids_cancelados]
+            print(f"   -> Cartões retirados por cancelamento publicado no DOU: {sorted(ids_cancelados)}")
         if coletor_dou.aplicar_prorrogacoes_dou3_na_aba1(removidos_dou3, dossies, dt_ref):
             dossies.sort(key=lambda d: (d.get("status_ciclo") == "ENCERRADO_RECENTE", d.get("data_fim_iso") or "9999"))
         print(

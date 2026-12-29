@@ -1590,7 +1590,25 @@ def _renderizar_bloco_avisos_dou3(avisos_dou3: list, falha_dou3: bool = False) -
         corpo_html = '<div style="padding:14px 16px;color:#64748b;font-size:0.86rem;">Nenhum aviso nos órgãos acompanhados</div>'
     else:
         linhas = []
+        nomes_grupo = {
+            "transportes": "Transportes", "carbono": "Carbono", "seguros": "Seguros", "mercado_financeiro": "Mercado financeiro",
+            "energia": "Energia elétrica", "petroleo": "Petróleo, gás e biocombustíveis", "mineracao": "Mineração", "meio_ambiente": "Meio ambiente",
+        }
+        ordem = {g: i for i, g in enumerate(nomes_grupo)}
+        itens = sorted(itens, key=lambda a: ordem.get(a.get("grupo"), 99))  # estável: mantém os mais recentes primeiro
+        grupo_atual = None
         for av in itens:
+            if av.get("grupo") != grupo_atual:
+                if grupo_atual is not None:
+                    linhas.append("</details>")
+                grupo_atual = av.get("grupo")
+                qtd_g = sum(1 for a in itens if a.get("grupo") == grupo_atual)
+                aberto = " open" if ordem.get(grupo_atual, 99) < 4 else ""
+                linhas.append(
+                    f'<details class="dou3-grupo"{aberto} style="border-top:1px solid #cbd5e1;">'
+                    f'<summary style="padding:10px 16px;cursor:pointer;font-weight:700;font-size:0.86rem;color:#0f172a;background:#f1f5f9;">'
+                    f'{_esc(nomes_grupo.get(grupo_atual, grupo_atual))} ({qtd_g})</summary>'
+                )
             orgao = _esc(av.get("orgao") or "")
             tipo_num = _esc(av.get("tipo_numero") or av.get("titulo") or "")
             obj = _esc(av.get("objeto_literal") or "")
@@ -1642,6 +1660,7 @@ def _renderizar_bloco_avisos_dou3(avisos_dou3: list, falha_dou3: bool = False) -
               <a href="{url}" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-size:0.8rem;font-weight:700;text-decoration:none;">📜 Abrir ato oficial no DOU ↗</a>
             </div>
           </div>""")
+        linhas.append("</details>")
         corpo_html = "".join(linhas)
 
     return f"""
