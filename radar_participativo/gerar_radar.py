@@ -408,6 +408,10 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
 
     try:
         cards_dou = coletor_dou.obter_cards_dou_por_aba(usar_cache_se_disponivel=True) or {}
+        # A-120: inclui as edições extras que não puderam ser lidas
+        for f_dou in coletor_dou.obter_falhas_leitura_dou():
+            if f_dou not in falhas_dou:
+                falhas_dou.append(f_dou)
         if cards_dou.get("participativo"):
             urls_bp = {}
             for d_bp in dossies:

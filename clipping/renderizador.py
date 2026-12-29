@@ -1729,6 +1729,12 @@ def render_secao_atos_do_dia(atos_do_dia):
             f'background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ {_esc_html_ato(AVISO_FONTE_PDF_DOU)}</div>'
         )
 
+    if disponivel and atos_do_dia.get("aviso_parcial"):
+        aviso_pdf_html += (
+            f'<div class="empty-note" style="padding:10px 14px;margin-bottom:12px;color:#8A5A12;'
+            f'background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ {_esc_html_ato(atos_do_dia["aviso_parcial"])}</div>'
+        )
+
     if not disponivel:
         aviso_txt = _esc_html_ato(atos_do_dia.get("aviso") or "Diário Oficial indisponível hoje.")
         corpo = f'<div class="empty-note" style="padding:12px 16px;color:#8A5A12;background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ {aviso_txt}</div>'
@@ -1840,6 +1846,10 @@ def render_secao_atos_do_dia_email(atos_do_dia, incluir_ementa=True):
     if disponivel and (atos_do_dia.get("fonte") or "").strip().lower() == "pdf":
         aviso_pdf_email = (
             f'<div style="font-size:12.5px;color:#8A5A12;margin-bottom:8px;">⚠️ {_esc_html_ato(AVISO_FONTE_PDF_DOU)}</div>'
+        )
+    if disponivel and atos_do_dia.get("aviso_parcial"):
+        aviso_pdf_email += (
+            f'<div style="font-size:12.5px;color:#8A5A12;margin-bottom:8px;">⚠️ {_esc_html_ato(atos_do_dia["aviso_parcial"])}</div>'
         )
     if not disponivel:
         aviso_txt = _esc_html_ato(atos_do_dia.get("aviso") or "Diário Oficial indisponível hoje.")

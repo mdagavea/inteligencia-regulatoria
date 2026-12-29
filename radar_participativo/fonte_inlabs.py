@@ -16,6 +16,7 @@ import html as html_lib
 import io
 import os
 import re
+import time
 import zipfile
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Tuple
@@ -106,6 +107,46 @@ def entrar_inlabs(sessao: requests.Session, timeout: int = 60) -> str:
     return cookie
 
 
+# O INLABS aceita uma sessão por conta: um novo login (outra máquina ou outro robô) derruba o anterior,
+# e o download passa a devolver a tela de login com HTTP 200 (A-120, 29/12/2026).
+PAUSAS_SESSAO_ENCERRADA_S = (5, 15)
+
+
+def classificar_resposta_nao_zip(texto: str) -> str:
+    """Diz o que o INLABS devolveu no lugar do ZIP: sessão encerrada, arquivo inexistente, dia sem pasta ou desconhecido."""
+    if "logar.php" in texto and "password" in texto:
+        return "sessao_encerrada"
+    if "Request Rejected" in texto:
+        return "arquivo_inexistente"  # resposta do site para arquivo que não está na pasta do dia
+    if "INLABS" in texto and "Modificado" in texto:
+        return "dia_sem_pasta"
+    return "resposta_inesperada"
+
+
+def listar_arquivos_do_dia_inlabs(sessao: requests.Session, cookie: str, data_iso: str, timeout: int = 30) -> Optional[List[str]]:
+    """Lista os arquivos da pasta do dia no INLABS. None = não foi possível ler a lista."""
+    try:
+        resp = sessao.get(
+            f"{URL_DOWNLOAD}{data_iso}",
+            headers={"Cookie": "inlabs_session_cookie=" + cookie, "origem": CABECALHO_ORIGEM},
+            timeout=timeout,
+        )
+    except Exception:
+        return None
+    if resp.status_code != 200 or classificar_resposta_nao_zip(resp.text) != "dia_sem_pasta":
+        return None
+    marcas = (data_iso, data_iso.replace("-", "_"))
+    return sorted({n for n in re.findall(r"dl=([\w.-]+)", resp.text) if n.startswith(marcas)})
+
+
+def _pdfs_extras_da_secao(arquivos: Optional[List[str]], sec_upper: str) -> List[str]:
+    """PDFs de edição extra da seção (ex.: DO1E -> '..._ASSINADO_do1_extra_D.pdf')."""
+    if not arquivos or not sec_upper.endswith("E"):
+        return []
+    trecho = f"_{sec_upper[:-1].lower()}_extra_"
+    return [a for a in arquivos if trecho in a and a.endswith(".pdf")]
+
+
 def baixar_zip_inlabs(
     sessao: requests.Session,
     cookie: str,
@@ -133,7 +174,8 @@ def baixar_zip_inlabs(
     if resp.status_code != 200:
         return None, f"HTTP {resp.status_code}"
     if not resp.content or not resp.content.startswith(b"PK"):
-        return None, f"resposta_nao_zip ({len(resp.content)} bytes)"
+        tipo = classificar_resposta_nao_zip(resp.content[:200_000].decode("utf-8", errors="replace"))
+        return None, f"{tipo} ({len(resp.content)} bytes)"
     return resp.content, "ok"
 
 
@@ -327,19 +369,39 @@ def coletar_secao_inlabs(
         }
 
     conteudo_zip, status_dl = baixar_zip_inlabs(s, ck, data_iso, secao=sec_upper, timeout=timeout_download)
+    if cookie is None:
+        for pausa in PAUSAS_SESSAO_ENCERRADA_S:
+            if conteudo_zip or not status_dl.startswith("sessao_encerrada"):
+                break
+            time.sleep(pausa)
+            try:
+                s = requests.Session() if sessao is None else sessao
+                ck = entrar_inlabs(s, timeout=timeout_login)
+            except (CredencialInlabsAusente, ErroLoginInlabs):
+                continue
+            conteudo_zip, status_dl = baixar_zip_inlabs(s, ck, data_iso, secao=sec_upper, timeout=timeout_download)
+
+    pdfs_sem_xml: List[str] = []
     if not conteudo_zip:
-        if status_dl.startswith("HTTP 401") or status_dl.startswith("HTTP 403"):
+        if status_dl.startswith(("HTTP 401", "HTTP 403", "sessao_encerrada")):
             tipo_falha = "acesso"
-        elif status_dl.startswith("HTTP 404") or status_dl.startswith("resposta_nao_zip"):
+        elif status_dl.startswith(("HTTP 404", "arquivo_inexistente", "dia_sem_pasta")):
             tipo_falha = "edicao_ausente"
         else:
             tipo_falha = "outro"
+        if sec_upper.endswith("E") and status_dl.startswith("arquivo_inexistente"):
+            # Só a lista do dia prova que a edição extra não existe; ela também revela a que saiu só em PDF
+            arquivos = listar_arquivos_do_dia_inlabs(s, ck, data_iso)
+            if arquivos is None or f"{data_iso}-{sec_upper}.zip" in arquivos:
+                tipo_falha = "outro"
+            pdfs_sem_xml = _pdfs_extras_da_secao(arquivos, sec_upper)
         return {
             "sucesso": False,
             "fonte": "inlabs",
             "credencial_ausente": False,
             "tipo_falha": tipo_falha,
             "erro": f"INLABS {data_iso} {sec_upper}: {status_dl}",
+            "pdfs_sem_xml": pdfs_sem_xml,
             "itens": [],
             "arquivos_xml": 0,
             "continuacoes_juntadas": 0,
@@ -359,8 +421,12 @@ def coletar_secao_inlabs(
             "continuacoes_juntadas": 0,
         }
 
+    if sec_upper.endswith("E") and not lido["itens"]:
+        pdfs_sem_xml = _pdfs_extras_da_secao(listar_arquivos_do_dia_inlabs(s, ck, data_iso), sec_upper)
+
     return {
         "sucesso": True,
+        "pdfs_sem_xml": pdfs_sem_xml,
         "fonte": "inlabs",
         "credencial_ausente": False,
         "tipo_falha": None,

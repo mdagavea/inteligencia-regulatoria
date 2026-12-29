@@ -526,6 +526,8 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
                     "atos": len(atos_do_dia.get("atos", [])),
                     "tentativas": atos_do_dia.get("tentativas", 0),
                     "tempos_tentativas": atos_do_dia.get("tempos_tentativas", []),
+                    "secoes_lidas": atos_do_dia.get("secoes_lidas", []),
+                    "secoes_nao_lidas": atos_do_dia.get("secoes_nao_lidas", []),
                     "atos_vespera": info_vespera,
                 },
             )

@@ -368,9 +368,9 @@ def _baixar_indice_leiturajornal(data_str: str, secao_lower: str, max_tentativas
 
 def _classificar_tipo_falha_texto(msg: Any) -> str:
     txt = str(msg or "").lower()
-    if any(k in txt for k in ("404", "resposta_nao_zip", "ainda não publicada", "jsonarray vazio")):
+    if any(k in txt for k in ("404", "arquivo_inexistente", "dia_sem_pasta", "ainda não publicada", "jsonarray vazio")):
         return "edicao_ausente"
-    if any(k in txt for k in ("401", "403", "login recusado", "falha de rede no login", "#01")):
+    if any(k in txt for k in ("401", "403", "sessao_encerrada", "login recusado", "falha de rede no login", "#01")):
         return "acesso"
     return "outro"
 
@@ -380,6 +380,26 @@ def _resumir_erro_curto(msg: Any, limite: int = 140) -> str:
     if len(txt) <= limite:
         return txt or "falha"
     return txt[: limite - 1].rstrip() + "…"
+
+
+def _cache_edicao_extra_vigente(dados: Dict[str, Any], data_str: str, arq_cache: Path) -> bool:
+    """
+    A edição extra cresce ao longo do dia (A, B, C...): o cache só é definitivo se lido depois do dia da edição.
+    Leitura feita há menos de 30 minutos vale, para não repetir o download na mesma rodada.
+    """
+    try:
+        lido = dados.get("lido_em")
+        quando = datetime.datetime.fromisoformat(lido) if lido else datetime.datetime.fromtimestamp(arq_cache.stat().st_mtime)
+        dia = datetime.datetime.strptime(data_str, "%d-%m-%Y").date()
+    except Exception:
+        return False
+    if quando.date() > dia or (datetime.datetime.now() - quando) < datetime.timedelta(minutes=30):
+        return True
+    try:
+        falha = datetime.datetime.fromisoformat(dados["ultima_falha_em"])
+        return (datetime.datetime.now() - falha) < datetime.timedelta(minutes=30)
+    except Exception:
+        return False
 
 
 def baixar_ou_carregar_indice_dou(
@@ -399,7 +419,14 @@ def baixar_ou_carregar_indice_dou(
         try:
             dados = json.loads(arq_cache.read_text(encoding="utf-8"))
             if isinstance(dados, dict) and "itens" in dados:
-                if dados.get("sucesso") is True:
+                eh_extra = secao_lower.endswith("e")
+                vigente = not eh_extra or _cache_edicao_extra_vigente(dados, data_str, arq_cache)
+                if eh_extra and vigente and dados.get("sucesso") is False and dados.get("tipo_falha") == "edicao_ausente":
+                    # Dia já encerrado e confirmado sem edição extra: não consulta de novo
+                    dados["de_cache"] = True
+                    dados["_medicao_fontes"] = {"de_cache": True}
+                    return dados
+                if dados.get("sucesso") is True and vigente:
                     dados["de_cache"] = True
                     dados.setdefault("fonte", "leiturajornal")
                     dados["_medicao_fontes"] = {"de_cache": True}
@@ -423,6 +450,7 @@ def baixar_ou_carregar_indice_dou(
     erros_fontes: List[str] = []
     tipos_falha: List[str] = []
     credencial_ausente = False
+    pdfs_sem_xml: List[str] = []
     t0_fontes = time.monotonic()
     medicao_fontes: Dict[str, Any] = {
         "de_cache": False,
@@ -464,11 +492,14 @@ def baixar_ou_carregar_indice_dou(
                     "itens": res_inlabs.get("itens", []),
                     "typeNormDay": {},
                     "arquivos_xml": res_inlabs.get("arquivos_xml", 0),
+                    "pdfs_sem_xml": res_inlabs.get("pdfs_sem_xml") or [],
+                    "lido_em": datetime.datetime.now().isoformat(timespec="seconds"),
                     "continuacoes_juntadas": res_inlabs.get("continuacoes_juntadas", 0),
                 }
                 arq_cache.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
                 resultado["_medicao_fontes"] = medicao_fontes
                 return resultado
+            pdfs_sem_xml = res_inlabs.get("pdfs_sem_xml") or []
             if res_inlabs.get("credencial_ausente"):
                 credencial_ausente = True
             tf_inl = res_inlabs.get("tipo_falha") or _classificar_tipo_falha_texto(res_inlabs.get("erro"))
@@ -576,9 +607,25 @@ def baixar_ou_carregar_indice_dou(
         "tipo_falha": tipo_falha_resumo,
         "tentativas": max_tentativas,
         "erro": " | ".join(erros_fontes) if erros_fontes else "Nenhuma fonte do DOU disponível",
+        "pdfs_sem_xml": pdfs_sem_xml,
+        "lido_em": datetime.datetime.now().isoformat(timespec="seconds"),
         "itens": [],
         "typeNormDay": {},
     }
+    if secao_lower.endswith("e") and arq_cache.exists():
+        # A-120: nova leitura da edição extra falhou; mantém a última leitura boa, marcada como desatualizada
+        try:
+            anterior = json.loads(arq_cache.read_text(encoding="utf-8"))
+        except Exception:
+            anterior = {}
+        if isinstance(anterior, dict) and anterior.get("sucesso") is True and anterior.get("itens"):
+            anterior["leitura_desatualizada"] = True
+            anterior["ultima_falha_em"] = datetime.datetime.now().isoformat(timespec="seconds")
+            anterior["erro_ultima_leitura"] = resultado["erro"]
+            arq_cache.write_text(json.dumps(anterior, ensure_ascii=False, indent=2), encoding="utf-8")
+            anterior["falha_acesso"] = falha_acesso
+            anterior["_medicao_fontes"] = medicao_fontes
+            return anterior
     arq_cache.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
     resultado["_medicao_fontes"] = medicao_fontes
     return resultado
@@ -806,6 +853,37 @@ def _listar_datas_janela_dou(dias_corridos: int = 30, data_ref: Optional[datetim
     return datas
 
 
+# Decisão de Marcos (29/12/2026): SUSEP e CNSP no filtro do Diário. Só atos normativos; portarias de rotina
+# (autorizações, credenciamentos) e regras internas de gestão da autarquia ficam fora.
+_RE_SEGUROS_ORGAO = re.compile(r"superintend[eê]ncia de seguros privados|conselho nacional de seguros privados", re.I)
+_RE_SEGUROS_TIPO = re.compile(r"^\s*(resolu[cç][aã]o|circular|instru[cç][aã]o normativa)", re.I)
+_RE_SEGUROS_INTERNO = re.compile(
+    r"servidores da superintend[eê]ncia|presta[cç][aã]o de contas da superintend[eê]ncia|programa de gest[aã]o e desempenho", re.I
+)
+# Mudar este valor refaz a seleção dos dias já guardados em filtrado_abas_*.json
+VERSAO_FILTRO_ABAS = "2026-12-29_susep_cnsp_ementa"
+
+
+def _eh_normativo_seguros(hierarquia: str, tipo: str, titulo: str, texto: str) -> bool:
+    """Resolução, circular ou instrução normativa da SUSEP ou do CNSP que não trate de gestão interna."""
+    return bool(
+        _RE_SEGUROS_ORGAO.search(hierarquia or "")
+        and (_RE_SEGUROS_TIPO.search(tipo or "") or _RE_SEGUROS_TIPO.search(titulo or ""))
+        and not _RE_SEGUROS_INTERNO.search((texto or "")[:600])
+    )
+
+
+def _ementa_seguros(titulo: str, texto: str) -> str:
+    """Ementa literal: o trecho entre o título e a autoridade que edita o ato. Vazio se não houver."""
+    t = " ".join((texto or "").split())
+    tit = " ".join((titulo or "").split())
+    if t.lower().startswith(tit.lower()):
+        t = t[len(tit):].strip()
+    m = re.search(r"\b[OA] (?:SUPERINTENDENTE|SUPERINTEND[ÊE]NCIA|CONSELHO|PRESIDENTE)\b", t)
+    ementa = t[: m.start()].strip() if m else ""
+    return ementa if 15 <= len(ementa) <= 900 else ""
+
+
 def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = None) -> Dict[str, Any]:
     if datas is None:
         datas = _listar_datas_janela_dou(dias_corridos=30)
@@ -915,6 +993,9 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
                 for tema, rgx in REGEX_TEMAS.items():
                     if rgx.search(texto_busca) or (tema == "CMN" and rgx.search(h)):
                         temas_casados.append(tema)
+                eh_seguros = _eh_normativo_seguros(h, tipo, titulo, content)
+                if eh_seguros:
+                    temas_casados.append("SUSEP/CNSP")
 
                 if not temas_casados:
                     continue
@@ -934,7 +1015,7 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
 
                 # Trava 2: Tipo de ato rotineiro / operacional
                 tipo_lower = tipo.lower()
-                tipo_valido = any(tv in tipo_lower for tv in TIPOS_VALIDOS_TEMATICOS)
+                tipo_valido = eh_seguros or any(tv in tipo_lower for tv in TIPOS_VALIDOS_TEMATICOS)
                 if not tipo_valido or "comunicado" in tipo_lower:
                     atos_descartados.append({
                         "data": d,
@@ -1016,6 +1097,9 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
                 for tema, rgx in REGEX_TEMAS.items():
                     if rgx.search(texto_objeto_busca) or (tema == "CMN" and rgx.search(h)):
                         temas_objeto.append(tema)
+                if eh_seguros:
+                    temas_objeto = ["SUSEP/CNSP"]
+                    objeto_literal = _ementa_seguros(titulo, txt_completo) or objeto_literal
 
                 if not temas_objeto:
                     atos_descartados.append({
@@ -1063,6 +1147,44 @@ def executar_coleta_e_filtragem(datas: List[str] = None, secoes: List[str] = Non
     }
 
 
+def _coletar_edicoes_extras_janela(janela_dias: int = 30, data_ref: Optional[datetime.date] = None) -> Dict[str, Any]:
+    """
+    A-120: atos das edições extras (DO1E) de todos os dias corridos da janela, inclusive fim de semana e feriado.
+    Dia sem edição extra é normal; dia que não pôde ser lido vai para ULTIMAS_FALHAS_LEITURA_DOU.
+    """
+    ref = data_ref or datetime.date.today()
+    aprovados: List[Dict[str, Any]] = []
+    acordaos: List[Dict[str, Any]] = []
+    lidas = 0
+    sem_acesso = False
+    for delta in range(janela_dias + 1):
+        d = (ref - datetime.timedelta(days=delta)).strftime("%d-%m-%Y")
+        if sem_acesso and not _cache_dou_valido(d, "do1e"):
+            continue
+        res = _obter_indice_secao_opcional_inlabs(d, "do1e")
+        if res.get("pdfs_sem_xml"):
+            print(f"   [Aviso DOU] {d}: edição extra só em PDF, não lida: {', '.join(res['pdfs_sem_xml'])}")
+        if not res.get("sucesso"):
+            if res.get("tipo_falha") != "edicao_ausente":
+                print(f"   [Aviso DOU] {d} (DO1E): {res.get('erro')}")
+                ULTIMAS_FALHAS_LEITURA_DOU.append({"data": d, "secao": "edição extra", "erro": "indisponível"})
+                if res.get("falha_acesso") or res.get("credencial_ausente"):
+                    print("   [Aviso DOU] Sem acesso ao INLABS: das demais edições extras, só as já guardadas.")
+                    sem_acesso = True
+            continue
+        lidas += 1
+        if res.get("leitura_desatualizada"):
+            print(f"   [Aviso DOU] {d}: edição extra não atualizada; vale a leitura anterior.")
+            ULTIMAS_FALHAS_LEITURA_DOU.append({"data": d, "secao": "edição extra", "erro": "leitura incompleta"})
+            sem_acesso = sem_acesso or bool(res.get("falha_acesso"))
+        if res.get("itens"):
+            filtrado = executar_coleta_e_filtragem(datas=[d], secoes=["do1e"])
+            aprovados.extend(filtrado.get("atos_aprovados", []))
+            acordaos.extend(filtrado.get("acordaos_antaq_avaliados", []))
+    print(f"   -> Edições extras do DOU lidas: {lidas}; atos aprovados: {len(aprovados)}.")
+    return {"atos_aprovados": aprovados, "acordaos_antaq_avaliados": acordaos}
+
+
 def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: int = 30) -> Dict[str, list]:
     """
     Decisões 40 e 41 (28/11/2026, A-067):
@@ -1089,6 +1211,8 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
         if usar_cache_se_disponivel and arq_filt.exists():
             try:
                 dados_dia = json.loads(arq_filt.read_text(encoding="utf-8"))
+                if dados_dia.get("versao_filtro") != VERSAO_FILTRO_ABAS and _cache_dou_valido(data_d, "do1"):
+                    dados_dia = None  # critério mudou: refaz a partir do Diário guardado
             except Exception:
                 dados_dia = None
 
@@ -1110,6 +1234,7 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
                 try:
                     arq_filt.write_text(json.dumps({
                         "data": data_d,
+                        "versao_filtro": VERSAO_FILTRO_ABAS,
                         "atos_aprovados": dados_dia.get("atos_aprovados", []),
                         "acordaos_antaq_avaliados": dados_dia.get("acordaos_antaq_avaliados", []),
                     }, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1127,6 +1252,25 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
             if u not in urls_acordaos_vistos:
                 urls_acordaos_vistos.add(u)
                 acordaos_antaq.append(ac)
+
+    # A-120: edições extras, sem repetir ato já visto na edição ordinária
+    extras = _coletar_edicoes_extras_janela(janela_dias)
+    def _chave_ato(a):
+        tit = _normalizar_titulo_dedup(a.get("titulo"))
+        # Título sem número ("Retificação", "Despacho") não identifica o ato: usa também o endereço
+        return (tit, a.get("orgao"), "" if re.search(r"\d", tit) else a.get("url"))
+
+    titulos_vistos = {_chave_ato(a) for a in atos_aprovados}
+    for ato in extras["atos_aprovados"]:
+        chave = _chave_ato(ato)
+        if chave not in titulos_vistos:
+            titulos_vistos.add(chave)
+            atos_aprovados.append(ato)
+    numeros_vistos = {_normalizar_titulo_dedup(a.get("numero")) for a in acordaos_antaq}
+    for ac in extras["acordaos_antaq_avaliados"]:
+        if _normalizar_titulo_dedup(ac.get("numero")) not in numeros_vistos:
+            acordaos_antaq.append(ac)
+    atos_aprovados.sort(key=lambda a: _parse_data_dou(a.get("data", "")) or datetime.date.min, reverse=True)
 
     cards_distribuidos = {
         "participativo": [],
@@ -1187,11 +1331,15 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
             })
 
         # B. Aba SFN (CMN, FMM, Fundos Garantidores, Debêntures Incentivadas)
-        elif "CMN" in temas or "FMM" in temas or "fundos garantidores" in temas or "debêntures" in temas:
+        elif "SUSEP/CNSP" in temas or "CMN" in temas or "FMM" in temas or "fundos garantidores" in temas or "debêntures" in temas:
             partes_orgao = [p.strip() for p in orgao.split("/") if p.strip()]
             nome_entidade = partes_orgao[0] if partes_orgao else orgao
             sigla_orgao = partes_orgao[1] if len(partes_orgao) > 1 else partes_orgao[0]
-            if "CMN" in temas:
+            if "SUSEP/CNSP" in temas:
+                eh_cnsp = bool(re.search(r"\bCNSP\b", titulo, re.I))
+                sigla_orgao = "CNSP" if eh_cnsp else "SUSEP"
+                nome_entidade = "Conselho Nacional de Seguros Privados" if eh_cnsp else "Superintendência de Seguros Privados"
+            elif "CMN" in temas:
                 sigla_orgao = "CMN"
                 nome_entidade = "Conselho Monetário Nacional"
             elif "FMM" in temas:
@@ -1608,8 +1756,12 @@ def executar_varredura_consultas_modo_sombra(datas: List[str] = None, gravar_acu
     """
     ULTIMAS_FALHAS_LEITURA_DOU.clear()
 
+    datas_extra: List[str] = []
     if datas is None:
         datas = listar_datas_pendentes_dou(secao="do1")
+        hoje_ref = datetime.date.today()
+        # A-120: edições extras de hoje e dos 4 dias corridos anteriores (cobre fim de semana)
+        datas_extra = [(hoje_ref - datetime.timedelta(days=n)).strftime("%d-%m-%Y") for n in range(4, -1, -1)]
     else:
         datas = list(dict.fromkeys(datas))
 
@@ -1636,8 +1788,10 @@ def executar_varredura_consultas_modo_sombra(datas: List[str] = None, gravar_acu
     retificacoes_sem_candidato = []
     descartados_ppb = []
 
-    for d in datas:
-        res = baixar_ou_carregar_indice_dou(d, "do1")
+    for d, sec in [(x, "do1") for x in datas] + [(x, "do1e") for x in datas_extra]:
+        res = baixar_ou_carregar_indice_dou(d, "do1") if sec == "do1" else _obter_indice_secao_opcional_inlabs(d, "do1e")
+        if not res.get("sucesso") and sec == "do1e":
+            continue  # falha da edição extra é registrada em _coletar_edicoes_extras_janela
         if not res.get("sucesso"):
             erro_msg = res.get("erro") or "Falha desconhecida ao ler o DOU"
             ULTIMAS_FALHAS_LEITURA_DOU.append({
@@ -2844,7 +2998,7 @@ def coletar_atos_do_dia(
     if sec_lower in ("do1e", "do3"):
         res_opc = _obter_indice_secao_opcional_inlabs(data_str, sec_lower)
         if not res_opc.get("sucesso"):
-            if sec_lower == "do1e":
+            if sec_lower == "do1e" and res_opc.get("tipo_falha") == "edicao_ausente":
                 return {
                     "disponivel": True,
                     "edicao_extra_inexistente": True,
@@ -3027,6 +3181,9 @@ def coletar_atos_do_dia(
     total_varridos = len(itens)
     secoes_lidas = [f"DO1 {data_str}"]
 
+    # A-120: seções que existem ou podem existir e não puderam ser lidas (nunca confundir com dia sem edição)
+    secoes_nao_lidas: List[Dict[str, str]] = []
+
     # A-077 Regra 1: Edição extra (DO1E) da véspera, dias sem edição do clipping e hoje
     if incluir_edicao_extra:
         datas_extra = (
@@ -3038,7 +3195,12 @@ def coletar_atos_do_dia(
             res_ex = _obter_indice_secao_opcional_inlabs(d_extra, "do1e")
             if not res_ex.get("sucesso"):
                 # Edição extra inexistente é situação normal: não gera erro nem aviso
+                if res_ex.get("tipo_falha") != "edicao_ausente":
+                    secoes_nao_lidas.append({"secao": "DO1E", "data": d_extra, "erro": str(res_ex.get("erro") or "")})
+                    print(f"   [Aviso DOU] Edição extra de {d_extra} não lida: {res_ex.get('erro')}", flush=True)
                 continue
+            if res_ex.get("leitura_desatualizada"):
+                secoes_nao_lidas.append({"secao": "DO1E", "data": d_extra, "erro": str(res_ex.get("erro_ultima_leitura") or "")})
             itens_ex = res_ex.get("itens") or []
             total_varridos += len(itens_ex)
             secoes_lidas.append(f"DO1E {d_extra}")
@@ -3077,6 +3239,18 @@ def coletar_atos_do_dia(
             )
             atos.extend(atos_s3)
             descartados.update(desc_s3)
+        elif res_s3.get("tipo_falha") != "edicao_ausente":
+            secoes_nao_lidas.append({"secao": "DO3", "data": data_str, "erro": str(res_s3.get("erro") or "")})
+            print(f"   [Aviso DOU] Seção 3 de {data_str} não lida: {res_s3.get('erro')}", flush=True)
+
+    partes_aviso = []
+    if any(x["secao"] == "DO1E" for x in secoes_nao_lidas):
+        partes_aviso.append("Edição extra")
+    if any(x["secao"] == "DO3" for x in secoes_nao_lidas):
+        partes_aviso.append("Seção 3")
+    aviso_parcial = ""
+    if partes_aviso:
+        aviso_parcial = " e ".join(partes_aviso) + (" indisponíveis" if len(partes_aviso) > 1 else " indisponível")
 
     descartados_fmt = {f"{org} | {mot}": qtd for (org, mot), qtd in sorted(descartados.items())}
     return {
@@ -3091,6 +3265,8 @@ def coletar_atos_do_dia(
         "tentativas": tentativas_feitas,
         "tempos_tentativas": tempos_tentativas,
         "secoes_lidas": secoes_lidas,
+        "secoes_nao_lidas": secoes_nao_lidas,
+        "aviso_parcial": aviso_parcial,
         "atos": atos,
         "descartados_por_orgao_motivo": descartados_fmt,
         "total_varridos": total_varridos,
