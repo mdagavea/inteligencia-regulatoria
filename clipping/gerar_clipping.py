@@ -450,7 +450,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     orcamento_f3 = _restante_s() - _RESERVA_PUBLICACAO_S
     if orcamento_f3 <= 0:
         processos_48h = []
-        aviso_participativo = f"Brasil Participativo indisponível às {_agora_brt().strftime('%H:%M')} (cortado pelo teto da edição)"
+        aviso_participativo = "Brasil Participativo indisponível"
         print(f"   [Aviso Participativo] {aviso_participativo}", flush=True)
         _finalizar_fase(reg_f3, t0_f3, situacao="cortado", detalhe={"processos_48h": 0, "aviso": aviso_participativo})
     else:
@@ -472,9 +472,8 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
                 pass
             _finalizar_fase(reg_f3, t0_f3, situacao="ok", detalhe={"processos_48h": len(processos_48h)})
         else:
-            motivo_f3 = "tempo-limite" if st_f3 == "tempo_limite" else "erro"
             processos_48h = []
-            aviso_participativo = f"Brasil Participativo indisponível às {_agora_brt().strftime('%H:%M')} ({motivo_f3})"
+            aviso_participativo = "Brasil Participativo indisponível"
             print(f"   [Aviso Participativo] {aviso_participativo}" + (f": {err_f3}" if err_f3 else ""), flush=True)
             _finalizar_fase(reg_f3, t0_f3, situacao=st_f3, detalhe={"processos_48h": 0, "aviso": aviso_participativo})
 
@@ -483,7 +482,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     orcamento_f35 = _restante_s() - _RESERVA_PUBLICACAO_S
     hoje_dou_f35 = coletor.datetime.now().strftime("%d-%m-%Y")
     if orcamento_f35 <= 0:
-        aviso_dou = f"Diário Oficial indisponível às {_agora_brt().strftime('%H:%M')} (cortado pelo teto da edição)"
+        aviso_dou = "Diário Oficial indisponível"
         atos_do_dia = {
             "disponivel": False,
             "data": hoje_dou_f35,
@@ -532,7 +531,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
             )
         else:
             motivo_f35 = "tempo-limite" if st_f35 == "tempo_limite" else "erro"
-            aviso_dou = f"Diário Oficial indisponível às {_agora_brt().strftime('%H:%M')} ({motivo_f35})"
+            aviso_dou = "Diário Oficial indisponível"
             atos_do_dia = {
                 "disponivel": False,
                 "data": hoje_dou_f35,
@@ -548,7 +547,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     print(f"\n[{hora_f36}] [3.6/5] Coletando movimentação legislativa no Congresso (Câmara e Senado, sem IA)...", flush=True)
     orcamento_f36 = _restante_s() - _RESERVA_PUBLICACAO_S
     if orcamento_f36 <= 0:
-        aviso_cong = f"Congresso indisponível às {_agora_brt().strftime('%H:%M')} (cortado pelo teto da edição)"
+        aviso_cong = "Congresso indisponível"
         congresso = {
             "disponivel": False,
             "parcial": False,
@@ -590,8 +589,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
                 },
             )
         else:
-            motivo_f36 = "tempo-limite" if st_f36 == "tempo_limite" else "erro"
-            aviso_cong = f"Congresso indisponível às {_agora_brt().strftime('%H:%M')} ({motivo_f36})"
+            aviso_cong = "Congresso indisponível"
             congresso = {
                 "disponivel": False,
                 "parcial": False,
@@ -608,7 +606,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
     print(f"\n[{hora_f37}] [3.7/5] Coletando Agenda dos próximos 7 dias (STF, TCU, Congresso, Executivo e DOU, sem IA)...", flush=True)
     orcamento_f37 = _restante_s() - _RESERVA_PUBLICACAO_S
     if orcamento_f37 <= 0:
-        aviso_ag = f"Agenda indisponível às {_agora_brt().strftime('%H:%M')} (cortado pelo teto da edição)"
+        aviso_ag = "Agenda indisponível"
         agenda = {
             "disponivel": False,
             "parcial": False,
@@ -663,8 +661,7 @@ def executar_fluxo(abrir_navegador=True, destinatarios_override=None, skip_if_ex
                 },
             )
         else:
-            motivo_f37 = "tempo-limite" if st_f37 == "tempo_limite" else "erro"
-            aviso_ag = f"Agenda indisponível às {_agora_brt().strftime('%H:%M')} ({motivo_f37})"
+            aviso_ag = "Agenda indisponível"
             agenda = {
                 "disponivel": False,
                 "parcial": False,

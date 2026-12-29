@@ -58,6 +58,25 @@ def _verificar_prazo(prazo_monotonic: float | None, contexto: str = "casa") -> f
     return restante
 
 
+def _hora_brt() -> str:
+    """Retorna a hora atual de Brasília no formato HH:MM."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%H:%M")
+    except Exception:
+        return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%H:%M")
+
+
+def aviso_indisponivel(nomes: "list[str]") -> str:
+    """Aviso curto ao leitor (Marcos, 29/12/2026): 'Senado indisponível' ou 'Senado e STF indisponíveis'."""
+    unicos = list(dict.fromkeys(n for n in nomes if n))
+    if not unicos:
+        return ""
+    if len(unicos) == 1:
+        return f"{unicos[0]} indisponível"
+    return f"{', '.join(unicos[:-1])} e {unicos[-1]} indisponíveis"
+
+
 def normalizar_texto(texto: str) -> str:
     s = unicodedata.normalize("NFD", str(texto or "").lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
@@ -1785,8 +1804,8 @@ def coletar_congresso_do_dia(
     sess = _criar_sessao()
     descartados: Counter = Counter()
     status_fontes = {
-        "camara": {"ok": True, "erro": ""},
-        "senado": {"ok": True, "erro": ""},
+        "camara": {"ok": True, "erro": "", "erro_tecnico": ""},
+        "senado": {"ok": True, "erro": "", "erro_tecnico": ""},
     }
     res_cam = {"novas": [], "tramitacao": [], "requerimentos": []}
     res_sen = {"novas": [], "tramitacao": [], "requerimentos": []}
@@ -1797,11 +1816,28 @@ def coletar_congresso_do_dia(
             sess, data_inicio, data_fim, cfg, ids_semente_cam, ids_cam, descartados,
             prazo_monotonic=prazo_cam,
         )
-    except OrcamentoCasaExcedido:
+    except OrcamentoCasaExcedido as e:
         # A-115: texto ao leitor aprovado por Marcos em 28/12/2026
-        status_fontes["camara"] = {"ok": False, "erro": f"não respondeu em {float(orcamento_casa_s):g} s"}
+        erro_tec = str(e)
+        aviso_cam = f"Câmara indisponível (não respondeu em {float(orcamento_casa_s):g} s)"
+        status_fontes["camara"] = {
+            "ok": False,
+            "erro": f"não respondeu em {float(orcamento_casa_s):g} s",
+            "erro_tecnico": erro_tec,
+            "aviso": aviso_cam,
+        }
+        print(f"   [LEGISLATIVO] Falha técnica Câmara: {erro_tec}", flush=True)
     except Exception as e:
-        status_fontes["camara"] = {"ok": False, "erro": str(e)}
+        hora_brt = _hora_brt()
+        erro_tec = str(e)
+        aviso_cam = f"Câmara indisponível às {hora_brt}"
+        status_fontes["camara"] = {
+            "ok": False,
+            "erro": f"indisponível às {hora_brt}",
+            "erro_tecnico": erro_tec,
+            "aviso": aviso_cam,
+        }
+        print(f"   [LEGISLATIVO] Falha técnica Câmara: {erro_tec}", flush=True)
 
     prazo_sen = time.monotonic() + float(orcamento_casa_s) if orcamento_casa_s is not None else None
     try:
@@ -1809,11 +1845,28 @@ def coletar_congresso_do_dia(
             sess, data_inicio, data_fim, cfg, ids_semente_sen, ids_sen, descartados,
             prazo_monotonic=prazo_sen,
         )
-    except OrcamentoCasaExcedido:
+    except OrcamentoCasaExcedido as e:
         # A-115: texto ao leitor aprovado por Marcos em 28/12/2026
-        status_fontes["senado"] = {"ok": False, "erro": f"não respondeu em {float(orcamento_casa_s):g} s"}
+        erro_tec = str(e)
+        aviso_sen = f"Senado indisponível (não respondeu em {float(orcamento_casa_s):g} s)"
+        status_fontes["senado"] = {
+            "ok": False,
+            "erro": f"não respondeu em {float(orcamento_casa_s):g} s",
+            "erro_tecnico": erro_tec,
+            "aviso": aviso_sen,
+        }
+        print(f"   [LEGISLATIVO] Falha técnica Senado: {erro_tec}", flush=True)
     except Exception as e:
-        status_fontes["senado"] = {"ok": False, "erro": str(e)}
+        hora_brt = _hora_brt()
+        erro_tec = str(e)
+        aviso_sen = f"Senado indisponível às {hora_brt}"
+        status_fontes["senado"] = {
+            "ok": False,
+            "erro": f"indisponível às {hora_brt}",
+            "erro_tecnico": erro_tec,
+            "aviso": aviso_sen,
+        }
+        print(f"   [LEGISLATIVO] Falha técnica Senado: {erro_tec}", flush=True)
 
     tramitacao = sorted(
         res_cam["tramitacao"] + res_sen["tramitacao"],
@@ -1833,9 +1886,15 @@ def coletar_congresso_do_dia(
 
     falhas = []
     if not status_fontes["camara"]["ok"]:
-        falhas.append(f"Câmara indisponível ({status_fontes['camara']['erro']})")
+        falhas.append("Câmara")
     if not status_fontes["senado"]["ok"]:
-        falhas.append(f"Senado indisponível ({status_fontes['senado']['erro']})")
+        falhas.append("Senado")
+
+    erros_tecnicos = {
+        casa: info["erro_tecnico"]
+        for casa, info in status_fontes.items()
+        if info.get("erro_tecnico")
+    }
 
     agora_iso = datetime.datetime.now().isoformat(timespec="seconds")
     prazo_enriq = time.monotonic() + float(ORCAMENTO_ENRIQUECIMENTO_PADRAO_S)
@@ -1857,7 +1916,8 @@ def coletar_congresso_do_dia(
         "janela_br": _formatar_janela_br(data_inicio, data_fim),
         "data_coleta": agora_iso,
         "status_fontes": status_fontes,
-        "aviso_falha": "; ".join(falhas),
+        "aviso_falha": aviso_indisponivel(falhas),
+        "erro_tecnico": erros_tecnicos,
         "tramitacao": tramitacao,
         "novas": novas,
         "requerimentos": requerimentos,

@@ -197,6 +197,15 @@ def _garantir_lista(val: Any) -> list[Any]:
     return [val]
 
 
+def _hora_brt() -> str:
+    """Retorna a hora atual de Brasília no formato HH:MM."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%H:%M")
+    except Exception:
+        return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%H:%M")
+
+
 def _get_com_retry(sess: requests.Session, url: str, params: dict[str, Any] | None = None, headers: dict[str, str] | None = None, timeout: int = 30) -> requests.Response:
     ultimo_erro: Exception | None = None
     for k in range(3):
@@ -245,10 +254,13 @@ def coletar_agenda_camara(
                 headers=HEADERS_API,
             )
             if resp.status_code != 200:
+                erro_tec = f"Câmara (/api/v2/eventos) respondeu HTTP {resp.status_code}"
+                print(f"   [AGENDA] Falha técnica Câmara: {erro_tec}", flush=True)
                 return {
                     "fonte": "Câmara",
                     "disponivel": False,
-                    "aviso_falha": f"Câmara (/api/v2/eventos) respondeu HTTP {resp.status_code}",
+                    "aviso_falha": f"Agenda da Câmara indisponível às {_hora_brt()}",
+                    "erro_tecnico": erro_tec,
                     "eventos": [],
                     "descartados": [],
                     "fora_por_comissao": [],
@@ -437,6 +449,7 @@ def coletar_agenda_camara(
             "fonte": "Câmara",
             "disponivel": True,
             "aviso_falha": "",
+            "erro_tecnico": "",
             "eventos": aprovados,
             "descartados": descartados,
             "fora_por_comissao": fora_por_comissao,
@@ -444,10 +457,13 @@ def coletar_agenda_camara(
             "total_lidos": len(eventos),
         }
     except Exception as e:
+        erro_tec = str(e)
+        print(f"   [AGENDA] Falha técnica Câmara: {erro_tec}", flush=True)
         return {
             "fonte": "Câmara",
             "disponivel": False,
-            "aviso_falha": f"Falha na consulta à agenda da Câmara ({e})",
+            "aviso_falha": f"Agenda da Câmara indisponível às {_hora_brt()}",
+            "erro_tecnico": erro_tec,
             "eventos": [],
             "descartados": [],
             "fora_por_comissao": [],
@@ -477,10 +493,13 @@ def coletar_agenda_senado(
     try:
         resp = _get_com_retry(sess, url, headers=HEADERS_API)
         if resp.status_code != 200:
+            erro_tec = f"Senado (/comissao/agenda) respondeu HTTP {resp.status_code}"
+            print(f"   [AGENDA] Falha técnica Senado: {erro_tec}", flush=True)
             return {
                 "fonte": "Senado",
                 "disponivel": False,
-                "aviso_falha": f"Senado (/comissao/agenda) respondeu HTTP {resp.status_code}",
+                "aviso_falha": f"Agenda do Senado indisponível às {_hora_brt()}",
+                "erro_tecnico": erro_tec,
                 "eventos": [],
                 "descartados": [],
                 "fora_por_comissao": [],
@@ -681,6 +700,7 @@ def coletar_agenda_senado(
             "fonte": "Senado",
             "disponivel": True,
             "aviso_falha": "",
+            "erro_tecnico": "",
             "eventos": aprovados,
             "descartados": descartados,
             "fora_por_comissao": fora_por_comissao,
@@ -688,10 +708,13 @@ def coletar_agenda_senado(
             "total_lidos": len(reunioes),
         }
     except Exception as e:
+        erro_tec = str(e)
+        print(f"   [AGENDA] Falha técnica Senado: {erro_tec}", flush=True)
         return {
             "fonte": "Senado",
             "disponivel": False,
-            "aviso_falha": f"Falha na consulta à agenda do Senado ({e})",
+            "aviso_falha": f"Agenda do Senado indisponível às {_hora_brt()}",
+            "erro_tecnico": erro_tec,
             "eventos": [],
             "descartados": [],
             "fora_por_comissao": [],
@@ -732,10 +755,13 @@ def coletar_agenda_senado_plenario(
             url = f"{SENADO_API}/plenario/agenda/mes/{mes_str}"
             resp = _get_com_retry(sess, url, headers=HEADERS_API)
             if resp.status_code != 200:
+                erro_tec = f"Senado (/plenario/agenda/mes/{mes_str}) respondeu HTTP {resp.status_code}"
+                print(f"   [AGENDA] Falha técnica Senado (Plenário): {erro_tec}", flush=True)
                 return {
                     "fonte": "Senado (Plenário)",
                     "disponivel": False,
-                    "aviso_falha": f"Senado (/plenario/agenda/mes/{mes_str}) respondeu HTTP {resp.status_code}",
+                    "aviso_falha": f"Agenda do Plenário do Senado indisponível às {_hora_brt()}",
+                    "erro_tecnico": erro_tec,
                     "eventos": [],
                     "descartados": [],
                     "fora_por_comissao": [],
@@ -873,6 +899,7 @@ def coletar_agenda_senado_plenario(
             "fonte": "Senado (Plenário)",
             "disponivel": True,
             "aviso_falha": "",
+            "erro_tecnico": "",
             "eventos": aprovados,
             "descartados": descartados,
             "fora_por_comissao": [],
@@ -880,10 +907,13 @@ def coletar_agenda_senado_plenario(
             "total_lidos": total_na_janela,
         }
     except Exception as e:
+        erro_tec = str(e)
+        print(f"   [AGENDA] Falha técnica Senado (Plenário): {erro_tec}", flush=True)
         return {
             "fonte": "Senado (Plenário)",
             "disponivel": False,
-            "aviso_falha": f"Falha na consulta à agenda do Plenário do Senado ({e})",
+            "aviso_falha": f"Agenda do Plenário do Senado indisponível às {_hora_brt()}",
+            "erro_tecnico": erro_tec,
             "eventos": [],
             "descartados": [],
             "fora_por_comissao": [],
@@ -1024,10 +1054,13 @@ def coletar_agenda_tcu(
     try:
         resp = _get_com_retry(sess, TCU_SESSOES_URL, headers=HEADERS_WEB, timeout=30)
         if resp.status_code != 200:
+            erro_tec = f"Portal de Sessões do TCU respondeu HTTP {resp.status_code}"
+            print(f"   [AGENDA] Falha técnica TCU: {erro_tec}", flush=True)
             return {
                 "fonte": "TCU",
                 "disponivel": False,
-                "aviso_falha": f"Portal de Sessões do TCU respondeu HTTP {resp.status_code}",
+                "aviso_falha": f"Agenda do TCU indisponível às {_hora_brt()}",
+                "erro_tecnico": erro_tec,
                 "eventos": [],
                 "descartados": [],
                 "fora_por_comissao": [],
@@ -1221,6 +1254,7 @@ def coletar_agenda_tcu(
             "fonte": "TCU",
             "disponivel": True,
             "aviso_falha": "",
+            "erro_tecnico": "",
             "eventos": aprovados,
             "descartados": descartados,
             "fora_por_comissao": [],
@@ -1229,10 +1263,13 @@ def coletar_agenda_tcu(
             "total_lidos": sessoes_lidas,
         }
     except Exception as e:
+        erro_tec = str(e)
+        print(f"   [AGENDA] Falha técnica TCU: {erro_tec}", flush=True)
         return {
             "fonte": "TCU",
             "disponivel": False,
-            "aviso_falha": f"Falha na consulta às sessões do Plenário do TCU ({e})",
+            "aviso_falha": f"Agenda do TCU indisponível às {_hora_brt()}",
+            "erro_tecnico": erro_tec,
             "eventos": [],
             "descartados": [],
             "fora_por_comissao": [],
@@ -1253,13 +1290,13 @@ def coletar_agenda_stf(
     try:
         resp = _get_com_retry(sess, STF_PAUTA_URL, headers=HEADERS_WEB, timeout=20)
         if resp.status_code in (401, 403):
+            erro_tec = f"STF bloqueia acesso automatizado (HTTP {resp.status_code}) em {STF_PAUTA_URL}"
+            print(f"   [AGENDA] Falha técnica STF: {erro_tec}", flush=True)
             return {
                 "fonte": "STF",
                 "disponivel": False,
-                "aviso_falha": (
-                    f"STF bloqueia acesso automatizado (HTTP {resp.status_code}) em {STF_PAUTA_URL}; "
-                    "pautas do Plenário e do Plenário Virtual indisponíveis automaticamente"
-                ),
+                "aviso_falha": "STF bloqueia a consulta automática; pautas do Plenário e do Plenário Virtual não verificadas",
+                "erro_tecnico": erro_tec,
                 "eventos": [],
                 "descartados": [],
                 "fora_por_comissao": [],
@@ -1268,10 +1305,13 @@ def coletar_agenda_stf(
                 "total_lidos": 0,
             }
         if resp.status_code != 200:
+            erro_tec = f"Portal do STF ({STF_PAUTA_URL}) respondeu HTTP {resp.status_code}"
+            print(f"   [AGENDA] Falha técnica STF: {erro_tec}", flush=True)
             return {
                 "fonte": "STF",
                 "disponivel": False,
-                "aviso_falha": f"Portal do STF ({STF_PAUTA_URL}) respondeu HTTP {resp.status_code}",
+                "aviso_falha": f"Agenda do STF indisponível às {_hora_brt()}",
+                "erro_tecnico": erro_tec,
                 "eventos": [],
                 "descartados": [],
                 "fora_por_comissao": [],
@@ -1282,10 +1322,13 @@ def coletar_agenda_stf(
         # Se um dia o portal liberar HTTP 200, extrai trecho literal e verifica conteúdo real
         texto_limpo = _limpar_html(resp.text)
         if len(texto_limpo) < 100 or "403 forbidden" in texto_limpo.lower():
+            erro_tec = f"STF não retornou conteúdo de pauta legível em {STF_PAUTA_URL}"
+            print(f"   [AGENDA] Falha técnica STF: {erro_tec}", flush=True)
             return {
                 "fonte": "STF",
                 "disponivel": False,
-                "aviso_falha": f"STF não retornou conteúdo de pauta legível em {STF_PAUTA_URL}",
+                "aviso_falha": f"Agenda do STF indisponível às {_hora_brt()}",
+                "erro_tecnico": erro_tec,
                 "eventos": [],
                 "descartados": [],
                 "fora_por_comissao": [],
@@ -1297,6 +1340,7 @@ def coletar_agenda_stf(
             "fonte": "STF",
             "disponivel": True,
             "aviso_falha": "",
+            "erro_tecnico": "",
             "eventos": [],
             "descartados": [],
             "fora_por_comissao": [],
@@ -1305,10 +1349,13 @@ def coletar_agenda_stf(
             "total_lidos": 0,
         }
     except Exception as e:
+        erro_tec = str(e)
+        print(f"   [AGENDA] Falha técnica STF: {erro_tec}", flush=True)
         return {
             "fonte": "STF",
             "disponivel": False,
-            "aviso_falha": f"Falha na consulta à pauta do STF ({e})",
+            "aviso_falha": f"Agenda do STF indisponível às {_hora_brt()}",
+            "erro_tecnico": erro_tec,
             "eventos": [],
             "descartados": [],
             "fora_por_comissao": [],
@@ -1752,6 +1799,8 @@ def coletar_eventos_govbr_setor(
     aprovados: list[dict[str, Any]] = []
     descartados: list[dict[str, Any]] = []
     avisos: list[str] = []
+    siglas_avisadas: set[str] = set()
+    erros_tecnicos: list[str] = []
     total_lidos = 0
     sem_data_count = 0
     orgaos_ok = 0
@@ -1759,21 +1808,28 @@ def coletar_eventos_govbr_setor(
     paginas_mpor_abertas = 0
     parou_por_429 = False
 
+    def _registrar_falha_govbr(sigla_org: str, detalhe_tec: str) -> None:
+        erros_tecnicos.append(detalhe_tec)
+        print(f"   [AGENDA] Falha técnica {sigla_org}: {detalhe_tec}", flush=True)
+        if sigla_org not in siglas_avisadas:
+            siglas_avisadas.add(sigla_org)
+            avisos.append(f"Agenda de {sigla_org} indisponível às {_hora_brt()}")
+
     for sigla, nome_org, url_api in alvos:
         if parou_por_429:
             break
         st, txt, err = _http_get_govbr_json(url_api, sess=sess, timeout=18)
         if st == 429:
             parou_por_429 = True
-            avisos.append(f"{sigla} ({url_api.split('/')[-1].split('?')[0]}): {err}")
+            _registrar_falha_govbr(sigla, f"{sigla} ({url_api.split('/')[-1].split('?')[0]}): {err}")
             break
         if err or st != 200 or not txt:
-            avisos.append(f"{sigla} ({url_api.split('/')[-1].split('?')[0]}): {err or f'HTTP {st}'}")
+            _registrar_falha_govbr(sigla, f"{sigla} ({url_api.split('/')[-1].split('?')[0]}): {err or f'HTTP {st}'}")
             continue
         try:
             data = json.loads(txt)
         except Exception as e:
-            avisos.append(f"{sigla}: JSON inválido ({type(e).__name__})")
+            _registrar_falha_govbr(sigla, f"{sigla}: JSON inválido ({type(e).__name__})")
             continue
 
         orgaos_ok += 1
@@ -1814,7 +1870,7 @@ def coletar_eventos_govbr_setor(
                 st_p, txt_p, err_p = _http_get_govbr_json(url_item_api, sess=sess, timeout=18)
                 if st_p == 429:
                     parou_por_429 = True
-                    avisos.append(f"{sigla} (corpo ANTAQ): {err_p}")
+                    _registrar_falha_govbr(sigla, f"{sigla} (corpo ANTAQ): {err_p}")
                 elif st_p == 200 and txt_p:
                     try:
                         obj_p = json.loads(txt_p)
@@ -1841,7 +1897,7 @@ def coletar_eventos_govbr_setor(
                 st_p, txt_p, err_p = _http_get_govbr_json(url_mpor_api, sess=sess, timeout=18)
                 if st_p == 429:
                     parou_por_429 = True
-                    avisos.append(f"{sigla} (corpo MPOR): {err_p}")
+                    _registrar_falha_govbr(sigla, f"{sigla} (corpo MPOR): {err_p}")
                 elif st_p == 200 and txt_p:
                     try:
                         obj_p = json.loads(txt_p)
@@ -1908,6 +1964,8 @@ def coletar_eventos_govbr_setor(
         "fonte": "Executivo/Agências (gov.br)",
         "disponivel": orgaos_ok > 0,
         "aviso_falha": " | ".join(avisos),
+        "siglas_falha": sorted(siglas_avisadas),
+        "erro_tecnico": " | ".join(erros_tecnicos),
         "eventos": aprovados,
         "descartados": descartados,
         "fora_por_comissao": [],
@@ -2112,6 +2170,7 @@ def coletar_sessoes_dou_agenda(
         "fonte": "DOU (Sessões/Leilões)",
         "disponivel": True,
         "aviso_falha": "",
+        "erro_tecnico": "",
         "eventos": aprovados,
         "descartados": descartados,
         "fora_por_comissao": [],
@@ -2220,10 +2279,13 @@ def coletar_agenda_proximos_dias(
         fontes["dou_sessoes"] = res_dou
         lista_fontes_ordem.extend([res_govbr, res_dou])
 
-    avisos_falha = [r["aviso_falha"] for r in fontes.values() if not r.get("disponivel") and r.get("aviso_falha")]
+    # Marcos, 29/12/2026: um único aviso curto com os nomes das fontes; motivo e erro ficam em por_fonte e erro_tecnico
+    nomes_fonte = {"camara": "Câmara", "senado": "Senado", "senado_plenario": "Senado", "tcu": "TCU", "stf": "STF", "dou_sessoes": "Diário Oficial"}
+    nomes_falha = [nomes_fonte[k] for k, r in fontes.items() if k in nomes_fonte and not r.get("disponivel") and r.get("aviso_falha")]
     # Inclui avisos parciais do gov.br (ex.: um órgão deu 429 mas outros funcionaram)
-    if res_govbr and res_govbr.get("disponivel") and res_govbr.get("aviso_falha"):
-        avisos_falha.append(res_govbr["aviso_falha"])
+    if res_govbr and res_govbr.get("aviso_falha"):
+        nomes_falha.extend(res_govbr.get("siglas_falha") or ["Órgãos do Executivo"])
+    avisos_falha = [cl.aviso_indisponivel(nomes_falha)] if nomes_falha else []
     alguma_disponivel = any(r.get("disponivel") for r in fontes.values())
 
     # Deduplicação interna da agenda (exata + similaridade >= 0,75 para mesmo órgão e mesma data)
@@ -2272,6 +2334,11 @@ def coletar_agenda_proximos_dias(
             executivo_por_orgao[sig] = executivo_por_orgao.get(sig, 0) + 1
 
     descartados_por_motivo = _resumir_descartados_por_motivo(fontes)
+    erros_tecnicos = {
+        k: str(r["erro_tecnico"])
+        for k, r in fontes.items()
+        if isinstance(r, dict) and r.get("erro_tecnico")
+    }
 
     return {
         "disponivel": alguma_disponivel,
@@ -2281,6 +2348,7 @@ def coletar_agenda_proximos_dias(
         "janela_br": janela_br,
         "avisos_falha": avisos_falha,
         "aviso_falha": " | ".join(avisos_falha),
+        "erro_tecnico": erros_tecnicos,
         "eventos": eventos,
         "fora_por_comissao": fora_por_comissao,
         "descartados_por_motivo": descartados_por_motivo,
@@ -2319,6 +2387,22 @@ def anexar_agenda_no_diagnostico(caminho_diag: Path | str, agenda: dict[str, Any
             for a in avisos_brutos
             if str(a).strip()
         ]
+        erros_tec_raw = (agenda or {}).get("erro_tecnico")
+        if not erros_tec_raw:
+            por_fonte = (agenda or {}).get("por_fonte") or {}
+            erros_tec_raw = {
+                str(k): str(v.get("erro_tecnico"))
+                for k, v in por_fonte.items()
+                if isinstance(v, dict) and v.get("erro_tecnico")
+            }
+        erros_tec_limpos: dict[str, str] = {}
+        if isinstance(erros_tec_raw, dict):
+            for k, v in erros_tec_raw.items():
+                txt_e = re.sub(r"[\w.+-]+@[\w.-]+", "[redigido]", str(v or "")).strip()
+                if txt_e:
+                    erros_tec_limpos[str(k)] = txt_e
+        elif isinstance(erros_tec_raw, str) and erros_tec_raw.strip():
+            erros_tec_limpos["geral"] = re.sub(r"[\w.+-]+@[\w.-]+", "[redigido]", erros_tec_raw).strip()
         exec_org_raw = m.get("executivo_por_orgao") or {}
         exec_org = {str(k): int(v or 0) for k, v in exec_org_raw.items()}
         dados["agenda"] = {
@@ -2340,6 +2424,7 @@ def anexar_agenda_no_diagnostico(caminho_diag: Path | str, agenda: dict[str, Any
             "fora_por_comissao": int(m.get("fora_por_comissao") or 0),
             "paginas_antaq_abertas": int(m.get("paginas_antaq_abertas") or 0),
             "avisos": avisos_limpos,
+            "erro_tecnico": erros_tec_limpos,
             "descartados_por_motivo": (agenda or {}).get("descartados_por_motivo") or {},
         }
         arq.write_bytes((json.dumps(dados, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
