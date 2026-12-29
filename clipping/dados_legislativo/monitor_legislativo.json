@@ -1,6 +1,6 @@
 {
   "versao_esquema": "1.0",
-  "ultima_coleta": "2026-12-28T08:16:04",
+  "ultima_coleta": "2026-12-29T08:17:31",
   "fontes": {
     "camara": "https://dadosabertos.camara.leg.br/api/v2",
     "senado": "https://legis.senado.leg.br/dadosabertos"
@@ -20,7 +20,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2340532"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2340532",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2634751": {
       "casa": "Câmara",
@@ -36,7 +38,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2634751"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2634751",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2612756": {
       "casa": "Câmara",
@@ -52,7 +56,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2612756"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2612756",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2641591": {
       "casa": "Câmara",
@@ -68,7 +74,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2641591"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2641591",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2638511": {
       "casa": "Câmara",
@@ -84,7 +92,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2638511"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2638511",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2462044": {
       "casa": "Câmara",
@@ -100,7 +110,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2462044"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2462044",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2643736": {
       "casa": "Câmara",
@@ -116,7 +128,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2643736"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2643736",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2644045": {
       "casa": "Câmara",
@@ -132,7 +146,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2644045"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2644045",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2655570": {
       "casa": "Câmara",
@@ -148,7 +164,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2655570"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2655570",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2651858": {
       "casa": "Câmara",
@@ -164,7 +182,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2651858"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2651858",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2651183": {
       "casa": "Câmara",
@@ -180,7 +200,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2651183"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2651183",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2662263": {
       "casa": "Câmara",
@@ -196,7 +218,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2662263"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2662263",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2395883": {
       "casa": "Câmara",
@@ -212,7 +236,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2395883"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2395883",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2583948": {
       "casa": "Câmara",
@@ -228,7 +254,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2583948"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2583948",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2348605": {
       "casa": "Câmara",
@@ -244,7 +272,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2348605"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2348605",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2351280": {
       "casa": "Câmara",
@@ -260,7 +290,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2351280"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2351280",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2351300": {
       "casa": "Câmara",
@@ -276,7 +308,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2351300"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2351300",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2351767": {
       "casa": "Câmara",
@@ -292,7 +326,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2351767"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2351767",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2352362": {
       "casa": "Câmara",
@@ -308,7 +344,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2352362"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2352362",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2352572": {
       "casa": "Câmara",
@@ -324,7 +362,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2352572"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2352572",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2353544": {
       "casa": "Câmara",
@@ -340,7 +380,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2353544"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2353544",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2353760": {
       "casa": "Câmara",
@@ -356,7 +398,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2353760"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2353760",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2355427": {
       "casa": "Câmara",
@@ -372,7 +416,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2355427"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2355427",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2355631": {
       "casa": "Câmara",
@@ -388,7 +434,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2355631"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2355631",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2356329": {
       "casa": "Câmara",
@@ -404,7 +452,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2356329"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2356329",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2356417": {
       "casa": "Câmara",
@@ -420,7 +470,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2356417"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2356417",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2356989": {
       "casa": "Câmara",
@@ -436,7 +488,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2356989"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2356989",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2358877": {
       "casa": "Câmara",
@@ -452,7 +506,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2358877"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2358877",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2358909": {
       "casa": "Câmara",
@@ -468,7 +524,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2358909"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2358909",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2361028": {
       "casa": "Câmara",
@@ -484,7 +542,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2361028"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2361028",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2361571": {
       "casa": "Câmara",
@@ -500,7 +560,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2361571"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2361571",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2362118": {
       "casa": "Câmara",
@@ -516,7 +578,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2362118"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2362118",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2363516": {
       "casa": "Câmara",
@@ -532,7 +596,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2363516"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2363516",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2363990": {
       "casa": "Câmara",
@@ -548,7 +614,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2363990"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2363990",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2365600": {
       "casa": "Câmara",
@@ -564,7 +632,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2365600"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2365600",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2366515": {
       "casa": "Câmara",
@@ -580,7 +650,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2366515"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2366515",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2368660": {
       "casa": "Câmara",
@@ -596,7 +668,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2368660"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2368660",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2371065": {
       "casa": "Câmara",
@@ -612,7 +686,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2371065"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2371065",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2374650": {
       "casa": "Câmara",
@@ -628,7 +704,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2374650"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2374650",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2377598": {
       "casa": "Câmara",
@@ -644,7 +722,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2377598"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2377598",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2381004": {
       "casa": "Câmara",
@@ -660,7 +740,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2381004"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2381004",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2381123": {
       "casa": "Câmara",
@@ -676,7 +758,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2381123"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2381123",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2382113": {
       "casa": "Câmara",
@@ -692,7 +776,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2382113"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2382113",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2382677": {
       "casa": "Câmara",
@@ -708,7 +794,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2382677"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2382677",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2383592": {
       "casa": "Câmara",
@@ -724,7 +812,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2383592"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2383592",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2385886": {
       "casa": "Câmara",
@@ -740,7 +830,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2385886"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2385886",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2386445": {
       "casa": "Câmara",
@@ -756,7 +848,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2386445"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2386445",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2386644": {
       "casa": "Câmara",
@@ -772,7 +866,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2386644"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2386644",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2389979": {
       "casa": "Câmara",
@@ -788,7 +884,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2389979"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2389979",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2390250": {
       "casa": "Câmara",
@@ -804,7 +902,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2390250"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2390250",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2391661": {
       "casa": "Câmara",
@@ -820,7 +920,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2391661"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2391661",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2394358": {
       "casa": "Câmara",
@@ -836,7 +938,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2394358"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2394358",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2399469": {
       "casa": "Câmara",
@@ -852,7 +956,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2399469"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2399469",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2403235": {
       "casa": "Câmara",
@@ -868,7 +974,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2403235"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2403235",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2405097": {
       "casa": "Câmara",
@@ -884,7 +992,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2405097"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2405097",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2405695": {
       "casa": "Câmara",
@@ -900,7 +1010,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2405695"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2405695",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2407432": {
       "casa": "Câmara",
@@ -916,7 +1028,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2407432"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2407432",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2412551": {
       "casa": "Câmara",
@@ -932,7 +1046,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2412551"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2412551",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2419185": {
       "casa": "Câmara",
@@ -948,7 +1064,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2419185"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2419185",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2423883": {
       "casa": "Câmara",
@@ -964,7 +1082,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2423883"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2423883",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2430027": {
       "casa": "Câmara",
@@ -980,7 +1100,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2430027"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2430027",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2430388": {
       "casa": "Câmara",
@@ -996,7 +1118,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2430388"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2430388",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2430409": {
       "casa": "Câmara",
@@ -1012,7 +1136,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2430409"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2430409",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2430510": {
       "casa": "Câmara",
@@ -1028,7 +1154,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2430510"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2430510",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2430577": {
       "casa": "Câmara",
@@ -1044,7 +1172,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2430577"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2430577",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2434397": {
       "casa": "Câmara",
@@ -1060,7 +1190,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2434397"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2434397",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2436657": {
       "casa": "Câmara",
@@ -1076,7 +1208,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2436657"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2436657",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2439515": {
       "casa": "Câmara",
@@ -1092,7 +1226,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2439515"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2439515",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2439771": {
       "casa": "Câmara",
@@ -1108,7 +1244,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2439771"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2439771",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2442502": {
       "casa": "Câmara",
@@ -1124,7 +1262,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2442502"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2442502",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2450408": {
       "casa": "Câmara",
@@ -1140,7 +1280,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2450408"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2450408",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2453921": {
       "casa": "Câmara",
@@ -1156,7 +1298,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2453921"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2453921",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2455457": {
       "casa": "Câmara",
@@ -1172,7 +1316,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2455457"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2455457",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2456596": {
       "casa": "Câmara",
@@ -1188,7 +1334,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2456596"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2456596",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2456731": {
       "casa": "Câmara",
@@ -1204,7 +1352,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2456731"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2456731",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2459614": {
       "casa": "Câmara",
@@ -1220,7 +1370,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2459614"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2459614",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2474854": {
       "casa": "Câmara",
@@ -1236,7 +1388,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2474854"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2474854",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2476653": {
       "casa": "Câmara",
@@ -1252,7 +1406,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2476653"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2476653",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2476783": {
       "casa": "Câmara",
@@ -1268,7 +1424,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2476783"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2476783",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2482405": {
       "casa": "Câmara",
@@ -1284,7 +1442,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2482405"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2482405",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2483979": {
       "casa": "Câmara",
@@ -1300,7 +1460,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2483979"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2483979",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2485852": {
       "casa": "Câmara",
@@ -1316,7 +1478,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2485852"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2485852",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2515242": {
       "casa": "Câmara",
@@ -1332,7 +1496,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2515242"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2515242",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2523837": {
       "casa": "Câmara",
@@ -1348,7 +1514,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2523837"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2523837",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2525010": {
       "casa": "Câmara",
@@ -1364,7 +1532,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2525010"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2525010",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2531437": {
       "casa": "Câmara",
@@ -1380,7 +1550,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2531437"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2531437",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2538317": {
       "casa": "Câmara",
@@ -1396,7 +1568,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2538317"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2538317",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2538319": {
       "casa": "Câmara",
@@ -1412,7 +1586,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2538319"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2538319",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2542397": {
       "casa": "Câmara",
@@ -1428,7 +1604,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2542397"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2542397",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2559755": {
       "casa": "Câmara",
@@ -1444,7 +1622,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2559755"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2559755",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2562132": {
       "casa": "Câmara",
@@ -1460,7 +1640,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2562132"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2562132",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2566618": {
       "casa": "Câmara",
@@ -1476,7 +1658,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2566618"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2566618",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2569350": {
       "casa": "Câmara",
@@ -1492,7 +1676,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2569350"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2569350",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2572623": {
       "casa": "Câmara",
@@ -1508,7 +1694,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2572623"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2572623",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2572626": {
       "casa": "Câmara",
@@ -1524,7 +1712,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2572626"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2572626",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2573276": {
       "casa": "Câmara",
@@ -1540,7 +1730,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2573276"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2573276",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2577817": {
       "casa": "Câmara",
@@ -1556,7 +1748,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2577817"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2577817",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2581909": {
       "casa": "Câmara",
@@ -1572,7 +1766,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2581909"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2581909",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2585406": {
       "casa": "Câmara",
@@ -1588,7 +1784,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2585406"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2585406",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2592238": {
       "casa": "Câmara",
@@ -1604,7 +1802,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2592238"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2592238",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2596079": {
       "casa": "Câmara",
@@ -1620,7 +1820,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2596079"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2596079",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2598228": {
       "casa": "Câmara",
@@ -1636,7 +1838,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2598228"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2598228",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2598999": {
       "casa": "Câmara",
@@ -1652,7 +1856,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2598999"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2598999",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2599557": {
       "casa": "Câmara",
@@ -1668,7 +1874,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2599557"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2599557",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2601538": {
       "casa": "Câmara",
@@ -1684,7 +1892,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2601538"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2601538",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2602951": {
       "casa": "Câmara",
@@ -1700,7 +1910,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2602951"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2602951",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2605607": {
       "casa": "Câmara",
@@ -1716,7 +1928,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2605607"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2605607",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2607967": {
       "casa": "Câmara",
@@ -1732,7 +1946,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2607967"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2607967",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2610698": {
       "casa": "Câmara",
@@ -1748,7 +1964,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2610698"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2610698",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2611628": {
       "casa": "Câmara",
@@ -1764,7 +1982,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2611628"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2611628",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2612319": {
       "casa": "Câmara",
@@ -1780,7 +2000,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2612319"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2612319",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2614015": {
       "casa": "Câmara",
@@ -1796,7 +2018,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2614015"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2614015",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2614560": {
       "casa": "Câmara",
@@ -1812,7 +2036,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2614560"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2614560",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2614561": {
       "casa": "Câmara",
@@ -1828,7 +2054,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2614561"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2614561",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2614779": {
       "casa": "Câmara",
@@ -1844,7 +2072,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2614779"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2614779",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2617002": {
       "casa": "Câmara",
@@ -1860,7 +2090,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2617002"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2617002",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2622947": {
       "casa": "Câmara",
@@ -1876,7 +2108,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2622947"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2622947",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2627681": {
       "casa": "Câmara",
@@ -1892,7 +2126,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2627681"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2627681",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2632820": {
       "casa": "Câmara",
@@ -1908,7 +2144,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2632820"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2632820",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2637112": {
       "casa": "Câmara",
@@ -1924,7 +2162,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2637112"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2637112",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2639607": {
       "casa": "Câmara",
@@ -1940,7 +2180,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2639607"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2639607",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2640671": {
       "casa": "Câmara",
@@ -1956,7 +2198,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2640671"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640671",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2640689": {
       "casa": "Câmara",
@@ -1972,7 +2216,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2640689"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640689",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2640762": {
       "casa": "Câmara",
@@ -1988,7 +2234,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2640762"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640762",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2640763": {
       "casa": "Câmara",
@@ -2004,7 +2252,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2640763"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640763",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2640790": {
       "casa": "Câmara",
@@ -2020,7 +2270,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2640790"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640790",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2641171": {
       "casa": "Câmara",
@@ -2036,7 +2288,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2641171"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2641171",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2641209": {
       "casa": "Câmara",
@@ -2052,7 +2306,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2641209"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2641209",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2641211": {
       "casa": "Câmara",
@@ -2068,7 +2324,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2641211"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2641211",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2641280": {
       "casa": "Câmara",
@@ -2084,7 +2342,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2641280"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2641280",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2646868": {
       "casa": "Câmara",
@@ -2100,7 +2360,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2646868"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2646868",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2646921": {
       "casa": "Câmara",
@@ -2116,7 +2378,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2646921"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2646921",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2649660": {
       "casa": "Câmara",
@@ -2132,7 +2396,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2649660"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2649660",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2650043": {
       "casa": "Câmara",
@@ -2148,7 +2414,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2650043"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2650043",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2425816": {
       "casa": "Câmara",
@@ -2164,7 +2432,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2425816"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2425816",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2485958": {
       "casa": "Câmara",
@@ -2180,7 +2450,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2485958"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2485958",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2611992": {
       "casa": "Câmara",
@@ -2196,7 +2468,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2611992"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2611992",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2448255": {
       "casa": "Câmara",
@@ -2212,7 +2486,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2448255"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2448255",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2455141": {
       "casa": "Câmara",
@@ -2228,7 +2504,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2455141"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2455141",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2561008": {
       "casa": "Câmara",
@@ -2244,7 +2522,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2561008"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2561008",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2388571": {
       "casa": "Câmara",
@@ -2260,7 +2540,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2388571"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2388571",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2389772": {
       "casa": "Câmara",
@@ -2276,7 +2558,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2389772"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2389772",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2557204": {
       "casa": "Câmara",
@@ -2292,7 +2576,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2557204"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2557204",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2559045": {
       "casa": "Câmara",
@@ -2308,7 +2594,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2559045"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2559045",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2562630": {
       "casa": "Câmara",
@@ -2324,7 +2612,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2562630"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2562630",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2583250": {
       "casa": "Câmara",
@@ -2340,7 +2630,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2583250"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2583250",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2600160": {
       "casa": "Câmara",
@@ -2356,7 +2648,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2600160"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2600160",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Câmara:2606882": {
       "casa": "Câmara",
@@ -2372,7 +2666,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2606882"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2606882",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8396037": {
       "casa": "Senado",
@@ -2388,7 +2684,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/156458"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/156458",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8518492": {
       "casa": "Senado",
@@ -2404,7 +2702,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/159254"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/159254",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8537568": {
       "casa": "Senado",
@@ -2420,7 +2720,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/159878"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/159878",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8652501": {
       "casa": "Senado",
@@ -2436,7 +2738,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/163230"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/163230",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8745038": {
       "casa": "Senado",
@@ -2452,7 +2756,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166009"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166009",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8796441": {
       "casa": "Senado",
@@ -2468,7 +2774,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167321"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167321",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:8797690": {
       "casa": "Senado",
@@ -2484,7 +2792,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167382"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167382",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8798879": {
       "casa": "Senado",
@@ -2500,7 +2810,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167437"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167437",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:8804636": {
       "casa": "Senado",
@@ -2516,7 +2828,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167652"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167652",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8813434": {
       "casa": "Senado",
@@ -2532,7 +2846,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167979"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167979",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8815626": {
       "casa": "Senado",
@@ -2548,7 +2864,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/168056"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/168056",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8827700": {
       "casa": "Senado",
@@ -2564,7 +2882,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/168465"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/168465",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8865885": {
       "casa": "Senado",
@@ -2580,7 +2900,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169641"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169641",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:8932497": {
       "casa": "Senado",
@@ -2596,7 +2918,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170990"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170990",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8947587": {
       "casa": "Senado",
@@ -2612,7 +2936,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171474"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171474",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8948021": {
       "casa": "Senado",
@@ -2628,7 +2954,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-14T08:14:56",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171453"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171453",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-14T08:14:56"
     },
     "Senado:8981237": {
       "casa": "Senado",
@@ -2644,7 +2972,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/172300"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/172300",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8981801": {
       "casa": "Senado",
@@ -2660,7 +2990,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/172265"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/172265",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:9026945": {
       "casa": "Senado",
@@ -2676,7 +3008,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173508"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173508",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:9027306": {
       "casa": "Senado",
@@ -2692,7 +3026,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173490"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173490",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:9030283": {
       "casa": "Senado",
@@ -2708,7 +3044,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173579"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173579",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:9044938": {
       "casa": "Senado",
@@ -2724,7 +3062,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/174072"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/174072",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:9057289": {
       "casa": "Senado",
@@ -2740,7 +3080,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/174396"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/174396",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:9097244": {
       "casa": "Senado",
@@ -2756,7 +3098,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175516"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175516",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8402530": {
       "casa": "Senado",
@@ -2772,7 +3116,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/156571"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/156571",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8830155": {
       "casa": "Senado",
@@ -2788,7 +3134,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/168571"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/168571",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:8966433": {
       "casa": "Senado",
@@ -2804,7 +3152,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171882"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171882",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:9012733": {
       "casa": "Senado",
@@ -2820,7 +3170,9 @@
       "semente_conferida": true,
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-10T11:16:52",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173080"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173080",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-10T11:16:52"
     },
     "Senado:7791566": {
       "casa": "Senado",
@@ -2836,7 +3188,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-11T08:14:23",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/138714"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/138714",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-11T08:14:23"
     },
     "Câmara:2644537": {
       "casa": "Câmara",
@@ -2852,7 +3206,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-11T08:14:23",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2644537"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2644537",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-11T08:14:23"
     },
     "Câmara:2081903": {
       "casa": "Câmara",
@@ -2868,7 +3224,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-11T08:14:23",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2081903"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2081903",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-11T08:14:23"
     },
     "Câmara:2259740": {
       "casa": "Câmara",
@@ -2884,7 +3242,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2259740"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2259740",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2664161": {
       "casa": "Câmara",
@@ -2900,7 +3260,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-11T08:14:23",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2664161"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664161",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-11T08:14:23"
     },
     "Câmara:2664380": {
       "casa": "Câmara",
@@ -2917,7 +3279,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-11T08:14:23",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2664380"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664380",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-11T08:14:23"
     },
     "Câmara:2664219": {
       "casa": "Câmara",
@@ -2933,7 +3297,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-10",
       "ultima_coleta": "2026-12-11T08:14:23",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2664219"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664219",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-11T08:14:23"
     },
     "Senado:8876232": {
       "casa": "Senado",
@@ -2952,7 +3318,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169779"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/169779",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:8774874": {
       "casa": "Senado",
@@ -2969,7 +3337,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-14T08:14:56",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166698"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166698",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-14T08:14:56"
     },
     "Câmara:2420615": {
       "casa": "Câmara",
@@ -2985,7 +3355,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2420615"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2420615",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2478421": {
       "casa": "Câmara",
@@ -3001,7 +3373,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-14T08:14:56",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2478421"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2478421",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-14T08:14:56"
     },
     "Câmara:2448532": {
       "casa": "Câmara",
@@ -3017,7 +3391,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2448532"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2448532",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2664823": {
       "casa": "Câmara",
@@ -3033,7 +3409,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-14T08:14:56",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2664823"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664823",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-14T08:14:56"
     },
     "Câmara:2664834": {
       "casa": "Câmara",
@@ -3049,7 +3427,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-14T08:14:56",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2664834"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664834",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-14T08:14:56"
     },
     "Câmara:2664676": {
       "casa": "Câmara",
@@ -3065,7 +3445,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-11",
       "ultima_coleta": "2026-12-14T08:14:56",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2664676"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2664676",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-14T08:14:56"
     },
     "Senado:7995762": {
       "casa": "Senado",
@@ -3081,7 +3463,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-14",
       "ultima_coleta": "2026-12-15T06:34:55",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/145228"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/145228",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-15T06:34:55"
     },
     "Câmara:2498294": {
       "casa": "Câmara",
@@ -3097,7 +3481,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-14",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2498294"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2498294",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2634537": {
       "casa": "Câmara",
@@ -3113,7 +3499,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-14",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2634537"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2634537",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2630828": {
       "casa": "Câmara",
@@ -3129,7 +3517,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-14",
       "ultima_coleta": "2026-12-15T06:34:55",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2630828"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2630828",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-15T06:34:55"
     },
     "Câmara:2665207": {
       "casa": "Câmara",
@@ -3146,7 +3536,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-14",
       "ultima_coleta": "2026-12-15T06:34:55",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665207"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665207",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-15T06:34:55"
     },
     "Câmara:2665204": {
       "casa": "Câmara",
@@ -3164,7 +3556,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-14",
       "ultima_coleta": "2026-12-15T06:34:55",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665204"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665204",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-15T06:34:55"
     },
     "Senado:8750990": {
       "casa": "Senado",
@@ -3180,7 +3574,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166179"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166179",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9085179": {
       "casa": "Senado",
@@ -3197,7 +3593,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175231"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175231",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2660024": {
       "casa": "Câmara",
@@ -3213,7 +3611,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2660024"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2660024",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2603679": {
       "casa": "Câmara",
@@ -3229,7 +3629,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2603679"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2603679",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2371788": {
       "casa": "Câmara",
@@ -3245,7 +3647,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2371788"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2371788",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2467072": {
       "casa": "Câmara",
@@ -3261,7 +3665,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2467072"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2467072",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2259514": {
       "casa": "Câmara",
@@ -3278,7 +3684,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2259514"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2259514",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2459247": {
       "casa": "Câmara",
@@ -3294,7 +3702,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2459247"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2459247",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2627466": {
       "casa": "Câmara",
@@ -3310,7 +3720,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2627466"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2627466",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2616941": {
       "casa": "Câmara",
@@ -3326,7 +3738,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2616941"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2616941",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2541470": {
       "casa": "Câmara",
@@ -3343,7 +3757,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2541470"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2541470",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665900": {
       "casa": "Câmara",
@@ -3359,7 +3775,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665900"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665900",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665657": {
       "casa": "Câmara",
@@ -3375,7 +3793,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665657"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665657",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665611": {
       "casa": "Câmara",
@@ -3391,7 +3811,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665611"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665611",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665588": {
       "casa": "Câmara",
@@ -3407,7 +3829,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665588"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665588",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9111539": {
       "casa": "Senado",
@@ -3424,7 +3848,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175903"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175903",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9100585": {
       "casa": "Senado",
@@ -3441,7 +3867,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175595"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175595",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9097566": {
       "casa": "Senado",
@@ -3457,7 +3885,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175519"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175519",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9038012": {
       "casa": "Senado",
@@ -3473,7 +3903,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173782"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173782",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9026654": {
       "casa": "Senado",
@@ -3490,7 +3922,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173466"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173466",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9026646": {
       "casa": "Senado",
@@ -3507,7 +3941,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173465"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/173465",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665739": {
       "casa": "Câmara",
@@ -3523,7 +3959,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665739"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665739",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665735": {
       "casa": "Câmara",
@@ -3539,7 +3977,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665735"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665735",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665733": {
       "casa": "Câmara",
@@ -3555,7 +3995,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665733"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665733",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665732": {
       "casa": "Câmara",
@@ -3571,7 +4013,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665732"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665732",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665731": {
       "casa": "Câmara",
@@ -3587,7 +4031,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665731"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665731",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665730": {
       "casa": "Câmara",
@@ -3603,7 +4049,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665730"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665730",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665729": {
       "casa": "Câmara",
@@ -3619,7 +4067,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665729"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665729",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665728": {
       "casa": "Câmara",
@@ -3635,7 +4085,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665728"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665728",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665727": {
       "casa": "Câmara",
@@ -3651,7 +4103,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665727"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665727",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665726": {
       "casa": "Câmara",
@@ -3667,7 +4121,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665726"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665726",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665725": {
       "casa": "Câmara",
@@ -3683,7 +4139,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665725"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665725",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665720": {
       "casa": "Câmara",
@@ -3699,7 +4157,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665720"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665720",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665698": {
       "casa": "Câmara",
@@ -3715,7 +4175,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665698"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665698",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665697": {
       "casa": "Câmara",
@@ -3731,7 +4193,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665697"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665697",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665696": {
       "casa": "Câmara",
@@ -3747,7 +4211,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665696"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665696",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665686": {
       "casa": "Câmara",
@@ -3763,7 +4229,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665686"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665686",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665684": {
       "casa": "Câmara",
@@ -3779,7 +4247,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665684"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665684",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665675": {
       "casa": "Câmara",
@@ -3795,7 +4265,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665675"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665675",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665674": {
       "casa": "Câmara",
@@ -3811,7 +4283,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665674"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665674",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665673": {
       "casa": "Câmara",
@@ -3827,7 +4301,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665673"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665673",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665672": {
       "casa": "Câmara",
@@ -3843,7 +4319,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665672"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665672",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665671": {
       "casa": "Câmara",
@@ -3859,7 +4337,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665671"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665671",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Câmara:2665246": {
       "casa": "Câmara",
@@ -3875,7 +4355,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-15",
       "ultima_coleta": "2026-12-16T08:15:50",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2665246"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2665246",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-16T08:15:50"
     },
     "Senado:9162804": {
       "casa": "Senado",
@@ -3892,7 +4374,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177138"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177138",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:8601629": {
       "casa": "Senado",
@@ -3908,7 +4392,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/161505"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/161505",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:9095000": {
       "casa": "Senado",
@@ -3926,7 +4412,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175438"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175438",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:8563281": {
       "casa": "Senado",
@@ -3943,7 +4431,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/160396"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/160396",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:8899407": {
       "casa": "Senado",
@@ -3960,7 +4450,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170231",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2192414": {
       "casa": "Câmara",
@@ -3976,7 +4468,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2192414"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2192414",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2239534": {
       "casa": "Câmara",
@@ -3992,7 +4486,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2239534"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2239534",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2597308": {
       "casa": "Câmara",
@@ -4009,7 +4505,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2597308"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2597308",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2318228": {
       "casa": "Câmara",
@@ -4025,7 +4523,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2318228"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2318228",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2573579": {
       "casa": "Câmara",
@@ -4042,7 +4542,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2573579"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2573579",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2399115": {
       "casa": "Câmara",
@@ -4059,7 +4561,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2399115"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2399115",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2642687": {
       "casa": "Câmara",
@@ -4075,7 +4579,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2642687"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2642687",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2217430": {
       "casa": "Câmara",
@@ -4091,7 +4597,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2217430"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2217430",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2214323": {
       "casa": "Câmara",
@@ -4107,7 +4615,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2214323"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2214323",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2213984": {
       "casa": "Câmara",
@@ -4123,7 +4633,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2213984"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2213984",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2638938": {
       "casa": "Câmara",
@@ -4139,7 +4651,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2638938"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2638938",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2373185": {
       "casa": "Câmara",
@@ -4155,7 +4669,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2373185"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2373185",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2636044": {
       "casa": "Câmara",
@@ -4171,7 +4687,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2636044"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2636044",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2201533": {
       "casa": "Câmara",
@@ -4187,7 +4705,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2201533"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2201533",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2200816": {
       "casa": "Câmara",
@@ -4203,7 +4723,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2200816"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2200816",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2521141": {
       "casa": "Câmara",
@@ -4219,7 +4741,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2521141"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2521141",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2439928": {
       "casa": "Câmara",
@@ -4235,7 +4759,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2439928"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2439928",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2482690": {
       "casa": "Câmara",
@@ -4251,7 +4777,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2482690"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2482690",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2286620": {
       "casa": "Câmara",
@@ -4267,7 +4795,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2286620"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2286620",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2502877": {
       "casa": "Câmara",
@@ -4283,7 +4813,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2502877"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2502877",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2331573": {
       "casa": "Câmara",
@@ -4299,7 +4831,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2331573"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2331573",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2244942": {
       "casa": "Câmara",
@@ -4315,7 +4849,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2244942"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2244942",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2497660": {
       "casa": "Câmara",
@@ -4331,7 +4867,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2497660"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2497660",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2244158": {
       "casa": "Câmara",
@@ -4347,7 +4885,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2244158"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2244158",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2613749": {
       "casa": "Câmara",
@@ -4364,7 +4904,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2613749"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2613749",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2492143": {
       "casa": "Câmara",
@@ -4380,7 +4922,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2492143"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2492143",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2487065": {
       "casa": "Câmara",
@@ -4396,7 +4940,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2487065"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2487065",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2416196": {
       "casa": "Câmara",
@@ -4412,7 +4958,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2416196"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2416196",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2441093": {
       "casa": "Câmara",
@@ -4428,7 +4976,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2441093"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2441093",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Senado:9161880": {
       "casa": "Senado",
@@ -4444,7 +4994,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177090"
+      "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177090",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2666714": {
       "casa": "Câmara",
@@ -4460,7 +5012,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2666714"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2666714",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2666469": {
       "casa": "Câmara",
@@ -4477,7 +5031,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-16",
       "ultima_coleta": "2026-12-17T09:52:17",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2666469"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2666469",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-17T09:52:17"
     },
     "Câmara:2599628": {
       "casa": "Câmara",
@@ -4494,7 +5050,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2599628"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2599628",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2643808": {
       "casa": "Câmara",
@@ -4510,7 +5068,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2643808"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2643808",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2463001": {
       "casa": "Câmara",
@@ -4527,7 +5087,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2463001"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2463001",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2208328": {
       "casa": "Câmara",
@@ -4543,7 +5105,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2208328"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2208328",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2450082": {
       "casa": "Câmara",
@@ -4560,7 +5124,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2450082"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2450082",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2611433": {
       "casa": "Câmara",
@@ -4576,7 +5142,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2611433"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2611433",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667362": {
       "casa": "Câmara",
@@ -4592,7 +5160,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667362"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667362",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667307": {
       "casa": "Câmara",
@@ -4608,7 +5178,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667307"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667307",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667260": {
       "casa": "Câmara",
@@ -4624,7 +5196,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667260"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667260",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667241": {
       "casa": "Câmara",
@@ -4640,7 +5214,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667241"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667241",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667436": {
       "casa": "Câmara",
@@ -4657,7 +5233,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667436"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667436",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667419": {
       "casa": "Câmara",
@@ -4674,7 +5252,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667419"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667419",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667346": {
       "casa": "Câmara",
@@ -4690,7 +5270,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667346"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667346",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667167": {
       "casa": "Câmara",
@@ -4706,7 +5288,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667167"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667167",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667166": {
       "casa": "Câmara",
@@ -4722,7 +5306,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667166"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667166",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667164": {
       "casa": "Câmara",
@@ -4738,7 +5324,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667164"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667164",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667163": {
       "casa": "Câmara",
@@ -4754,7 +5342,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667163"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667163",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667162": {
       "casa": "Câmara",
@@ -4770,7 +5360,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667162"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667162",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667161": {
       "casa": "Câmara",
@@ -4786,7 +5378,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667161"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667161",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667159": {
       "casa": "Câmara",
@@ -4802,7 +5396,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667159"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667159",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667157": {
       "casa": "Câmara",
@@ -4818,7 +5414,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667157"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667157",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667154": {
       "casa": "Câmara",
@@ -4834,7 +5432,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667154"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667154",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667152": {
       "casa": "Câmara",
@@ -4850,7 +5450,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667152"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667152",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667149": {
       "casa": "Câmara",
@@ -4866,7 +5468,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667149"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667149",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667139": {
       "casa": "Câmara",
@@ -4882,7 +5486,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667139"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667139",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667138": {
       "casa": "Câmara",
@@ -4898,7 +5504,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667138"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667138",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667137": {
       "casa": "Câmara",
@@ -4914,7 +5522,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667137"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667137",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667136": {
       "casa": "Câmara",
@@ -4930,7 +5540,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667136"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667136",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667135": {
       "casa": "Câmara",
@@ -4946,7 +5558,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667135"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667135",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667134": {
       "casa": "Câmara",
@@ -4962,7 +5576,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667134"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667134",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2667158": {
       "casa": "Câmara",
@@ -4978,7 +5594,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-17",
       "ultima_coleta": "2026-12-18T08:47:36",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667158"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667158",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-18T08:47:36"
     },
     "Câmara:2499158": {
       "casa": "Câmara",
@@ -4994,7 +5612,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-18",
       "ultima_coleta": "2026-12-21T08:16:49",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2499158"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2499158",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-21T08:16:49"
     },
     "Câmara:2667579": {
       "casa": "Câmara",
@@ -5010,7 +5630,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-18",
       "ultima_coleta": "2026-12-21T08:16:49",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667579"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667579",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-21T08:16:49"
     },
     "Câmara:2667467": {
       "casa": "Câmara",
@@ -5026,7 +5648,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-18",
       "ultima_coleta": "2026-12-21T08:16:49",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667467"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667467",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-21T08:16:49"
     },
     "Câmara:2667450": {
       "casa": "Câmara",
@@ -5043,7 +5667,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-18",
       "ultima_coleta": "2026-12-21T08:16:49",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2667450"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2667450",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-21T08:16:49"
     },
     "Câmara:2586618": {
       "casa": "Câmara",
@@ -5059,7 +5685,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-22",
       "ultima_coleta": "2026-12-23T08:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2586618"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2586618",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-23T08:16:52"
     },
     "Câmara:2640728": {
       "casa": "Câmara",
@@ -5075,7 +5703,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-22",
       "ultima_coleta": "2026-12-23T08:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2640728"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2640728",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-23T08:16:52"
     },
     "Câmara:2524316": {
       "casa": "Câmara",
@@ -5091,7 +5721,9 @@
       "origem_inclusao": "coleta_tramitacao",
       "data_inclusao": "2026-12-22",
       "ultima_coleta": "2026-12-23T08:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2524316"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2524316",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-23T08:16:52"
     },
     "Câmara:2668235": {
       "casa": "Câmara",
@@ -5107,7 +5739,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-22",
       "ultima_coleta": "2026-12-23T08:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2668235"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668235",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-23T08:16:52"
     },
     "Câmara:2668228": {
       "casa": "Câmara",
@@ -5126,7 +5760,9 @@
       "origem_inclusao": "coleta_novas",
       "data_inclusao": "2026-12-22",
       "ultima_coleta": "2026-12-23T08:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2668228"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668228",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-23T08:16:52"
     },
     "Câmara:2668237": {
       "casa": "Câmara",
@@ -5142,7 +5778,9 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-22",
       "ultima_coleta": "2026-12-23T08:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2668237"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668237",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-23T08:16:52"
     },
     "Câmara:2668231": {
       "casa": "Câmara",
@@ -5160,7 +5798,49 @@
       "origem_inclusao": "coleta_requerimentos",
       "data_inclusao": "2026-12-22",
       "ultima_coleta": "2026-12-23T08:16:52",
-      "url": "https://www.camara.leg.br/propostas-legislativas/2668231"
+      "url": "https://www.camara.leg.br/propostas-legislativas/2668231",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "ultimo_evento_coletado": "2026-12-23T08:16:52"
+    },
+    "Câmara:2270012": {
+      "casa": "Câmara",
+      "id": "2270012",
+      "sigla": "PL",
+      "numero": 406,
+      "ano": 2021,
+      "identificacao": "PL 406/2021",
+      "ementa": "Altera a Lei nº 12.815, de 2013, e a Lei nº 10.233, de 2001, para dispor a respeito da integração de portos organizados e terminais portuários de uso privado ao sistema nacional de vias terrestres.",
+      "data_apresentacao": "2021-02-10",
+      "situacao_conferencia": "decisão de Marcos, 28/12/2026 (decisão 154)",
+      "origem_inclusao": "decisao_marcos",
+      "semente_conferida": true,
+      "data_inclusao": "2026-12-28",
+      "ultima_coleta": "",
+      "ultimo_evento_coletado": "",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2270012",
+      "motivo_semente": "Portos organizados e terminais portuários de uso privado no sistema nacional de vias terrestres.",
+      "decisao": "decisão de Marcos, 28/12/2026 (decisão 154)"
+    },
+    "Câmara:2485830": {
+      "casa": "Câmara",
+      "id": "2485830",
+      "sigla": "PL",
+      "numero": 733,
+      "ano": 2025,
+      "identificacao": "PL 733/2025",
+      "ementa": "Dispõe sobre o Sistema Portuário Brasileiro, regula a exploração dos portos, as atividades de operação portuária, o trabalho portuário e dá outras providências.",
+      "data_apresentacao": "2025-02-28",
+      "situacao_conferencia": "decisão de Marcos, 28/12/2026 (decisão 154)",
+      "origem_inclusao": "decisao_marcos",
+      "semente_conferida": true,
+      "data_inclusao": "2026-12-28",
+      "ultima_coleta": "",
+      "ultimo_evento_coletado": "",
+      "ultima_verificacao": "2026-12-29T08:17:31",
+      "url": "https://www.camara.leg.br/propostas-legislativas/2485830",
+      "motivo_semente": "Nova Lei dos Portos (Sistema Portuário Brasileiro).",
+      "decisao": "decisão de Marcos, 28/12/2026 (decisão 154)"
     }
   },
   "eventos": [
