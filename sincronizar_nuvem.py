@@ -75,6 +75,7 @@ ARQUIVOS_SINCRONIZADOS = [
     "radar_participativo/termos_selos_estruturacao.json",
     "radar_participativo/coletor_tcu.py",
     "radar_participativo/coletor_dou.py",
+    "radar_participativo/parametros_consultas_dou3.json",
     "radar_participativo/validador_radar.py",
     "radar_participativo/validador_publicacao.py",
     "radar_participativo/registro_uso_ia.py",

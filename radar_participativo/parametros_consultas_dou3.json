@@ -1,0 +1,103 @@
+{
+  "versao": "1.0",
+  "descricao": "Grupos de órgãos acompanhados para avisos de consulta pública, audiência pública e tomada de subsídios na Seção 3 do DOU (DO3). Para ampliar a cobertura, basta alterar 'ativo' para true ou acrescentar um órgão na lista do grupo, sem alterar código.",
+  "grupos": [
+    {
+      "nome": "transportes",
+      "ativo": true,
+      "orgaos": [
+        "Ministério de Portos e Aeroportos",
+        "Agência Nacional de Transportes Aquaviários",
+        "ANTAQ",
+        "Agência Nacional de Aviação Civil",
+        "ANAC",
+        "Empresa Brasileira de Infraestrutura Aeroportuária",
+        "Infraero",
+        "Companhia Docas",
+        "Autoridade Portuária",
+        "Administração dos Portos",
+        "Ministério dos Transportes",
+        "Agência Nacional de Transportes Terrestres",
+        "ANTT",
+        "Departamento Nacional de Infraestrutura de Transportes",
+        "DNIT",
+        "Infra S.A.",
+        "VALEC",
+        "Secretaria Especial do Programa de Parcerias de Investimentos",
+        "SEPPI"
+      ]
+    },
+    {
+      "nome": "carbono",
+      "ativo": true,
+      "orgaos": [
+        "Secretaria Extraordinária do Mercado de Carbono"
+      ]
+    },
+    {
+      "nome": "seguros",
+      "ativo": true,
+      "orgaos": [
+        "Superintendência de Seguros Privados",
+        "SUSEP",
+        "Conselho Nacional de Seguros Privados",
+        "CNSP"
+      ]
+    },
+    {
+      "nome": "mercado_financeiro",
+      "ativo": true,
+      "orgaos": [
+        "Banco Central do Brasil",
+        "Comissão de Valores Mobiliários",
+        "CVM",
+        "Conselho Monetário Nacional",
+        "CMN",
+        "Superintendência Nacional de Previdência Complementar",
+        "PREVIC",
+        "Secretaria do Tesouro Nacional",
+        "Secretaria de Reformas Econômicas"
+      ]
+    },
+    {
+      "nome": "energia",
+      "ativo": false,
+      "orgaos": [
+        "Agência Nacional de Energia Elétrica",
+        "ANEEL",
+        "Ministério de Minas e Energia"
+      ],
+      "excluir_orgaos": [
+        "Agência Nacional do Petróleo",
+        "Agência Nacional de Mineração"
+      ]
+    },
+    {
+      "nome": "petroleo",
+      "ativo": false,
+      "orgaos": [
+        "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis",
+        "ANP"
+      ]
+    },
+    {
+      "nome": "mineracao",
+      "ativo": false,
+      "orgaos": [
+        "Agência Nacional de Mineração",
+        "ANM"
+      ]
+    },
+    {
+      "nome": "meio_ambiente",
+      "ativo": false,
+      "orgaos": [
+        "Ministério do Meio Ambiente",
+        "Instituto Brasileiro do Meio Ambiente",
+        "IBAMA",
+        "Instituto Chico Mendes",
+        "ICMBio"
+      ]
+    }
+  ]
+}

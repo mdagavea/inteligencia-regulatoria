@@ -12,8 +12,75 @@ API_URL = "https://brasilparticipativo.presidencia.gov.br/api"
 BASE_URL = "https://brasilparticipativo.presidencia.gov.br"
 PASTA_PROJETO = Path(__file__).parent.resolve()
 ARQUIVO_TERMOS_FILTRO = PASTA_PROJETO / "termos_filtro.json"
+ARQUIVO_CACHE_BP = PASTA_PROJETO / "cache_bp_ultima_coleta.json"
 LOG_DESCARTADOS_PARTICIPATIVO = PASTA_PROJETO / "log_descartados_participativo.txt"
 ULTIMO_DIAGNOSTICO = {}
+
+
+def salvar_cache_bp_ultima_coleta(candidatos_bp: list, caminho_cache: Path = None, coletado_em: datetime = None) -> Path:
+    """Grava os candidatos completos do Brasil Participativo com data e hora da coleta boa."""
+    arq = Path(caminho_cache) if caminho_cache else ARQUIVO_CACHE_BP
+    dt = coletado_em or datetime.now().astimezone()
+    payload = {
+        "coletado_em": dt.isoformat(timespec="seconds"),
+        "coletado_em_br": dt.strftime("%d/%m/%Y %H:%M"),
+        "origem": "brasil_participativo_graphql",
+        "total": len(candidatos_bp),
+        "candidatos": candidatos_bp,
+    }
+    arq.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return arq
+
+
+def carregar_cache_bp_ultima_coleta(caminho_cache: Path = None):
+    """Carrega o arquivo da última coleta boa do Brasil Participativo, ou None se indisponível."""
+    arq = Path(caminho_cache) if caminho_cache else ARQUIVO_CACHE_BP
+    if not arq.exists():
+        return None
+    try:
+        dados = json.loads(arq.read_text(encoding="utf-8"))
+        if isinstance(dados, dict) and isinstance(dados.get("candidatos"), list):
+            return dados
+    except Exception as e:
+        print(f"   [Aviso] Falha ao ler {arq.name}: {e}")
+    return None
+
+
+def recalcular_prazos_candidato_bp(item: dict, hoje: date):
+    """
+    Recalcula dias restantes e situação de um cartão antigo do BP pela data de referência `hoje`.
+    - Prazo vencido há mais de 72 h (dias_restantes < -3) é descartado (retorna None).
+    - Nenhum cartão antigo pode aparecer como LANCADO_48H.
+    - Cartão sem data final permanece ativo.
+    """
+    copia = dict(item)
+    end_d = parse_iso_date(copia.get("data_fim_iso") or "")
+    if end_d is None and copia.get("data_fim_br"):
+        end_d = _parse_data_br(copia.get("data_fim_br"))
+
+    if end_d is not None:
+        dias_restantes = (end_d - hoje).days
+        if dias_restantes < -3:
+            return None
+        copia["data_fim_iso"] = end_d.isoformat()
+        copia["data_fim_br"] = end_d.strftime("%d/%m/%Y")
+        copia["dias_restantes"] = dias_restantes
+    else:
+        dias_restantes = None
+        copia["dias_restantes"] = None
+
+    copia["lancado_48h"] = False
+    publicado = copia.get("publicado", True)
+    if not publicado:
+        copia["status_ciclo"] = "PRE_PUBLICACAO"
+    elif dias_restantes is not None and dias_restantes < 0:
+        copia["status_ciclo"] = "ENCERRADO_RECENTE"
+    elif dias_restantes is not None and dias_restantes <= 7:
+        copia["status_ciclo"] = "PRAZO_URGENTE"
+    else:
+        copia["status_ciclo"] = "ABERTO"
+
+    return copia
 
 
 def carregar_exclusoes_participativo() -> list:
@@ -305,10 +372,16 @@ def corrigir_data_fim_se_erro_digitacao(start_d: date, end_d: date, pub_dt: date
     return end_d
 
 
-def coletar_processos_brasil_participativo(dias_historico_encerrados: int = 20):
+def coletar_processos_brasil_participativo(
+    dias_historico_encerrados: int = 20,
+    data_referencia: date = None,
+    caminho_cache_bp: Path = None,
+):
     """
     Coleta todos os processos publicados e em pré-publicação na API GraphQL do Brasil Participativo,
     enriquece metadados, extrai links/anexos e pré-filtra candidatos relevantes às nossas verticais.
+    Se o Brasil Participativo falhar, registra o erro no diagnóstico, carrega a última coleta boa
+    recalculando prazos pela data de referência e segue para ANTT/ANTAQ sem interromper o radar.
     """
     query = """
     query {
@@ -360,168 +433,196 @@ def coletar_processos_brasil_participativo(dias_historico_encerrados: int = 20):
 
     global ULTIMO_DIAGNOSTICO
     ULTIMO_DIAGNOSTICO = {}
-    try:
-        resposta = executar_graphql(query)
-        dados = resposta.get("data", {}) or {}
-    except Exception as e_bp:
-        ULTIMO_DIAGNOSTICO["brasil_participativo"] = {
-            "estado": "falhou",
-            "erro": str(e_bp)[:240],
-            "coletados": 0,
-            "aprovados": 0,
-            "filtrados_por_regra": {},
-            "filtrados_detalhe": [],
-        }
-        raise
-
-    processos_publicados = dados.get("participatoryProcesses", []) or []
-    tipos_processos = dados.get("participatoryProcessTypes", []) or []
-
-    # Mapeia id -> nome do tipo (ex: "Consultas Públicas", "Audiência Pública")
-    mapa_tipo_por_id = {}
-    rascunhos_por_id = {}
-    descartados_prefiltro = []
-    rascunhos_duplicados_registrados = set()
-    ids_publicados = {str(p["id"]) for p in processos_publicados if p}
-    titulos_publicados = {
-        _normalizar_titulo_dedup((p.get("title") or {}).get("translation") or "")
-        for p in processos_publicados if p
-    }
-    publicados_para_dedup = [
-        {
-            "id": str(p["id"]),
-            "titulo_raw": ((p.get("title") or {}).get("translation") or "").strip(),
-            "orgao_norm": _normalizar_orgao_dedup(_extrair_orgao_bruto(p)),
-            "palavras": _palavras_significativas_titulo((p.get("title") or {}).get("translation") or ""),
-        }
-        for p in processos_publicados if p
-    ]
-
-    for pt in tipos_processos:
-        if not pt:
-            continue
-        nome_tipo = (pt.get("title") or {}).get("translation") or "Processo Participativo"
-        for proc in (pt.get("processes") or []):
-            if not proc:
-                continue
-            pid = str(proc["id"])
-            titulo_raw = ((proc.get("title") or {}).get("translation") or "").strip()
-            t_proc = _normalizar_titulo_dedup(titulo_raw)
-            mapa_tipo_por_id[pid] = nome_tipo
-            if pid in ids_publicados or t_proc in titulos_publicados:
-                continue
-
-            orgao_rasc = _extrair_orgao_bruto(proc)
-            orgao_rasc_norm = _normalizar_orgao_dedup(orgao_rasc)
-            melhor_pub_id = None
-            melhor_sim = 0.0
-            if orgao_rasc_norm:
-                palavras_rasc = _palavras_significativas_titulo(titulo_raw)
-                for pub in publicados_para_dedup:
-                    if pub["orgao_norm"] != orgao_rasc_norm:
-                        continue
-                    uniao = palavras_rasc | pub["palavras"]
-                    sim = (len(palavras_rasc & pub["palavras"]) / len(uniao)) if uniao else 0.0
-                    if sim >= LIMIAR_SEMELHANCA_RASCUNHO and sim > melhor_sim:
-                        melhor_sim = sim
-                        melhor_pub_id = pub["id"]
-
-            if melhor_pub_id is not None:
-                if pid not in rascunhos_duplicados_registrados:
-                    rascunhos_duplicados_registrados.add(pid)
-                    descartados_prefiltro.append({
-                        "origem": "PRE-FILTRO (RASCUNHO)",
-                        "id": pid,
-                        "orgao": orgao_rasc,
-                        "titulo": higienizar_titulo_portal(titulo_raw),
-                        "motivo": f"rascunho duplicado do publicado #{melhor_pub_id} (semelhança {melhor_sim:.2f})",
-                        "url": f"{BASE_URL}/processes/{proc.get('slug', '')}",
-                    })
-                continue
-
-            rascunhos_por_id[pid] = (proc, nome_tipo)
-
-    hoje = date.today()
+    hoje = data_referencia or date.today()
     agora_lim = datetime.now().astimezone() - timedelta(hours=48)  # Janela estrita de 48h a partir da data de publicação
     limite_rascunho = datetime.now().astimezone() - timedelta(days=10)
     exclusoes = carregar_exclusoes_participativo()
 
     candidatos = []
+    bp_falhou = False
+    dados = {}
+    try:
+        resposta = executar_graphql(query)
+        dados = resposta.get("data", {}) or {}
+    except Exception as e_bp:
+        bp_falhou = True
+        cache_bp = carregar_cache_bp_ultima_coleta(caminho_cache=caminho_cache_bp)
+        data_cache_br = (cache_bp or {}).get("coletado_em_br") or ""
+        if cache_bp:
+            for item_cache in cache_bp.get("candidatos") or []:
+                recalculado = recalcular_prazos_candidato_bp(item_cache, hoje=hoje)
+                if recalculado is not None:
+                    candidatos.append(recalculado)
+            print(
+                f"   [Aviso BP] Brasil Participativo indisponível ({e_bp}). "
+                f"Mantidos {len(candidatos)} cartão(ões) da coleta de {data_cache_br} (prazos recalculados para {hoje.strftime('%d/%m/%Y')})."
+            )
+        else:
+            print(
+                f"   [Aviso BP] Brasil Participativo indisponível ({e_bp}) e sem cache anterior. "
+                "Seguindo com ANTT, ANTAQ e demais fontes."
+            )
+        ULTIMO_DIAGNOSTICO["brasil_participativo"] = {
+            "estado": "falhou",
+            "erro": str(e_bp)[:240],
+            "coletados": 0,
+            "aprovados": 0,
+            "aprovados_cache": len(candidatos),
+            "usando_cache": True,
+            "cache_coletado_em_br": data_cache_br,
+            "filtrados_por_regra": {},
+            "filtrados_detalhe": [],
+        }
 
-    # 1. Processa todos os publicados oficialmente
-    for p in processos_publicados:
-        if not p:
-            continue
-        item = normalizar_processo(p, mapa_tipo_por_id.get(str(p["id"]), "Consulta / Processo"), publicado=True, hoje=hoje, agora_lim_48h=agora_lim)
-        if item and item["relevante_bruto"] and item["status_ciclo"] != "EXPIRADO_ANTIGO":
-            if item.get("dias_restantes") is not None and item["dias_restantes"] > 730:
-                descartados_prefiltro.append({
-                    "origem": "PRE-FILTRO (PRAZO)",
-                    "id": item["id"],
-                    "orgao": item["orgao_informado"],
-                    "titulo": item["titulo"],
-                    "motivo": f"Prazo interminável ({item['dias_restantes']} dias restantes; página permanente sem janela ativa) — decisão de 23/11/2026",
-                    "url": item["url"],
-                })
+    if not bp_falhou:
+        processos_publicados = dados.get("participatoryProcesses", []) or []
+        tipos_processos = dados.get("participatoryProcessTypes", []) or []
+
+        # Mapeia id -> nome do tipo (ex: "Consultas Públicas", "Audiência Pública")
+        mapa_tipo_por_id = {}
+        rascunhos_por_id = {}
+        descartados_prefiltro = []
+        rascunhos_duplicados_registrados = set()
+        ids_publicados = {str(p["id"]) for p in processos_publicados if p}
+        titulos_publicados = {
+            _normalizar_titulo_dedup((p.get("title") or {}).get("translation") or "")
+            for p in processos_publicados if p
+        }
+        publicados_para_dedup = [
+            {
+                "id": str(p["id"]),
+                "titulo_raw": ((p.get("title") or {}).get("translation") or "").strip(),
+                "orgao_norm": _normalizar_orgao_dedup(_extrair_orgao_bruto(p)),
+                "palavras": _palavras_significativas_titulo((p.get("title") or {}).get("translation") or ""),
+            }
+            for p in processos_publicados if p
+        ]
+
+        for pt in tipos_processos:
+            if not pt:
                 continue
-            bloco_exc = f"{item['titulo']} | {item['subtitulo']} | {item['orgao_informado']} | {item['descricao_texto'][:600]}"
-            motivo_exc = verificar_exclusao_participativo(bloco_exc, exclusoes)
-            if motivo_exc:
-                descartados_prefiltro.append({
-                    "origem": "PRE-FILTRO",
-                    "id": item["id"],
-                    "orgao": item["orgao_informado"],
-                    "titulo": item["titulo"],
-                    "motivo": motivo_exc,
-                    "url": item["url"],
-                })
+            nome_tipo = (pt.get("title") or {}).get("translation") or "Processo Participativo"
+            for proc in (pt.get("processes") or []):
+                if not proc:
+                    continue
+                pid = str(proc["id"])
+                titulo_raw = ((proc.get("title") or {}).get("translation") or "").strip()
+                t_proc = _normalizar_titulo_dedup(titulo_raw)
+                mapa_tipo_por_id[pid] = nome_tipo
+                if pid in ids_publicados or t_proc in titulos_publicados:
+                    continue
+
+                orgao_rasc = _extrair_orgao_bruto(proc)
+                orgao_rasc_norm = _normalizar_orgao_dedup(orgao_rasc)
+                melhor_pub_id = None
+                melhor_sim = 0.0
+                if orgao_rasc_norm:
+                    palavras_rasc = _palavras_significativas_titulo(titulo_raw)
+                    for pub in publicados_para_dedup:
+                        if pub["orgao_norm"] != orgao_rasc_norm:
+                            continue
+                        uniao = palavras_rasc | pub["palavras"]
+                        sim = (len(palavras_rasc & pub["palavras"]) / len(uniao)) if uniao else 0.0
+                        if sim >= LIMIAR_SEMELHANCA_RASCUNHO and sim > melhor_sim:
+                            melhor_sim = sim
+                            melhor_pub_id = pub["id"]
+
+                if melhor_pub_id is not None:
+                    if pid not in rascunhos_duplicados_registrados:
+                        rascunhos_duplicados_registrados.add(pid)
+                        descartados_prefiltro.append({
+                            "origem": "PRE-FILTRO (RASCUNHO)",
+                            "id": pid,
+                            "orgao": orgao_rasc,
+                            "titulo": higienizar_titulo_portal(titulo_raw),
+                            "motivo": f"rascunho duplicado do publicado #{melhor_pub_id} (semelhança {melhor_sim:.2f})",
+                            "url": f"{BASE_URL}/processes/{proc.get('slug', '')}",
+                        })
+                    continue
+
+                rascunhos_por_id[pid] = (proc, nome_tipo)
+
+        # 1. Processa todos os publicados oficialmente
+        for p in processos_publicados:
+            if not p:
                 continue
-            candidatos.append(item)
+            item = normalizar_processo(p, mapa_tipo_por_id.get(str(p["id"]), "Consulta / Processo"), publicado=True, hoje=hoje, agora_lim_48h=agora_lim)
+            if item and item["relevante_bruto"] and item["status_ciclo"] != "EXPIRADO_ANTIGO":
+                if item.get("dias_restantes") is not None and item["dias_restantes"] > 730:
+                    descartados_prefiltro.append({
+                        "origem": "PRE-FILTRO (PRAZO)",
+                        "id": item["id"],
+                        "orgao": item["orgao_informado"],
+                        "titulo": item["titulo"],
+                        "motivo": f"Prazo interminável ({item['dias_restantes']} dias restantes; página permanente sem janela ativa) — decisão de 23/11/2026",
+                        "url": item["url"],
+                    })
+                    continue
+                bloco_exc = f"{item['titulo']} | {item['subtitulo']} | {item['orgao_informado']} | {item['descricao_texto'][:600]}"
+                motivo_exc = verificar_exclusao_participativo(bloco_exc, exclusoes)
+                if motivo_exc:
+                    descartados_prefiltro.append({
+                        "origem": "PRE-FILTRO",
+                        "id": item["id"],
+                        "orgao": item["orgao_informado"],
+                        "titulo": item["titulo"],
+                        "motivo": motivo_exc,
+                        "url": item["url"],
+                    })
+                    continue
+                candidatos.append(item)
 
-    # 2. Processa os rascunhos/pré-publicação criados ou atualizados nos últimos 10 dias
-    for pid, (proc, nome_tipo) in rascunhos_por_id.items():
-        upd_dt = parse_iso_datetime(proc.get("updatedAt") or proc.get("createdAt"))
-        if not upd_dt or upd_dt < limite_rascunho:
-            continue
-        item = normalizar_processo(proc, nome_tipo, publicado=False, hoje=hoje, agora_lim_48h=agora_lim)
-        if item and item["relevante_bruto"]:
-            bloco_exc = f"{item['titulo']} | {item['subtitulo']} | {item['orgao_informado']} | {item['descricao_texto'][:600]}"
-            motivo_exc = verificar_exclusao_participativo(bloco_exc, exclusoes)
-            if motivo_exc:
-                descartados_prefiltro.append({
-                    "origem": "PRE-FILTRO (RASCUNHO)",
-                    "id": item["id"],
-                    "orgao": item["orgao_informado"],
-                    "titulo": item["titulo"],
-                    "motivo": motivo_exc,
-                    "url": item["url"],
-                })
+        # 2. Processa os rascunhos/pré-publicação criados ou atualizados nos últimos 10 dias
+        for pid, (proc, nome_tipo) in rascunhos_por_id.items():
+            upd_dt = parse_iso_datetime(proc.get("updatedAt") or proc.get("createdAt"))
+            if not upd_dt or upd_dt < limite_rascunho:
                 continue
-            candidatos.append(item)
+            item = normalizar_processo(proc, nome_tipo, publicado=False, hoje=hoje, agora_lim_48h=agora_lim)
+            if item and item["relevante_bruto"]:
+                bloco_exc = f"{item['titulo']} | {item['subtitulo']} | {item['orgao_informado']} | {item['descricao_texto'][:600]}"
+                motivo_exc = verificar_exclusao_participativo(bloco_exc, exclusoes)
+                if motivo_exc:
+                    descartados_prefiltro.append({
+                        "origem": "PRE-FILTRO (RASCUNHO)",
+                        "id": item["id"],
+                        "orgao": item["orgao_informado"],
+                        "titulo": item["titulo"],
+                        "motivo": motivo_exc,
+                        "url": item["url"],
+                    })
+                    continue
+                candidatos.append(item)
 
-    registrar_descartados_participativo(descartados_prefiltro, modo="w")
-    if descartados_prefiltro:
-        print(f"   -> {len(descartados_prefiltro)} processo(s) retido(s) no pré-filtro determinístico (log_descartados_participativo.txt).")
+        registrar_descartados_participativo(descartados_prefiltro, modo="w")
+        if descartados_prefiltro:
+            print(f"   -> {len(descartados_prefiltro)} processo(s) retido(s) no pré-filtro determinístico (log_descartados_participativo.txt).")
 
-    cont_regras_bp = {}
-    det_filtrados_bp = []
-    for d_pf in descartados_prefiltro:
-        regra_k = str(d_pf.get("origem") or "PRE-FILTRO")
-        cont_regras_bp[regra_k] = cont_regras_bp.get(regra_k, 0) + 1
-        det_filtrados_bp.append({
-            "id": str(d_pf.get("id") or ""),
-            "titulo": str(d_pf.get("titulo") or "")[:140],
-            "regra": f"{regra_k}: {str(d_pf.get('motivo') or '')[:120]}",
-        })
-    total_lidos_bp = len(processos_publicados) + len(rascunhos_por_id)
-    ULTIMO_DIAGNOSTICO["brasil_participativo"] = {
-        "estado": "respondeu" if total_lidos_bp > 0 else "sem_item",
-        "erro": "",
-        "coletados": total_lidos_bp,
-        "aprovados": len(candidatos),
-        "filtrados_por_regra": cont_regras_bp,
-        "filtrados_detalhe": det_filtrados_bp,
-    }
+        cont_regras_bp = {}
+        det_filtrados_bp = []
+        for d_pf in descartados_prefiltro:
+            regra_k = str(d_pf.get("origem") or "PRE-FILTRO")
+            cont_regras_bp[regra_k] = cont_regras_bp.get(regra_k, 0) + 1
+            det_filtrados_bp.append({
+                "id": str(d_pf.get("id") or ""),
+                "titulo": str(d_pf.get("titulo") or "")[:140],
+                "regra": f"{regra_k}: {str(d_pf.get('motivo') or '')[:120]}",
+            })
+        total_lidos_bp = len(processos_publicados) + len(rascunhos_por_id)
+        ULTIMO_DIAGNOSTICO["brasil_participativo"] = {
+            "estado": "respondeu" if total_lidos_bp > 0 else "sem_item",
+            "erro": "",
+            "coletados": total_lidos_bp,
+            "aprovados": len(candidatos),
+            "usando_cache": False,
+            "cache_coletado_em_br": "",
+            "filtrados_por_regra": cont_regras_bp,
+            "filtrados_detalhe": det_filtrados_bp,
+        }
+        if total_lidos_bp > 0:
+            try:
+                salvar_cache_bp_ultima_coleta(list(candidatos), caminho_cache=caminho_cache_bp)
+            except Exception as e_cache:
+                print(f"   [Aviso] Falha ao gravar cache_bp_ultima_coleta.json: {e_cache}")
 
     # 3. Complementa com portais próprios de Agências Reguladoras (ANTT ParticipANTT e ANTAQ Gov.br), deduplicando
     try:

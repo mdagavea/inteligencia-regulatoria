@@ -326,7 +326,18 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
     pasta_base = Path(pasta_saida) if pasta_saida else PASTA_PROJETO
     pasta_diag = Path(pasta_diagnostico) if pasta_diagnostico else (PASTA_PROJETO / "diagnostico")
     agora = datetime.datetime.now()
-    hoje_iso = str(data_referencia or agora.strftime("%Y-%m-%d"))
+    if isinstance(data_referencia, datetime.date) and not isinstance(data_referencia, datetime.datetime):
+        dt_ref = data_referencia
+        hoje_iso = dt_ref.isoformat()
+    elif data_referencia:
+        hoje_iso = str(data_referencia)
+        try:
+            dt_ref = datetime.date.fromisoformat(hoje_iso[:10])
+        except ValueError:
+            dt_ref = agora.date()
+    else:
+        dt_ref = agora.date()
+        hoje_iso = dt_ref.isoformat()
     hora_local = agora.strftime("%H:%M:%S")
     print("=" * 72)
     print("INICIANDO RADAR DE INTELIGÊNCIA REGULATÓRIA — 4 ABAS (PARTICIPAÇÃO, EVTEAS, LEILÕES & SFN)")
@@ -338,7 +349,19 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         api_key = None
 
     print("\n[1/6] Aba 1: Consultando Brasil Participativo + Portais Próprios (ANTT e ANTAQ)...")
-    candidatos = coletor_participativo.coletar_processos_brasil_participativo()
+    candidatos = coletor_participativo.coletar_processos_brasil_participativo(data_referencia=dt_ref)
+    aviso_bp_indisponivel = ""
+    diag_bp = (getattr(coletor_participativo, "ULTIMO_DIAGNOSTICO", None) or {}).get("brasil_participativo") or {}
+    if diag_bp.get("estado") == "falhou" and diag_bp.get("usando_cache"):
+        data_cache_br = (diag_bp.get("cache_coletado_em_br") or "").strip()
+        if data_cache_br:
+            aviso_bp_indisponivel = (
+                f"Brasil Participativo indisponível. Dados de {data_cache_br[:10]}; confirme o prazo no órgão."
+            )
+        else:
+            aviso_bp_indisponivel = (
+                "Brasil Participativo indisponível."
+            )
     dossies = curador_participativo.curar_processos_participativos(candidatos, pasta_base, api_key=api_key)
     print(f"   -> {len(dossies)} processos participativos estratégicos aprovados.")
 
@@ -420,6 +443,23 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         erro_dou_integracao = str(e)[:240]
         print(f"   [Aviso DOU] Falha ao integrar atos do DOU: {e}")
 
+    avisos_dou3 = []
+    falha_dou3 = False
+    try:
+        res_dou3 = coletor_dou.executar_varredura_consultas_dou3(data_referencia=dt_ref)
+        falha_dou3 = bool(res_dou3.get("falhas"))
+        avisos_dou3_brutos = res_dou3.get("itens") or []
+        avisos_dou3, removidos_dou3 = coletor_dou.deduplicar_avisos_dou3_contra_aba1(avisos_dou3_brutos, dossies)
+        if coletor_dou.aplicar_prorrogacoes_dou3_na_aba1(removidos_dou3, dossies, dt_ref):
+            dossies.sort(key=lambda d: (d.get("status_ciclo") == "ENCERRADO_RECENTE", d.get("data_fim_iso") or "9999"))
+        print(
+            f"   -> Avisos no DOU Seção 3: {len(avisos_dou3)} exibido(s) "
+            f"({len(removidos_dou3)} deduplicado(s) contra a Aba 1)."
+        )
+    except Exception as e_dou3:
+        falha_dou3 = True
+        print(f"   [Aviso DOU Seção 3] Falha ao coletar avisos da Seção 3 (seguindo sem o bloco): {e_dou3}")
+
     print("\n[5/6] Renderizando Painel Executivo Unificado em 4 Abas (radar_atual.html)...")
     _, caminho_atual = renderizador_participativo.gerar_painel_radar_html(
         dossies,
@@ -427,6 +467,9 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         itens_estruturacao=itens_estruturacao,
         itens_leiloes=itens_leiloes,
         dados_sfn=dados_sfn,
+        aviso_bp_indisponivel=aviso_bp_indisponivel,
+        avisos_dou3=avisos_dou3,
+        falha_dou3=falha_dou3,
     )
     if falhas_dou and _inserir_aviso_falha_dou_html(caminho_atual, falhas_dou):
         print(f"   -> Aviso de falha do DOU inserido no topo do painel ({len(falhas_dou)} dia(s)).")

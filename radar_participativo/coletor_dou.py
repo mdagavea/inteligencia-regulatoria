@@ -37,6 +37,7 @@ PASTA_CACHE_DOU.mkdir(exist_ok=True)
 PASTA_CACHE_ATOS = PASTA_CACHE_DOU / "atos_completos"
 PASTA_CACHE_ATOS.mkdir(exist_ok=True)
 ARQ_PARAMETROS_DOU = PASTA_ATUAL / "parametros_dou.json"
+ARQ_PARAMETROS_CONSULTAS_DOU3 = PASTA_ATUAL / "parametros_consultas_dou3.json"
 
 if str(PASTA_ATUAL) not in sys.path:
     sys.path.insert(0, str(PASTA_ATUAL))
@@ -1205,10 +1206,7 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
 
             vert_sfn = "mercado_capitais" if ("debêntures" in temas or "CMN" in temas) else "seguros"
 
-            # Limpa qualquer eventual menção a CNPJ ou siglas restritas do texto livre antes de gerar o card
-            texto_limpo = re.sub(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b", "[CNPJ_RESTRITO_BASE_LOCAL]", obj_ato)
-            texto_limpo = re.sub(r"\b\d{14}\b", "[CNPJ_RESTRITO_BASE_LOCAL]", texto_limpo)
-            texto_limpo = re.sub(r"\bGM-MPOR\b", "GM (Portos e Aeroportos)", texto_limpo, flags=re.I)
+            texto_limpo = re.sub(r"\bGM-MPOR\b", "GM (Portos e Aeroportos)", obj_ato, flags=re.I)
             texto_limpo = re.sub(r"\bMPOR\b", "Portos e Aeroportos", texto_limpo, flags=re.I)
             titulo_limpo = re.sub(r"\bGM-MPOR\b", "GM", titulo, flags=re.I)
             titulo_limpo = re.sub(r"\bMPOR\b", "Portos e Aeroportos", titulo_limpo, flags=re.I)
@@ -3096,6 +3094,765 @@ def coletar_atos_do_dia(
         "atos": atos,
         "descartados_por_orgao_motivo": descartados_fmt,
         "total_varridos": total_varridos,
+    }
+
+
+# ==============================================================================
+# A-117 (PARTE B): CONSULTAS, AUDIÊNCIAS E TOMADAS DE SUBSÍDIOS NA SEÇÃO 3 (DO3)
+# + BUSCA RETROATIVA DO1/DO3
+# ==============================================================================
+
+_RE_DOU3_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+_RE_DOU3_GATILHO_PRINCIPAL = re.compile(
+    r"consulta\s+p[uú]blica|audi[eê]ncia\s+p[uú]blica|tomada\s+de\s+subs[ií]dios|"
+    r"consulta\s+e\s+audi[eê]ncia\s+p[uú]blicas?|audi[eê]ncia\s+e\s+consulta\s+p[uú]blicas?",
+    re.I,
+)
+_RE_DOU3_EXCLUSAO_TEXTO = re.compile(
+    r"consulta\s+ao\s+mercado|\brfi\b|request\s+for\s+information|\brfp\b|request\s+for\s+proposal|"
+    r"pesquisa\s+de\s+pre[çc]os?|coleta\s+de\s+pre[çc]os?|preg[aã]o\s+eletr[oô]nico|\bpreg[aã]o\b|"
+    r"loca[çc][aã]o\s+de\s+im[oó]ve(?:l|is)|prospec[çc][aã]o\s+de\s+im[oó]ve(?:l|is)|"
+    r"aviso\s+de\s+licita[çc][aã]o|procedimento\s+de\s+licita[çc][aã]o|dispensa\s+de\s+licita[çc][aã]o|"
+    r"inexigibilidade\s+de\s+licita[çc][aã]o|modalidade\s+de\s+licita[çc][aã]o",
+    re.I,
+)
+_RE_DOU3_EXCLUSAO_TIPO_TITULO = re.compile(
+    r"extrato\s+de\s+contrato|extrato\s+de\s+termo|aviso\s+de\s+licita[çc][aã]o|"
+    r"aviso\s+de\s+altera[çc][aã]o|aviso\s+de\s+coleta\s+de\s+pre[çc]os|aviso\s+de\s+licen[çc]a|"
+    r"resultado\s+de\s+julgamento|edital\s+de\s+intima[çc][aã]o|concurso\s+p[uú]blico|"
+    r"processo\s+seletivo|ata\s+de\s+registro\s+de\s+pre[çc]os|preg[aã]o",
+    re.I,
+)
+# Participação social sobre outorga (leilão, concessão, arrendamento, PPP...) cita "licitação" com
+# frequência e NÃO é compra pública: só sai se for mesmo compra do órgão (decisão de Marcos, 29/12/2026).
+_RE_DOU3_OUTORGA = re.compile(
+    r"concess[aãoõ]|leil[aãoõ]|arrendamento|desestatiza|parceria\s+p[uú]blico-privada|\bppp\b|"
+    r"outorga|permiss[aã]o|autoriza[çc][aã]o\s+portu[aá]ria",
+    re.I,
+)
+_RE_DOU3_COMPRA_INEQUIVOCA = re.compile(
+    r"consulta\s+ao\s+mercado|\brfi\b|request\s+for\s+information|\brfp\b|request\s+for\s+proposal|"
+    r"pesquisa\s+de\s+pre[çc]os?|coleta\s+de\s+pre[çc]os?|\bpreg[aã]o\b|"
+    r"loca[çc][aã]o\s+de\s+im[oó]ve(?:l|is)|prospec[çc][aã]o\s+de\s+im[oó]ve(?:l|is)",
+    re.I,
+)
+
+
+def _eh_compra_publica_dou3(cabecalho: str, inicio: str) -> bool:
+    """True só para compras do próprio órgão; participação social sobre outorga nunca é descartada por citar licitação."""
+    bloco = f"{cabecalho} {inicio}"
+    if _RE_DOU3_OUTORGA.search(bloco) and _RE_DOU3_GATILHO_PRINCIPAL.search(bloco):
+        return bool(_RE_DOU3_COMPRA_INEQUIVOCA.search(bloco))
+    return bool(_RE_DOU3_EXCLUSAO_TEXTO.search(bloco) or _RE_DOU3_EXCLUSAO_TIPO_TITULO.search(cabecalho))
+
+
+JANELA_CONSULTAS_DOU3_DIAS = 120
+
+
+def _listar_datas_consultas_dou3(hoje: datetime.date) -> List[str]:
+    """Dias pendentes (rede) + dias já guardados na janela: o aviso fica no bloco até vencer, não só no dia."""
+    datas = listar_datas_pendentes_dou(data_ref=hoje, secao="do3")
+    for i in range(1, JANELA_CONSULTAS_DOU3_DIAS + 1):
+        d_str = (hoje - datetime.timedelta(days=i)).strftime("%d-%m-%Y")
+        if _cache_dou_valido(d_str, secao="do3"):
+            datas.append(d_str)
+    return list(dict.fromkeys(datas))
+
+
+def _normalizar_texto_dou3(texto: str) -> str:
+    s = unicodedata.normalize("NFKD", str(texto or ""))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def _sanitizar_texto_dou3(texto: str) -> str:
+    s = re.sub(r"\s+", " ", str(texto or "")).strip()
+    s = _RE_DOU3_EMAIL.sub("", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
+
+
+def carregar_parametros_consultas_dou3(caminho_config: Optional[Path] = None) -> List[Dict[str, Any]]:
+    """Carrega a lista de grupos de órgãos de parametros_consultas_dou3.json."""
+    arq = Path(caminho_config) if caminho_config else ARQ_PARAMETROS_CONSULTAS_DOU3
+    if not arq.exists():
+        return []
+    dados = json.loads(arq.read_text(encoding="utf-8"))
+    grupos = dados.get("grupos") if isinstance(dados, dict) else []
+    return [g for g in (grupos or []) if isinstance(g, dict)]
+
+
+def _casar_orgao_em_lista_dou3(h_norm: str, lista_orgaos: List[str]) -> Optional[str]:
+    for org in (lista_orgaos or []):
+        o_norm = _normalizar_texto_dou3(org)
+        if not o_norm:
+            continue
+        if len(o_norm) <= 6 and re.fullmatch(r"[a-z0-9.]+", o_norm):
+            if re.search(rf"\b{re.escape(o_norm)}\b", h_norm):
+                return org
+        else:
+            if o_norm in h_norm:
+                return org
+    return None
+
+
+def _casar_grupo_orgao_dou3(hierarchy_str: str, grupos: List[Dict[str, Any]]) -> Tuple[Optional[str], Optional[str]]:
+    """Casa exclusivamente pelo órgão em hierarchyStr, respeitando grupos ativos e exclusões de grupo."""
+    h_norm = _normalizar_texto_dou3(hierarchy_str)
+    if not h_norm:
+        return None, None
+    for g in grupos:
+        if not g.get("ativo", False):
+            continue
+        excl = g.get("excluir_orgaos") or []
+        if excl and _casar_orgao_em_lista_dou3(h_norm, excl):
+            continue
+        casado = _casar_orgao_em_lista_dou3(h_norm, g.get("orgaos") or [])
+        if casado:
+            return str(g.get("nome") or ""), casado
+    return None, None
+
+
+def _formatar_orgao_exibicao_dou3(hierarchy_str: str) -> str:
+    partes = [p.strip() for p in str(hierarchy_str or "").split("/") if p.strip()]
+    if not partes:
+        return ""
+    if len(partes) >= 2 and partes[0].lower().startswith("ministério"):
+        return f"{partes[1]} ({partes[0]})"
+    if len(partes) >= 2 and partes[0].lower().startswith("governo do estado"):
+        return f"{partes[-1]} ({partes[1]})"
+    if len(partes) >= 2:
+        return f"{partes[0]} / {partes[1]}"
+    return partes[0]
+
+
+def _chave_orgao_dou3(hierarchy_str: str) -> str:
+    h_norm = _normalizar_texto_dou3(hierarchy_str)
+    mapa = [
+        ("agencia nacional de transportes aquaviarios", "antaq"),
+        ("agencia nacional de aviaca", "anac"),
+        ("agencia nacional de transportes terrestres", "antt"),
+        ("departamento nacional de infraestrutura de transportes", "dnit"),
+        ("secretaria extraordinaria do mercado de carbono", "semc"),
+        ("banco central do brasil", "bcb"),
+        ("comissao de valores mobiliarios", "cvm"),
+        ("superintendencia de seguros privados", "susep"),
+        ("conselho nacional de seguros privados", "cnsp"),
+        ("conselho monetario nacional", "cmn"),
+        ("superintendencia nacional de previdencia complementar", "previc"),
+        ("secretaria do tesouro nacional", "stn"),
+        ("secretaria de reformas economicas", "sre"),
+        ("agencia nacional de energia eletrica", "aneel"),
+        ("agencia nacional do petroleo", "anp"),
+        ("agencia nacional de mineracao", "anm"),
+        ("administracao dos portos de paranagua", "appa"),
+        ("infraero", "infraero"),
+        ("infra s.a", "infra_sa"),
+        ("ministerio de portos e aeroportos", "mpor"),
+        ("ministerio dos transportes", "mt"),
+        ("secretaria especial do programa de parcerias", "seppi"),
+    ]
+    for padrao, sigla in mapa:
+        if padrao in h_norm:
+            return sigla
+    partes = [p.strip() for p in h_norm.split("/") if p.strip()]
+    return partes[1] if len(partes) >= 2 else (partes[0] if partes else "")
+
+
+def _normalizar_numero_ano_dou3(num_str: str) -> str:
+    m = re.search(r"(\d{1,5})\s*/\s*(?:([A-Z]{2,10})\s*/\s*)?(\d{4})", str(num_str or ""), re.I)
+    if not m:
+        return ""
+    setor = f"{m.group(2).upper()}/" if m.group(2) else ""
+    return f"{int(m.group(1))}/{setor}{m.group(3)}"
+
+
+def _extrair_tipo_e_numero_consulta_dou3(art_type: str, titulo: str, inicio_texto: str) -> Tuple[str, str]:
+    """Extrai o tipo de participação e número/ano normalizado do título ou início do texto."""
+    bloco = f"{titulo}\n{inicio_texto[:900]}"
+    padroes = [
+        (
+            "Tomada de Subsídios",
+            r"tomada\s+de\s+subs[ií]dios(?:\s+[A-Z]{2,10})?\s*(?:n[ºo°\.]*)?\s*(\d{1,5}\s*/\s*(?:[A-Z]{2,10}\s*/\s*)?\d{4})",
+        ),
+        (
+            "Consulta Pública",
+            r"consulta(?:\s+e\s+audi[eê]ncia)?\s+p[uú]blicas?(?:\s+[A-Z0-9/-]{1,12})?\s*(?:n[ºo°\.]*)?\s*(\d{1,5}\s*/\s*\d{4})",
+        ),
+        (
+            "Audiência Pública",
+            r"audi[eê]ncia(?:\s+e\s+consulta)?\s+p[uú]blicas?(?:\s+[A-Z0-9/-]{1,12})?\s*(?:n[ºo°\.]*)?\s*(\d{1,5}\s*/\s*\d{4})",
+        ),
+    ]
+    for tipo_nome, rx in padroes:
+        m = re.search(rx, bloco, re.I)
+        if m:
+            return tipo_nome, _normalizar_numero_ano_dou3(m.group(1))
+
+    # Fallback: identifica o tipo mesmo sem número/ano explícito
+    bloco_low = _normalizar_texto_dou3(f"{art_type} {titulo} {inicio_texto[:350]}")
+    num_fb = _normalizar_numero_ano_dou3(titulo) or _normalizar_numero_ano_dou3(inicio_texto[:300])
+    if "tomada de subsidios" in bloco_low:
+        return "Tomada de Subsídios", num_fb
+    if "audiencia publica" in bloco_low and "consulta publica" not in bloco_low:
+        return "Audiência Pública", num_fb
+    if "consulta publica" in bloco_low or "consulta e audiencia" in bloco_low or "audiencia e consulta" in bloco_low:
+        return "Consulta Pública", num_fb
+    return (art_type or "Aviso").strip(), num_fb
+
+
+def _identificar_seguimento_dou3(art_type: str, titulo: str, inicio_texto: str) -> Optional[str]:
+    cab = _normalizar_texto_dou3(f"{art_type} {titulo}")
+    ini = _normalizar_texto_dou3(inicio_texto[:120])
+    if "retificacao" in cab or ini.startswith("retificacao") or ini.startswith("aviso de retificacao"):
+        return "retificação"
+    if "prorrogacao" in cab or ini.startswith("aviso de prorrogacao"):
+        return "prorrogação"
+    if "comunicado" in cab or ini.startswith("comunicado"):
+        return "comunicado"
+    if re.search(r"\bprorrogar\s+(?:ate|por|o\s+prazo)", _normalizar_texto_dou3(inicio_texto[:900])):
+        return "prorrogação"
+    return None
+
+
+def _extrair_prazo_dou3(txt_completo: str, data_edicao: str) -> Tuple[str, Optional[datetime.date], str]:
+    """
+    Extrai o prazo usando as regras existentes (extrair_frase_literal_prazo_sombra +
+    calcular_data_final_prazo_sombra) e datas explícitas escritas em frases de encerramento/período.
+    Nunca inventa data: se não escrita nem calculável pelas regras existentes, retorna ('ver ato', None, 'sem_data').
+    """
+    texto = str(txt_completo or "")
+    frase = extrair_frase_literal_prazo_sombra(texto)
+    if frase and frase.strip().lower() != "ver ato":
+        dt_fim, tipo_p = calcular_data_final_prazo_sombra(frase, data_edicao)
+        if dt_fim is not None:
+            return dt_fim.strftime("%d/%m/%Y"), dt_fim, tipo_p
+
+    # Datas explícitas escritas em formato de encerramento/período (ex.: retificação "encerrando-se em 5 de fevereiro de 2027" ou ANEEL "Período para envio: DD/MM/AAAA a DD/MM/AAAA")
+    m_per = re.search(
+        r"per[ií]odo\s+(?:para\s+envio|de\s+contribui[çc][oõ]es?|de\s+recebimento)?\s*:?\s*"
+        r"(?:de\s+)?\d{1,2}/\d{1,2}/\d{4}\s+(?:a|at[eé])\s+(\d{1,2}/\d{1,2}/\d{4})",
+        texto,
+        re.I,
+    )
+    if m_per:
+        dt_fim, tipo_p = calcular_data_final_prazo_sombra(m_per.group(1), data_edicao)
+        if dt_fim is not None:
+            return dt_fim.strftime("%d/%m/%Y"), dt_fim, tipo_p
+
+    # Em retificações ("onde se lê ... leia-se ..."), prioriza a parte posterior a "leia-se:"
+    trecho_busca = texto
+    m_leia = re.search(r"leia-se\s*:(.*)$", texto, re.I | re.S)
+    if m_leia:
+        trecho_busca = m_leia.group(1)
+
+    m_enc = re.search(
+        r"(?:encerrando-se\s+em\s+|encerra-se\s+em\s+|at[eé]\s+(?:o\s+dia\s+|as\s+\d{1,2}h\d{0,2}\s+do\s+dia\s+)?)"
+        r"(\d{1,2}/\d{1,2}/\d{4}|\d{1,2}\s+de\s+[a-zçA-ZÇ]+\s+de\s+\d{4})",
+        trecho_busca,
+        re.I,
+    )
+    if m_enc:
+        dt_fim, tipo_p = calcular_data_final_prazo_sombra(m_enc.group(1), data_edicao)
+        if dt_fim is not None:
+            return dt_fim.strftime("%d/%m/%Y"), dt_fim, tipo_p
+
+    return "ver ato", None, "sem_data"
+
+
+def _extrair_objeto_literal_dou3(titulo: str, txt_completo: str) -> str:
+    txt = _sanitizar_texto_dou3(txt_completo)
+    if not txt:
+        return ""
+    # Remove prefixo repetido do título no início do conteúdo
+    tit_clean = _sanitizar_texto_dou3(titulo)
+    if tit_clean and txt.lower().startswith(tit_clean.lower()):
+        txt = txt[len(tit_clean):].strip(" -–:.")
+    # Tenta capturar trecho "Objeto: ..." quando explícito
+    # Pula o preâmbulo legal: o trecho exibido começa no verbo do ato (texto continua literal)
+    m_ato = re.search(
+        r"\b(?:Submeter?\s+[àa]\s+consulta|Prorrogar\s+|Fica\s+aberta?\s+|Tornar?\s+p[uú]blic[oa]\s+|Comunica\s+que\s+|Realizar\s+)",
+        txt[:1500],
+    )
+    if m_ato:
+        txt = txt[m_ato.start():]
+    m_obj = re.search(r"\bObjeto\s*:?\s*([^\n]{20,380})", txt, re.I)
+    if m_obj:
+        trecho = m_obj.group(1).strip()
+        return trecho[:320].rstrip() + ("..." if len(trecho) > 320 else "")
+    return txt[:320].rstrip() + ("..." if len(txt) > 320 else "")
+
+
+def executar_varredura_consultas_dou3(
+    datas: Optional[List[str]] = None,
+    caminho_config: Optional[Path] = None,
+    data_referencia: Optional[datetime.date] = None,
+    aplicar_validade: bool = True,
+    somente_cache: bool = False,
+) -> Dict[str, Any]:
+    """
+    Lê avisos de consulta pública, audiência pública e tomada de subsídios na Seção 3 (DO3)
+    para os grupos ativos de `parametros_consultas_dou3.json`.
+    - No dia a dia (datas=None), segue a regra de 3 dias úteis para trás (listar_datas_pendentes_dou).
+    - Retificação, prorrogação e comunicado sobre consulta já listada atualizam o item existente.
+    - Sem item de origem, entram marcados como tal e podem agregar comunicados/retificações seguintes.
+    """
+    grupos = carregar_parametros_consultas_dou3(caminho_config)
+    hoje = data_referencia or datetime.date.today()
+
+    if datas is None:
+        datas = _listar_datas_consultas_dou3(hoje)
+    else:
+        datas = list(dict.fromkeys(datas))
+
+    # Ordena cronologicamente (mais antiga -> mais recente) para vincular retificações/prorrogações/comunicados
+    datas.sort(key=lambda ds: _parse_data_dou(ds) or datetime.date(1900, 1, 1))
+
+    itens_por_chave: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+    itens_ordem: List[Dict[str, Any]] = []
+    descartados: List[Dict[str, Any]] = []
+    descartados_por_motivo: Counter = Counter()
+    falhas: List[Dict[str, str]] = []
+
+    def _registrar_descarte(data_ed: str, h: str, art_type: str, titulo: str, url: str, motivo: str):
+        descartados_por_motivo[motivo] += 1
+        descartados.append({
+            "data_edicao": data_ed,
+            "orgao": h,
+            "tipo": art_type,
+            "titulo": titulo,
+            "url": url,
+            "motivo": motivo,
+        })
+
+    for d in datas:
+        if somente_cache:
+            arq_cache = PASTA_CACHE_DOU / f"dou_{d}_do3.json"
+            if not arq_cache.exists():
+                continue
+            try:
+                raw_c = json.loads(arq_cache.read_text(encoding="utf-8"))
+                if isinstance(raw_c, list):
+                    res = {"sucesso": True, "itens": raw_c, "fonte": "leiturajornal"}
+                elif isinstance(raw_c, dict):
+                    res = raw_c
+                else:
+                    continue
+            except Exception as exc:
+                falhas.append({"data": d, "secao": "DO3", "erro": str(exc)})
+                continue
+        else:
+            res = baixar_ou_carregar_indice_dou(d, "do3")
+
+        if not res.get("sucesso"):
+            falhas.append({"data": d, "secao": "DO3", "erro": res.get("erro") or "Falha ao ler DO3"})
+            continue
+
+        data_pub = _parse_data_dou(d)
+        data_pub_br = data_pub.strftime("%d/%m/%Y") if data_pub else d.replace("-", "/")
+        data_pub_iso = data_pub.isoformat() if data_pub else ""
+
+        for it in (res.get("itens") or []):
+            h = (it.get("hierarchyStr") or "").strip()
+            art_type = (it.get("artType") or "").strip()
+            titulo = (it.get("title") or "").strip()
+            content = (it.get("content") or "").strip()
+            txt_completo = (it.get("texto_integral") or content).strip()
+            url_oficial = _obter_url_oficial_ato(it)
+
+            # Título genérico (AVISO, COMUNICADO, PRORROGAÇÃO...): a consulta só aparece depois do preâmbulo
+            generico = not re.search(r"\d", titulo) and re.match(r"\s*(?:aviso|comunicado|retifica|prorroga)", titulo, re.I)
+            inicio_texto = txt_completo[:900 if generico else 450]
+            bloco_gatilho = f"{art_type} {titulo} {inicio_texto}"
+
+            # Verifica primeiro se o item tem gatilho de participação social ou exclusão conhecida
+            tem_gatilho = bool(_RE_DOU3_GATILHO_PRINCIPAL.search(bloco_gatilho))
+            if not tem_gatilho:
+                continue
+
+            # Regra B.3: exclusões absolutas (RFI, RFP, consulta ao mercado, pesquisa de preços, licitação, pregão, locação de imóvel)
+            if _eh_compra_publica_dou3(f"{art_type} {titulo}", txt_completo[:900]):
+                _registrar_descarte(d, h, art_type, titulo, url_oficial, "exclusao_mercado_licitacao_imovel")
+                continue
+
+            # Só divulga respostas de consulta já encerrada: nada em aberto para o leitor
+            if re.search(r"respostas\s+[àa]s\s+contribui[çc][oõ]es", txt_completo[:900], re.I):
+                _registrar_descarte(d, h, art_type, titulo, url_oficial, "respostas_de_consulta_encerrada")
+                continue
+
+            # Regra B.2: casa exclusivamente pelo órgão (hierarchyStr) nos grupos ativos da configuração
+            grupo_nome, _ = _casar_grupo_orgao_dou3(h, grupos)
+            if not grupo_nome:
+                _registrar_descarte(d, h, art_type, titulo, url_oficial, "orgao_fora_grupos_ativos")
+                continue
+
+            if not url_oficial:
+                _registrar_descarte(d, h, art_type, titulo, "", "sem_url_oficial")
+                continue
+
+            tipo_cons, num_cons = _extrair_tipo_e_numero_consulta_dou3(art_type, titulo, inicio_texto)
+            orgao_chave = _chave_orgao_dou3(h)
+            chave_item = (orgao_chave, _normalizar_texto_dou3(tipo_cons), num_cons) if num_cons else None
+            tipo_seguimento = _identificar_seguimento_dou3(art_type, titulo, inicio_texto)
+            prazo_txt, data_fim_dt, tipo_prazo = _extrair_prazo_dou3(txt_completo, d)
+
+            # Regra B.4: retificação, prorrogação e comunicado atualizam item existente sem criar outro
+            if tipo_seguimento:
+                ato_rel = {
+                    "tipo": tipo_seguimento,
+                    "titulo": _sanitizar_texto_dou3(titulo),
+                    "data_edicao": data_pub_br,
+                    "data_edicao_iso": data_pub_iso,
+                    "url": url_oficial,
+                }
+                if chave_item and chave_item in itens_por_chave:
+                    existente = itens_por_chave[chave_item]
+                    urls_rel = {a.get("url") for a in existente.get("atos_relacionados", [])}
+                    if url_oficial not in urls_rel:
+                        existente.setdefault("atos_relacionados", []).append(ato_rel)
+                    if tipo_seguimento in ("retificação", "prorrogação") and data_fim_dt is not None:
+                        existente["prazo_texto"] = prazo_txt
+                        existente["data_fim_iso"] = data_fim_dt.isoformat()
+                        existente["data_fim_br"] = data_fim_dt.strftime("%d/%m/%Y")
+                        existente["tipo_prazo"] = tipo_prazo
+                    continue
+
+                # Sem item de origem: entra marcado como tal e fica indexado pela consulta referenciada
+                tipo_numero = f"{tipo_cons} nº {num_cons}" if num_cons else _sanitizar_texto_dou3(titulo)
+                novo_item = {
+                    "id": f"DO3_{orgao_chave}_{num_cons.replace('/', '_') or abs(hash(url_oficial)) % 100000}",
+                    "grupo": grupo_nome,
+                    "orgao": _formatar_orgao_exibicao_dou3(h),
+                    "orgao_hierarquia": h,
+                    "orgao_chave": orgao_chave,
+                    "tipo": tipo_cons,
+                    "numero": num_cons,
+                    "tipo_numero": tipo_numero,
+                    "titulo": _sanitizar_texto_dou3(titulo),
+                    "objeto_literal": _extrair_objeto_literal_dou3(titulo, txt_completo),
+                    "prazo_texto": prazo_txt,
+                    "data_fim_iso": data_fim_dt.isoformat() if data_fim_dt else "",
+                    "data_fim_br": data_fim_dt.strftime("%d/%m/%Y") if data_fim_dt else "",
+                    "tipo_prazo": tipo_prazo,
+                    "data_publicacao_br": data_pub_br,
+                    "data_publicacao_iso": data_pub_iso,
+                    "data_edicao": d,
+                    "url": url_oficial,
+                    "sem_item_origem": True,
+                    "marcacao_origem": f"{tipo_seguimento.capitalize()} (sem aviso de origem no período)",
+                    "atos_relacionados": [ato_rel],
+                }
+                if chave_item:
+                    itens_por_chave[chave_item] = novo_item
+                itens_ordem.append(novo_item)
+                continue
+
+            # Aviso principal (consulta, audiência ou tomada de subsídios)
+            if chave_item and chave_item in itens_por_chave:
+                existente = itens_por_chave[chave_item]
+                # Se já existia via comunicado/retificação sem origem, promove com o aviso principal
+                if existente.get("sem_item_origem"):
+                    existente["sem_item_origem"] = False
+                    existente["marcacao_origem"] = ""
+                    existente["titulo"] = _sanitizar_texto_dou3(titulo)
+                    existente["objeto_literal"] = _extrair_objeto_literal_dou3(titulo, txt_completo)
+                    existente["url"] = url_oficial
+                    existente["data_publicacao_br"] = data_pub_br
+                    existente["data_publicacao_iso"] = data_pub_iso
+                    if not existente.get("data_fim_iso") and data_fim_dt is not None:
+                        existente["prazo_texto"] = prazo_txt
+                        existente["data_fim_iso"] = data_fim_dt.isoformat()
+                        existente["data_fim_br"] = data_fim_dt.strftime("%d/%m/%Y")
+                        existente["tipo_prazo"] = tipo_prazo
+                continue
+
+            tipo_numero = f"{tipo_cons} nº {num_cons}" if num_cons else _sanitizar_texto_dou3(titulo)
+            novo_item = {
+                "id": f"DO3_{orgao_chave}_{num_cons.replace('/', '_') or abs(hash(url_oficial)) % 100000}",
+                "grupo": grupo_nome,
+                "orgao": _formatar_orgao_exibicao_dou3(h),
+                "orgao_hierarquia": h,
+                "orgao_chave": orgao_chave,
+                "tipo": tipo_cons,
+                "numero": num_cons,
+                "tipo_numero": tipo_numero,
+                "titulo": _sanitizar_texto_dou3(titulo),
+                "objeto_literal": _extrair_objeto_literal_dou3(titulo, txt_completo),
+                "prazo_texto": prazo_txt,
+                "data_fim_iso": data_fim_dt.isoformat() if data_fim_dt else "",
+                "data_fim_br": data_fim_dt.strftime("%d/%m/%Y") if data_fim_dt else "",
+                "tipo_prazo": tipo_prazo,
+                "data_publicacao_br": data_pub_br,
+                "data_publicacao_iso": data_pub_iso,
+                "data_edicao": d,
+                "url": url_oficial,
+                "sem_item_origem": False,
+                "marcacao_origem": "",
+                "atos_relacionados": [],
+            }
+            if chave_item:
+                itens_por_chave[chave_item] = novo_item
+            itens_ordem.append(novo_item)
+
+    # Regra B.8: validade (prazo vencido há mais de 72 h sai; sem prazo, sai 45 dias após publicação)
+    itens_finais = []
+    for item in itens_ordem:
+        if aplicar_validade:
+            dfim_iso = item.get("data_fim_iso") or ""
+            dpub_iso = item.get("data_publicacao_iso") or ""
+            if dfim_iso:
+                dfim_dt = _parse_data_dou(dfim_iso)
+                if dfim_dt and (dfim_dt - hoje).days < -3:
+                    _registrar_descarte(
+                        item.get("data_edicao", ""),
+                        item.get("orgao_hierarquia", ""),
+                        item.get("tipo", ""),
+                        item.get("titulo", ""),
+                        item.get("url", ""),
+                        "prazo_vencido_mais_72h",
+                    )
+                    continue
+            elif dpub_iso:
+                dpub_dt = _parse_data_dou(dpub_iso)
+                if dpub_dt and (hoje - dpub_dt).days > 45:
+                    _registrar_descarte(
+                        item.get("data_edicao", ""),
+                        item.get("orgao_hierarquia", ""),
+                        item.get("tipo", ""),
+                        item.get("titulo", ""),
+                        item.get("url", ""),
+                        "sem_prazo_mais_45_dias",
+                    )
+                    continue
+        itens_finais.append(item)
+
+    # Ordena mais recentes primeiro para exibição
+    itens_finais.sort(key=lambda x: x.get("data_publicacao_iso") or "", reverse=True)
+
+    return {
+        "itens": itens_finais,
+        "descartados": descartados,
+        "descartados_por_motivo": dict(descartados_por_motivo),
+        "falhas": falhas,
+        "datas_varridas": datas,
+    }
+
+
+def _normalizar_url_dou3_dedup(url: str) -> str:
+    # Endereço por página do jornal é compartilhado por vários atos: não identifica a consulta
+    if not url or "pesquisa.in.gov.br" in url:
+        return ""
+    return url.strip().split("#", 1)[0].rstrip("/").lower()
+
+
+def _siglas_titulo_dou3(titulo: str) -> List[str]:
+    return [s.replace("-", "") for s in re.findall(r"\(([A-Z][A-Z-]{3,})\)", str(titulo or ""))]
+
+
+def aplicar_prorrogacoes_dou3_na_aba1(removidos: List[Dict[str, Any]], dossies: List[Dict[str, Any]], hoje: datetime.date) -> int:
+    """Cartão da Aba 1 com prazo antigo recebe a data nova publicada na Seção 3 e o link do ato."""
+    por_id = {str(d.get("id") or ""): d for d in (dossies or [])}
+    n = 0
+    for r in removidos:
+        av, d = r["aviso"], por_id.get(str(r["cartao_aba1_id"]))
+        atos = [a for a in (av.get("atos_relacionados") or []) if a.get("tipo") in ("prorrogação", "retificação")]
+        nova, atual = _parse_data_dou(av.get("data_fim_iso") or ""), _parse_data_dou((d or {}).get("data_fim_iso") or "")
+        if not d or not atos or not nova or not atual or nova <= atual:
+            continue
+        dias = (nova - hoje).days
+        d["data_fim_iso"], d["data_fim_br"], d["dias_restantes"] = nova.isoformat(), nova.strftime("%d/%m/%Y"), dias
+        d["status_ciclo"] = "ENCERRADO_RECENTE" if dias < 0 else ("PRAZO_URGENTE" if dias <= 7 else "ABERTO")
+        ato = atos[-1]
+        d.setdefault("documentos", []).append({
+            "rotulo": f"📜 {ato['tipo'].capitalize()} no DOU de {ato['data_edicao']}", "url": ato["url"], "categoria": "SEI",
+        })
+        print(f"   -> Prazo do cartão #{d.get('id')} atualizado pelo DOU de {ato['data_edicao']}: {atual:%d/%m/%Y} -> {nova:%d/%m/%Y}")
+        n += 1
+    return n
+
+
+def _chave_orgao_cartao_aba1(cartao: Dict[str, Any]) -> str:
+    texto = " ".join([
+        str(cartao.get("orgao_sigla") or ""),
+        str(cartao.get("orgao_informado") or ""),
+        str(cartao.get("titulo") or ""),
+        str(cartao.get("url") or ""),
+    ])
+    t_norm = _normalizar_texto_dou3(texto)
+    for sigla in ("antaq", "anac", "antt", "dnit", "susep", "cnsp", "cvm", "cmn", "previc", "aneel", "anp", "anm", "appa"):
+        if re.search(rf"\b{sigla}\b", t_norm):
+            return sigla
+    if "mercado de carbono" in t_norm or "semc" in t_norm or "pb-mrv" in t_norm or "pbce" in t_norm:
+        return "semc"
+    if "banco central" in t_norm or re.search(r"\bbcb\b", t_norm):
+        return "bcb"
+    if "portos e aeroportos" in t_norm:
+        return "mpor"
+    if "ministerio dos transportes" in t_norm:
+        return "mt"
+    return ""
+
+
+def deduplicar_avisos_dou3_contra_aba1(
+    avisos_dou3: List[Dict[str, Any]],
+    dossies_aba1: List[Dict[str, Any]],
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """
+    Regra B.7: remove avisos da Seção 3 que já têm cartão na Aba 1,
+    casando por (órgão, tipo, número/ano) ou pelo mesmo link oficial.
+    Retorna (mantidos, removidos).
+    """
+    urls_aba1 = {}
+    chaves_aba1 = {}
+    for d in (dossies_aba1 or []):
+        pid = str(d.get("id") or "")
+        tit_d = str(d.get("titulo") or "")
+        for u_c in [d.get("url", ""), d.get("url_principal", "")] + [
+            doc.get("url", "") for doc in (d.get("documentos") or [])
+        ]:
+            u_n = _normalizar_url_dou3_dedup(u_c)
+            if u_n and u_n not in urls_aba1:
+                urls_aba1[u_n] = (pid, tit_d)
+
+        org_d = _chave_orgao_cartao_aba1(d)
+        tipo_d, num_d = _extrair_tipo_e_numero_consulta_dou3(
+            str(d.get("modalidade_exibicao") or d.get("tipo_catalogo") or ""),
+            tit_d,
+            str(d.get("objeto_normativo") or ""),
+        )
+        if org_d and num_d:
+            chave = (org_d, _normalizar_texto_dou3(tipo_d), num_d)
+            if chave not in chaves_aba1:
+                chaves_aba1[chave] = (pid, tit_d)
+
+    mantidos = []
+    removidos = []
+    for av in (avisos_dou3 or []):
+        urls_av = [_normalizar_url_dou3_dedup(av.get("url", ""))] + [
+            _normalizar_url_dou3_dedup(a.get("url", "")) for a in (av.get("atos_relacionados") or [])
+        ]
+        hit_url = next((urls_aba1[u] for u in urls_av if u and u in urls_aba1), None)
+        chave_av = (
+            av.get("orgao_chave") or _chave_orgao_dou3(av.get("orgao_hierarquia") or ""),
+            _normalizar_texto_dou3(av.get("tipo") or ""),
+            av.get("numero") or "",
+        )
+        hit_chave = chaves_aba1.get(chave_av) if chave_av[0] and chave_av[2] else None
+        if not hit_chave and av.get("data_fim_iso"):
+            texto_av = str(av.get("objeto_literal") or "").replace("-", "")
+            for d in (dossies_aba1 or []):
+                if (d.get("data_fim_iso") or "")[:10] == av["data_fim_iso"] and any(
+                    re.search(rf"\b{s}\b", texto_av) for s in _siglas_titulo_dou3(d.get("titulo"))
+                ):
+                    hit_chave = (str(d.get("id") or ""), str(d.get("titulo") or ""))
+                    break
+
+        if hit_url:
+            removidos.append({
+                "aviso": av,
+                "criterio": "mesmo_link",
+                "cartao_aba1_id": hit_url[0],
+                "cartao_aba1_titulo": hit_url[1],
+            })
+        elif hit_chave:
+            removidos.append({
+                "aviso": av,
+                "criterio": "orgao_tipo_numero_ano",
+                "cartao_aba1_id": hit_chave[0],
+                "cartao_aba1_titulo": hit_chave[1],
+            })
+        else:
+            mantidos.append(av)
+
+    return mantidos, removidos
+
+
+def executar_busca_retroativa_dou(
+    data_inicio: str = "14-12-2026",
+    data_fim: Optional[datetime.date] = None,
+    secoes: Tuple[str, ...] = ("do1", "do3"),
+    leitor_fn=None,
+) -> Dict[str, Any]:
+    """
+    Regra B.9: busca retroativa de DO1 e DO3 para os dias úteis faltantes a partir de `data_inicio`
+    até `data_fim` (padrão: hoje). Dias já em cache válido são pulados; dia sem edição ou com falha
+    é registrado e não interrompe o processo.
+    """
+    dt_ini = _parse_data_dou(data_inicio)
+    if dt_ini is None:
+        raise ValueError(f"Data inicial inválida: {data_inicio!r}")
+    dt_fim = data_fim or datetime.date.today()
+
+    datas_verificadas = []
+    lidos_ok = []
+    ja_em_cache = []
+    sem_edicao = []
+    falhas = []
+
+    cursor = dt_ini
+    while cursor <= dt_fim:
+        if cursor.weekday() < 5:
+            d_str = cursor.strftime("%d-%m-%Y")
+            datas_verificadas.append(d_str)
+            for secao in secoes:
+                sec_l = secao.lower()
+                if leitor_fn is None and _cache_dou_valido(d_str, secao=sec_l):
+                    ja_em_cache.append({"data": d_str, "secao": sec_l.upper()})
+                    continue
+                try:
+                    res = (
+                        leitor_fn(d_str, sec_l)
+                        if leitor_fn is not None
+                        else baixar_ou_carregar_indice_dou(d_str, sec_l)
+                    )
+                except Exception as exc:
+                    falhas.append({
+                        "data": d_str,
+                        "secao": sec_l.upper(),
+                        "erro": str(exc)[:240],
+                    })
+                    continue
+
+                if not isinstance(res, dict):
+                    falhas.append({
+                        "data": d_str,
+                        "secao": sec_l.upper(),
+                        "erro": "Resposta inválida do leitor DOU",
+                    })
+                    continue
+
+                itens = res.get("itens") or []
+                if res.get("sucesso") and len(itens) > 0:
+                    lidos_ok.append({
+                        "data": d_str,
+                        "secao": sec_l.upper(),
+                        "itens": len(itens),
+                        "fonte": res.get("fonte") or "",
+                    })
+                elif (res.get("sucesso") and len(itens) == 0) or res.get("tipo_falha") == "edicao_ausente":
+                    sem_edicao.append({
+                        "data": d_str,
+                        "secao": sec_l.upper(),
+                        "detalhe": res.get("erro") or "Sem edição ordinária",
+                    })
+                else:
+                    falhas.append({
+                        "data": d_str,
+                        "secao": sec_l.upper(),
+                        "erro": str(res.get("erro") or "Falha desconhecida")[:240],
+                    })
+        cursor += datetime.timedelta(days=1)
+
+    return {
+        "data_inicio": dt_ini.strftime("%d-%m-%Y"),
+        "data_fim": dt_fim.strftime("%d-%m-%Y"),
+        "secoes": [s.upper() for s in secoes],
+        "datas_verificadas": datas_verificadas,
+        "lidos_ok": lidos_ok,
+        "ja_em_cache": ja_em_cache,
+        "sem_edicao": sem_edicao,
+        "falhas": falhas,
     }
 
 

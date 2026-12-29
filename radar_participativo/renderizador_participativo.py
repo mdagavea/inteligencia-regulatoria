@@ -740,6 +740,7 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
     <!-- ABA 1: PROCESSOS PARTICIPATIVOS & NORMATIVOS (BRASIL PARTICIPATIVO) -->
     <!-- =================================================================== -->
     <section class="tab-panel active" id="panel-participativo">
+      {aviso_bp_indisponivel_html}
       <div class="kpi-grid">
         <div class="kpi-card" onclick="filtrarStatus('TODOS')">
           <div class="kpi-info">
@@ -797,6 +798,8 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
       <div class="dossier-list" id="dossier-container">
         {cards_html}
       </div>
+
+      {bloco_avisos_dou3_html}
     </section>
 
     <!-- =================================================================== -->
@@ -1544,12 +1547,125 @@ def _renderizar_aba_sfn(dados_sfn: dict) -> tuple:
     return painel_fontes_html, "\n".join(blocos_aprovados), gaveta_html
 
 
+def _renderizar_aviso_bp_indisponivel(aviso_bp_indisponivel: str) -> str:
+    txt = (aviso_bp_indisponivel or "").strip()
+    if not txt:
+        return ""
+    txt_esc = (
+        txt.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+    return f"""
+      <div class="context-banner" id="aviso-bp-indisponivel" role="alert" style="background:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #d97706;margin-bottom:14px;">
+        <div class="context-banner-text" style="color:#78350f;">
+          <strong>⚠️ Aviso de Indisponibilidade:</strong> {txt_esc}
+        </div>
+      </div>"""
+
+
+def _renderizar_bloco_avisos_dou3(avisos_dou3: list, falha_dou3: bool = False) -> str:
+    """
+    Renderiza o bloco informativo 'Avisos no Diário Oficial (Seção 3)' na Aba 1.
+    IMPORTANTE: não usa tags <article> para não alterar a contagem da trava de queda de cartões.
+    """
+    itens = avisos_dou3 or []
+
+    def _esc(val) -> str:
+        return (
+            str(val or "")
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace('"', "&quot;")
+        )
+
+    aviso_falha = (
+        '<div style="padding:10px 16px;color:#78350f;background:#fffbeb;font-size:0.82rem;">Diário Oficial indisponível em parte dos dias</div>'
+        if falha_dou3 else ""
+    )
+    if not itens and falha_dou3:
+        corpo_html = ""
+    elif not itens:
+        corpo_html = '<div style="padding:14px 16px;color:#64748b;font-size:0.86rem;">Nenhum aviso nos órgãos acompanhados</div>'
+    else:
+        linhas = []
+        for av in itens:
+            orgao = _esc(av.get("orgao") or "")
+            tipo_num = _esc(av.get("tipo_numero") or av.get("titulo") or "")
+            obj = _esc(av.get("objeto_literal") or "")
+            prazo = _esc(av.get("prazo_texto") or "ver ato")
+            pub_br = _esc(av.get("data_publicacao_br") or "")
+            url = _esc(av.get("url") or "#")
+            marcacao = _esc(av.get("marcacao_origem") or "")
+            badge_origem = (
+                f'<span style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:2px 8px;border-radius:10px;font-size:0.72rem;font-weight:600;margin-left:6px;">{marcacao}</span>'
+                if av.get("sem_item_origem") and marcacao
+                else ""
+            )
+
+            rel_html = ""
+            atos_rel = av.get("atos_relacionados") or []
+            if atos_rel:
+                links_rel = []
+                for ar in atos_rel:
+                    ar_tipo = _esc(ar.get("tipo") or "ato")
+                    ar_data = _esc(ar.get("data_edicao") or "")
+                    ar_tit = _esc(ar.get("titulo") or ar_tipo)
+                    ar_url = _esc(ar.get("url") or "#")
+                    links_rel.append(
+                        f'<a href="{ar_url}" target="_blank" rel="noopener noreferrer" '
+                        f'style="color:#0369a1;text-decoration:none;font-weight:600;margin-right:10px;">'
+                        f'🔗 {ar_tipo.capitalize()} ({ar_data}): {ar_tit} ↗</a>'
+                    )
+                rel_html = (
+                    '<div style="margin-top:6px;font-size:0.78rem;color:#334155;">'
+                    '<strong>Atualizações vinculadas:</strong> ' + " ".join(links_rel) + "</div>"
+                )
+
+            linhas.append(f"""
+          <div class="dou3-aviso-item" style="padding:12px 16px;border-top:1px solid #e2e8f0;background:#ffffff;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+              <div>
+                <span style="background:#f1f5f9;color:#334155;padding:2px 8px;border-radius:10px;font-size:0.74rem;font-weight:700;">🏛️ {orgao}</span>
+                <strong style="color:#0f172a;font-size:0.9rem;margin-left:6px;">{tipo_num}</strong>
+                {badge_origem}
+              </div>
+              <div style="font-size:0.78rem;color:#475569;white-space:nowrap;">
+                <span><strong>Prazo:</strong> {prazo}</span>
+                <span style="margin-left:10px;"><strong>DOU:</strong> {pub_br}</span>
+              </div>
+            </div>
+            <div style="margin-top:6px;font-size:0.83rem;color:#334155;line-height:1.45;">{obj}</div>
+            {rel_html}
+            <div style="margin-top:8px;">
+              <a href="{url}" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-size:0.8rem;font-weight:700;text-decoration:none;">📜 Abrir ato oficial no DOU ↗</a>
+            </div>
+          </div>""")
+        corpo_html = "".join(linhas)
+
+    return f"""
+      <div id="bloco-avisos-dou3" style="margin-top:24px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">
+        <div style="padding:14px 16px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="color:#0f172a;font-size:0.96rem;">📰 Avisos no Diário Oficial (Seção 3)</strong>
+            <span style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;padding:2px 9px;border-radius:999px;font-size:0.73rem;font-weight:700;text-transform:lowercase;">informativo</span>
+          </div>
+          <span style="font-size:0.78rem;color:#64748b;">{len(itens)} aviso(s) exibido(s)</span>
+        </div>
+        {aviso_falha}{corpo_html}
+      </div>"""
+
+
 def gerar_painel_radar_html(
     dossies: list,
     pasta_saida,
     itens_estruturacao: list = None,
     itens_leiloes: list = None,
     dados_sfn: dict = None,
+    aviso_bp_indisponivel: str = "",
+    avisos_dou3: list = None,
+    falha_dou3: bool = False,
 ) -> tuple:
     pasta_path = Path(pasta_saida)
 
@@ -1675,10 +1791,15 @@ def gerar_painel_radar_html(
     sfn_kpi_abertos = sum(1 for x in sfn_aprovados_lista if (x.get("dias_restantes") is None or x.get("dias_restantes") >= 0))
     sfn_kpi_urgentes = sum(1 for x in sfn_aprovados_lista if x.get("status_ciclo") == "PRAZO_URGENTE")
 
+    aviso_bp_indisponivel_html = _renderizar_aviso_bp_indisponivel(aviso_bp_indisponivel)
+    bloco_avisos_dou3_html = _renderizar_bloco_avisos_dou3(avisos_dou3, falha_dou3)
+
     html_final = TEMPLATE_RADAR_HTML.format(
         AVISO_PILOTO_FRASE=AVISO_PILOTO_FRASE,
         AVISO_PILOTO_TEXTO=AVISO_PILOTO_TEXTO,
         data_formatada=data_formatada,
+        aviso_bp_indisponivel_html=aviso_bp_indisponivel_html,
+        bloco_avisos_dou3_html=bloco_avisos_dou3_html,
         kpi_total=kpi_total,
         kpi_lancados_48h=kpi_lancados_48h,
         kpi_urgentes=kpi_urgentes,
