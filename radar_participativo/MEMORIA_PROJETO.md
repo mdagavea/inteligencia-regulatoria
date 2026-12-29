@@ -44,7 +44,7 @@ Em 06/11/2026, a Fase 1 foi **concluída, refinada editorialmente e integrada di
 3. **Travas e Conformidade Editorial:**
    - Extração da Unidade Técnica oficial diretamente do texto do ato (`Unidades Técnicas:`).
    - Validação prévia de HTTP 200 obrigatória em todos os links canônicos (`in.gov.br/web/dou/-/`).
-   - Trava contra vazamento de CNPJ (14 dígitos contínuos e formatados) validada por `testar_trava_cnpj.py` (5/5 aprovados).
+   - Trava contra vazamento de CNPJ (14 dígitos contínuos e formatados) **retirada em 29/12/2026 por decisão de Marcos: CNPJ é público.**
    - Trava editorial `validador_publicacao.py` aprovada com dicionário expandido para verbos lexicais regulares (`compor`, `comporem`).
    - Mapa de Fontes mantido centralizadamente na planilha oficial `2026-11-05_Mapa_de_Fontes_Clipping_e_Radar.xlsx`.
 

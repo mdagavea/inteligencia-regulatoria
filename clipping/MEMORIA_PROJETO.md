@@ -33,7 +33,7 @@
 
 * **Trava de Segurança Editorial Pré-Publicação ([`validador_publicacao.py`](../radar_participativo/validador_publicacao.py)):**
   - **Lição aprendida:** A trava precisa de listas e critérios distintos por tipo de arquivo. No `clipping.html` e histórico, "decon" e "mpor" não são varridos (marca oficial mantida por decisão do Marcos).
-  - Reprova exclusivamente vazamento de dados institucionais não-públicos: endereço `@mpor.gov.br` e números de processo SEI federais (`\b\d{5}\.\d{6}/\d{4}-\d{2}\b`).
+  - Reprova exclusivamente vazamento de dados institucionais não-públicos: endereço `@mpor.gov.br`. CNPJ e número de processo são públicos e não são restrição (decisão de Marcos, 29/12/2026).
   - Resiliência: se o validador do clipping encontrar erro inesperado, emite aviso em log mas nunca bloqueia a publicação nem o envio do e-mail.
 
 * **Lições Operacionais e Auditoria:**

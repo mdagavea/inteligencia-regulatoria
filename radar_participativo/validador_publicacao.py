@@ -1,17 +1,17 @@
 """
 validador_publicacao.py — Trava automática de segurança editorial pré-publicação.
 
+CNPJ e número de processo são informação pública e NÃO são restrição, no radar nem no clipping
+(decisão de Marcos, 29/12/2026). Não reintroduzir.
+
 Regras por tipo de arquivo:
 1. RADAR / HUB (radar.html, radar_atual.html, index.html) — Decisão nº 23 (17/11/2026):
    - Bloqueia APENAS:
      - Endereço de e-mail institucional: @mpor.gov.br
-     - CNPJ (formatado XX.XXX.XXX/XXXX-XX e 14 dígitos contínuos, exceto URL canônica do PNCP)
      - "em execução" / "em execucao" RESTRITO aos selos de situação dos cards
        ('deadline-pill' / 'est-deadline-pill' ou atributo 'data-fim-br')
      - Sanidade obrigatória: Aba Estruturação com 0 cards ou queda > 50% em qualquer aba
    - Deixa de bloquear: "mpor", "MPor", "Ministério de Portos e Aeroportos", "decon", "segurabilidade".
-   - Número de processo SEI NÃO é varrido no radar (decisão de Marcos, 17/11/2026): todo processo
-     participativo tem número público associado (ex.: botões "SEI" das agências).
    - Gera apenas AVISO no log (sem bloquear): "núcleo" / "nucleo" e identificadores de prioridade
      interna ligados ao Ministério (ex.: MPOR_FOCO, PRIORIDADE_A_MPOR, "foco MPor", "prioridade MPor").
 
@@ -19,7 +19,6 @@ Regras por tipo de arquivo:
    - "decon" e "mpor" NÃO são varridos (marca oficial DECON/MPOR mantida por decisão editorial).
    - Reprova APENAS padrões que nunca podem ir ao público:
      - Endereço de e-mail institucional: @mpor.gov.br
-     - Número de processo SEI: ex. 00000.000000/0000-00 (padrão federal de processo SEI).
    - Qualquer outro achado gera apenas aviso no log, sem bloquear a publicação nem o e-mail.
    - Resiliência: se ocorrer qualquer erro inesperado ao validar o clipping, registra aviso e libera
      a publicação, garantindo que o envio de e-mail nunca seja impedido.
@@ -53,12 +52,6 @@ PADRAO_PRIORIDADE_INTERNA_MPOR = re.compile(
 
 # Para CLIPPING e RADAR (padrões estritamente proibidos em repositório público)
 PADRAO_EMAIL_INSTITUCIONAL = re.compile(r"[\w\.-]+@mpor\.gov\.br", re.IGNORECASE)
-PADRAO_PROCESSO_SEI = re.compile(r"\b\d{5}\.\d{6}/\d{4}-\d{2}\b")
-
-# Trava contra vazamento de CNPJ (REIDI e empresas privadas): formatado (XX.XXX.XXX/XXXX-XX) e 14 dígitos puros
-PADRAO_CNPJ_FORMATADO = re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
-PADRAO_CNPJ_14DIGITOS = re.compile(r"\b\d{14}\b")
-PADRAO_EXCECAO_PNCP_URL = re.compile(r"pncp\.gov\.br/app/editais/(\d{14})")
 
 
 def obter_trecho_contexto(texto: str, inicio_idx: int, fim_idx: int, raio: int = 35) -> str:
@@ -76,40 +69,6 @@ def identificar_tipo_arquivo(nome_ou_caminho: str) -> str:
     if "clipping" in nome or "historico" in caminho_str:
         return "CLIPPING"
     return "RADAR"
-
-
-def verificar_vazamento_cnpj(conteudo: str, nome_arquivo: str) -> List[Dict]:
-    """
-    Varre o documento contra CNPJs de empresas privadas / REIDI.
-    Reprova tanto o formato padrão (XX.XXX.XXX/XXXX-XX) quanto 14 dígitos contínuos.
-    Exceção autorizada: caminho canônico de URL oficial do PNCP (pncp.gov.br/app/editais/<cnpj>/...).
-    """
-    violacoes = []
-
-    # 1. CNPJ Formatado
-    for m in PADRAO_CNPJ_FORMATADO.finditer(conteudo):
-        trecho = obter_trecho_contexto(conteudo, m.start(), m.end())
-        violacoes.append({
-            "arquivo": nome_arquivo,
-            "termo": "[VAZAMENTO_CNPJ_FORMATADO]",
-            "posicao": m.start(),
-            "trecho": trecho,
-            "detalhe": f"CNPJ formatado proibido em painel público: '{m.group(0)}'."
-        })
-
-    # 2. CNPJ 14 dígitos desformatado (mascarando URLs oficiais do PNCP antes da busca)
-    conteudo_para_busca = PADRAO_EXCECAO_PNCP_URL.sub(r"pncp.gov.br/app/editais/[CNPJ_ORGAO_PNCP]", conteudo)
-    for m in PADRAO_CNPJ_14DIGITOS.finditer(conteudo_para_busca):
-        trecho = obter_trecho_contexto(conteudo_para_busca, m.start(), m.end())
-        violacoes.append({
-            "arquivo": nome_arquivo,
-            "termo": "[VAZAMENTO_CNPJ_14DIGITOS]",
-            "posicao": m.start(),
-            "trecho": trecho,
-            "detalhe": f"Sequência de 14 dígitos (CNPJ desformatado) proibida em painel público: '{m.group(0)}'."
-        })
-
-    return violacoes
 
 
 # ==============================================================================
@@ -200,14 +159,8 @@ def verificar_radar_html(conteudo: str, nome_arquivo: str) -> Tuple[List[Dict], 
             "detalhe": f"Endereço de e-mail institucional proibido em painel público: '{m.group(0)}'."
         })
 
-    # 2. Número de processo SEI: NÃO é varrido no radar (decisão de Marcos, 17/11/2026).
-    #    Todo processo participativo tem número público associado. O clipping continua varrendo.
-
     # 3. Bloqueante: 'Em execução' restrito aos selos de situação
     violacoes.extend(verificar_em_execucao_selos(conteudo, nome_arquivo))
-
-    # 4. Bloqueante: Trava contra vazamento de CNPJs (formatados e 14 dígitos puros)
-    violacoes.extend(verificar_vazamento_cnpj(conteudo, nome_arquivo))
 
     # 5. Bloqueante: Checagem de Sanidade de Cards por Aba
     violacoes.extend(verificar_sanidade_radar(conteudo, nome_arquivo))
@@ -341,7 +294,6 @@ def verificar_clipping_html(conteudo: str, nome_arquivo: str) -> Tuple[List[Dict
     - Marca DECON/MPOR é mantida por decisão do Marcos (não varre 'decon' nem 'mpor').
     - Reprova APENAS:
       - Endereço de e-mail institucional @mpor.gov.br
-      - Número de processo SEI (00000.000000/0000-00)
     - Demais termos sensíveis geram apenas avisos informativos no log.
     """
     violacoes = []
@@ -357,20 +309,6 @@ def verificar_clipping_html(conteudo: str, nome_arquivo: str) -> Tuple[List[Dict
             "trecho": trecho,
             "detalhe": f"Endereço de e-mail institucional proibido no clipping público: '{m.group(0)}'."
         })
-
-    # 2. Bloqueante: Número de processo SEI
-    for m in PADRAO_PROCESSO_SEI.finditer(conteudo):
-        trecho = obter_trecho_contexto(conteudo, m.start(), m.end())
-        violacoes.append({
-            "arquivo": nome_arquivo,
-            "termo": "número de processo SEI",
-            "posicao": m.start(),
-            "trecho": trecho,
-            "detalhe": f"Número de processo SEI proibido no clipping público: '{m.group(0)}'."
-        })
-
-    # 3. Bloqueante: Trava contra vazamento de CNPJs (formatados e 14 dígitos puros)
-    violacoes.extend(verificar_vazamento_cnpj(conteudo, nome_arquivo))
 
     # 3. Avisos informativos (NÃO bloqueiam a publicação nem o envio)
     for termo_aviso in ["segurabilidade", "núcleo", "nucleo"]:
@@ -456,9 +394,9 @@ def emitir_relatorio_validacao(aprovado: bool, violacoes: List[Dict], avisos: Li
     if aprovado:
         print(f"[APROVADO] Varredura de segurança editorial ({tipo}): {nome_referencia}")
         if tipo == "CLIPPING":
-            print("           Nenhum dado sensível proibido (@mpor.gov.br ou processo SEI) encontrado.")
+            print("           Nenhum dado sensível proibido (@mpor.gov.br) encontrado.")
         else:
-            print("           [BLOQUEIOS] Nenhum padrão bloqueante encontrado (@mpor.gov.br, CNPJ, 'em execução' em selos, sanidade).")
+            print("           [BLOQUEIOS] Nenhum padrão bloqueante encontrado (@mpor.gov.br, 'em execução' em selos, sanidade).")
     else:
         print("=" * 80)
         print(f"[REPROVADO] TRAVA DE SEGURANÇA EDITORIAL ({tipo}): {nome_referencia}")
