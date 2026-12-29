@@ -167,7 +167,8 @@
     "819": "2026-12-09",
     "559": "2026-12-09",
     "846": "2026-12-11",
-    "883": "2026-12-11"
+    "883": "2026-12-11",
+    "9226010": "2026-12-29"
   },
   "analises_ia": {
     "782_2026-10-21": {
@@ -4093,6 +4094,28 @@
       "relevancia": "ALTA",
       "objeto_normativo": "Minuta de Portaria do Ministério de Portos e Aeroportos que estabelece critérios e procedimentos para monitoramento e classificação da situação operacional da infraestrutura das hidrovias nacionais não concedidas. A consulta busca recolher subsídios técnicos de operadores logísticos, entidades setoriais e sociedade civil sobre os níveis operacionais hidroviários.",
       "pontos_atencao": "Governança, monitoramento e classificação das condições de infraestrutura e operação em hidrovias nacionais não concedidas."
+    },
+    "v4_9226010": {
+      "id": "9226010",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Tomada de Subsídios",
+      "orgao_sigla": "ANTAQ / SRG",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Tomada de Subsídios nº 10/2026-SRG destinada a colher contribuições sobre o relatório de Análise de Impacto Regulatório (AIR) Preliminar referente à prestação de serviço concedido de exploração de infraestrutura aquaviária. O processo integra o Tema 2.8 da Agenda Regulatória 2025/2028 da ANTAQ.",
+      "pontos_atencao": "Regulação econômica de concessões para exploração de infraestrutura aquaviária."
+    },
+    "v4_910008": {
+      "id": "910008",
+      "aprovar": true,
+      "motivo_rejeicao": "",
+      "vertical": "infra",
+      "modalidade_exibicao": "Audiência Pública",
+      "orgao_sigla": "ANTAQ",
+      "relevancia": "ALTA",
+      "objeto_normativo": "Audiência Pública nº 08/2026 sobre proposta normativa que altera as Resoluções ANTAQ nº 129/2025 e nº 62/2021, vinculada aos Temas 2.1 e 2.2 da Agenda Regulatória 2025-2028. A minuta trata de critérios, prazos, procedimentos e infrações de circularização, bloqueio e afretamento de embarcações nas navegações de cabotagem e apoio marítimo.",
+      "pontos_atencao": "Regulação de acesso ao mercado e regras de afretamento de embarcações na cabotagem e no apoio marítimo."
     }
   },
   "analises_estruturacao_v2": {
@@ -4149,6 +4172,18 @@
       "titulo_executivo": "Modernização dos Estudos de Viabilidade (EVTEA 2.0) e Subsídios à Revisão da Portaria MInfra nº 530",
       "escopo_sintetico": "• Agenda institucional da ANTAQ para aprimoramento dos EVTEAs (EVTEA 2.0);\n• Contribuições institucionais da ANTAQ à revisão da Portaria MInfra nº 530/2019 com prazo até 13/11/2026;\n• Grupo Técnico conjunto com MPOR e TCU para elaboração do Catálogo de Referência de Custos Portuários;\n• Plano de Trabalho conjunto em até 90 dias (~20/01/2027).",
       "analise_riscos_segurabilidade": "Diretriz estruturante para modelagens, matrizes de riscos e exigências de seguros em futuras concessões e arrendamentos portuários e hidroviários federais."
+    },
+    "PNCP_42150664000187-1-000078/2026": {
+      "id": "PNCP_42150664000187-1-000078/2026",
+      "titulo_executivo": "Infra S.A. (MT) — Edital PNCP nº 70/2026 (Arquivo Edital 021/2026) — EVTEA e Apoio à Desestatização Ferroviária (Ligação TLSA à FNS)",
+      "escopo_sintetico": "Objeto: Contratação de pessoa jurídica para elaboração de estudos de viabilidade técnica, econômico-financeira, ambiental e jurídica e apoio nas fases externas referentes à desestatização do trecho da malha ferroviária caracterizado como Ligação da Transnordestina (TLSA) à Ferrovia Norte-Sul (FNS), com extensão estimada de aproximadamente 650 km. Modalidade: Concorrência Eletrônica (registrada sob a Lei nº 14.133/2021). Valor: R$ 12,50 milhões. Prazo/Situação: 02/03/2027. Documentos de escopo: Especificações constantes no Edital nº 70/2026 e no pacote 'Edital021-2026_ e Anexos.zip'.",
+      "analise_riscos_segurabilidade": "• Matriz de Riscos (Contrato de Consultoria e Futura Concessão): Os metadados extraídos da publicação no PNCP não discriminam individualmente anexos de matriz de riscos do contrato de consultoria nem diretrizes para a matriz de riscos da futura desestatização ferroviária, remetendo a documentação técnica ao arquivo compactado 'Edital021-2026_ e Anexos.zip'.\n• Seguros e Garantias: Não constam nos dados sumários disponibilizados neste registro informações específicas sobre exigências de seguros ou garantias contratuais."
+    },
+    "INFRASA_98264": {
+      "id": "INFRASA_98264",
+      "titulo_executivo": "Infra S.A. (MT) — RLE Edital nº 021/2026 — Licitação sob o Regulamento Interno de Licitações e Contratos (Lei nº 13.303/2016)",
+      "escopo_sintetico": "Objeto: Licitação regida pelo Regulamento de Licitações da Infra S.A. e pela Lei das Estatais (Lei nº 13.303/2016), identificada como RLE – Edital nº 021/2026 (o campo de descrição bruta da captura contém apenas os menus de navegação institucional, estando o detalhamento técnico vinculado aos anexos oficiais). Valor: Indicado como 'Ver Caderno Orçamentário'. Prazo/Situação: Indicado como 'Consultar Edital'. Documentos de escopo: Edital RLE nº 021/2026, Termo de Referência e Estudo Técnico Preliminar (ETP).",
+      "analise_riscos_segurabilidade": "• Matriz de Riscos do Contrato de Consultoria: O rol oficial de documentos do certame contempla expressamente o 'Anexo V - Matriz de Risco (Contrato Consultoria)' e o 'Anexo VI - Mapa de Gerenciamento de Riscos (Contrato Consultoria)', disciplinando a alocação e a gestão de riscos na relação contratual entre a Infra S.A. e a consultora.\n• Matriz de Riscos da Futura Concessão: Os metadados e os títulos dos arquivos disponibilizados neste registro não fazem menção explícita a diretrizes ou minutas da matriz de riscos de eventual futura concessão.\n• Seguros e Garantias: Não há detalhamento nos dados sumários do registro acerca das condições de seguros ou garantias exigidas no Edital RLE nº 021/2026."
     }
   },
   "analises_sfn_ia": {
