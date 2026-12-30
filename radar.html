@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radar de Inteligência Regulatória (30/12 10:20)</title>
+  <title>Radar de Inteligência Regulatória (30/12 10:58)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -677,7 +677,7 @@
         <p>Monitoramento integrado do Ciclo de Outorgas: Participação Social (Brasil Participativo), Estruturação/EVTEAs (Infra S.A., BNDES, PNCP) e Leilões (ANTAQ, ANAC, ANTT, B3)</p>
       </div>
       <div class="header-meta">
-        <span class="date-badge">Atualizado em 30/12 10:20</span>
+        <span class="date-badge">Atualizado em 30/12 10:58</span>
         <a class="portal-link-btn" style="background:#f8fafc; color:#0f172a;" href="https://mdagavea.github.io/inteligencia-regulatoria/clipping.html">📰 Clipping Diário</a>
         <a class="portal-link-btn" href="https://brasilparticipativo.presidencia.gov.br/processes" target="_blank">Brasil Participativo ↗</a>
       </div>
@@ -706,7 +706,7 @@
           <span class="tab-btn-title">🔔 3. Radar de Leilões & Outorgas</span>
           <span class="tab-btn-sub">Portos/Hidrovias (ANTAQ), Aeroportos (ANAC), Rodovias (ANTT) & B3</span>
         </div>
-        <span class="tab-count-pill">12 na carteira</span>
+        <span class="tab-count-pill">16 na carteira</span>
       </button>
 
       <button class="tab-btn" id="btn-tab-sfn" onclick="selecionarAba('sfn')">
@@ -2919,34 +2919,34 @@
     <!-- =================================================================== -->
     <section class="tab-panel" id="panel-leiloes">
       <div class="context-banner" style="margin-bottom:14px;">
-        <strong>📋 Carteira de referência, conferida em 04/12/2026</strong> — Investimento, prazo e cronograma compõem um catálogo de referência com fonte e data de conferência indicadas em cada projeto (Decisão nº 37). Projetos da ANTAQ têm a fase verificada automaticamente na fonte oficial; em caso de falha na leitura, exibem <em>"Fase não confirmada"</em>.
+        <strong>📋 Carteira conferida em 30/12/2026.</strong> Cada projeto traz sua fonte. Suspensões, novas datas, editais e resultados entram todo dia pelo Diário Oficial (Seção 3), e as etapas dos portos pela página da ANTAQ, por regras fixas, sem inteligência artificial. Esclarecimentos de rotina ficam de fora.
       </div>
       <div class="kpi-grid">
         <div class="kpi-card" onclick="filtrarSetorLeilao('TODOS'); filtrarFaseLeilao('TODAS');">
           <div class="kpi-info">
             <span>Projetos na Carteira</span>
-            <strong>12</strong>
+            <strong>16</strong>
           </div>
           <div class="kpi-icon" style="background: #f1f5f9; color: #0f172a;">🔔</div>
         </div>
         <div class="kpi-card" onclick="filtrarFaseLeilao('EDITAL_PUBLICADO')">
           <div class="kpi-info">
             <span>Edital Publicado / B3</span>
-            <strong style="color: #047857;">4</strong>
+            <strong style="color: #047857;">1</strong>
           </div>
           <div class="kpi-icon" style="background: #d1fae5; color: #047857;">📢</div>
         </div>
         <div class="kpi-card" onclick="filtrarFaseLeilao('AVALIACAO_TCU_AJUSTES')">
           <div class="kpi-info">
             <span>No TCU / Ajustes Pré-Edital</span>
-            <strong style="color: #b45309;">6</strong>
+            <strong style="color: #b45309;">3</strong>
           </div>
           <div class="kpi-icon" style="background: #fef3c7; color: #b45309;">⚖️</div>
         </div>
         <div class="kpi-card" onclick="filtrarSetorLeilao('FOCO_INFRA_TRANSPORTE')">
           <div class="kpi-info">
             <span>Portos, Hidrovias & Aeroportos</span>
-            <strong style="color: #0284c7;">7</strong>
+            <strong style="color: #0284c7;">8</strong>
           </div>
           <div class="kpi-icon" style="background: #e0f2fe; color: #0284c7;">⚓</div>
         </div>
@@ -2955,8 +2955,8 @@
       <div class="filter-bar">
         <div class="filter-group" id="leilao-setor-filters">
           <span class="filter-label">Setor:</span>
-          <button class="filter-btn active" data-setor="TODOS" onclick="filtrarSetorLeilao('TODOS')">Todos (12)</button>
-          <button class="filter-btn" data-setor="FOCO_INFRA_TRANSPORTE" onclick="filtrarSetorLeilao('FOCO_INFRA_TRANSPORTE')">🏛️ Portos/Hidro/Aero (7)</button>
+          <button class="filter-btn active" data-setor="TODOS" onclick="filtrarSetorLeilao('TODOS')">Todos (16)</button>
+          <button class="filter-btn" data-setor="FOCO_INFRA_TRANSPORTE" onclick="filtrarSetorLeilao('FOCO_INFRA_TRANSPORTE')">🏛️ Portos/Hidro/Aero (8)</button>
           <button class="filter-btn" data-setor="portos_hidrovias" onclick="filtrarSetorLeilao('portos_hidrovias')">⚓ Portos & Hidrovias</button>
           <button class="filter-btn" data-setor="aeroportos" onclick="filtrarSetorLeilao('aeroportos')">✈️ Aeroportos</button>
           <button class="filter-btn" data-setor="rodovias_ferrovias" onclick="filtrarSetorLeilao('rodovias_ferrovias')">🛣️ Rodovias & Ferrovias</button>
@@ -2969,6 +2969,8 @@
           <button class="filter-btn" data-fase="EDITAL_PUBLICADO" onclick="filtrarFaseLeilao('EDITAL_PUBLICADO')">📢 Edital Publicado</button>
           <button class="filter-btn" data-fase="AVALIACAO_TCU_AJUSTES" onclick="filtrarFaseLeilao('AVALIACAO_TCU_AJUSTES')">⚖️ No TCU / Ajustes</button>
           <button class="filter-btn" data-fase="ESTRUTURACAO_AUDIENCIA" onclick="filtrarFaseLeilao('ESTRUTURACAO_AUDIENCIA')">📐 Em Estruturação</button>
+          <button class="filter-btn" data-fase="SUSPENSO" onclick="filtrarFaseLeilao('SUSPENSO')">⏸️ Suspenso</button>
+          <button class="filter-btn" data-fase="REALIZADO_RECENTE" onclick="filtrarFaseLeilao('REALIZADO_RECENTE')">✅ Realizado</button>
         </div>
 
         <input type="text" id="search-box-leilao" class="search-input" placeholder="🔍 Filtrar por MUC04, Itajaí, Tecon, Galeão..." oninput="aplicarFiltrosLeilao()">
@@ -2976,101 +2978,54 @@
 
       <div class="dossier-list" id="leilao-container">
         
-      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="EDITAL_PUBLICADO">
+      <article class="leilao-card setor-rodovias_ferrovias" data-setor="rodovias_ferrovias" data-fase="SUSPENSO">
         <div class="card-top-meta">
           <div class="badges-left">
-            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ</span>
-            <span class="badge badge-modalidade">🔖 MUC04</span>
+            <span class="badge badge-divida">🛣️ Rodovias & Ferrovias (MT / ANTT)</span>
+            <span class="badge badge-orgao">🏛️ MT / ANTT</span>
+            <span class="badge badge-modalidade">🔖 CN3-ROTA-AGRO</span>
+          </div>
+          <span class="deadline-pill fase-SUSPENSO">⏸️ Certame Suspenso</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/copy_of_rodovias2013contratacao-bndes-6-700m-2013lotes-centro-oeste-e-norte" target="_blank" rel="noopener noreferrer">Concessão Rodoviária BR-070/174/364/MT/RO — Rota Agro Central (887,6 km)</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 6,1 bilhões (mais R$ 4,2 bilhões de custos operacionais)</span></span>
+          <span><strong>Prazo Concessão:</strong> 30 anos</span>
+          <span><strong>Cronograma:</strong> Sessão de 17/12/2026 suspensa; nova data a divulgar</span>
+        </div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Edital publicado em 04/09/2026. A ANTT suspendeu o certame a pedido do Ministério dos Transportes, que apontou riscos socioambientais ainda não dimensionados na modelagem.</p><div class="dossier-box"><div class="dossier-label">📰 No Diário Oficial (texto oficial)</div><ul class="dossier-text" style="margin:6px 0 0;padding-left:18px;"><li style="margin-bottom:6px;"><strong>17/12/2026 — ⏸️ Suspensão:</strong> A suspensão temporária do certame. Com isso, fica suspensa a sessão pública do Leilão, marcada para 17 de dezembro de 2026, às 10h, na sede da B3, em São Paulo/SP. <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=17/12/2026&amp;jornal=530&amp;pagina=177" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li></ul></div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT, ficha do projeto; Diário Oficial de 17/12/2026, Seção 3</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/copy_of_rodovias2013contratacao-bndes-6-700m-2013lotes-centro-oeste-e-norte" target="_blank" rel="noopener noreferrer">🛣️ Ficha do projeto na ANTT</a>
+          <a class="doc-btn doc-btn-secondary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=17/12/2026&jornal=530&pagina=177" target="_blank" rel="noopener noreferrer">📰 Diário Oficial 17/12/2026</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-rodovias_ferrovias" data-setor="rodovias_ferrovias" data-fase="EDITAL_PUBLICADO">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-divida">🛣️ Rodovias & Ferrovias (MT / ANTT)</span>
+            <span class="badge badge-orgao">🏛️ ANTT</span>
+            <span class="badge badge-modalidade">🔖 EDITAL 3/2026</span>
           </div>
           <span class="deadline-pill fase-EDITAL_PUBLICADO">📢 Edital Publicado / Em Andamento</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">Leilão nº 05/2026-ANTAQ — Terminal Portuário MUC04 (Porto de Fortaleza/CE)</a>
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=24/12/2026&jornal=530&pagina=147" target="_blank" rel="noopener noreferrer">Venda das ações da Concebra - Concessionária das Rodovias Centrais do Brasil S.A.</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 429,0 milhões</span></span>
-          <span><strong>Prazo Concessão:</strong> 25 anos</span>
-          <span><strong>Cronograma:</strong> Edital Publicado (Ciclo 4T/2026) (B3 — São Paulo)</span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">Ver edital</span></span>
+          <span><strong>Prazo Concessão:</strong> Ver edital</span>
+          <span><strong>Cronograma:</strong> Ver Diário Oficial</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ — Painel de Leilões (Edital nº 05/2026-ANTAQ)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <div class="dossier-box"><div class="dossier-label">📰 No Diário Oficial (texto oficial)</div><ul class="dossier-text" style="margin:6px 0 0;padding-left:18px;"><li style="margin-bottom:6px;"><strong>24/12/2026 — 📅 Nova data:</strong> A divulgação da ata de julgamento e a divulgação do resultado preliminar do PROCESSO COMPETITIVO, inicialmente previstas para 24 de dezembro de 2026, ficam adiadas para 25 de janeiro de 2027, conforme indicado a seguir. <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=24/12/2026&amp;jornal=530&amp;pagina=147" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li></ul></div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> Diário Oficial da União, Seção 3 (leitura automática)</span><span><strong>Publicado em:</strong> 24/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Painel de Leilões ANTAQ</a>
-          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/portos-e-aeroportos/pt-br" target="_blank" rel="noopener noreferrer">🏛️ Portal Governamental</a>
-        </div>
-      </article>
-
-      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="EDITAL_PUBLICADO">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ</span>
-            <span class="badge badge-modalidade">🔖 IQI16</span>
-          </div>
-          <span class="deadline-pill fase-EDITAL_PUBLICADO">📢 Edital Publicado / Em Andamento</span>
-        </div>
-
-        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">Leilão nº 04/2026-ANTAQ — Terminal IQI16 de Granéis Minerais e Fertilizantes (Porto do Itaqui/MA)</a>
-
-        <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 218,5 milhões</span></span>
-          <span><strong>Prazo Concessão:</strong> 25 anos</span>
-          <span><strong>Cronograma:</strong> Edital em Andamento (4T/2026) (B3 — São Paulo)</span>
-        </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ — Painel de Leilões (Edital nº 04/2026-ANTAQ)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Painel de Leilões ANTAQ</a>
-        </div>
-      </article>
-
-      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="AVALIACAO_TCU_AJUSTES">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ / TCU</span>
-            <span class="badge badge-modalidade">🔖 CANAL-ITAJAI</span>
-          </div>
-          <span class="deadline-pill fase-AVALIACAO_TCU_AJUSTES">⚖️ No TCU / Ajustes Pré-Edital</span>
-        </div>
-
-        <a class="process-title" href="https://agenciainfra.com/blog/tecon-10-e-canal-de-itajai-devem-ganhar-ritmo-no-governo-apos-eleicoes/" target="_blank" rel="noopener noreferrer">Concessão do Canal de Acesso Aquaviário ao Complexo Portuário de Itajaí e Navegantes (SC)</a>
-
-        <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 311,0 milhões</span></span>
-          <span><strong>Prazo Concessão:</strong> 25 anos</span>
-          <span><strong>Cronograma:</strong> Pós-Aprovação TCU • Publicação do Edital (B3 — São Paulo)</span>
-        </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ / TCU e cobertura Agência iNFRA (28/10/2026)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://agenciainfra.com/blog/tecon-10-e-canal-de-itajai-devem-ganhar-ritmo-no-governo-apos-eleicoes/" target="_blank" rel="noopener noreferrer">📰 Bastidores Agência iNFRA (28/10)</a>
-          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Leilões ANTAQ</a>
-        </div>
-      </article>
-
-      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="AVALIACAO_TCU_AJUSTES">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
-            <span class="badge badge-orgao">🏛️ ANTAQ / TCU</span>
-            <span class="badge badge-modalidade">🔖 STS10</span>
-          </div>
-          <span class="deadline-pill fase-AVALIACAO_TCU_AJUSTES">⚖️ No TCU / Ajustes Pré-Edital</span>
-        </div>
-
-        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">Arrendamento do Megaterminal Tecon Santos 10 (STS10 — Porto de Santos/SP)</a>
-
-        <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 5,6 bilhões</span></span>
-          <span><strong>Prazo Concessão:</strong> 25 anos</span>
-          <span><strong>Cronograma:</strong> Deliberação TCU / Edital Previsto (B3 — São Paulo)</span>
-        </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ / MPOR — Painel de Leilões (STS10)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Leilões ANTAQ</a>
+          <a class="doc-btn doc-btn-primary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=24/12/2026&jornal=530&pagina=147" target="_blank" rel="noopener noreferrer">📰 Diário Oficial 24/12/2026</a>
         </div>
       </article>
 
@@ -3084,89 +3039,70 @@
           <span class="deadline-pill fase-AVALIACAO_TCU_AJUSTES">⚖️ No TCU / Ajustes Pré-Edital</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">Concessão da Hidrovia do Rio Paraguai (Tramo Sul — Corumbá/MS a Foz do Rio Apa)</a>
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-hidroviarias/paraguai" target="_blank" rel="noopener noreferrer">Concessão da Hidrovia do Rio Paraguai (Tramo Sul)</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 63,8 milhões (CAPEX direto) + OPEX</span></span>
-          <span><strong>Prazo Concessão:</strong> 15 anos (+15)</span>
-          <span><strong>Cronograma:</strong> Fase Final TCU / Edital (B3 — São Paulo)</span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 43,2 milhões (mais R$ 311,0 milhões de custos operacionais)</span></span>
+          <span><strong>Prazo Concessão:</strong> 20 anos (prorrogável até 70)</span>
+          <span><strong>Cronograma:</strong> Edital sem data oficial</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ / MPOR — Painel de Leilões (Hidrovia do Paraguai)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <p class="dossier-text" style="margin:4px 0 8px;">O Ministério informou o envio ao TCU em agosto de 2025; a página da ANTAQ ainda marca a etapa do TCU como não iniciada.</p><p class="dossier-text" style="margin:0 0 8px;font-size:0.8rem;color:#475569;"><strong>Etapas na página da ANTAQ:</strong> TCU: não iniciado; edital: não iniciado; leilão: não iniciado; contrato: não iniciado</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ, página do projeto; MPor, notícia de agosto de 2025</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes" target="_blank" rel="noopener noreferrer">⚓ Painel ANTAQ</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-hidroviarias/paraguai" target="_blank" rel="noopener noreferrer">⚓ Página do projeto na ANTAQ</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2025/08/ministerio-envia-ao-tcu-projeto-para-primeira-concessao-de-hidrovia-no-pais" target="_blank" rel="noopener noreferrer">🏛️ Envio ao TCU (MPor)</a>
         </div>
       </article>
 
-      <article class="leilao-card setor-aeroportos" data-setor="aeroportos" data-fase="AVALIACAO_TCU_AJUSTES">
+      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="AVALIACAO_TCU_AJUSTES">
         <div class="card-top-meta">
           <div class="badges-left">
-            <span class="badge badge-infra">✈️ Aeroportos (ANAC)</span>
-            <span class="badge badge-orgao">🏛️ ANAC</span>
-            <span class="badge badge-modalidade">🔖 AMPLIAR-BLOCOS</span>
+            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ / TCU</span>
+            <span class="badge badge-modalidade">🔖 STS10</span>
           </div>
           <span class="deadline-pill fase-AVALIACAO_TCU_AJUSTES">⚖️ No TCU / Ajustes Pré-Edital</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/portos-e-aeroportos/pt-br" target="_blank" rel="noopener noreferrer">Programa AmpliAR — Concessão Simplificada de Aeroportos Regionais (Amazônia Legal e Nordeste)</a>
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/arrendamentos/STS10" target="_blank" rel="noopener noreferrer">Arrendamento do Terminal Tecon Santos 10 (Porto de Santos/SP)</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 3,5 bilhões (meta global)</span></span>
-          <span><strong>Prazo Concessão:</strong> Aditivo Contratual / 30 anos</span>
-          <span><strong>Cronograma:</strong> Ciclo de Ofertas B3 (B3 — São Paulo)</span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 6,47 bilhões</span></span>
+          <span><strong>Prazo Concessão:</strong> 25 anos</span>
+          <span><strong>Cronograma:</strong> Edital ainda não publicado</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> MPOR / ANAC — Programa AmpliAR</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Análise do TCU concluída em 08/12/2025. A etapa de regularidade processual segue em andamento na ANTAQ.</p><p class="dossier-text" style="margin:0 0 8px;font-size:0.8rem;color:#475569;"><strong>Etapas na página da ANTAQ:</strong> TCU: concluído (08/12/2025); edital: em andamento; leilão: não iniciado; contrato: não iniciado</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ, página do projeto</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/portos-e-aeroportos/pt-br" target="_blank" rel="noopener noreferrer">✈️ Portal Governamental</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/arrendamentos/STS10" target="_blank" rel="noopener noreferrer">⚓ Página do projeto na ANTAQ</a>
         </div>
       </article>
 
-      <article class="leilao-card setor-aeroportos" data-setor="aeroportos" data-fase="AVALIACAO_TCU_AJUSTES">
+      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="AVALIACAO_TCU_AJUSTES">
         <div class="card-top-meta">
           <div class="badges-left">
-            <span class="badge badge-infra">✈️ Aeroportos (ANAC)</span>
-            <span class="badge badge-orgao">🏛️ ANAC / TCU</span>
-            <span class="badge badge-modalidade">🔖 GIG-GALEAO</span>
+            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ / TCU</span>
+            <span class="badge badge-modalidade">🔖 CANAL-ITAJAI</span>
           </div>
           <span class="deadline-pill fase-AVALIACAO_TCU_AJUSTES">⚖️ No TCU / Ajustes Pré-Edital</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/portos-e-aeroportos/pt-br" target="_blank" rel="noopener noreferrer">Venda Assistida / Repactuação da Concessão do Aeroporto Internacional do Galeão (RJ)</a>
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-portuarias/concessaoacessoitajai" target="_blank" rel="noopener noreferrer">Concessão do Canal de Acesso Aquaviário ao Porto de Itajaí (SC)</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 4,8 bilhões (outorga/investimentos)</span></span>
-          <span><strong>Prazo Concessão:</strong> Até 2039</span>
-          <span><strong>Cronograma:</strong> Solução Consensual TCU / Certame B3 (B3 — São Paulo)</span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 355,0 milhões (ANTAQ); R$ 311 milhões (MPor)</span></span>
+          <span><strong>Prazo Concessão:</strong> 35 anos (ANTAQ); 25 anos (MPor)</span>
+          <span><strong>Cronograma:</strong> Edital ainda não publicado</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> MPOR / ANAC / SecexConsenso TCU — Repactuação Galeão</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Análise do TCU concluída em 19/05/2026. Investimento e prazo divergem entre a página da ANTAQ e a notícia do Ministério de junho de 2026; os dois valores estão indicados.</p><p class="dossier-text" style="margin:0 0 8px;font-size:0.8rem;color:#475569;"><strong>Etapas na página da ANTAQ:</strong> TCU: concluído (19/05/2026); edital: em andamento; leilão: não iniciado; contrato: não iniciado</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ, página do projeto; MPor, notícia de junho de 2026</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/portos-e-aeroportos/pt-br" target="_blank" rel="noopener noreferrer">✈️ Portal Governamental</a>
-        </div>
-      </article>
-
-      <article class="leilao-card setor-rodovias_ferrovias" data-setor="rodovias_ferrovias" data-fase="ESTRUTURACAO_AUDIENCIA">
-        <div class="card-top-meta">
-          <div class="badges-left">
-            <span class="badge badge-divida">🛣️ Rodovias & Ferrovias (MT / ANTT)</span>
-            <span class="badge badge-orgao">🏛️ MT / ANTT</span>
-            <span class="badge badge-modalidade">🔖 CN3-ROTA-AGRO</span>
-          </div>
-          <span class="deadline-pill fase-ESTRUTURACAO_AUDIENCIA">📐 Em Estruturação / Pós-Audiência</span>
-        </div>
-
-        <a class="process-title" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/copy_of_rodovias2013contratacao-bndes-6-700m-2013lotes-centro-oeste-e-norte" target="_blank" rel="noopener noreferrer">Concessão Rodoviária BR-070/174/364/MT/RO — Rota Agro Central (CN3 • 2.570 km)</a>
-
-        <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 16,2 bilhões (CAPEX + OPEX)</span></span>
-          <span><strong>Prazo Concessão:</strong> 30 anos</span>
-          <span><strong>Cronograma:</strong> Pipeline Prioritário ANTT (B3 — São Paulo)</span>
-        </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT — Ficha Oficial do Projeto CN3 (Rota Agro Central)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
-
-        <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/copy_of_rodovias2013contratacao-bndes-6-700m-2013lotes-centro-oeste-e-norte" target="_blank" rel="noopener noreferrer">🛣️ Ficha do Projeto na ANTT</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-portuarias/concessaoacessoitajai" target="_blank" rel="noopener noreferrer">⚓ Página do projeto na ANTAQ</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/06/porto-de-itajai-registra-crescimento-de-40-na-movimentacao-de-cargas-no-primeiro-quadrimestre" target="_blank" rel="noopener noreferrer">🏛️ Notícia do MPor</a>
         </div>
       </article>
 
@@ -3180,89 +3116,275 @@
           <span class="deadline-pill fase-ESTRUTURACAO_AUDIENCIA">📐 Em Estruturação / Pós-Audiência</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116_392_RS%20-%20Rota%20Portuaria%20do%20Sul" target="_blank" rel="noopener noreferrer">Concessão Rodoviária BR-116/392/RS — Rota Portuária do Sul (Acesso ao Porto do Rio Grande)</a>
+        <a class="process-title" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116_392_RS%20-%20Rota%20Portuaria%20do%20Sul" target="_blank" rel="noopener noreferrer">Concessão Rodoviária BR-116/392/RS — Rota Portuária do Sul (acesso ao Porto do Rio Grande)</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 7,4 bilhões (CAPEX + OPEX)</span></span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 6,0 bilhões (mais R$ 5,7 bilhões de custos operacionais)</span></span>
           <span><strong>Prazo Concessão:</strong> 30 anos</span>
-          <span><strong>Cronograma:</strong> Pipeline Prioritário ANTT (B3 — São Paulo)</span>
+          <span><strong>Cronograma:</strong> Na carteira de 2027 do Ministério dos Transportes</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT — Ficha Oficial do Projeto BR-116/392/RS</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Audiência Pública nº 4/2026 encerrada em 22/04/2026. Plano de Outorga aprovado pela Portaria nº 746 (Diário Oficial de 09/11/2026).</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT, ficha do projeto; Diário Oficial de 09/11/2026; Ministério dos Transportes, carteira de 2027</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116_392_RS%20-%20Rota%20Portuaria%20do%20Sul" target="_blank" rel="noopener noreferrer">🛣️ Ficha do Projeto na ANTT</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116_392_RS%20-%20Rota%20Portuaria%20do%20Sul" target="_blank" rel="noopener noreferrer">🛣️ Ficha do projeto na ANTT</a>
+          <a class="doc-btn doc-btn-secondary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=09/11/2026&jornal=515&pagina=141" target="_blank" rel="noopener noreferrer">📰 Plano de Outorga (Diário Oficial)</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/transportes/pt-br/assuntos/concessoes/concessoes-rodoviarias-2027" target="_blank" rel="noopener noreferrer">🏛️ Carteira de 2027</a>
         </div>
       </article>
 
-      <article class="leilao-card setor-rodovias_ferrovias" data-setor="rodovias_ferrovias" data-fase="AVALIACAO_TCU_AJUSTES">
+      <article class="leilao-card setor-aeroportos" data-setor="aeroportos" data-fase="FASE_NAO_CONFIRMADA">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">✈️ Aeroportos (ANAC)</span>
+            <span class="badge badge-orgao">🏛️ ANAC</span>
+            <span class="badge badge-modalidade">🔖 AMPLIAR</span>
+          </div>
+          <span class="deadline-pill fase-FASE_NAO_CONFIRMADA">⚠️ Fase não confirmada</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/anac/pt-br/assuntos/concessoes" target="_blank" rel="noopener noreferrer">Programa AmpliAR — Aeroportos Regionais</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">Não confirmado em fonte oficial</span></span>
+          <span><strong>Prazo Concessão:</strong> Não confirmado</span>
+          <span><strong>Cronograma:</strong> Próxima rodada sem data oficial localizada</span>
+        </div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Página oficial com a etapa atual do programa não localizada em 30/12/2026.</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> MPor / ANAC (página específica não localizada)</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/anac/pt-br/assuntos/concessoes" target="_blank" rel="noopener noreferrer">✈️ Concessões na ANAC</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-rodovias_ferrovias" data-setor="rodovias_ferrovias" data-fase="REALIZADO_RECENTE">
         <div class="card-top-meta">
           <div class="badges-left">
             <span class="badge badge-divida">🛣️ Rodovias & Ferrovias (MT / ANTT)</span>
             <span class="badge badge-orgao">🏛️ MT / ANTT</span>
             <span class="badge badge-modalidade">🔖 BR-116-324-BA</span>
           </div>
-          <span class="deadline-pill fase-AVALIACAO_TCU_AJUSTES">⚖️ No TCU / Ajustes Pré-Edital</span>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA" target="_blank" rel="noopener noreferrer">Concessão Rodoviária BR-116/324/BA — Rota 2 de Julho (663 km na Bahia, acesso ao Porto de Aratu/Salvador)</a>
+        <a class="process-title" href="https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/warehouse-infra-rodovias-vence-ultimo-leilao-rodoviario-de-2026-da-antt-com-desagio-de-19-45" target="_blank" rel="noopener noreferrer">Concessão Rodoviária BR-116/324/BA — Rota 2 de Julho (653,3 km)</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 24,0 bilhões (CAPEX + OPEX)</span></span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 14,33 bilhões (mais R$ 9,0 bilhões de custos operacionais)</span></span>
           <span><strong>Prazo Concessão:</strong> 30 anos</span>
-          <span><strong>Cronograma:</strong> Edital Previsto após TCU (B3 — São Paulo)</span>
+          <span><strong>Cronograma:</strong> Leilão em 18/12/2026; ata de julgamento em 11/01/2027 (B3 — São Paulo)</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT — Ficha Oficial do Projeto BR-116/324/BA</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Vencedora: Warehouse Infra Rodovias S.A., com desconto de 19,45% na tarifa de pedágio. Homologação prevista até 16/02/2027 e contrato até 23/04/2027.</p><div class="dossier-box"><div class="dossier-label">📰 No Diário Oficial (texto oficial)</div><ul class="dossier-text" style="margin:6px 0 0;padding-left:18px;"><li style="margin-bottom:6px;"><strong>30/12/2026 — 📅 Nova data:</strong> Ficam alterados os Eventos 13 a 21 do Anexo 22, referente ao Cronograma do Leilão, na forma detalhada a seguir. <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=30/12/2026&amp;jornal=530&amp;pagina=198" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li></ul></div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTT, notícia de 18/12/2026 e ficha do projeto; Diário Oficial de 30/12/2026, Seção 3</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA" target="_blank" rel="noopener noreferrer">🛣️ Ficha do Projeto na ANTT</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/warehouse-infra-rodovias-vence-ultimo-leilao-rodoviario-de-2026-da-antt-com-desagio-de-19-45" target="_blank" rel="noopener noreferrer">🛣️ Resultado (ANTT)</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA" target="_blank" rel="noopener noreferrer">🛣️ Ficha do projeto</a>
+          <a class="doc-btn doc-btn-secondary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=30/12/2026&jornal=530&pagina=198" target="_blank" rel="noopener noreferrer">📰 Novo cronograma (Diário Oficial)</a>
         </div>
       </article>
 
-      <article class="leilao-card setor-nacional_energia_clima" data-setor="nacional_energia_clima" data-fase="EDITAL_PUBLICADO">
+      <article class="leilao-card setor-aeroportos" data-setor="aeroportos" data-fase="REALIZADO_RECENTE">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">✈️ Aeroportos (ANAC)</span>
+            <span class="badge badge-orgao">🏛️ ANAC / TCU</span>
+            <span class="badge badge-modalidade">🔖 BSB-REPACTUACAO</span>
+          </div>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/anac/pt-br/noticias/2026/aeroporto-de-brasilia-e-dez-aeroportos-regionais-sao-arrematados-com-agio-de-486-em-leilao-da-anac" target="_blank" rel="noopener noreferrer">Repactuação da Concessão do Aeroporto de Brasília, com dez aeroportos regionais</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 2,1 bilhões</span></span>
+          <span><strong>Prazo Concessão:</strong> Até julho de 2037</span>
+          <span><strong>Cronograma:</strong> Leilão em 17/12/2026; resultado no Diário Oficial de 28/12/2026 (B3 — São Paulo)</span>
+        </div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Vencedora e única proponente: Inframerica Participações S.A., com contribuição variável de 30,07% (mínimo de 5,13%). Falta assinar o termo aditivo.</p><div class="dossier-box"><div class="dossier-label">📰 No Diário Oficial (texto oficial)</div><ul class="dossier-text" style="margin:6px 0 0;padding-left:18px;"><li style="margin-bottom:6px;"><strong>28/12/2026 — ✅ Resultado:</strong> Declara-se HABILITADA conforme expressamente reconhecida pelo instrumento convocatório e VENCEDORA do certame a empresa INFRAMERICA PARTICIPAÇÕES S.A. Tendo em vista a unicidade de Proponente, não aplicar-se-á ao presente caso, o prazo recursal de que trata o item 5.45 do Edital e as etapas 15, 17, 18, 20, 22 e 23 do cronograma de eventos previsto no item 1.30 do Edital restam sem objeto no presente caso. <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=28/12/2026&amp;jornal=530&amp;pagina=81" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li></ul></div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANAC, notícia de 17/12/2026; Diário Oficial de 28/12/2026, Seção 3</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/anac/pt-br/noticias/2026/aeroporto-de-brasilia-e-dez-aeroportos-regionais-sao-arrematados-com-agio-de-486-em-leilao-da-anac" target="_blank" rel="noopener noreferrer">✈️ Resultado (ANAC)</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="REALIZADO_RECENTE">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ</span>
+            <span class="badge badge-modalidade">🔖 MUC04</span>
+          </div>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes/MUC04/divulgacao-de-decisao-muc04-sessao-publica.pdf/@@display-file/file" target="_blank" rel="noopener noreferrer">Leilão nº 05/2026-ANTAQ — Terminal MUC04 (Porto de Fortaleza/CE)</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 429,3 milhões</span></span>
+          <span><strong>Prazo Concessão:</strong> 25 anos</span>
+          <span><strong>Cronograma:</strong> Leilão em 09/12/2026; habilitação em 13/01/2027 (B3 — São Paulo)</span>
+        </div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Primeira classificada: CMA Terminals do Brasil Ltda., com outorga de R$ 171 milhões. Resultado sujeito a habilitação, recursos e homologação.</p><p class="dossier-text" style="margin:0 0 8px;font-size:0.8rem;color:#475569;"><strong>Etapas na página da ANTAQ:</strong> TCU: concluído (02/09/2026); edital: concluído (23/10/2026); leilão: em andamento (09/12/2026); contrato: não iniciado</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ, decisão da sessão pública de 09/12/2026 e página do projeto</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes/MUC04/divulgacao-de-decisao-muc04-sessao-publica.pdf/@@display-file/file" target="_blank" rel="noopener noreferrer">⚓ Decisão da sessão pública</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes/MUC04" target="_blank" rel="noopener noreferrer">⚓ Edital e cronograma</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-portos_hidrovias" data-setor="portos_hidrovias" data-fase="REALIZADO_RECENTE">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">⚓ Portos & Hidrovias (ANTAQ)</span>
+            <span class="badge badge-orgao">🏛️ ANTAQ</span>
+            <span class="badge badge-modalidade">🔖 IQI16</span>
+          </div>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes/iqi16/divulgacao-de-decisao-iqi16-sessao-publica.pdf/@@display-file/file" target="_blank" rel="noopener noreferrer">Leilão nº 04/2026-ANTAQ — Terminal IQI16, fertilizantes (Porto do Itaqui/MA)</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 147,0 milhões</span></span>
+          <span><strong>Prazo Concessão:</strong> 25 anos</span>
+          <span><strong>Cronograma:</strong> Leilão em 09/12/2026; habilitação em 13/01/2027 (B3 — São Paulo)</span>
+        </div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Primeira classificada: Triunfo Logística Ltda., com outorga de R$ 71 milhões. Resultado sujeito a habilitação, recursos e homologação.</p><p class="dossier-text" style="margin:0 0 8px;font-size:0.8rem;color:#475569;"><strong>Etapas na página da ANTAQ:</strong> TCU: concluído (15/04/2026); edital: concluído (13/10/2026); leilão: em andamento (09/12/2026); contrato: não iniciado</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANTAQ, decisão da sessão pública de 09/12/2026 e página do projeto</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes/iqi16/divulgacao-de-decisao-iqi16-sessao-publica.pdf/@@display-file/file" target="_blank" rel="noopener noreferrer">⚓ Decisão da sessão pública</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/antaq/pt-br/assuntos/leiloes/iqi16" target="_blank" rel="noopener noreferrer">⚓ Edital e cronograma</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-nacional_energia_clima" data-setor="nacional_energia_clima" data-fase="REALIZADO_RECENTE">
         <div class="card-top-meta">
           <div class="badges-left">
             <span class="badge badge-carbono">⚡ Grandes Leilões Nacionais (Energia, Clima & Finanças)</span>
             <span class="badge badge-orgao">🏛️ MME / ANEEL</span>
             <span class="badge badge-modalidade">🔖 LRCAP-BATERIAS</span>
           </div>
-          <span class="deadline-pill fase-EDITAL_PUBLICADO">📢 Edital Publicado / Em Andamento</span>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
         </div>
 
-        <a class="process-title" href="https://agenciainfra.com/blog/aneel-aprova-editais-dos-leiloes-de-baterias-marcados-para-dezembro/" target="_blank" rel="noopener noreferrer">Leilão de Reserva de Capacidade na Forma de Armazenamento por Baterias (ANEEL)</a>
+        <a class="process-title" href="https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/leilao-de-baterias-realizado-hoje-contrata-824-mw-em-baterias-e-preve-r-5-51-bilhoes-em-investimentos" target="_blank" rel="noopener noreferrer">Leilões de Reserva de Capacidade por Baterias (ANEEL nº 5 e 6/2026)</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 7,5 bilhões (estimado)</span></span>
-          <span><strong>Prazo Concessão:</strong> 10 a 15 anos (Suprimento)</span>
-          <span><strong>Cronograma:</strong> Dezembro de 2026 (CCEE / B3)</span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 20,43 bilhões</span></span>
+          <span><strong>Prazo Concessão:</strong> 15 anos (suprimento a partir de 01/08/2028)</span>
+          <span><strong>Cronograma:</strong> Leilões em 02/12 e 04/12/2026 (CCEE)</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANEEL / MME e cobertura Agência iNFRA (27/10/2026)</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Contratados 2.997 MW em 93 empreendimentos, com deságio médio de 53,50%. Resultado provisório, sujeito a habilitação e homologação pela ANEEL.</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANEEL, notícia de 04/12/2026</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://agenciainfra.com/blog/aneel-aprova-editais-dos-leiloes-de-baterias-marcados-para-dezembro/" target="_blank" rel="noopener noreferrer">📰 Aprovação dos Editais ANEEL (27/10)</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/leilao-de-baterias-realizado-hoje-contrata-824-mw-em-baterias-e-preve-r-5-51-bilhoes-em-investimentos" target="_blank" rel="noopener noreferrer">⚡ Resultado (ANEEL)</a>
         </div>
       </article>
 
-      <article class="leilao-card setor-nacional_energia_clima" data-setor="nacional_energia_clima" data-fase="EDITAL_PUBLICADO">
+      <article class="leilao-card setor-aeroportos" data-setor="aeroportos" data-fase="REALIZADO_RECENTE">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-infra">✈️ Aeroportos (ANAC)</span>
+            <span class="badge badge-orgao">🏛️ ANAC / TCU</span>
+            <span class="badge badge-modalidade">🔖 GIG-GALEAO</span>
+          </div>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
+        </div>
+
+        <a class="process-title" href="https://www.gov.br/anac/pt-br/noticias/2026/concluida-a-venda-assistida-do-aeroporto-do-galeao" target="_blank" rel="noopener noreferrer">Venda Assistida do Aeroporto Internacional do Galeão (RJ)</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">Contribuição inicial de R$ 2,9 bilhões</span></span>
+          <span><strong>Prazo Concessão:</strong> Até 2039</span>
+          <span><strong>Cronograma:</strong> Leilão em 30/03/2026; ações transferidas em 06/10/2026 (B3 — São Paulo)</span>
+        </div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Vencedora: Aena Desarrollo Internacional, que já assumiu a concessionária.</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> ANAC, Comunicado Relevante nº 10/2026 e notícia de 06/10/2026</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/anac/pt-br/noticias/2026/concluida-a-venda-assistida-do-aeroporto-do-galeao" target="_blank" rel="noopener noreferrer">✈️ Conclusão da venda (ANAC)</a>
+          <a class="doc-btn doc-btn-secondary" href="https://www.gov.br/anac/pt-br/assuntos/concessoes/venda-assistida-do-aeroporto-do-galeao/documentos/sei_13048673_comunicado_relevante_10.pdf" target="_blank" rel="noopener noreferrer">✈️ Classificação das propostas</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-nacional_energia_clima" data-setor="nacional_energia_clima" data-fase="REALIZADO_RECENTE">
         <div class="card-top-meta">
           <div class="badges-left">
             <span class="badge badge-carbono">⚡ Grandes Leilões Nacionais (Energia, Clima & Finanças)</span>
-            <span class="badge badge-orgao">🏛️ MF / Tesouro Nacional / BID</span>
+            <span class="badge badge-orgao">🏛️ MF / Tesouro Nacional</span>
             <span class="badge badge-modalidade">🔖 ECO-INVEST-5</span>
           </div>
-          <span class="deadline-pill fase-EDITAL_PUBLICADO">📢 Edital Publicado / Em Andamento</span>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
         </div>
 
-        <a class="process-title" href="https://www.gov.br/tesouronacional/pt-br/fomento-ao-investimento/eco-invest-brasil" target="_blank" rel="noopener noreferrer">5º Leilão do Programa Eco Invest Brasil — Mobilização de Capital Privado e Hedge Cambial para Transição Ecológica</a>
+        <a class="process-title" href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/outubro/5o-leilao-do-eco-invest-brasil-recebe-demanda-de-r-181-bilhoes-e-tem-resultado-homologado" target="_blank" rel="noopener noreferrer">5º Leilão do Programa Eco Invest Brasil</a>
 
         <div class="dates-row">
-          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">Alavancagem Multibilionária</span></span>
-          <span><strong>Prazo Concessão:</strong> Linhas de Financiamento / Blending</span>
-          <span><strong>Cronograma:</strong> Ciclo 4T/2026 (Ministério da Fazenda / STN)</span>
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">R$ 49,95 bilhões homologados</span></span>
+          <span><strong>Prazo Concessão:</strong> Linhas de financiamento</span>
+          <span><strong>Cronograma:</strong> Resultado homologado em 07/10/2026 (Ministério da Fazenda)</span>
         </div>
-        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> Ministério da Fazenda / Secretaria do Tesouro Nacional — Programa Eco Invest Brasil</span><span><strong>Conferido em:</strong> 04/12/2026</span></div>
+        <p class="dossier-text" style="margin:4px 0 8px;">Seis cadeias produtivas ligadas à inovação e à transformação ecológica; 23 propostas de seis instituições financeiras.</p>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> Ministério da Fazenda, notícia de 07/10/2026</span><span><strong>Conferido em:</strong> 30/12/2026</span></div>
 
         <div class="docs-area">
-          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/tesouronacional/pt-br/fomento-ao-investimento/eco-invest-brasil" target="_blank" rel="noopener noreferrer">🍃 Portal Eco Invest (Tesouro Nacional / MF)</a>
+          <a class="doc-btn doc-btn-primary" href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/outubro/5o-leilao-do-eco-invest-brasil-recebe-demanda-de-r-181-bilhoes-e-tem-resultado-homologado" target="_blank" rel="noopener noreferrer">🍃 Resultado (Ministério da Fazenda)</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-rodovias_ferrovias" data-setor="rodovias_ferrovias" data-fase="REALIZADO_RECENTE">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-divida">🛣️ Rodovias & Ferrovias (MT / ANTT)</span>
+            <span class="badge badge-orgao">🏛️ ANTT</span>
+            <span class="badge badge-modalidade">🔖 EDITAL 2/2026</span>
+          </div>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=23/12/2026&jornal=530&pagina=158" target="_blank" rel="noopener noreferrer">Venda das ações da Via Brasil BR-163 Concessionária de Rodovias S.A. (BR-163/MT</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">Ver edital</span></span>
+          <span><strong>Prazo Concessão:</strong> Ver edital</span>
+          <span><strong>Cronograma:</strong> Ver Diário Oficial</span>
+        </div>
+        <div class="dossier-box"><div class="dossier-label">📰 No Diário Oficial (texto oficial)</div><ul class="dossier-text" style="margin:6px 0 0;padding-left:18px;"><li style="margin-bottom:6px;"><strong>23/12/2026 — 📅 Nova data:</strong> A prorrogação, em caráter excepcional, por 45 (quarenta e cinco) dias corridos, do prazo para o cumprimento das condições precedentes à assinatura do Termo Aditivo de Modernização, conforme decisão constante da Nota Informativa SEI nº 2055/2026/COEPC2.2026/SUCON/DIR. <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=23/12/2026&amp;jornal=530&amp;pagina=158" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li><li style="margin-bottom:6px;"><strong>11/12/2026 — 📅 Nova data:</strong> A retificação da alteração ao Anexo 2 - Cronograma promovida pelo Comunicado Relevante 14, de 09 de dezembro de 2026, em razão da publicação do Calendário de Reuniões Públicas Ordinárias da Diretoria Colegiada da ANTT para o ano de 2027, estabelecido pela Portaria DG nº 291, de 8 de dezembro de 2026, passando o cronograma a vigorar nos seguintes termos: Evento Descrição do Evento Data 28 Publicação do resultado definitivo do PROCESSO COMPETITIVO 07/12/2026 29 HOMOLOGAÇÃO,... <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=11/12/2026&amp;jornal=530&amp;pagina=171" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li><li style="margin-bottom:6px;"><strong>10/12/2026 — 📅 Nova data:</strong> A alteração do Anexo 2 - Cronograma, considerando a ausência de interposição de recursos contra o resultado preliminar do certame e a desnecessidade de celebração do Contrato de Compra e Venda de Ações (CCVA), em razão de ter sido declarada vencedora a atual Controladora, conforme detalhado a seguir: Evento Descrição do Evento Data 28 Publicação do resultado definitivo do PROCESSO COMPETITIVO 07/12/2026 29 HOMOLOGAÇÃO, ADJUDICAÇÃO do OBJETO e Convocação da adjuticatária para... <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=10/12/2026&amp;jornal=530&amp;pagina=151" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li><li style="margin-bottom:6px;"><strong>08/12/2026 — ✅ Resultado:</strong> Em 26 de novembro de 2026, foi divulgado o resultado da análise e julgamento dos Documentos de Qualificação da proponente primeira colocada, por meio da Ata de Análise e Julgamento dos Documentos de Qualificação da Proponente Primeira Colocada no Leilão do Edital do Processo Competitivo nº 02/2026, que confirmou a Conasa Infraestrutura S.A. como vencedora do Processo Competitivo, com proposta correspondente ao desconto de 0,01% (um centésimo por cento) sobre a Tarifa Básica... <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=08/12/2026&amp;jornal=530&amp;pagina=155" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li></ul></div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> Diário Oficial da União, Seção 3 (leitura automática)</span><span><strong>Publicado em:</strong> 23/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=23/12/2026&jornal=530&pagina=158" target="_blank" rel="noopener noreferrer">📰 Diário Oficial 23/12/2026</a>
+        </div>
+      </article>
+
+      <article class="leilao-card setor-rodovias_ferrovias" data-setor="rodovias_ferrovias" data-fase="REALIZADO_RECENTE">
+        <div class="card-top-meta">
+          <div class="badges-left">
+            <span class="badge badge-divida">🛣️ Rodovias & Ferrovias (MT / ANTT)</span>
+            <span class="badge badge-orgao">🏛️ ANTT</span>
+            <span class="badge badge-modalidade">🔖 EDITAL 1/2026</span>
+          </div>
+          <span class="deadline-pill fase-REALIZADO_RECENTE">✅ Leilão Realizado</span>
+        </div>
+
+        <a class="process-title" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=08/12/2026&jornal=530&pagina=155" target="_blank" rel="noopener noreferrer">Venda das ações da Autopista Régis Bittencourt S.A. (BR-116/SP/PR)</a>
+
+        <div class="dates-row">
+          <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">Ver edital</span></span>
+          <span><strong>Prazo Concessão:</strong> Ver edital</span>
+          <span><strong>Cronograma:</strong> Ver Diário Oficial</span>
+        </div>
+        <div class="dossier-box"><div class="dossier-label">📰 No Diário Oficial (texto oficial)</div><ul class="dossier-text" style="margin:6px 0 0;padding-left:18px;"><li style="margin-bottom:6px;"><strong>08/12/2026 — 📅 Nova data:</strong> Fica alterado o Cronograma do Processo Competitivo, constante do Anexo 02 do Edital, conforme detalhado a seguir. <a href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=08/12/2026&amp;jornal=530&amp;pagina=155" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li></ul></div>
+        <div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;"><span><strong>Fonte de referência:</strong> Diário Oficial da União, Seção 3 (leitura automática)</span><span><strong>Publicado em:</strong> 08/12/2026</span></div>
+
+        <div class="docs-area">
+          <a class="doc-btn doc-btn-primary" href="http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=08/12/2026&jornal=530&pagina=155" target="_blank" rel="noopener noreferrer">📰 Diário Oficial 08/12/2026</a>
         </div>
       </article>
       </div>
