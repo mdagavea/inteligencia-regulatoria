@@ -25,6 +25,11 @@ on:
         required: false
         default: false
         type: boolean
+      refazer_ia:
+        description: "Refazer a curadoria do zero? (paga a IA de novo, sem aproveitar as decisoes de hoje)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -81,10 +86,22 @@ jobs:
         if: steps.check_hoje.outputs.ja_existe != 'true'
         run: pip install -r requirements.txt
 
+      # A-123: decisoes da IA ja pagas hoje, guardadas no cache do GitHub (nao vao ao repositorio)
+      - name: Recuperar decisoes da IA de hoje
+        if: steps.check_hoje.outputs.ja_existe != 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: clipping/reuso_ia
+          key: reuso-ia-${{ steps.check_hoje.outputs.hoje }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            reuso-ia-${{ steps.check_hoje.outputs.hoje }}-
+
       - name: Executar Coleta, Curadoria (Gemini/Contingencia) e Renderizacao
         if: steps.check_hoje.outputs.ja_existe != 'true'
         env:
           PYTHONUNBUFFERED: "1"
+          CLIPPING_REFAZER_IA: ${{ github.event.inputs.refazer_ia }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -93,6 +110,14 @@ jobs:
           INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
         run: |
           python -u clipping/gerar_clipping.py --headless --force
+
+      - name: Guardar decisoes da IA de hoje
+        if: always() && steps.check_hoje.outputs.ja_existe != 'true' && hashFiles('clipping/reuso_ia/*.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: clipping/reuso_ia
+          key: reuso-ia-${{ steps.check_hoje.outputs.hoje }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Guardar diagnostico da curadoria como anexo
         if: always() && steps.check_hoje.outputs.ja_existe != 'true'

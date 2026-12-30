@@ -13,6 +13,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+import reuso_ia  # A-123: decisões da IA já pagas no mesmo dia
+
 load_dotenv()
 
 PASTA_CLIPPING = Path(__file__).parent.resolve()
@@ -1363,11 +1365,28 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
     cache = _carregar_cache_noticias()
     itens_cache = cache.setdefault("itens", {})
 
+    # A-123: em rodada repetida no mesmo dia, só as notícias novas vão à IA
+    prompt_base_resolvido = _montar_prompt_curadoria_com_estatais()
+    modelos_candidatos, temperatura_ia = _carregar_parametros_ia()
+    ids_enviar, resposta_paga, decisoes_hoje, assin_reuso = list(range(1, len(noticias_filtradas) + 1)), {}, {}, ""
+    try:
+        assin_reuso = reuso_ia.assinatura(prompt_base_resolvido, modelos_candidatos, temperatura_ia)
+        decisoes_hoje = reuso_ia.carregar(assin_reuso)
+        if decisoes_hoje:
+            ids_enviar, resposta_paga = reuso_ia.separar(noticias_filtradas, decisoes_hoje)
+            print(f"   [Reuso IA] {len(noticias_filtradas) - len(ids_enviar)} notícia(s) já decidida(s) hoje; {len(ids_enviar)} nova(s) para a IA.")
+    except Exception as e:
+        print(f"   [Reuso IA] Não aplicado nesta rodada ({type(e).__name__}); todas as notícias vão à IA.")
+        ids_enviar, resposta_paga, decisoes_hoje = list(range(1, len(noticias_filtradas) + 1)), {}, {}
+    ids_enviar_set = set(ids_enviar)
+
     client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000))
 
     # Prepara o payload enviando título, data curta e resumo curto (nunca URLs nem páginas inteiras)
     payload_linhas = []
     for i, n in enumerate(noticias_filtradas, 1):
+        if i not in ids_enviar_set:
+            continue
         resumo_curto = (n.get("summary") or "")[:280]
         data_curta = _formatar_data_curta_curador(n.get("published", ""))
         cands_emp = n.get("empresa_candidatas") or []
@@ -1386,11 +1405,8 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
             + "\n".join(memoria_recente[:90])
         )
 
-    prompt_base_resolvido = _montar_prompt_curadoria_com_estatais()
-    prompt_final = f"{prompt_base_resolvido}{bloco_memoria}\n\nNOTÍCIAS E NEWSLETTERS BRUTAS DO DIA:\n" + "\n".join(payload_linhas)
-
-    # Lista de modelos e temperatura lidos do arquivo único codigo/parametros_ia.json
-    modelos_candidatos, temperatura_ia = _carregar_parametros_ia()
+    bloco_hoje = reuso_ia.bloco_ja_selecionadas(resposta_paga) if resposta_paga else ""
+    prompt_final = f"{prompt_base_resolvido}{bloco_memoria}{bloco_hoje}\n\nNOTÍCIAS E NEWSLETTERS BRUTAS DO DIA:\n" + "\n".join(payload_linhas)
 
     response = None
     modelo_usado = None
@@ -1437,7 +1453,7 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
         return (str(code) if code is not None else type(exc).__name__, False, False)
 
     abortar_modelos = False
-    for m in modelos_candidatos:
+    for m in (modelos_candidatos if ids_enviar else []):
         if abortar_modelos:
             break
         if time.monotonic() - inicio_laco >= tempo_max_total_seg:
@@ -1464,7 +1480,7 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
                         sys.path.insert(0, pasta_radar)
                     import registro_uso_ia
                     registro_uso_ia.registrar_uso(
-                        "clipping_curadoria", m, tentativa, response, len(noticias_filtradas), len(prompt_final)
+                        "clipping_curadoria", m, tentativa, response, len(ids_enviar), len(prompt_final)
                     )
                 except Exception:
                     pass
@@ -1479,7 +1495,7 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
                         sys.path.insert(0, pasta_radar)
                     import registro_uso_ia
                     registro_uso_ia.registrar_uso(
-                        "clipping_curadoria", m, tentativa, e, len(noticias_filtradas), len(prompt_final)
+                        "clipping_curadoria", m, tentativa, e, len(ids_enviar), len(prompt_final)
                     )
                 except Exception:
                     pass
@@ -1524,12 +1540,29 @@ def curar_noticias_com_gemini(noticias_brutas, api_key=None):
         if modelo_usado:
             break
 
-    if not response or not response.text:
+    if (not response or not response.text) and not resposta_paga:
         print(f"   [Aviso] Modelos Gemini indisponíveis ({ultimo_erro}). Acionando modo de contingência sem IA.")
         return curar_noticias_contingencia_sem_ia(noticias_filtradas, _contexto_diagnostico=ctx_diag)
 
     try:
-        dados_brutos_ia = json.loads(response.text)
+        if response and response.text:
+            try:
+                dados_brutos_ia = json.loads(response.text)
+                if not isinstance(dados_brutos_ia, dict):
+                    raise ValueError("resposta fora do formato")
+            except Exception:
+                if not resposta_paga:
+                    raise
+                print("   [Reuso IA] Resposta nova ilegível; a edição sai com as decisões já pagas hoje.")
+                dados_brutos_ia = {}
+        else:
+            if ids_enviar:
+                print(f"   [Reuso IA] IA indisponível para as {len(ids_enviar)} notícia(s) nova(s) ({ultimo_erro}); a edição sai com as decisões já pagas hoje.")
+            dados_brutos_ia = {}
+        if resposta_paga:
+            dados_brutos_ia = reuso_ia.juntar(resposta_paga, dados_brutos_ia, ids_enviar, _extrair_id_inteiro)
+            modelo_usado = modelo_usado or "reuso_do_dia"
+        reuso_ia.guardar(noticias_filtradas, dados_brutos_ia, assin_reuso, decisoes_hoje, _extrair_id_inteiro, _resolver_noticia_original)
         mapa_selecao = {}
         vinculados = _vincular_links_originais(dados_brutos_ia, noticias_filtradas, mapa_selecao=mapa_selecao)
 
