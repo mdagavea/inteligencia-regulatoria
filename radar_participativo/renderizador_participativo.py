@@ -1,3 +1,5 @@
+import html
+import leiloes_dou
 import os
 import re
 from datetime import datetime, timedelta
@@ -873,7 +875,7 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
     <!-- =================================================================== -->
     <section class="tab-panel" id="panel-leiloes">
       <div class="context-banner" style="margin-bottom:14px;">
-        <strong>📋 Carteira de referência, conferida em {leil_data_conferencia}</strong> — Investimento, prazo e cronograma compõem um catálogo de referência com fonte e data de conferência indicadas em cada projeto (Decisão nº 37). Projetos da ANTAQ têm a fase verificada automaticamente na fonte oficial; em caso de falha na leitura, exibem <em>"Fase não confirmada"</em>.
+        <strong>📋 Carteira conferida em {leil_data_conferencia}.</strong> Cada projeto traz sua fonte. Suspensões, novas datas, editais e resultados entram todo dia pelo Diário Oficial (Seção 3), e as etapas dos portos pela página da ANTAQ, por regras fixas, sem inteligência artificial. Esclarecimentos de rotina ficam de fora.
       </div>
       <div class="kpi-grid">
         <div class="kpi-card" onclick="filtrarSetorLeilao('TODOS'); filtrarFaseLeilao('TODAS');">
@@ -923,6 +925,8 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
           <button class="filter-btn" data-fase="EDITAL_PUBLICADO" onclick="filtrarFaseLeilao('EDITAL_PUBLICADO')">📢 Edital Publicado</button>
           <button class="filter-btn" data-fase="AVALIACAO_TCU_AJUSTES" onclick="filtrarFaseLeilao('AVALIACAO_TCU_AJUSTES')">⚖️ No TCU / Ajustes</button>
           <button class="filter-btn" data-fase="ESTRUTURACAO_AUDIENCIA" onclick="filtrarFaseLeilao('ESTRUTURACAO_AUDIENCIA')">📐 Em Estruturação</button>
+          <button class="filter-btn" data-fase="SUSPENSO" onclick="filtrarFaseLeilao('SUSPENSO')">⏸️ Suspenso</button>
+          <button class="filter-btn" data-fase="REALIZADO_RECENTE" onclick="filtrarFaseLeilao('REALIZADO_RECENTE')">✅ Realizado</button>
         </div>
 
         <input type="text" id="search-box-leilao" class="search-input" placeholder="🔍 Filtrar por MUC04, Itajaí, Tecon, Galeão..." oninput="aplicarFiltrosLeilao()">
@@ -1286,7 +1290,8 @@ NOMES_FASES_LEILAO = {
     "AVALIACAO_TCU_AJUSTES": "⚖️ No TCU / Ajustes Pré-Edital",
     "ESTRUTURACAO_AUDIENCIA": "📐 Em Estruturação / Pós-Audiência",
     "SUSPENSO": "⏸️ Certame Suspenso",
-    "REALIZADO_RECENTE": "✅ Realizado Recentemente",
+    "REALIZADO_RECENTE": "✅ Leilão Realizado",
+    "RESULTADO_A_CONFERIR": "🕒 Sessão já passou: resultado a conferir",
     "FASE_NAO_CONFIRMADA": "⚠️ Fase não confirmada",
 }
 
@@ -1462,9 +1467,21 @@ def _renderizar_cards_leiloes(itens_leiloes: list) -> str:
         linha_fonte_html = (
             f'<div class="dates-row" style="margin-top:-6px;font-size:0.78rem;color:#475569;">'
             f'<span><strong>Fonte de referência:</strong> {fonte_ref or l.get("orgao_sigla", "Portal Oficial")}</span>'
-            f'<span><strong>Conferido em:</strong> {data_conf or "—"}</span>'
+            f'<span><strong>{"Publicado em" if l.get("automatico") else "Conferido em"}:</strong> {data_conf or "—"}</span>'
             f'</div>'
         ) if (fonte_ref or data_conf) else ""
+
+        situacao_html = f'<p class="dossier-text" style="margin:4px 0 8px;">{html.escape(l["situacao"])}</p>' if l.get("situacao") else ""
+        if l.get("etapa_antaq"):
+            situacao_html += f'<p class="dossier-text" style="margin:0 0 8px;font-size:0.8rem;color:#475569;"><strong>Etapas na página da ANTAQ:</strong> {html.escape(l["etapa_antaq"])}</p>'
+        eventos = l.get("eventos_dou") or []
+        if eventos:
+            linhas_ev = "".join(
+                f'<li style="margin-bottom:6px;"><strong>{e["data_br"]} — {leiloes_dou.ROTULOS.get(e["tipo"], e["tipo"])}:</strong> {html.escape(e["trecho"])} '
+                f'<a href="{html.escape(e["url"], quote=True)}" target="_blank" rel="noopener noreferrer">Diário Oficial ↗</a></li>'
+                for e in eventos[:4]
+            )
+            situacao_html += f'<div class="dossier-box"><div class="dossier-label">📰 No Diário Oficial (texto oficial)</div><ul class="dossier-text" style="margin:6px 0 0;padding-left:18px;">{linhas_ev}</ul></div>'
 
         blocos.append(f"""
       <article class="leilao-card setor-{setor}" data-setor="{setor}" data-fase="{fase}">
@@ -1482,8 +1499,9 @@ def _renderizar_cards_leiloes(itens_leiloes: list) -> str:
         <div class="dates-row">
           <span><strong>CAPEX / Investimento:</strong> <span class="val-highlight">{l.get('capex_estimado', 'Sob consulta')}</span></span>
           <span><strong>Prazo Concessão:</strong> {l.get('prazo_concessao', '—')}</span>
-          <span><strong>Cronograma:</strong> {l.get('data_evento_br', '—')} ({l.get('local_certame', 'B3')})</span>
+          <span><strong>Cronograma:</strong> {l.get('data_evento_br', '—')}{(' (' + l['local_certame'] + ')') if l.get('local_certame') else ''}</span>
         </div>
+        {situacao_html}
         {linha_fonte_html}
 
         <div class="docs-area">
@@ -1835,7 +1853,7 @@ def gerar_painel_radar_html(
     leil_kpi_edital = sum(1 for l in itens_leiloes if l.get("fase_leilao") == "EDITAL_PUBLICADO")
     leil_kpi_tcu = sum(1 for l in itens_leiloes if l.get("fase_leilao") == "AVALIACAO_TCU_AJUSTES")
     leil_kpi_mpor = sum(1 for l in itens_leiloes if l.get("setor") in ("portos_hidrovias", "aeroportos"))
-    leil_data_conferencia = next((l.get("data_conferencia") for l in itens_leiloes if l.get("data_conferencia")), "04/12/2026")
+    leil_data_conferencia = next((l.get("data_conferencia") for l in itens_leiloes if l.get("data_conferencia") and not l.get("automatico")), "—")
 
     cards_html_list = []
     if not dossies:

@@ -1,0 +1,432 @@
+{
+ "descricao": "Carteira de referencia da aba Leiloes (decisao 37). Cada projeto traz fonte e data de conferencia; ao mudar um dado, mudar as duas.",
+ "projetos": [
+  {
+   "id": "LEILAO_ANTT_ROTA_AGRO_CENTRAL",
+   "setor": "rodovias_ferrovias",
+   "setor_nome": "🛣️ Rodovias & Ferrovias (MT / ANTT)",
+   "orgao_sigla": "MT / ANTT",
+   "codigo_ativo": "CN3-ROTA-AGRO",
+   "titulo": "Concessão Rodoviária BR-070/174/364/MT/RO — Rota Agro Central (887,6 km)",
+   "fase_leilao": "SUSPENSO",
+   "capex_estimado": "R$ 6,1 bilhões (mais R$ 4,2 bilhões de custos operacionais)",
+   "prazo_concessao": "30 anos",
+   "data_evento_br": "Sessão de 17/12/2026 suspensa; nova data a divulgar",
+   "data_evento_iso": "",
+   "local_certame": "",
+   "situacao": "Edital publicado em 04/09/2026. A ANTT suspendeu o certame a pedido do Ministério dos Transportes, que apontou riscos socioambientais ainda não dimensionados na modelagem.",
+   "fonte_referencia": "ANTT, ficha do projeto; Diário Oficial de 17/12/2026, Seção 3",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Edital publicado em 04/09/2026. A ANTT suspendeu o certame a pedido do Ministério dos Transportes, que apontou riscos socioambientais ainda não dimensionados na modelagem.",
+   "url": "https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/copy_of_rodovias2013contratacao-bndes-6-700m-2013lotes-centro-oeste-e-norte",
+   "documentos": [
+    {
+     "rotulo": "🛣️ Ficha do projeto na ANTT",
+     "url": "https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/copy_of_rodovias2013contratacao-bndes-6-700m-2013lotes-centro-oeste-e-norte",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "📰 Diário Oficial 17/12/2026",
+     "url": "http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=17/12/2026&jornal=530&pagina=177",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "Rota Agro Central|BR-070/174/364",
+   "pagina_antaq": ""
+  },
+  {
+   "id": "LEILAO_HIDROVIA_PARAGUAI",
+   "setor": "portos_hidrovias",
+   "setor_nome": "⚓ Portos & Hidrovias (ANTAQ)",
+   "orgao_sigla": "ANTAQ",
+   "codigo_ativo": "HIDROVIA-PARAGUAI",
+   "titulo": "Concessão da Hidrovia do Rio Paraguai (Tramo Sul)",
+   "fase_leilao": "AVALIACAO_TCU_AJUSTES",
+   "capex_estimado": "R$ 43,2 milhões (mais R$ 311,0 milhões de custos operacionais)",
+   "prazo_concessao": "20 anos (prorrogável até 70)",
+   "data_evento_br": "Edital sem data oficial",
+   "data_evento_iso": "",
+   "local_certame": "",
+   "situacao": "O Ministério informou o envio ao TCU em agosto de 2025; a página da ANTAQ ainda marca a etapa do TCU como não iniciada.",
+   "fonte_referencia": "ANTAQ, página do projeto; MPor, notícia de agosto de 2025",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "O Ministério informou o envio ao TCU em agosto de 2025; a página da ANTAQ ainda marca a etapa do TCU como não iniciada.",
+   "url": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-hidroviarias/paraguai",
+   "documentos": [
+    {
+     "rotulo": "⚓ Página do projeto na ANTAQ",
+     "url": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-hidroviarias/paraguai",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "🏛️ Envio ao TCU (MPor)",
+     "url": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2025/08/ministerio-envia-ao-tcu-projeto-para-primeira-concessao-de-hidrovia-no-pais",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "hidrovia do (?:rio )?Paraguai",
+   "pagina_antaq": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-hidroviarias/paraguai"
+  },
+  {
+   "id": "LEILAO_TECON_SANTOS_10",
+   "setor": "portos_hidrovias",
+   "setor_nome": "⚓ Portos & Hidrovias (ANTAQ)",
+   "orgao_sigla": "ANTAQ / TCU",
+   "codigo_ativo": "STS10",
+   "titulo": "Arrendamento do Terminal Tecon Santos 10 (Porto de Santos/SP)",
+   "fase_leilao": "AVALIACAO_TCU_AJUSTES",
+   "capex_estimado": "R$ 6,47 bilhões",
+   "prazo_concessao": "25 anos",
+   "data_evento_br": "Edital ainda não publicado",
+   "data_evento_iso": "",
+   "local_certame": "",
+   "situacao": "Análise do TCU concluída em 08/12/2025. A etapa de regularidade processual segue em andamento na ANTAQ.",
+   "fonte_referencia": "ANTAQ, página do projeto",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Análise do TCU concluída em 08/12/2025. A etapa de regularidade processual segue em andamento na ANTAQ.",
+   "url": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/arrendamentos/STS10",
+   "documentos": [
+    {
+     "rotulo": "⚓ Página do projeto na ANTAQ",
+     "url": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/arrendamentos/STS10",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "STS\\s?10|Tecon Santos 10",
+   "pagina_antaq": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/arrendamentos/STS10"
+  },
+  {
+   "id": "LEILAO_CANAL_ITAJAI",
+   "setor": "portos_hidrovias",
+   "setor_nome": "⚓ Portos & Hidrovias (ANTAQ)",
+   "orgao_sigla": "ANTAQ / TCU",
+   "codigo_ativo": "CANAL-ITAJAI",
+   "titulo": "Concessão do Canal de Acesso Aquaviário ao Porto de Itajaí (SC)",
+   "fase_leilao": "AVALIACAO_TCU_AJUSTES",
+   "capex_estimado": "R$ 355,0 milhões (ANTAQ); R$ 311 milhões (MPor)",
+   "prazo_concessao": "35 anos (ANTAQ); 25 anos (MPor)",
+   "data_evento_br": "Edital ainda não publicado",
+   "data_evento_iso": "",
+   "local_certame": "",
+   "situacao": "Análise do TCU concluída em 19/05/2026. Investimento e prazo divergem entre a página da ANTAQ e a notícia do Ministério de junho de 2026; os dois valores estão indicados.",
+   "fonte_referencia": "ANTAQ, página do projeto; MPor, notícia de junho de 2026",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Análise do TCU concluída em 19/05/2026. Investimento e prazo divergem entre a página da ANTAQ e a notícia do Ministério de junho de 2026; os dois valores estão indicados.",
+   "url": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-portuarias/concessaoacessoitajai",
+   "documentos": [
+    {
+     "rotulo": "⚓ Página do projeto na ANTAQ",
+     "url": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-portuarias/concessaoacessoitajai",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "🏛️ Notícia do MPor",
+     "url": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/06/porto-de-itajai-registra-crescimento-de-40-na-movimentacao-de-cargas-no-primeiro-quadrimestre",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "canal de acesso.{0,80}Itaja[ií]",
+   "pagina_antaq": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/novas-concessoes-portuarias/concessaoacessoitajai"
+  },
+  {
+   "id": "LEILAO_ANTT_ROTA_PORTUARIA_SUL",
+   "setor": "rodovias_ferrovias",
+   "setor_nome": "🛣️ Rodovias & Ferrovias (MT / ANTT)",
+   "orgao_sigla": "MT / ANTT",
+   "codigo_ativo": "BR-116-392-RS",
+   "titulo": "Concessão Rodoviária BR-116/392/RS — Rota Portuária do Sul (acesso ao Porto do Rio Grande)",
+   "fase_leilao": "ESTRUTURACAO_AUDIENCIA",
+   "capex_estimado": "R$ 6,0 bilhões (mais R$ 5,7 bilhões de custos operacionais)",
+   "prazo_concessao": "30 anos",
+   "data_evento_br": "Na carteira de 2027 do Ministério dos Transportes",
+   "data_evento_iso": "",
+   "local_certame": "",
+   "situacao": "Audiência Pública nº 4/2026 encerrada em 22/04/2026. Plano de Outorga aprovado pela Portaria nº 746 (Diário Oficial de 09/11/2026).",
+   "fonte_referencia": "ANTT, ficha do projeto; Diário Oficial de 09/11/2026; Ministério dos Transportes, carteira de 2027",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Audiência Pública nº 4/2026 encerrada em 22/04/2026. Plano de Outorga aprovado pela Portaria nº 746 (Diário Oficial de 09/11/2026).",
+   "url": "https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116_392_RS%20-%20Rota%20Portuaria%20do%20Sul",
+   "documentos": [
+    {
+     "rotulo": "🛣️ Ficha do projeto na ANTT",
+     "url": "https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116_392_RS%20-%20Rota%20Portuaria%20do%20Sul",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "📰 Plano de Outorga (Diário Oficial)",
+     "url": "http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=09/11/2026&jornal=515&pagina=141",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "🏛️ Carteira de 2027",
+     "url": "https://www.gov.br/transportes/pt-br/assuntos/concessoes/concessoes-rodoviarias-2027",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "Rota Portu[aá]ria do Sul|BR-116/392",
+   "pagina_antaq": ""
+  },
+  {
+   "id": "LEILAO_ANAC_AMPLIAR",
+   "setor": "aeroportos",
+   "setor_nome": "✈️ Aeroportos (ANAC)",
+   "orgao_sigla": "ANAC",
+   "codigo_ativo": "AMPLIAR",
+   "titulo": "Programa AmpliAR — Aeroportos Regionais",
+   "fase_leilao": "FASE_NAO_CONFIRMADA",
+   "capex_estimado": "Não confirmado em fonte oficial",
+   "prazo_concessao": "Não confirmado",
+   "data_evento_br": "Próxima rodada sem data oficial localizada",
+   "data_evento_iso": "",
+   "local_certame": "",
+   "situacao": "Página oficial com a etapa atual do programa não localizada em 30/12/2026.",
+   "fonte_referencia": "MPor / ANAC (página específica não localizada)",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Página oficial com a etapa atual do programa não localizada em 30/12/2026.",
+   "url": "https://www.gov.br/anac/pt-br/assuntos/concessoes",
+   "documentos": [
+    {
+     "rotulo": "✈️ Concessões na ANAC",
+     "url": "https://www.gov.br/anac/pt-br/assuntos/concessoes",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "Programa AmpliAR",
+   "pagina_antaq": ""
+  },
+  {
+   "id": "LEILAO_ANTT_ROTA_2_DE_JULHO",
+   "setor": "rodovias_ferrovias",
+   "setor_nome": "🛣️ Rodovias & Ferrovias (MT / ANTT)",
+   "orgao_sigla": "MT / ANTT",
+   "codigo_ativo": "BR-116-324-BA",
+   "titulo": "Concessão Rodoviária BR-116/324/BA — Rota 2 de Julho (653,3 km)",
+   "fase_leilao": "REALIZADO_RECENTE",
+   "capex_estimado": "R$ 14,33 bilhões (mais R$ 9,0 bilhões de custos operacionais)",
+   "prazo_concessao": "30 anos",
+   "data_evento_br": "Leilão em 18/12/2026; ata de julgamento em 11/01/2027",
+   "data_evento_iso": "2026-12-18",
+   "local_certame": "B3 — São Paulo",
+   "situacao": "Vencedora: Warehouse Infra Rodovias S.A., com desconto de 19,45% na tarifa de pedágio. Homologação prevista até 16/02/2027 e contrato até 23/04/2027.",
+   "fonte_referencia": "ANTT, notícia de 18/12/2026 e ficha do projeto; Diário Oficial de 30/12/2026, Seção 3",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Vencedora: Warehouse Infra Rodovias S.A., com desconto de 19,45% na tarifa de pedágio. Homologação prevista até 16/02/2027 e contrato até 23/04/2027.",
+   "url": "https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/warehouse-infra-rodovias-vence-ultimo-leilao-rodoviario-de-2026-da-antt-com-desagio-de-19-45",
+   "documentos": [
+    {
+     "rotulo": "🛣️ Resultado (ANTT)",
+     "url": "https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/warehouse-infra-rodovias-vence-ultimo-leilao-rodoviario-de-2026-da-antt-com-desagio-de-19-45",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "🛣️ Ficha do projeto",
+     "url": "https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "📰 Novo cronograma (Diário Oficial)",
+     "url": "http://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=30/12/2026&jornal=530&pagina=198",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "Rota 2 de Julho|BR-116/324",
+   "pagina_antaq": ""
+  },
+  {
+   "id": "LEILAO_ANAC_BRASILIA",
+   "setor": "aeroportos",
+   "setor_nome": "✈️ Aeroportos (ANAC)",
+   "orgao_sigla": "ANAC / TCU",
+   "codigo_ativo": "BSB-REPACTUACAO",
+   "titulo": "Repactuação da Concessão do Aeroporto de Brasília, com dez aeroportos regionais",
+   "fase_leilao": "REALIZADO_RECENTE",
+   "capex_estimado": "R$ 2,1 bilhões",
+   "prazo_concessao": "Até julho de 2037",
+   "data_evento_br": "Leilão em 17/12/2026; resultado no Diário Oficial de 28/12/2026",
+   "data_evento_iso": "2026-12-17",
+   "local_certame": "B3 — São Paulo",
+   "situacao": "Vencedora e única proponente: Inframerica Participações S.A., com contribuição variável de 30,07% (mínimo de 5,13%). Falta assinar o termo aditivo.",
+   "fonte_referencia": "ANAC, notícia de 17/12/2026; Diário Oficial de 28/12/2026, Seção 3",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Vencedora e única proponente: Inframerica Participações S.A., com contribuição variável de 30,07% (mínimo de 5,13%). Falta assinar o termo aditivo.",
+   "url": "https://www.gov.br/anac/pt-br/noticias/2026/aeroporto-de-brasilia-e-dez-aeroportos-regionais-sao-arrematados-com-agio-de-486-em-leilao-da-anac",
+   "documentos": [
+    {
+     "rotulo": "✈️ Resultado (ANAC)",
+     "url": "https://www.gov.br/anac/pt-br/noticias/2026/aeroporto-de-brasilia-e-dez-aeroportos-regionais-sao-arrematados-com-agio-de-486-em-leilao-da-anac",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "Inframerica|Aeroporto (?:Internacional )?de Bras[ií]lia",
+   "pagina_antaq": ""
+  },
+  {
+   "id": "LEILAO_ANTAQ_MUC04",
+   "setor": "portos_hidrovias",
+   "setor_nome": "⚓ Portos & Hidrovias (ANTAQ)",
+   "orgao_sigla": "ANTAQ",
+   "codigo_ativo": "MUC04",
+   "titulo": "Leilão nº 05/2026-ANTAQ — Terminal MUC04 (Porto de Fortaleza/CE)",
+   "fase_leilao": "REALIZADO_RECENTE",
+   "capex_estimado": "R$ 429,3 milhões",
+   "prazo_concessao": "25 anos",
+   "data_evento_br": "Leilão em 09/12/2026; habilitação em 13/01/2027",
+   "data_evento_iso": "2026-12-09",
+   "local_certame": "B3 — São Paulo",
+   "situacao": "Primeira classificada: CMA Terminals do Brasil Ltda., com outorga de R$ 171 milhões. Resultado sujeito a habilitação, recursos e homologação.",
+   "fonte_referencia": "ANTAQ, decisão da sessão pública de 09/12/2026 e página do projeto",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Primeira classificada: CMA Terminals do Brasil Ltda., com outorga de R$ 171 milhões. Resultado sujeito a habilitação, recursos e homologação.",
+   "url": "https://www.gov.br/antaq/pt-br/assuntos/leiloes/MUC04/divulgacao-de-decisao-muc04-sessao-publica.pdf/@@display-file/file",
+   "documentos": [
+    {
+     "rotulo": "⚓ Decisão da sessão pública",
+     "url": "https://www.gov.br/antaq/pt-br/assuntos/leiloes/MUC04/divulgacao-de-decisao-muc04-sessao-publica.pdf/@@display-file/file",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "⚓ Edital e cronograma",
+     "url": "https://www.gov.br/antaq/pt-br/assuntos/leiloes/MUC04",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "MUC\\s?04",
+   "pagina_antaq": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/arrendamentos/MUC04"
+  },
+  {
+   "id": "LEILAO_ANTAQ_IQI16",
+   "setor": "portos_hidrovias",
+   "setor_nome": "⚓ Portos & Hidrovias (ANTAQ)",
+   "orgao_sigla": "ANTAQ",
+   "codigo_ativo": "IQI16",
+   "titulo": "Leilão nº 04/2026-ANTAQ — Terminal IQI16, fertilizantes (Porto do Itaqui/MA)",
+   "fase_leilao": "REALIZADO_RECENTE",
+   "capex_estimado": "R$ 147,0 milhões",
+   "prazo_concessao": "25 anos",
+   "data_evento_br": "Leilão em 09/12/2026; habilitação em 13/01/2027",
+   "data_evento_iso": "2026-12-09",
+   "local_certame": "B3 — São Paulo",
+   "situacao": "Primeira classificada: Triunfo Logística Ltda., com outorga de R$ 71 milhões. Resultado sujeito a habilitação, recursos e homologação.",
+   "fonte_referencia": "ANTAQ, decisão da sessão pública de 09/12/2026 e página do projeto",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Primeira classificada: Triunfo Logística Ltda., com outorga de R$ 71 milhões. Resultado sujeito a habilitação, recursos e homologação.",
+   "url": "https://www.gov.br/antaq/pt-br/assuntos/leiloes/iqi16/divulgacao-de-decisao-iqi16-sessao-publica.pdf/@@display-file/file",
+   "documentos": [
+    {
+     "rotulo": "⚓ Decisão da sessão pública",
+     "url": "https://www.gov.br/antaq/pt-br/assuntos/leiloes/iqi16/divulgacao-de-decisao-iqi16-sessao-publica.pdf/@@display-file/file",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "⚓ Edital e cronograma",
+     "url": "https://www.gov.br/antaq/pt-br/assuntos/leiloes/iqi16",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "IQI\\s?16",
+   "pagina_antaq": "https://www.gov.br/antaq/pt-br/assuntos/projetos-de-concessao/arrendamentos/IQI16"
+  },
+  {
+   "id": "LEILAO_ANEEL_BATERIAS_2026",
+   "setor": "nacional_energia_clima",
+   "setor_nome": "⚡ Grandes Leilões Nacionais (Energia, Clima & Finanças)",
+   "orgao_sigla": "MME / ANEEL",
+   "codigo_ativo": "LRCAP-BATERIAS",
+   "titulo": "Leilões de Reserva de Capacidade por Baterias (ANEEL nº 5 e 6/2026)",
+   "fase_leilao": "REALIZADO_RECENTE",
+   "capex_estimado": "R$ 20,43 bilhões",
+   "prazo_concessao": "15 anos (suprimento a partir de 01/08/2028)",
+   "data_evento_br": "Leilões em 02/12 e 04/12/2026",
+   "data_evento_iso": "2026-12-04",
+   "local_certame": "CCEE",
+   "situacao": "Contratados 2.997 MW em 93 empreendimentos, com deságio médio de 53,50%. Resultado provisório, sujeito a habilitação e homologação pela ANEEL.",
+   "fonte_referencia": "ANEEL, notícia de 04/12/2026",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Contratados 2.997 MW em 93 empreendimentos, com deságio médio de 53,50%. Resultado provisório, sujeito a habilitação e homologação pela ANEEL.",
+   "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/leilao-de-baterias-realizado-hoje-contrata-824-mw-em-baterias-e-preve-r-5-51-bilhoes-em-investimentos",
+   "documentos": [
+    {
+     "rotulo": "⚡ Resultado (ANEEL)",
+     "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/leilao-de-baterias-realizado-hoje-contrata-824-mw-em-baterias-e-preve-r-5-51-bilhoes-em-investimentos",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "",
+   "pagina_antaq": ""
+  },
+  {
+   "id": "LEILAO_ANAC_GALEAO",
+   "setor": "aeroportos",
+   "setor_nome": "✈️ Aeroportos (ANAC)",
+   "orgao_sigla": "ANAC / TCU",
+   "codigo_ativo": "GIG-GALEAO",
+   "titulo": "Venda Assistida do Aeroporto Internacional do Galeão (RJ)",
+   "fase_leilao": "REALIZADO_RECENTE",
+   "capex_estimado": "Contribuição inicial de R$ 2,9 bilhões",
+   "prazo_concessao": "Até 2039",
+   "data_evento_br": "Leilão em 30/03/2026; ações transferidas em 06/10/2026",
+   "data_evento_iso": "2026-03-30",
+   "local_certame": "B3 — São Paulo",
+   "situacao": "Vencedora: Aena Desarrollo Internacional, que já assumiu a concessionária.",
+   "fonte_referencia": "ANAC, Comunicado Relevante nº 10/2026 e notícia de 06/10/2026",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Vencedora: Aena Desarrollo Internacional, que já assumiu a concessionária.",
+   "url": "https://www.gov.br/anac/pt-br/noticias/2026/concluida-a-venda-assistida-do-aeroporto-do-galeao",
+   "documentos": [
+    {
+     "rotulo": "✈️ Conclusão da venda (ANAC)",
+     "url": "https://www.gov.br/anac/pt-br/noticias/2026/concluida-a-venda-assistida-do-aeroporto-do-galeao",
+     "categoria": "EDITAL"
+    },
+    {
+     "rotulo": "✈️ Classificação das propostas",
+     "url": "https://www.gov.br/anac/pt-br/assuntos/concessoes/venda-assistida-do-aeroporto-do-galeao/documentos/sei_13048673_comunicado_relevante_10.pdf",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "SBGL|Aeroporto.{0,40}Gale[aã]o",
+   "pagina_antaq": ""
+  },
+  {
+   "id": "LEILAO_MF_ECO_INVEST_5",
+   "setor": "nacional_energia_clima",
+   "setor_nome": "⚡ Grandes Leilões Nacionais (Energia, Clima & Finanças)",
+   "orgao_sigla": "MF / Tesouro Nacional",
+   "codigo_ativo": "ECO-INVEST-5",
+   "titulo": "5º Leilão do Programa Eco Invest Brasil",
+   "fase_leilao": "REALIZADO_RECENTE",
+   "capex_estimado": "R$ 49,95 bilhões homologados",
+   "prazo_concessao": "Linhas de financiamento",
+   "data_evento_br": "Resultado homologado em 07/10/2026",
+   "data_evento_iso": "2026-10-07",
+   "local_certame": "Ministério da Fazenda",
+   "situacao": "Seis cadeias produtivas ligadas à inovação e à transformação ecológica; 23 propostas de seis instituições financeiras.",
+   "fonte_referencia": "Ministério da Fazenda, notícia de 07/10/2026",
+   "data_conferencia": "30/12/2026",
+   "destaque_regulatorio_seguros": "",
+   "resumo_executivo": "Seis cadeias produtivas ligadas à inovação e à transformação ecológica; 23 propostas de seis instituições financeiras.",
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/outubro/5o-leilao-do-eco-invest-brasil-recebe-demanda-de-r-181-bilhoes-e-tem-resultado-homologado",
+   "documentos": [
+    {
+     "rotulo": "🍃 Resultado (Ministério da Fazenda)",
+     "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/outubro/5o-leilao-do-eco-invest-brasil-recebe-demanda-de-r-181-bilhoes-e-tem-resultado-homologado",
+     "categoria": "EDITAL"
+    }
+   ],
+   "padrao_dou": "",
+   "pagina_antaq": ""
+  }
+ ]
+}

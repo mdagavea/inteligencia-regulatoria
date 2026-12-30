@@ -470,6 +470,11 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         falha_dou3 = True
         print(f"   [Aviso DOU Seção 3] Falha ao coletar avisos da Seção 3 (seguindo sem o bloco): {e_dou3}")
 
+    import leiloes_dou
+    itens_leiloes = leiloes_dou.atualizar_leiloes(itens_leiloes, data_ref=dt_ref)
+    _dl = leiloes_dou.ULTIMO_DIAGNOSTICO
+    print(f"   -> Leilões: {len(itens_leiloes)} projeto(s); {_dl.get('eventos', 0)} fato(s) do Diário Oficial; {_dl.get('rotina', 0)} aviso(s) de rotina fora; {_dl.get('etapas_antaq', 0)} etapa(s) lida(s) na ANTAQ.")
+
     dados_tributos = {}
     try:
         import coletor_tributos
