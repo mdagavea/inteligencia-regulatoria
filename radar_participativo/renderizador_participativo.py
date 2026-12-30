@@ -1,6 +1,6 @@
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 
@@ -132,7 +132,7 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
     /* Abas Executivas Principais (4 Pilares do Radar) */
     .tabs-nav {{
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 18px;
       background: #e2e8f0;
@@ -734,6 +734,14 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
         </div>
         <span class="tab-count-pill">{sfn_total_aprovados} no filtro</span>
       </button>
+
+      <button class="tab-btn" id="btn-tab-tributos" onclick="selecionarAba('tributos')">
+        <div class="tab-btn-left">
+          <span class="tab-btn-title">🧾 5. Tributos e Contas Públicas</span>
+          <span class="tab-btn-sub">Receita Federal, Comitê Gestor do IBS, Tesouro, leis e decretos</span>
+        </div>
+        <span class="tab-count-pill">{trib_total} atos</span>
+      </button>
     </nav>
 
     <!-- =================================================================== -->
@@ -975,6 +983,48 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
       {gaveta_fora_filtro_sfn_html}
     </section>
 
+    <!-- ABA 5: TRIBUTOS E CONTAS PÚBLICAS (A-119) -->
+    <section class="tab-panel" id="panel-tributos">
+      <div class="context-banner">
+        <div class="context-banner-text">
+          <strong>🧾 Tributos e Contas Públicas:</strong> atos do Diário Oficial da União (Seção 1 e edições extras) dos últimos {trib_janela} dias, selecionados por regras fixas, sem inteligência artificial. O texto de cada cartão é o oficial.
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <span>Atos no período</span>
+            <strong style="color: #0284c7;">{trib_total}</strong>
+          </div>
+          <div class="kpi-icon" style="background: #e0f2fe; color: #0284c7;">🧾</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <span>Tocam o setor</span>
+            <strong style="color: #059669;">{trib_setor}</strong>
+          </div>
+          <div class="kpi-icon" style="background: #d1fae5; color: #059669;">⚓</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <span>Reforma tributária</span>
+            <strong style="color: #7c3aed;">{trib_reforma}</strong>
+          </div>
+          <div class="kpi-icon" style="background: #ede9fe; color: #7c3aed;">🔄</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <span>Últimos 7 dias</span>
+            <strong style="color: #b45309;">{trib_7d}</strong>
+          </div>
+          <div class="kpi-icon" style="background: #fef3c7; color: #b45309;">🆕</div>
+        </div>
+      </div>
+      <div id="tributos-container">
+        {cards_tributos_html}
+      </div>
+    </section>
+
     <footer>
       Radar de Inteligência Regulatória • Integração Brasil Participativo (GraphQL), ANTT (ParticipANTT), ANTAQ, SUSEP (SAFE/SCP), CVM, Infra S.A., PNCP, BNDES & Curadoria Gemini
       <div class="aviso-piloto-rodape">{AVISO_PILOTO_TEXTO}</div>
@@ -989,7 +1039,7 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
     let faseLeilaoAtual = 'TODAS';
 
     function selecionarAba(aba) {{
-      ['participativo', 'estruturacao', 'leiloes', 'sfn'].forEach(nome => {{
+      ['participativo', 'estruturacao', 'leiloes', 'sfn', 'tributos'].forEach(nome => {{
         const btn = document.getElementById('btn-tab-' + nome);
         const panel = document.getElementById('panel-' + nome);
         if (btn) btn.classList.toggle('active', nome === aba);
@@ -1003,7 +1053,7 @@ TEMPLATE_RADAR_HTML = """<!DOCTYPE html>
     // Suporte a deep-link por hash (#estruturacao, #leiloes ou #sfn)
     window.addEventListener('DOMContentLoaded', () => {{
       const h = (window.location.hash || '').replace('#', '').trim();
-      if (['participativo', 'estruturacao', 'leiloes', 'sfn'].includes(h)) {{
+      if (['participativo', 'estruturacao', 'leiloes', 'sfn', 'tributos'].includes(h)) {{
         selecionarAba(h);
       }}
     }});
@@ -1676,6 +1726,57 @@ def _renderizar_bloco_avisos_dou3(avisos_dou3: list, falha_dou3: bool = False) -
       </div>"""
 
 
+def _renderizar_aba_tributos(dados: dict) -> str:
+    """A-119: atos de tributos e contas públicas, agrupados; grupos menores ficam recolhidos."""
+    import html as _html
+
+    import coletor_tributos
+
+    esc = lambda s: _html.escape(str(s or ""), quote=True)
+    dados = dados or {}
+    atos = dados.get("atos") or []
+    blocos = []
+    if dados.get("aviso"):
+        blocos.append(_renderizar_aviso_bp_indisponivel(dados["aviso"]).replace('id="aviso-bp-indisponivel"', 'id="aviso-tributos"'))
+    if dados.get("nao_lidas"):
+        dias = ", ".join(d[:5].replace("-", "/") for d in dados["nao_lidas"])
+        blocos.append(f'<p style="font-size:0.8rem;color:#78350f;margin:0 0 12px;">⚠️ Edição não lida: {esc(dias)}.</p>')
+    for chave, rotulo in coletor_tributos.GRUPOS:
+        lista = [a for a in atos if a.get("grupo") == chave]
+        if not lista:
+            continue
+        cards = []
+        for a in lista:
+            selos = "".join(f'<span class="badge badge-infra">{esc(s)}</span>' for s in a.get("setor") or [])
+            if a.get("reforma"):
+                selos += '<span class="badge badge-modalidade">reforma tributária</span>'
+            if a.get("extra"):
+                selos += '<span class="badge badge-modalidade">edição extra</span>'
+            if a.get("veto"):
+                selos += '<span class="badge badge-modalidade">promulga partes antes vetadas</span>'
+            cita = f'<p class="dossier-text" style="margin-top:6px;color:#475569;">O texto também cita: {esc(", ".join(a["cita"]))}.</p>' if a.get("cita") else ""
+            cards.append(f"""
+        <article class="dossier-card vertical-{'infra' if chave == 'setor' else 'divida'}" style="margin:12px;">
+          <div class="card-top-meta">
+            <div class="badges-left"><span class="badge badge-orgao">📅 {esc(a.get("data_br"))}</span>{selos}</div>
+          </div>
+          <a class="process-title" href="{esc(a.get("url"))}" target="_blank" rel="noopener noreferrer">{esc(a.get("titulo"))}</a>
+          <div class="dates-row"><span>{esc(a.get("orgao"))}</span></div>
+          <div class="dossier-box"><div class="dossier-section">
+            <p class="dossier-text">{esc(a.get("ementa"))}</p>{cita}
+          </div></div>
+        </article>""")
+        aberto = " open" if chave in ("setor", "presidencia") else ""
+        blocos.append(f"""
+      <details{aberto} style="margin-bottom:14px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;">
+        <summary style="padding:14px 18px;cursor:pointer;font-weight:700;color:#0f172a;font-size:0.92rem;background:#f8fafc;">{esc(rotulo)} ({len(lista)})</summary>
+        {"".join(cards)}
+      </details>""")
+    if not atos:
+        blocos.append('<div class="empty-state">Nenhum ato de tributos ou contas públicas disponível.</div>')
+    return "".join(blocos)
+
+
 def gerar_painel_radar_html(
     dossies: list,
     pasta_saida,
@@ -1685,6 +1786,7 @@ def gerar_painel_radar_html(
     aviso_bp_indisponivel: str = "",
     avisos_dou3: list = None,
     falha_dou3: bool = False,
+    dados_tributos: dict = None,
 ) -> tuple:
     pasta_path = Path(pasta_saida)
 
@@ -1813,7 +1915,16 @@ def gerar_painel_radar_html(
     aviso_bp_indisponivel_html = _renderizar_aviso_bp_indisponivel(aviso_bp_indisponivel)
     bloco_avisos_dou3_html = _renderizar_bloco_avisos_dou3(avisos_dou3, falha_dou3)
 
+    trib_atos = (dados_tributos or {}).get("atos") or []
+    corte_7d = (hoje - timedelta(days=7)).strftime("%Y-%m-%d")
+
     html_final = TEMPLATE_RADAR_HTML.format(
+        trib_janela=(dados_tributos or {}).get("janela_dias", 30),
+        trib_total=len(trib_atos),
+        trib_setor=sum(1 for a in trib_atos if a.get("setor")),
+        trib_reforma=sum(1 for a in trib_atos if a.get("reforma")),
+        trib_7d=sum(1 for a in trib_atos if a.get("data_iso", "") >= corte_7d),
+        cards_tributos_html=_renderizar_aba_tributos(dados_tributos),
         AVISO_PILOTO_FRASE=AVISO_PILOTO_FRASE,
         AVISO_PILOTO_TEXTO=AVISO_PILOTO_TEXTO,
         data_formatada=data_formatada,

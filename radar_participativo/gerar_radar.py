@@ -297,8 +297,9 @@ def _inserir_aviso_falha_dou_html(caminho_html, falhas_dou: list) -> bool:
     for f_dou in falhas_dou:
         data_br = str(f_dou.get("data", "")).replace("-", "/")
         secao = html.escape(str(f_dou.get("secao", "DO1")))
-        erro = html.escape(str(f_dou.get("erro", "Falha desconhecida")))
-        itens_li.append(f"<li><strong>{html.escape(data_br)} ({secao}):</strong> {erro}</li>")
+        nome_secao = {"DO1": "Seção 1", "DO1E": "edição extra", "DO3": "Seção 3"}.get(secao.upper(), secao)
+        # Erro técnico só no registro e no diagnóstico (mesma regra da A-118)
+        itens_li.append(f"<li><strong>{html.escape(data_br)}</strong> ({nome_secao}): indisponível</li>")
 
     bloco_aviso = (
         '\n    <div class="context-banner" id="aviso-falha-dou" role="alert" '
@@ -340,7 +341,7 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         hoje_iso = dt_ref.isoformat()
     hora_local = agora.strftime("%H:%M:%S")
     print("=" * 72)
-    print("INICIANDO RADAR DE INTELIGÊNCIA REGULATÓRIA — 4 ABAS (PARTICIPAÇÃO, EVTEAS, LEILÕES & SFN)")
+    print("INICIANDO RADAR DE INTELIGÊNCIA REGULATÓRIA — 5 ABAS (PARTICIPAÇÃO, EVTEAS, LEILÕES, SFN & TRIBUTOS)")
     print("=" * 72)
 
     api_key = os.getenv("GEMINI_API_KEY")
@@ -469,7 +470,16 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         falha_dou3 = True
         print(f"   [Aviso DOU Seção 3] Falha ao coletar avisos da Seção 3 (seguindo sem o bloco): {e_dou3}")
 
-    print("\n[5/6] Renderizando Painel Executivo Unificado em 4 Abas (radar_atual.html)...")
+    dados_tributos = {}
+    try:
+        import coletor_tributos
+        dados_tributos = coletor_tributos.obter_aba_tributos(data_ref=dt_ref)
+        print(f"   -> Tributos e Contas Públicas: {len(dados_tributos.get('atos') or [])} ato(s).")
+    except Exception as e_trib:
+        dados_tributos = {"atos": [], "aviso": "Diário Oficial indisponível."}
+        print(f"   [Aviso Tributos] Aba sem dados nesta rodada: {e_trib}")
+
+    print("\n[5/6] Renderizando Painel Executivo Unificado em 5 Abas (radar_atual.html)...")
     _, caminho_atual = renderizador_participativo.gerar_painel_radar_html(
         dossies,
         pasta_base,
@@ -479,6 +489,7 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
         aviso_bp_indisponivel=aviso_bp_indisponivel,
         avisos_dou3=avisos_dou3,
         falha_dou3=falha_dou3,
+        dados_tributos=dados_tributos,
     )
     if falhas_dou and _inserir_aviso_falha_dou_html(caminho_atual, falhas_dou):
         print(f"   -> Aviso de falha do DOU inserido no topo do painel ({len(falhas_dou)} dia(s)).")
@@ -488,7 +499,7 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
     bloqueado_trava = False
     historico_envio = {"status": "nao_publicado", "motivo": "--no-publish", "commit": None}
     if publicar:
-        url_web = publicador_web.publicar_arquivo_html(caminho_atual, "radar.html", "Radar de Inteligência Regulatória — 4 Abas")
+        url_web = publicador_web.publicar_arquivo_html(caminho_atual, "radar.html", "Radar de Inteligência Regulatória — 5 Abas")
         if url_web:
             print(f"   -> Link Web atualizado: {url_web}")
             res_hist = publicar_historico_processos()

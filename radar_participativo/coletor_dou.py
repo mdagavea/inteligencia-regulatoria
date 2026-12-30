@@ -23,6 +23,7 @@ import re
 import json
 import time
 import datetime
+import hashlib
 import unicodedata
 import urllib.request
 import urllib.error
@@ -1304,7 +1305,7 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
 
             sigla_est = "PPI / Presidência da República" if ("PND" in temas or "PPI" in temas) else "ANTAQ"
             cards_distribuidos["estruturacao"].append({
-                "id": f"DOU_{ato.get('secao', 'DO1')}_{abs(hash(url)) % 100000}",
+                "id": f"DOU_{ato.get('secao', 'DO1')}_{_codigo_estavel(url)}",
                 "origem": f"DOU • {ato.get('secao', 'DO1')}",
                 "estruturador_sigla": sigla_est,
                 "prioridade_escopo": "PRIORIDADE_A_DESTAQUE" if ("PPI" in temas or "PND" in temas) else "PRIORIDADE_A",
@@ -1360,7 +1361,7 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
             titulo_limpo = re.sub(r"\bMPOR\b", "Portos e Aeroportos", titulo_limpo, flags=re.I)
 
             cards_distribuidos["sfn"].append({
-                "id": f"DOU_SFN_{abs(hash(url)) % 100000}",
+                "id": f"DOU_SFN_{_codigo_estavel(url)}",
                 "vertical": vert_sfn,
                 "status_ciclo": "VIGENTE",
                 "orgao_sigla": sigla_orgao,
@@ -1390,7 +1391,7 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
         # C. Aba Participativo (Consultas e Audiências Públicas no DOU)
         elif "consulta pública" in tipo.lower() or "audiência pública" in tipo.lower():
             cards_distribuidos["participativo"].append({
-                "id": f"DOU_PART_{abs(hash(url)) % 100000}",
+                "id": f"DOU_PART_{_codigo_estavel(url)}",
                 "orgao_sigla": orgao.split("/")[0] if "/" in orgao else orgao[:15],
                 "titulo": titulo,
                 "objeto_normativo": l0,
@@ -1455,7 +1456,7 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
             badge_mod = f"Acórdão Tarifário • {ut_ac}" if "tarifa" in temas_ac else f"Acórdão ANTAQ • {ut_ac}"
 
             cards_distribuidos["estruturacao"].append({
-                "id": f"DOU_ANTAQ_{abs(hash(url_ac)) % 100000}",
+                "id": f"DOU_ANTAQ_{_codigo_estavel(url_ac)}",
                 "origem": "DOU • DO1",
                 "estruturador_sigla": f"ANTAQ • {ut_ac}",
                 "prioridade_escopo": "PRIORIDADE_A",
@@ -1547,7 +1548,7 @@ def obter_cards_dou_por_aba(usar_cache_se_disponivel: bool = True, janela_dias: 
                 entidade_sub = " / ".join(partes_orgao[1:]) if len(partes_orgao) > 1 else entidade_principal
                 id_card = (
                     f"DOU_MIN_{re.sub(r'[^0-9A-Za-z]', '', num_cand)}_{data_ed.replace('-', '')}"
-                    if num_cand else f"DOU_MIN_{abs(hash(url_cand)) % 100000}"
+                    if num_cand else f"DOU_MIN_{_codigo_estavel(url_cand)}"
                 )
 
                 cards_distribuidos["participativo"].append({
@@ -1592,6 +1593,11 @@ _MESES_PT_NUM = {
 }
 
 
+def _codigo_estavel(texto: str) -> int:
+    """Mesmo link, mesmo código em toda execução (hash() do Python muda a cada rodada)."""
+    return int(hashlib.sha1((texto or "").encode("utf-8")).hexdigest()[:10], 16) % 100000
+
+
 def _parse_data_dou(data_str: str) -> Optional[datetime.date]:
     """Converte data em DD-MM-YYYY, DD/MM/YYYY ou YYYY-MM-DD para datetime.date."""
     if not data_str:
@@ -1628,6 +1634,11 @@ def calcular_data_final_prazo_sombra(frase_prazo: str, data_publicacao_dou: str)
     """
     if not frase_prazo or frase_prazo.strip().lower() == "ver ato":
         return None, "sem_data"
+
+    # Prazo em dias seguido da data da audiência pública: a data da audiência não é o fim do prazo
+    m_aud = re.search(r"audi[eê]ncia\s+p[uú]blica|reuni[aã]o\s+p[uú]blica", frase_prazo, re.I)
+    if m_aud and re.search(r"\b\d+(?:\s*\([^\)]+\))?\s+dias\b", frase_prazo[:m_aud.start()], re.I):
+        frase_prazo = frase_prazo[:m_aud.start()]
 
     # 1. Data escrita explícita (DD/MM/AAAA ou DD de <mês> de AAAA)
     m_barra = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", frase_prazo)
@@ -3148,7 +3159,7 @@ def coletar_atos_do_dia(
                 hora_brt = datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%H:%M")
             except Exception:
                 hora_brt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%H:%M")
-            aviso = f"Diário Oficial indisponível (acesso ao INLABS recusado às {hora_brt})"
+            aviso = f"Diário Oficial indisponível às {hora_brt}"
         else:
             aviso = "Diário Oficial ainda não disponível"
         return {
@@ -3755,7 +3766,7 @@ def executar_varredura_consultas_dou3(
                 # Sem item de origem: entra marcado como tal e fica indexado pela consulta referenciada
                 tipo_numero = f"{tipo_cons} nº {num_cons}" if num_cons else _sanitizar_texto_dou3(titulo)
                 novo_item = {
-                    "id": f"DO3_{orgao_chave}_{num_cons.replace('/', '_') or abs(hash(url_oficial)) % 100000}",
+                    "id": f"DO3_{orgao_chave}_{num_cons.replace('/', '_') or _codigo_estavel(url_oficial)}",
                     "grupo": grupo_nome,
                     "orgao": _formatar_orgao_exibicao_dou3(h),
                     "orgao_hierarquia": h,
@@ -3803,7 +3814,7 @@ def executar_varredura_consultas_dou3(
 
             tipo_numero = f"{tipo_cons} nº {num_cons}" if num_cons else _sanitizar_texto_dou3(titulo)
             novo_item = {
-                "id": f"DO3_{orgao_chave}_{num_cons.replace('/', '_') or abs(hash(url_oficial)) % 100000}",
+                "id": f"DO3_{orgao_chave}_{num_cons.replace('/', '_') or _codigo_estavel(url_oficial)}",
                 "grupo": grupo_nome,
                 "orgao": _formatar_orgao_exibicao_dou3(h),
                 "orgao_hierarquia": h,

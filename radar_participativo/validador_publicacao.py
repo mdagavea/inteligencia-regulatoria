@@ -199,7 +199,7 @@ def verificar_radar_html(conteudo: str, nome_arquivo: str) -> Tuple[List[Dict], 
 
 def contar_cards_radar(conteudo: str) -> Dict[str, int]:
     """Conta os cards presentes em cada painel do Radar."""
-    contagens = {"participativo": 0, "estruturacao": 0, "leiloes": 0, "sfn": 0}
+    contagens = {"participativo": 0, "estruturacao": 0, "leiloes": 0, "sfn": 0, "tributos": 0}
     if TEM_BS4:
         try:
             soup = BeautifulSoup(conteudo, "html.parser")
@@ -208,6 +208,7 @@ def contar_cards_radar(conteudo: str) -> Dict[str, int]:
                 ("estruturacao", "panel-estruturacao"),
                 ("leiloes", "panel-leiloes"),
                 ("sfn", "panel-sfn"),
+                ("tributos", "panel-tributos"),
             ]:
                 el = soup.find(id=pid)
                 if el:
@@ -222,6 +223,7 @@ def contar_cards_radar(conteudo: str) -> Dict[str, int]:
         ("estruturacao", "panel-estruturacao"),
         ("leiloes", "panel-leiloes"),
         ("sfn", "panel-sfn"),
+        ("tributos", "panel-tributos"),
     ]:
         m = re.search(rf'id=[\"\']{pid}[\"\'][^>]*>(.*?)(?:</section>|<section|$)', conteudo, re.DOTALL)
         if m:
