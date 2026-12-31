@@ -1523,6 +1523,8 @@ def _renderizar_aba_sfn(dados_sfn: dict) -> tuple:
         cor = "#047857" if f.get("status") == "ATIVO_AUTOMATICO" else "#334155"
         bg = "#ecfdf5" if f.get("status") == "ATIVO_AUTOMATICO" else "#f8fafc"
         icone = "✅" if f.get("status") == "ATIVO_AUTOMATICO" else "🔗"
+        if f.get("status") in ("INDISPONIVEL", "PARCIAL"):
+            cor, bg, icone = "#92400e", "#fffbeb", "⚠️"
         pilulas_fontes.append(
             f'<a href="{f.get("url", "#")}" target="_blank" rel="noopener noreferrer" '
             f'style="text-decoration:none;background:{bg};border:1px solid #cbd5e1;color:{cor};padding:6px 12px;border-radius:18px;font-size:0.76rem;font-weight:600;">'
@@ -1611,6 +1613,16 @@ def _renderizar_aba_sfn(dados_sfn: dict) -> tuple:
           {''.join(linhas_fora)}
         </div>
       </details>"""
+
+    avisos_fontes = []
+    for f in fontes:
+        if f.get("status") == "INDISPONIVEL":
+            avisos_fontes.append(f"{f.get('sigla', '')} indisponível: consultas públicas podem faltar aqui; confira no portal do órgão.")
+        elif f.get("status") == "PARCIAL":
+            avisos_fontes.append(f"{f.get('sigla', '')} com leitura incompleta: confira no portal do órgão.")
+    if avisos_fontes:
+        aviso_sfn = _renderizar_aviso_bp_indisponivel(" ".join(avisos_fontes))
+        painel_fontes_html = aviso_sfn.replace('id="aviso-bp-indisponivel"', 'id="aviso-fontes-sfn"') + painel_fontes_html
 
     return painel_fontes_html, "\n".join(blocos_aprovados), gaveta_html
 

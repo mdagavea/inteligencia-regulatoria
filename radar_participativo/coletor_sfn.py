@@ -466,12 +466,14 @@ def coletar_tudo_aba_sfn() -> dict:
             "status": "ATIVO_AUTOMATICO",
             "rotulo": "API JSON SAFE/SCP Conectada",
             "url": SUSEP_APP_URL,
+            "chave_diagnostico": "susep",
         },
         {
             "sigla": "CVM",
             "status": "ATIVO_AUTOMATICO",
             "rotulo": "Portal de Audiências Conectado",
             "url": CVM_AUDIENCIAS_URL,
+            "chave_diagnostico": "cvm",
         },
         {
             "sigla": "SRE / MF",
@@ -498,6 +500,13 @@ def coletar_tudo_aba_sfn() -> dict:
             "url": "https://www.gov.br/previc/pt-br/assuntos/regulacao/audiencias-e-consultas-publicas",
         },
     ]
+    # A situação exibida segue a leitura desta rodada (A-127); erro técnico só no diagnóstico
+    for f in fontes_monitoradas:
+        diag = ULTIMO_DIAGNOSTICO.get(f.get("chave_diagnostico", "")) or {}
+        if diag.get("estado") == "falhou":
+            f["status"], f["rotulo"] = "INDISPONIVEL", "indisponível nesta leitura"
+        elif diag.get("erro"):
+            f["status"], f["rotulo"] = "PARCIAL", "leitura incompleta"
 
     return {
         "aprovados": aprovados,
