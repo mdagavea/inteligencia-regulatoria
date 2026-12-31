@@ -817,6 +817,77 @@ def _extrair_prazos_tomada_antaq(texto_subpagina: str):
     return d_ini, d_fim, " | ".join(trechos)
 
 
+PAUSA_RELEITURA_ANTAQ = 3  # segundos entre leituras repetidas do portal
+
+
+def _eh_item_audiencia_antaq(txt: str) -> bool:
+    return bool(re.search(r"\b20\d{2}\b", txt)) and "audiência pública" in txt.lower()
+
+
+def _ler_lista_audiencias_antaq(url: str, headers: dict, ctx) -> list:
+    """
+    Lê a lista de audiências em andamento: [(texto, href)].
+    O portal às vezes responde a página sem a lista (A-128): lê até 3 vezes e, se continuar
+    vazia, confere na interface JSON oficial. Lista vazia só é aceita se o JSON a confirmar;
+    sem confirmação, levanta erro para a fonte constar como indisponível.
+    """
+    for tentativa in range(3):
+        if tentativa:
+            time.sleep(PAUSA_RELEITURA_ANTAQ)
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, context=ctx, timeout=20) as r:
+                soup = BeautifulSoup(r.read().decode("utf-8", errors="replace"), "html.parser")
+        except Exception as e:
+            print(f"   [Aviso] ANTAQ audiências, leitura {tentativa + 1} de 3: {e}")
+            continue
+        itens = []
+        for p_tag in (soup.select_one("#content-core") or soup).find_all("p"):
+            txt = re.sub(r"\s{2,}", " ", p_tag.get_text(" ", strip=True))
+            if _eh_item_audiencia_antaq(txt):
+                a_tag = p_tag.find("a", href=True)
+                itens.append((txt, a_tag["href"].strip() if a_tag else ""))
+        if itens:
+            return itens
+        print(f"   [Aviso] ANTAQ audiências, leitura {tentativa + 1} de 3: página sem a lista.")
+
+    dados, _, _ = _buscar_json_govbr_antaq(url, headers, ctx, timeout=20)
+    blocks = (dados or {}).get("blocks") or {}
+    if not any(isinstance(b, dict) and b.get("@type") == "slate" for b in blocks.values()):
+        raise RuntimeError("página sem a lista de audiências após 3 leituras e JSON sem conteúdo")
+    itens = []
+    for bid in (dados.get("blocks_layout") or {}).get("items") or list(blocks.keys()):
+        b = blocks.get(bid)
+        if not isinstance(b, dict) or b.get("@type") != "slate":
+            continue
+        txt = re.sub(r"\s+", " ", (b.get("plaintext") or "").replace("\xa0", " ")).strip()
+        if _eh_item_audiencia_antaq(txt):
+            links = []
+            _extrair_links_slate_volto(b.get("value", []), links)
+            itens.append((txt, next((u for _, u in links if u), "")))
+    print(f"   -> ANTAQ audiências: {len(itens)} item(ns) pela interface JSON.")
+    return itens
+
+
+def _ler_subpagina_antaq(href: str, headers: dict, ctx) -> str:
+    """Lê a página de uma audiência; repete uma vez se falhar ou vier sem parágrafos."""
+    erro = None
+    for tentativa in range(2):
+        if tentativa:
+            time.sleep(PAUSA_RELEITURA_ANTAQ)
+        try:
+            req = urllib.request.Request(href, headers=headers)
+            with urllib.request.urlopen(req, context=ctx, timeout=15) as r:
+                sub_html = r.read().decode("utf-8", errors="replace")
+        except Exception as e:
+            erro = e
+            continue
+        if re.search(r"\b\d{2}/\d{2}/20\d{2}\b", BeautifulSoup(sub_html, "html.parser").get_text(" ")):
+            return sub_html
+        erro = RuntimeError("página sem datas")
+    raise erro
+
+
 def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
     """Coleta processos abertos nos portais próprios da ANTT (ParticipANTT) e ANTAQ (Gov.br)."""
     resultados = []
@@ -926,18 +997,9 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
     antes_antaq_ap = len(resultados)
     try:
         url_antaq = "https://www.gov.br/antaq/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/audiencias-publicas-em-andamento"
-        req = urllib.request.Request(url_antaq, headers=headers)
-        with urllib.request.urlopen(req, context=ctx, timeout=20) as r:
-            html_antaq = r.read().decode("utf-8", errors="replace")
-        soup = BeautifulSoup(html_antaq, "html.parser")
-        core = soup.select_one("#content-core") or soup
+        antaq_sem_leitura = []
 
-        for idx_p, p_tag in enumerate(core.find_all("p"), 1):
-            txt = re.sub(r"\s{2,}", " ", p_tag.get_text(" ", strip=True))
-            if not re.search(r"\b20\d{2}\b", txt) or "audiência pública" not in txt.lower():
-                continue
-            a_tag = p_tag.find("a", href=True)
-            href_raw = a_tag["href"].strip() if a_tag else ""
+        for idx_p, (txt, href_raw) in enumerate(_ler_lista_audiencias_antaq(url_antaq, headers, ctx), 1):
             href = urllib.parse.urljoin(url_antaq, href_raw) if href_raw else ""
             if not href or "gov.br/antaq" not in href:
                 continue
@@ -947,11 +1009,10 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
 
             # Inspeciona a subpágina para extrair datas de início/fim e anexos PDF
             try:
-                req_sub = urllib.request.Request(href, headers=headers)
-                with urllib.request.urlopen(req_sub, context=ctx, timeout=15) as r_sub:
-                    sub_html = r_sub.read().decode("utf-8", errors="replace")
+                sub_html = _ler_subpagina_antaq(href, headers, ctx)
             except Exception as e_sub:
                 print(f"   [Aviso] Subpágina ANTAQ AP {num_ap} indisponível: {e_sub}")
+                antaq_sem_leitura.append(num_ap)
                 continue
             sub_soup = BeautifulSoup(sub_html, "html.parser").select_one("#content-core") or BeautifulSoup(sub_html, "html.parser")
             sub_txt = re.sub(r"\s{2,}", " ", sub_soup.get_text(" ", strip=True))
@@ -1042,7 +1103,7 @@ def coletar_complemento_agencias(hoje: date, agora_lim_48h: datetime) -> list:
         antaq_ap_aprov = len(resultados) - antes_antaq_ap
         ULTIMO_DIAGNOSTICO["antaq_audiencias"] = {
             "estado": "respondeu" if antaq_ap_aprov > 0 else "sem_item",
-            "erro": "",
+            "erro": f"sem leitura: {', '.join(antaq_sem_leitura)}"[:240] if antaq_sem_leitura else "",
             "coletados": antaq_ap_aprov,
             "aprovados": antaq_ap_aprov,
             "filtrados_por_regra": {},

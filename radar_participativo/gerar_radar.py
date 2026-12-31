@@ -363,6 +363,14 @@ def executar_radar(abrir_navegador=True, publicar=True, pasta_saida=None, pasta_
             aviso_bp_indisponivel = (
                 "Brasil Participativo indisponível."
             )
+    # Portais das agências que não responderam (A-128); erro técnico só no diagnóstico
+    diag_ap = (getattr(coletor_participativo, "ULTIMO_DIAGNOSTICO", None) or {}).get("antaq_audiencias") or {}
+    aviso_ap = ""
+    if diag_ap.get("estado") == "falhou":
+        aviso_ap = "ANTAQ indisponível: audiências públicas podem faltar aqui; confira no portal do órgão."
+    elif diag_ap.get("erro"):
+        aviso_ap = "ANTAQ com leitura incompleta: confira as audiências públicas no portal do órgão."
+    aviso_bp_indisponivel = " ".join(x for x in (aviso_bp_indisponivel, aviso_ap) if x)
     dossies = curador_participativo.curar_processos_participativos(candidatos, pasta_base, api_key=api_key)
     print(f"   -> {len(dossies)} processos participativos estratégicos aprovados.")
 
