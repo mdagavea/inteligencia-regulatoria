@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clipping Diário Regulatório, Financeiro & Tecnológico - 01 de Janeiro de 2027</title>
+  <style>
+    :root {
+      --bg-cream: #F4EFE6;
+      --card-paper: #FFFCF6;
+      --ink: #2C2B28;
+      --muted: #6B6457;
+      --kraft: #8A7350;
+      --sand-border: #CDB892;
+      --navy: #1F3A5F;
+      
+      --color-infra: #1F3A5F;
+      --dark-infra: #162944;
+      --bg-infra: #E6ECF4;
+
+      --color-estatais: #7A5230;
+      --dark-estatais: #57381E;
+      --bg-estatais: #F5EBE1;
+
+      --color-internacional: #1E5C78;
+      --dark-internacional: #144054;
+      --bg-internacional: #E1EFF5;
+
+      --color-energia: #5B4B8A;
+      --dark-energia: #423568;
+      --bg-energia: #EEEBF6;
+      
+      --color-seguros: #D2694A;
+      --dark-seguros: #B55437;
+      --bg-seguros: #F9E5DE;
+      
+      --color-carbono: #2F8291;
+      --dark-carbono: #226470;
+      --bg-carbono: #E0F1F3;
+      
+      --color-divida: #C18C24;
+      --dark-divida: #9B6F19;
+      --bg-divida: #F8EDD2;
+      
+      --color-tech: #3B4D6B;
+      --dark-tech: #28364D;
+      --bg-tech: #E5E9F0;
+
+      --color-politica: #6B2D46;
+      --dark-politica: #4E1F32;
+      --bg-politica: #F4E4EB;
+
+      --color-economia: #2E6B4F;
+      --dark-economia: #1F4D38;
+      --bg-economia: #E2F0E9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(138, 115, 80, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      margin: 0;
+      padding: 18px 24px 0 24px;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .outer-frame {
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      border: 2px dotted var(--sand-border);
+      border-radius: 16px;
+      padding: 20px 24px 0 24px;
+      background: rgba(244, 239, 230, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--card-paper);
+      padding: 16px 24px;
+      border-radius: 12px;
+      border: 1px solid #DECZAA;
+      border-bottom: 3px solid var(--sand-border);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 3px 10px rgba(42, 32, 16, 0.07);
+      position: relative;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .compass-icon {
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(42,32,16,0.15));
+    }
+
+    .header-kicker {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--kraft);
+      margin: 0 0 2px 0;
+    }
+
+    .header-title-area h1 {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .header-bars {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .bar-ochre {
+      width: 58px;
+      height: 5px;
+      border-radius: 4px;
+      background: #D9A23C;
+    }
+
+    .bar-coral {
+      width: 18px;
+      height: 5px;
+      border-radius: 4px;
+      background: #D2694A;
+    }
+
+    .bar-teal {
+      width: 18px;
+      height: 5px;
+      border-radius: 4px;
+      background: #2F8291;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-drawers-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #F4EFE6;
+      border: 1px solid var(--sand-border);
+      padding: 6px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-drawers-btn:hover {
+      background: #E9DCC3;
+    }
+
+    .whatsapp-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFF8EC;
+      background: #1F3A5F;
+      border: 1px solid #162944;
+      padding: 6px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: #2F8291;
+      border-color: #226470;
+    }
+
+    .history-select {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #F4EFE6;
+      border: 1px solid var(--sand-border);
+      padding: 5px 11px;
+      border-radius: 20px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .history-select:hover {
+      background: #E9DCC3;
+    }
+
+    /* Carimbo de Data estilo DECON */
+    .date-stamp {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #B5462B;
+      background: #FBF7EE;
+      border: 2px solid #B5462B;
+      outline: 1px dashed #B5462B;
+      outline-offset: -5px;
+      padding: 6px 16px;
+      border-radius: 24px;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 2px 5px rgba(42, 32, 16, 0.1);
+      letter-spacing: 0.03em;
+    }
+
+    .grid-dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .masonry-two-cols {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .masonry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    @media (max-width: 960px) {
+      .grid-dashboard,
+      .masonry-two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .theme-card {
+      background: var(--card-paper);
+      border-radius: 12px;
+      border: 1px solid #E2D5BE;
+      box-shadow: 3px 4px 0px rgba(205, 184, 146, 0.45), 0 3px 10px rgba(42, 32, 16, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .theme-card:hover {
+      box-shadow: 4px 6px 0px rgba(205, 184, 146, 0.65), 0 6px 16px rgba(42, 32, 16, 0.09);
+    }
+
+    /* Faixa superior com textura sutil de Container Marítimo (inspirado nos slides DECON) */
+    .card-header {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      color: #FFF8EC;
+      position: relative;
+      border-bottom: 3px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 190px;
+      min-width: 0;
+    }
+
+    .medallion-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.22));
+    }
+
+    .card-title {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      color: #FFF8EC;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .item-count-badge {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background: #FFF8EC;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px 8px 0 8px;
+      }
+      .outer-frame {
+        padding: 12px 10px 0 10px;
+        border-radius: 12px;
+      }
+      header {
+        padding: 12px 14px;
+      }
+      .header-title-area h1 {
+        font-size: 1.25rem;
+      }
+      .card-header {
+        padding: 9px 12px;
+      }
+      .medallion-wrap svg {
+        width: 36px;
+        height: 36px;
+      }
+      .card-title {
+        font-size: 0.95rem;
+      }
+      .item-count-badge {
+        font-size: 0.66rem;
+        padding: 2px 7px;
+      }
+      .card-body {
+        padding: 12px 14px;
+      }
+      .theme-infra .card-body,
+      .theme-tech .card-body {
+        column-count: 1 !important;
+        column-rule: none !important;
+      }
+      .theme-infra .subsection,
+      .theme-tech .subsection {
+        border-right: none !important;
+        padding-right: 0 !important;
+      }
+      .scenic-footer, .footer-caption {
+        margin-left: -10px;
+        margin-right: -10px;
+      }
+    }
+
+    .theme-infra {
+      grid-column: 1 / -1;
+      --sub-color: var(--color-infra);
+      --sub-bg: #E4E8EE;
+      --sub-text: var(--dark-infra);
+    }
+    .theme-infra .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-infra) 0px, var(--color-infra) 14px, var(--dark-infra) 14px, var(--dark-infra) 16px);
+    }
+    .theme-infra .item-count-badge { color: var(--color-infra); }
+    .theme-infra .card-body {
+      display: block;
+      column-count: 3;
+      column-width: 320px;
+      column-gap: 26px;
+      column-rule: 1.5px dotted var(--sand-border);
+      column-fill: balance;
+    }
+    .theme-infra .subsection {
+      display: contents;
+      border: none;
+      padding: 0;
+    }
+
+    .theme-estatais {
+      --sub-color: var(--color-estatais);
+      --sub-bg: var(--bg-estatais);
+      --sub-text: var(--dark-estatais);
+    }
+    .theme-estatais .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-estatais) 0px, var(--color-estatais) 14px, var(--dark-estatais) 14px, var(--dark-estatais) 16px);
+    }
+    .theme-estatais .item-count-badge { color: var(--color-estatais); }
+
+    .theme-internacional {
+      --sub-color: var(--color-internacional);
+      --sub-bg: var(--bg-internacional);
+      --sub-text: var(--dark-internacional);
+    }
+    .theme-internacional .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-internacional) 0px, var(--color-internacional) 14px, var(--dark-internacional) 14px, var(--dark-internacional) 16px);
+    }
+    .theme-internacional .item-count-badge { color: var(--color-internacional); }
+
+    .theme-energia {
+      --sub-color: var(--color-energia);
+      --sub-bg: #EBE9F0;
+      --sub-text: var(--dark-energia);
+    }
+    .theme-energia .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-energia) 0px, var(--color-energia) 14px, var(--dark-energia) 14px, var(--dark-energia) 16px);
+    }
+    .theme-energia .item-count-badge { color: var(--color-energia); }
+
+    .theme-seguros {
+      --sub-color: var(--color-seguros);
+      --sub-bg: #FAEDE6;
+      --sub-text: #8E3A21;
+    }
+    .theme-seguros .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-seguros) 0px, var(--color-seguros) 14px, var(--dark-seguros) 14px, var(--dark-seguros) 16px);
+    }
+    .theme-seguros .item-count-badge { color: var(--color-seguros); }
+
+    .theme-carbono {
+      --sub-color: var(--color-carbono);
+      --sub-bg: #E6F0F0;
+      --sub-text: var(--dark-carbono);
+    }
+    .theme-carbono .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-carbono) 0px, var(--color-carbono) 14px, var(--dark-carbono) 14px, var(--dark-carbono) 16px);
+    }
+    .theme-carbono .item-count-badge { color: var(--color-carbono); }
+
+    .theme-divida {
+      --sub-color: var(--color-divida);
+      --sub-bg: #F8F0DF;
+      --sub-text: #704F0E;
+    }
+    .theme-divida .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-divida) 0px, var(--color-divida) 14px, var(--dark-divida) 14px, var(--dark-divida) 16px);
+    }
+    .theme-divida .item-count-badge { color: var(--color-divida); }
+
+    .theme-politica {
+      --sub-color: var(--color-politica);
+      --sub-bg: #EFE5E7;
+      --sub-text: var(--dark-politica);
+    }
+    .theme-politica .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-politica) 0px, var(--color-politica) 14px, var(--dark-politica) 14px, var(--dark-politica) 16px);
+    }
+    .theme-politica .item-count-badge { color: var(--color-politica); }
+
+    .theme-economia {
+      --sub-color: var(--color-economia);
+      --sub-bg: #E6EFE9;
+      --sub-text: var(--dark-economia);
+    }
+    .theme-economia .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-economia) 0px, var(--color-economia) 14px, var(--dark-economia) 14px, var(--dark-economia) 16px);
+    }
+    .theme-economia .item-count-badge { color: var(--color-economia); }
+
+    .theme-tech {
+      grid-column: 1 / -1;
+      --sub-color: var(--color-tech);
+      --sub-bg: #E7E9ED;
+      --sub-text: var(--dark-tech);
+    }
+    .theme-tech .card-header {
+      background: repeating-linear-gradient(90deg, var(--color-tech) 0px, var(--color-tech) 14px, var(--dark-tech) 14px, var(--dark-tech) 16px);
+    }
+    .theme-tech .item-count-badge { color: var(--color-tech); }
+    .empresa-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      background: #E8EEF5;
+      border: 1px solid #C6D3E3;
+      color: #1F3A5F;
+      font-size: 0.72rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .empresa-tag-nota {
+      font-weight: 400;
+      color: #5C6B7C;
+      font-size: 0.68rem;
+    }
+    /* A-085 (11/12/2026): cartoes sem vertical (Atos do dia, Congresso, Agenda) ganham faixa escura no cabecalho; titulo creme e contador legiveis (contraste >= 6:1) */
+    #atos-do-dia .card-header { background: #1F3A5F; }
+    #atos-do-dia .item-count-badge { color: #1F3A5F; }
+    #congresso .card-header { background: #6B2D46; }
+    #congresso .item-count-badge { color: #6B2D46; }
+    #agenda-proximos-dias .card-header { background: #246670; }
+    #agenda-proximos-dias .item-count-badge { color: #246670; }
+    .theme-tech .card-body {
+      display: block;
+      column-count: 3;
+      column-width: 320px;
+      column-gap: 26px;
+      column-rule: 1.5px dotted var(--sand-border);
+      column-fill: balance;
+    }
+    .theme-tech .subsection {
+      display: contents;
+      border: none;
+      padding: 0;
+    }
+    @media (max-width: 1160px) {
+      .theme-infra .card-body,
+      .theme-tech .card-body {
+        column-count: 2;
+      }
+    }
+    @media (max-width: 960px) {
+      .theme-infra .card-body,
+      .theme-tech .card-body {
+        column-count: 1;
+        column-rule: none;
+      }
+    }
+
+    .card-body {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .subsection {
+      border-bottom: 1.5px dotted var(--sand-border);
+      padding-bottom: 12px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .subsection:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .subsection-head-pair {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .subsection-title {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 0.80rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sub-text, var(--kraft));
+      background: var(--sub-bg, #F4EFE6);
+      border-top: 2px solid var(--sub-color, var(--sand-border));
+      border-radius: 3px;
+      padding: 5px 9px;
+      margin: 14px 0 9px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .subsection:first-child .subsection-title {
+      margin-top: 0;
+    }
+
+    .news-item {
+      margin-bottom: 11px;
+      padding-left: 10px;
+      border-left: 2.5px solid #E5D7BE;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .news-item.is-destaque {
+      border-left: 3px solid #D2694A;
+      background: #FFF9EE;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .destaque-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #B5462B;
+      background: #FBE9E0;
+      border: 1px solid #E8B8A4;
+      padding: 1px 6px;
+      border-radius: 10px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .news-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .source-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #F4EFE6;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid #DECZAA;
+    }
+
+    .news-link {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .news-link:hover {
+      color: #D2694A;
+      text-decoration: underline;
+    }
+
+    .news-desc {
+      font-size: 0.84rem;
+      color: #4A463F;
+      margin: 3px 0 0 0;
+      line-height: 1.42;
+    }
+
+    .empty-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      padding: 8px 0;
+    }
+
+    /* Gaveta Expansível (Radar Complementar) */
+    .radar-drawer {
+      border-top: 1.5px dotted var(--sand-border);
+      background: #F8F3E8;
+    }
+
+    .radar-drawer-summary {
+      padding: 9px 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .radar-drawer-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .radar-drawer-summary:hover {
+      background: #EFE6D5;
+    }
+
+    .drawer-chevron {
+      font-size: 0.74rem;
+      color: #D2694A;
+      font-weight: 700;
+    }
+
+    .radar-drawer-content {
+      padding: 8px 18px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      border-top: 1px dashed var(--sand-border);
+      background: #FAF6ED;
+    }
+
+    .radar-compact-item {
+      padding: 7px 11px;
+      background: var(--card-paper);
+      border: 1px solid #E2D5BE;
+      border-radius: 8px;
+    }
+
+    .subsecao-pill {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #F4EFE6;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid #E2D5BE;
+    }
+
+    /* Faixa Informativa Compacta Brasil Participativo (No Rodapé) */
+    .participativo-strip {
+      background: var(--card-paper);
+      border: 1px solid var(--sand-border);
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 2px 6px rgba(42,32,16,0.05);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .participativo-summary {
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .participativo-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .participativo-summary:hover {
+      background: #F8F3E8;
+    }
+
+    .participativo-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .participativo-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .participativo-radar-link {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #E6ECF4;
+      border: 1px solid #B8C7DC;
+      padding: 4px 11px;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .participativo-radar-link:hover {
+      background: #D0DCEC;
+    }
+
+    .participativo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 16px 12px 16px;
+      border-top: 1px dashed var(--sand-border);
+      background: #FAF6ED;
+    }
+
+    .participativo-item {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.83rem;
+      padding: 5px 10px;
+      background: var(--card-paper);
+      border: 1px solid #E5D7BE;
+      border-radius: 6px;
+    }
+
+    .part-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #E0F1F3;
+      color: #226470;
+      white-space: nowrap;
+    }
+
+    .part-orgao {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--kraft);
+      white-space: nowrap;
+    }
+
+    .part-link {
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .part-link:hover {
+      color: #D2694A;
+      text-decoration: underline;
+    }
+
+    .part-prazo {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* Ilustração Panorâmica Setorial no Rodapé (Portos, Hidrovias, Aviação e Sustentabilidade) */
+    .scenic-footer {
+      margin-top: 12px;
+      margin-left: -24px;
+      margin-right: -24px;
+      position: relative;
+      line-height: 0;
+    }
+
+    .scenic-footer svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .footer-caption {
+      background: #1F3A5F;
+      color: #E9DCC3;
+      text-align: center;
+      font-size: 0.76rem;
+      padding: 8px 16px 12px 16px;
+      margin-left: -24px;
+      margin-right: -24px;
+      letter-spacing: 0.04em;
+    }
+    /* Aviso de projeto piloto: faixa discreta no topo + texto completo no rodape */
+    .aviso-piloto-faixa {
+      background: #FFF4D6;
+      color: #6B5314;
+      border-bottom: 1px solid #E6D3A0;
+      text-align: center;
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      letter-spacing: 0.02em;
+    }
+    .aviso-piloto-rodape {
+      background: #16294A;
+      color: #D9CDB2;
+      text-align: left;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      padding: 8px 20px 12px 20px;
+      margin-left: -24px;
+      margin-right: -24px;
+      border-top: 1px solid #2D4A75;
+    }
+  </style>
+  <script>
+    function navegarHistorico(arquivo) {
+      if (!arquivo) return;
+      const inHistorico = window.location.pathname.replace(/\\/g, '/').includes('/historico/');
+      if (arquivo === 'ATUAL') {
+        window.location.href = inHistorico ? '../clipping.html' : './clipping.html';
+      } else {
+        window.location.href = inHistorico ? ('./' + arquivo) : ('./historico/' + arquivo);
+      }
+    }
+
+    function copyWhatsAppSummary() {
+      const el = document.getElementById('whatsapp-summary-text');
+      const btn = document.getElementById('btn-copy-whatsapp');
+      if (!el) return;
+      navigator.clipboard.writeText(el.value).then(() => {
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = '✅ Copiado! (Cole no WhatsApp)';
+          btn.style.background = '#2F8291';
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.style.background = '';
+          }, 3000);
+        }
+      });
+    }
+  </script>
+</head>
+<body>
+  <textarea id="whatsapp-summary-text" style="display:none;" readonly>🧭 *CLIPPING DIÁRIO EXECUTIVO — DECON / MPOR*
+📅 _01 de Janeiro de 2027_
+
+⚓ *Transportes, Logística &amp; Outorgas*
+• [Agência iNFRA] Motiva incorpora Eixão e Morro dos Cavalos a contrato da BR-101/SC
+• [Portal BE News] Pomini assume MPor com Tecon Santos 10 e dragagem entre prioridades
+
+🏢 *Estatais &amp; Autoridades Portuárias*
+• [Portal BE News] Fim de desconto pode tornar Rio Grande porto mais caro do País, diz ABTP - Portal BE News
+• [Ver-o-Fato] Sindicato pede que conselho da CDP barre volta de Jardel Rodrigues - Ver-o-Fato
+
+🌐 *Infraestrutura Internacional*
+• [Global Trade Magazine] Canal do Panamá reduzirá trânsitos diários de navios com queda na oferta de água por seca
+• [The Media Line] Coalizão liderada pela Arábia Saudita remove 26 supostas minas navais Houthi de rotas marítimas do Mar Vermelho
+
+⚡ *Energia*
+• [Estadão] Governo renova concessão da Enel Ceará, mas futuro da empresa em SP segue em aberto após apagões
+• [Estadão] Leilões de transmissão de energia em 2027 podem atrair investimentos de R$ 50 bilhões
+
+🛡️ *Seguros &amp; Grandes Riscos*
+• [Valor Econômico] De saída da Susep, Octaviani defende expansão do seguro e fortalecimento da fiscalização
+
+🍃 *Carbono &amp; Transição Climática*
+• [JOTA] O mercado de carbono entre a política climática e a reforma tributária
+
+📈 *Dívida &amp; Mercado de Capitais*
+• [Estadão] Debêntures incentivadas movimentam R$ 43,8 bilhões em novembro, apesar da queda nas emissões
+• [Valor Econômico] Na última sessão do ano, Accioly se despede e CVM começa 2027 com dois a menos na diretoria
+
+🏛️ *Política &amp; Articulação Institucional*
+• [Valor Econômico] Após indicar ministros do Centrão, Lula diz que, se não votar com governo, aliança está 'rompida'
+• [Folha de S.Paulo] Lula 4 distribui centrão de forma desigual no Orçamento, e siglas falam em rebelião no Congresso
+
+💵 *Economia &amp; Política Fiscal/Tributária*
+• [UOL] Mudanças na reforma tributária elevam alíquota a 28%, maior do mundo, diz Fazenda
+• [Valor Econômico] Receita divulga cartilhas de orientação sobre reforma tributária
+
+🔍 *Tecnologia, IA &amp; Gestão*
+• [Poder360] Incentivos de R$ 5 bi a data centers vencem em 2027 e devem ficar sem uso
+• [Valor Econômico] BC divulga nova norma sobre open finance, que facilita adesão por empresas
+
+🔗 *Acesse o Painel Completo:*
+https://mdagavea.github.io/inteligencia-regulatoria/clipping.html</textarea>
+  <div class="aviso-piloto-faixa" role="note">Projeto piloto de inteligência regulatória, em fase de testes.</div>
+  <div class="outer-frame">
+    <header>
+      <div class="header-left">
+        <!-- Rosa dos Ventos DECON/MPOR -->
+        <svg class="compass-icon" width="54" height="54" viewBox="-52 -52 104 104">
+          <circle r="46" fill="#F9F5EC" stroke="#CDB892" stroke-width="2"/>
+          <circle r="36" fill="none" stroke="#CDB892" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <polygon points="0,-40 8,0 0,40 -8,0" fill="#1F3A5F"/>
+          <polygon points="-40,0 0,-8 40,0 0,8" fill="#D9A23C"/>
+          <polygon points="0,-40 8,0 -8,0" fill="#D2694A"/>
+          <circle r="4" fill="#F9F5EC"/>
+        </svg>
+        <div class="header-title-area">
+          <p class="header-kicker">DECON · Inteligência Regulatória, Financeira & Setorial · MPOR</p>
+          <h1>Clipping Diário Executivo</h1>
+          <div class="header-bars">
+            <div class="bar-ochre"></div>
+            <div class="bar-coral"></div>
+            <div class="bar-teal"></div>
+          </div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <button id="btn-copy-whatsapp" class="whatsapp-btn" onclick="copyWhatsAppSummary()" title="Copia o resumo executivo formatado para colar no Grupo da Diretoria no WhatsApp">📲 Copiar Resumo WhatsApp</button>
+        <a class="participativo-radar-link" href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html" target="_blank" rel="noopener noreferrer" title="Abrir Radar de Participação, Estruturação & Leilões">🏛️ Radar: Participação, EVTEAs & Leilões ↗</a>
+        <select class="history-select" onchange="navegarHistorico(this.value); this.selectedIndex=0;" title="Consultar edições anteriores por data"><option value="">📚 Acervo de Edições (53)</option><option value="index.html">🗂️ Ver Catálogo Completo de Datas...</option><option value="clipping_2027-01-01.html">📄 Edição de 01/01/2027 (Hoje)</option><option value="clipping_2026-12-31.html">📄 Edição de 31/12/2026</option><option value="clipping_2026-12-30.html">📄 Edição de 30/12/2026</option><option value="clipping_2026-12-29.html">📄 Edição de 29/12/2026</option><option value="clipping_2026-12-28.html">📄 Edição de 28/12/2026</option><option value="clipping_2026-12-25.html">📄 Edição de 25/12/2026</option><option value="clipping_2026-12-24.html">📄 Edição de 24/12/2026</option><option value="clipping_2026-12-23.html">📄 Edição de 23/12/2026</option><option value="clipping_2026-12-22.html">📄 Edição de 22/12/2026</option><option value="clipping_2026-12-21.html">📄 Edição de 21/12/2026</option><option value="clipping_2026-12-18.html">📄 Edição de 18/12/2026</option><option value="clipping_2026-12-17.html">📄 Edição de 17/12/2026</option><option value="clipping_2026-12-16.html">📄 Edição de 16/12/2026</option><option value="clipping_2026-12-15.html">📄 Edição de 15/12/2026</option><option value="clipping_2026-12-14.html">📄 Edição de 14/12/2026</option><option value="clipping_2026-12-11.html">📄 Edição de 11/12/2026</option><option value="clipping_2026-12-10.html">📄 Edição de 10/12/2026</option><option value="clipping_2026-12-09.html">📄 Edição de 09/12/2026</option><option value="clipping_2026-12-08.html">📄 Edição de 08/12/2026</option><option value="clipping_2026-12-07.html">📄 Edição de 07/12/2026</option><option value="clipping_2026-12-04.html">📄 Edição de 04/12/2026</option><option value="clipping_2026-12-03.html">📄 Edição de 03/12/2026</option><option value="clipping_2026-12-02.html">📄 Edição de 02/12/2026</option><option value="clipping_2026-12-01.html">📄 Edição de 01/12/2026</option><option value="clipping_2026-11-30.html">📄 Edição de 30/11/2026</option><option value="clipping_2026-11-27.html">📄 Edição de 27/11/2026</option><option value="clipping_2026-11-26.html">📄 Edição de 26/11/2026</option><option value="clipping_2026-11-25.html">📄 Edição de 25/11/2026</option><option value="clipping_2026-11-24.html">📄 Edição de 24/11/2026</option><option value="clipping_2026-11-23.html">📄 Edição de 23/11/2026</option></select>
+        <span class="date-stamp">📅 01 de Janeiro de 2027</span>
+      </div>
+    </header>
+
+    <div class="grid-dashboard">
+      
+      <div id="vertical-infra" class="theme-card theme-infra">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#1F3A5F"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="27" r="6"/><path d="M50 33 V75"/><path d="M38 42 H62"/>
+        <path d="M28 58 C30 74 70 74 72 58"/><path d="M24 62 L28 56 L34 61"/><path d="M76 62 L72 56 L66 61"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Transportes, Logística & Outorgas</h2>
+          </div>
+          <span class="item-count-badge">15 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Regulação & Contratos (ANTT / ANAC / ANTAQ / Portos)</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Agência iNFRA</span>
+              </div>
+              <a class="news-link" href="https://agenciainfra.com/blog/motiva-incorpora-eixao-e-morro-dos-cavalos-a-contrato-da-br-101-sc/?utm_source=rss&utm_medium=rss&utm_campaign=motiva-incorpora-eixao-e-morro-dos-cavalos-a-contrato-da-br-101-sc" target="_blank" rel="noopener noreferrer">Motiva incorpora Eixão e Morro dos Cavalos a contrato da BR-101/SC</a>
+              <p class="news-desc">A concessionária Motiva Costeira vai incorporar 66,89 km referentes aos trechos do Eixão e do Morro dos Cavalos ao seu contrato da BR-101 Sul em Santa Catarina, ampliando a extensão total da concessão para 287,31 km.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">A Gazeta</span><span class="empresa-tag">Terminal de Tubarão - Vale</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxONDNWckNpTHZ2bk8zY0xsQWpHWTRqb05rQmtNTHRtOWNPZUZVQ3l5ajE1WHZnNFdNaFNCYWxRMXM0ajRLaHFfUUZXb09mbVE2UkNTQkpjN29ldDg2dTN2bWtvSndoQ0l2c293VnBhX0pPaTVOMGhNRWxwTnFvb0ZsTnpmX293Yy1WM2prMlhMZVpHc04xeGcwOFlBTWFTWUM4X0trdGJ5UUM0MzFuT0t0QlNmQTU3bDJmWnk0M0wzWjU2UWRXcXl3YS0zSQ?oc=5" target="_blank" rel="noopener noreferrer">Empresa inicia licenciamento para investir R$ 340 milhões no Porto de Tubarão, em Vitória</a>
+              <p class="news-desc">Processo de licenciamento foi iniciado para viabilizar um investimento de R$ 340 milhões em projeto no Porto de Tubarão, localizado em Vitória.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">O GLOBO</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNUENoNl9zbzVfa0FnbTBCMnZmX3VaMGFJQWJseGFpV2V6bFRMWXZPblk5dWVaX253WW10NnQ5NVlsdzM3UkttRldRenpNdlRMNTJiNXFpbTRCOUVuUl91dDRFNG1iUVlxazNuYTFXWWt4SWRsVXUyY0hhRFdWQzhYS0xteWN2R0Etd0wwZG1nUDZGejY5SFJycTFyd19FR1pTV0kwZk91SzdIdEg2ZUZaMk5XaVg1RE9HY0lkb2dRaExRWXVXOVFn0gHWAUFVX3lxTE1hR0VxSk1hRTR4bHNTUU5KVmVTNmdjejRsVjFJUE4wazlqZkNqYlJKbVpwSW1YZDV5akcwanhZa0d4Ml92NVVWNURac1hoeC1yWENCTDVpdjFfaW5ZbzM1cDZ0Uk8wclhvQmVmZ1Q2Sko1ZF9FUG91b3hKU2JFTTFGdmxFbFpYaTlZenN1YXNSVXJjWmFFcDQ1QTZyWjljT0JsY0RpVjBHblVvbUU3bFJsOTE5eUxpc29FSllaV2hRc1hVMWx5YUZaei04R3dRanRPOWlnV0E?oc=5" target="_blank" rel="noopener noreferrer">Ecovias integra gestão de 2.459 km de rodovias em Uberlândia</a>
+              <p class="news-desc">A concessionária Ecovias integrou a gestão operacional de uma malha de 2.459 quilômetros de rodovias a partir de Uberlândia.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Economic News Brasil</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMifEFVX3lxTE8wTU41ZHZxMk9ITXdZUGpoS1oxV3FmLXZsV29FdG5VbFVCcDZPaEtQOUVqcjBPeG5VbFl3ek1hckJCbGhLWHp5M3FSNnQ3TkdKWWc5cE11V3pMTjB3dkh2UzlLOTgzSTM3NFZydjZmTWxmb1VnZE56cmZ4S2w?oc=5" target="_blank" rel="noopener noreferrer">Frete marítimo no Nordeste tem nova lei que prevê benefício até 2032</a>
+              <p class="news-desc">Nova legislação aplicável ao frete marítimo na região Nordeste estabelece a vigência de benefício setorial até o ano de 2032.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Estradas</span><span class="empresa-tag" title="Nome de imprensa, não oficial">Motiva Minas SP <span class="empresa-tag-nota">(nome de imprensa, não oficial)</span></span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxOREdFVkQ5TzIySC1vUTcxYmlIS2lodjUtcnlqMjNvNWpXV3BwWjlLaVZfWkpiVDNBN2xVTDBtbUhQeFZGV21kclRKc3M0QTVkWVZEOVY3TjJFZW9FTzkyZFYyRjB3WjJWV3FYZ0RiTlhEckZXdGNiNVpab0FHYkU2cm8yMDRXRUVFeUw5dU9PaGhyMXdqOGhYMjlyV2kxOE5GbXF4WkJ2ZjBuYUlNWWRYXzVzcXRIQ2pCNC1MZURWVHdRNmh6OE1tTmpQTWdlS2Y0LWZmMQ?oc=5" target="_blank" rel="noopener noreferrer">ANTT obriga Motiva Minas SP a sanar falha grave na falta de profissionais de saúde nas ambulâncias da Fernão Dias</a>
+              <p class="news-desc">Decisão fiscalizatória da ANTT determina que a concessionária Motiva Minas SP corrija falha grave relacionada à ausência de profissionais de saúde nas ambulâncias da rodovia Fernão Dias.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">JOTA Info</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPamRFTnp1bm5YZDNxVTdmNnowYU1WSGRIeGRpcmxab21xcVAzeVVta25uclVsU2JWN1ZLZDI0Rm9Ia0ZpQ0ZKNml2bHg5OG81ZzlPYjhzbDRtT2p2ZUtFc2dFR0NOZXNsUFZ6cFpOZm5ma0ZIM1p1aGZBcjcxZjVMMl9RQkh0TjBNcU5ybElRT2JnSW96aU95NVV1ZHo0aW5z?oc=5" target="_blank" rel="noopener noreferrer">Sem trilhos para o futuro</a>
+              <p class="news-desc">Artigo analisa os entraves regulatórios e estruturais para o avanço do setor ferroviário no Brasil.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Folha de S.Paulo</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSzVHOXB6cjRYMHZzck5aS2tWcWw2TkVCUjNEaVJDaG9YT01hUURrUjZ5UGdNYURlM0ZXSW9VdTk3MU4wdEQ5S09aSm5PaVBPZVlIYk1Oa3hOWXhIaU5NdXVxWGVWbE5SY0dGMkk3OGZtY0ZXbi1jUlZQYnFpWmg2dTItOTFJSHlBNnRDR2RMSW1OeEo3Vnl2SjRVSm1NTlZvQkJOT192RmlMMDBDN3hfRVA0UkdkVWxJTU4w?oc=5" target="_blank" rel="noopener noreferrer">Opinião - Eduardo Jordão e Mateus Piva Adami: Nos EUA, o czar cobrava custo-benefício, no Brasil, distribui cadeiras</a>
+              <p class="news-desc">Artigo de especialistas em direito regulatório compara a governança regulatória e a exigência de análise de custo-benefício nos Estados Unidos com o modelo de indicações no Brasil.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Crusoé</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMickFVX3lxTE4tS3c1U2ttUmNPSHFTREZKaE16VXVBZVQ5eFhYNTBNdXpuclN5OVpIZWYwLS1ZMmZtNTRRQzJ2X0d5Z2puOHRlVnBtb052dmFSSncwUVRLUGZOa3I4dGNhaVg0LTRYRm42RXJ1LTR4N3ROdw?oc=5" target="_blank" rel="noopener noreferrer">Do café aos grãos do Centro-Oeste, o Espírito Santo aposta na ligação entre portos e trilhos para disputar novas cargas</a>
+              <p class="news-desc">Reportagem aborda a estratégia logística do Espírito Santo de integrar terminais portuários e malha ferroviária para atrair cargas do agronegócio do Centro-Oeste.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Leilões, Editais & PPI</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Portal BE News</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNOTdzWEdYNXRrWFBoc0t6bzVDY0ZxTFhJMEVleXFnTlN3TU01bi05a1V3Vm9LYzRhSFJ5V3hablRmVDd5VXVyQVFrWTc2c3lBWGVidFRBSUFtTmt1TjYydXV0UDY4WjBGeG5Kc3BFNzU0SGEzY0dyVEFTLTBHcFpYNllCRVFXZ3RKVmxQTVhGTGl6b3ltQ0VYQkFPZXZlclU?oc=5" target="_blank" rel="noopener noreferrer">Pomini assume MPor com Tecon Santos 10 e dragagem entre prioridades</a>
+              <p class="news-desc">Anderson Pomini assume o comando do Ministério de Portos e Aeroportos tendo o projeto do Tecon Santos 10 e obras de dragagem entre as prioridades da pasta.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Correio dos Municípios</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxOZENycFVSRWNBcHhyck5YanQ1RGNxX18wLWJrTV9rMFB5RkVtdmwwNmRFZFpXUHRDbWwtWUxTck5pREZBRmFuVW1zdnpiUzNUalBHeHNtTF9TaVVqV2kzOHEyT0dzZEl5blNPaWQ4VGRkWktGbDN4TDlyQm1qS3c0djAyVHdYYmVZZURQandtVjFOY2U0WG1pa2llSDhkc2F5R1lsUDA4TmNLMkpFZUw0X1hwWWJ0NXJqWmdhQnVXdUl5OHh2N1ZPM1dVWHp0SDEyZUp4RW80WnJENGFRbnBmZnpOZGprWEFiSmZjQ1RIQQ?oc=5" target="_blank" rel="noopener noreferrer">Sudene aprova 731 incentivos fiscais e libera mais de R$ 1 bilhão para a Transnordestina em 2026</a>
+              <p class="news-desc">A Sudene aprovou 731 incentivos fiscais e liberou mais de R$ 1 bilhão destinados às obras da ferrovia Transnordestina ao longo de 2026.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">O GLOBO</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeVVzT1gydXJYQUExTFMwaDZmaHdoRk9hSnJLZW1kRkNEeEJFYnZTZGUwMWRzLVdmWHp0WnVycHNNODlFaHA5QnA4aGg2QzgxUG1SSmsyQlRxUkM0cVJyV2Nnd2E0T2JnUlgtYVJpalYxaDRxTTlWNHc1eERkR2JOZEdvNWw4OUg1bHhLSWh1UU54di1OWVJPTUhJMEhGWXIxRXB3TUo3Zl9MX1N1TFZYb2ExMEpvOEZGMFY0WklFcWR4NEs2eHpkR9IB1wFBVV95cUxQNHlZODNTT29GTTd4M2VSVDNvTnFmOWI0ZW9YU2pSUjkzYnZ5R2tHemtsTVJfb1VHMjNuNm5LWmxKSDNMSmtaMmV4UUJhSFZfQ0hMaUpFNXRuc2lUYTN1Q2Y3YkRpZmtTUGZYLURSQkNFaDdXRFVnOWFuYm1MX0JJTFJ6MDJTM2tSYTJvZHNrMnM5NkFSNmdVcC1Fc2lBQjRiZGhxVDM4dklkbnlyM01TcWdYSVVDRjZqbmUySlJaeXQ1ZDQ3R0dqXzZLMGVxNXFsdHpiWElsaw?oc=5" target="_blank" rel="noopener noreferrer">Ruas será cobrado por programa de concessão de estradas estaduais</a>
+              <p class="news-desc">A condução e entrega do programa de concessão de rodovias estaduais estarão no foco das cobranças sobre a gestão de Ruas.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Portal BE News</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMingFBVV95cUxPVlBoN2gzOExYd3VwWGhMSm5SaHU0MjdKbmVSbnlwWjlsSk5oSkFTel9BR2pDWWREam1uaGY1cVM2UHQ1eGNsVTRhcW8ydjBhUk9GT0NJaUQxbWYzZW1MUGMtWk5sSXJrRjZDbUtqcmZLejJ5WUpvNlJ1eUdWelBIUHNGV1draFpIUFAtczdNLW1NMWxJaWJDekpubGgxZw?oc=5" target="_blank" rel="noopener noreferrer">ANTT faz seis leilões rodoviários e 1° chamamento ferroviário em 2026</a>
+              <p class="news-desc">Balanço regulatório de 2026 registra a realização de seis leilões de concessões rodoviárias e do primeiro chamamento público ferroviário pela ANTT.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">NSC Total</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0pRSzkwc1VJLXJPUzhiV1EtZVVCQjN4cHdCU2pBQUtRN3ZmVDhkZlhqY3VFdjlQeXZWd3E4MlVfV3Z6NFd1eHdZcmZqc0FHdUpFaFJWakZab2FMMTNJRjNnaTRNVGhHeHhxNmxFMnRsa1lKTmp2cUJzZkpvX3p5Tk9Ma3FWSGlZWWE2aEN2OXotMGVQbDVzaWFvUWllLUZPbEtxSUEwZ3RMYUNVVnMtRk1WX3cxcVNrS2dIOWZR?oc=5" target="_blank" rel="noopener noreferrer">Sem previsão em futura concessão, contorno ferroviário em capital tem revés</a>
+              <p class="news-desc">O projeto de implantação de um contorno ferroviário sofreu revés ao ficar sem previsão na modelagem da futura concessão.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Portal BE News</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQbG4za09BTkdYdnZnZUVMRTdTMWV0VmZSMkdCVUJmUTFJaHVKRU9CaWc4QVBMbFBydUE5ckN5eG9TeF96Q3kwa0hfTHdXQlNnWU5SSWo4SjQ5RUczYmd3ekd4UVJuR0R5RVNWQmtsRGZXbU4yRWFROWNPbDRtcHpKZjNwU096Q242WGozOEJYdzI0WkZMaTFNSFlTWEpyRVMx?oc=5" target="_blank" rel="noopener noreferrer">Infraestrutura brasileira: avanços de 2026 e desafios para 2027</a>
+              <p class="news-desc">Retrospectiva setorial avalia os avanços obtidos pela infraestrutura brasileira em 2026 e projeta os principais desafios regulatórios e de investimentos para 2027.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Reequilíbrio & Matriz de Riscos</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Folha de S.Paulo</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxQX2ZXbFY5Yl93bWsxTlE3RVlQVExGeE1DVUVyaURTNld1SjQxWVZuVlJleVF3b0o0aHY3ZjMweDNudXVvXzQxa05kck5GZWdSVDFIa2xxZXJWeVYwd1VsamNTVFg2MFhabVVMUElEempGSjd1RkY5UlBDMDFrcXpEQUpZX3dzck5yajg2ZXZoVGJDQ0VJczBsT3pJYkNQbmdxMFRjTDFSOEN3RnhyM0NQSUhkU0tHSkc1OWtFN1NqeFg0eHE4WnRaemVIUlBwYm91MGNGdw?oc=5" target="_blank" rel="noopener noreferrer">'Apagão das canetas' ajuda a explicar por que 19% das obras estão paradas, diz pesquisador</a>
+              <p class="news-desc">Análise aponta que o receio de gestores públicos na tomada de decisões administrativas, conhecido como 'apagão das canetas', contribui para a paralisação de 19% das obras no país.</p>
+            </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+<div class="masonry-two-cols"><div class="masonry-col">
+      <div id="vertical-estatais" class="theme-card theme-estatais">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#7A5230"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="30" y="34" width="40" height="38" rx="2"/>
+        <path d="M25 72 H75"/><path d="M40 44 H46"/><path d="M54 44 H60"/><path d="M40 54 H46"/><path d="M54 54 H60"/><path d="M46 72 V62 H54 V72"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Estatais & Autoridades Portuárias</h2>
+          </div>
+          <span class="item-count-badge">5 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Portos Públicos & Autoridades Portuárias</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Portal BE News</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNQUxpR0hrZ0cyOEVwcWkzQXVHZmw5XzRLOFRtd0IzVm01QWhrM3h5YmZDM2Vkbi1aUmR3UndneElTR0QwaGdjWnMtWkxGTnJ0bDRKMFpaSV9DdnZmMHlhUzBmb0toWjNEYW5TUFJpYkRxLXd1bGVwa0k0M3VJU1duMDRJNTgwdEVvRjFvVFU1RFhreFJsUUxtWUJZTGFMZWdnUlE?oc=5" target="_blank" rel="noopener noreferrer">Fim de desconto pode tornar Rio Grande porto mais caro do País, diz ABTP - Portal BE News</a>
+              <p class="news-desc">A Associação Brasileira dos Terminais Portuários (ABTP) afirma que o encerramento de desconto tarifário pode tornar o Porto do Rio Grande o mais caro do país.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Portal BE News</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPTDF2QWx0emViTG5Kd05zVGc5dzhGc1BVRjQxcjlIRml3eTlTOWdGN3dvX3AycVlvWGJlN1dOQko0bTBYWGQ0NGNSOG5tSDBqMkEydy1Ld2NEdXpXYXRHOHViSHM2YTBrUTJpOElFbW1hUWtpbVpSZF8yQXVsRFBlTW1rb25BbHRwSExndFlTTWdtdw?oc=5" target="_blank" rel="noopener noreferrer">Porto de Natal transfere embarque de gado vivo para janeiro - Portal BE News</a>
+              <p class="news-desc">A operação de embarque de carga de gado vivo no Porto de Natal, administrado pela Codern, foi transferida para o mês de janeiro.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Real News</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi8gFBVV95cUxQTUx3X0ZCTGtNMW90WVJWQU13aEZ5N05QU0dBV1RKUGN3UWJMQ3ZuMWYxallGa1ExVFkxTmtPN0pJVnN2dUtmTnJFSjhyTy15Wi1kalNyQXZUUmxwaG5CS0dRRWFOM0pkd2J0ZllXb0YwV09XdThIZ0FFTlhYTGlVRl9HVlJQa3NrNEM0VkoxWEdJbWxXdFhCWWRDZkI1STQxM2hKeFM3aVJRRFh2MDJmSkJIVkV0TmtsMFh0eFdkLWtlaTJqN1NhZlYtZE1kc1dCZTFZMlhUUGMzNmlmOWhhbHYtekJoM3hza21FLVNyVUQ5Zw?oc=5" target="_blank" rel="noopener noreferrer">Porto de São Francisco do Sul amplia canal para 16 m - Real News</a>
+              <p class="news-desc">O Porto de São Francisco do Sul ampliou a profundidade de seu canal de acesso aquaviário para 16 metros.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">CLICSC</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMie0FVX3lxTE43eXdLTU9hRGczdThDOVJaNnpaWmo2Nnhaa0kxOVgtNWRXdnE5VEc5YV9nR0o1cTdYWG9ycHRZQUR3ZkFJNVdwdGxrd2d0cW1nNlZ4anBzWm13LUpGVUwwR1hEc0NnMlh6MVFMTGVKd25adlNPZjh1ZktCSQ?oc=5" target="_blank" rel="noopener noreferrer">Areia de dragagem do Porto de São Francisco do Sul alarga 8,8 km de praia em Itapoá - CLICSC</a>
+              <p class="news-desc">Os sedimentos retirados da obra de dragagem do Porto de São Francisco do Sul foram utilizados para o alargamento de 8,8 quilômetros da faixa de praia em Itapoá.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Governança, Contratos & Incidentes</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Ver-o-Fato</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOelBnNGdWSXY4WE9pQ2ctck9UUlB0LU9DTjRjekxpRFF1OG9CZGRFcFYtQTRBdGJ5OG95NUVjemxvTUlQNEpIb3dqNjhCNUFadVlNX2czVDNLTW9SOWNFd1BEaC1hZUd0SDNscjdxakZTN25YOXFLRV9Tenp0MlVzYm1Lek9VYnNVNkk3enFldi1lWkc3NWJqUnRuVTloU0dDZGF6REFDUzllVFFJblp4QlVscXViSnJKREtXbnNqbVJGeVZyaXlLYzZFUUJzQXRI?oc=5" target="_blank" rel="noopener noreferrer">Sindicato pede que conselho da CDP barre volta de Jardel Rodrigues - Ver-o-Fato</a>
+              <p class="news-desc">Entidade sindical solicitou ao conselho da Companhia Docas do Pará (CDP) que impeça o retorno de Jardel Rodrigues.</p>
+            </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div id="vertical-internacional" class="theme-card theme-internacional">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#1E5C78"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="50" cy="50" r="22"/><ellipse cx="50" cy="50" rx="10" ry="22"/>
+        <line x1="28" y1="50" x2="72" y2="50"/><path d="M32 38 Q50 43 68 38"/><path d="M32 62 Q50 57 68 62"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Infraestrutura Internacional</h2>
+          </div>
+          <span class="item-count-badge">16 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Portos & Hidrovias</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Global Trade Magazine</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNQjNGdGdCZ1ZIdjNlQ0dNVE45cGgySEdhVlp2Wkkyc0RCVXNmMERhQjhKelc0cjUwMHFXaFQyRnBOaUxxa1NiWEZIcERfQWpYaWtuNll2ZnlNdkxtWkd5OWk2aDVFY011b01YSGFSZDBRekJJc2xHakszdWphcnFCWTNDaE55dGI4QkUxQ19CSnlza1hkSDIxbGZFNW9pT2Q0X2dzcVpR?oc=5" target="_blank" rel="noopener noreferrer">Canal do Panamá reduzirá trânsitos diários de navios com queda na oferta de água por seca</a>
+              <p class="news-desc">A administração do Canal do Panamá vai cortar o número diário de travessias de embarcações devido à redução na disponibilidade hídrica provocada pela seca.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">DataPortuaria</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdUtmeXBaUkVvZDVzSFlKWGtET2hlYnBpb1ZGc20teGRvcnpVa2tJSmJmeGVrcnhoQnktSFYtR1JjNmkyVDFlRFU1ZFdVdk1XMnNxSFJ6Qy1lM3N5bHRJaHV2Z0tXdzNObWJSREtxOFRJUzREWFpVSUZSQmNoYmJXa2d2bGtqeDgyeDk3RUl5Q01URUZ4S05Fc0gzVjVnVFotR29TbnE1MUxrYXNNbEZUX3JQVFhWdEpDY2lIYVlONXhfdw?oc=5" target="_blank" rel="noopener noreferrer">Porto de Valparaíso obtém aprovação do TDLC para operar os terminais 1 e 2</a>
+              <p class="news-desc">O Porto de Valparaíso, no Chile, obteve aval do Tribunal de Defesa da Livre Concorrência (TDLC) para a operação dos terminais portuários 1 e 2.</p>
+            </div>
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Sea News</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTzhMQzNoMjBPTDJPUmkzTkVGRnhKMEo1d2lPdGtLTGNOcDV2UXVXX3R5dUIxS0RoM0tYQ0pYX1pDM0ZmV29JY291eEc2eVY3d0dzQXNaQWItWmFoTmo5T1Q4dnBGVlloV09aazQybFRTUlFMQjdkX0k3NV8wSTBkc3B2UFlmTGs5Zm9uazluOGkya21jNXRmQmFnOENaUkVGeUQyXzRod2tiVVRQYTFranRTblFkOTVHSEIyOFFjQzhlSm8?oc=5" target="_blank" rel="noopener noreferrer">Transnet suspende força maior após incidente cibernético à medida que portos sul-africanos eliminam fila de navios</a>
+              <p class="news-desc">A operadora estatal sul-africana Transnet encerrou a declaração de força maior adotada após um incidente cibernético, com os portos do país normalizando o congestionamento de embarcações.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Il Sole 24 ORE</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxOSUg0YTc2X2NZOEgzaUs2alVRTElnb25sM1BuZ3hWZ3RyOV81RWdmVlhwR0tSaUZsc2xfTTV3MmJqQlVsNldsRWxrdEl5TkdiU3FkY3NiZ2c3M3dYNDJxaGZpZ29CSm5KQ0dfcnl1R00yanFFdTloSlJ0cHFXX3VDSU5XWDROMzYydkJoczNaNVN2b0s4QmtBSzBFMEFwLVZSX0FvaVQ1cHc2Uy1jMHl2bmZYaUk0Uy0zRzNyaDRfbzJCLXp4NGNwRjlERjNHZUJzUzJVLTFSRHB6QzVK?oc=5" target="_blank" rel="noopener noreferrer">Porto de Taranto: impasse entre Yilport e Autoridade Portuária coloca terminal em dificuldade e 140 empregos em risco</a>
+              <p class="news-desc">Conflito contratual e operacional entre a operadora Yilport e a Autoridade Portuária no Porto de Taranto, na Itália, agrava a situação do terminal e ameaça 140 postos de trabalho.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Data Portuaria</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQdUM0bjVEZmRyZ09YbkRobjZHWTI4TFQzMi1tSUFaXzNyMGFTLXBTTV9QbmlHNlFzUUtmdkhDMVMxODJ6eFdOQURDMUEwUGhSRVVQQmFkekpTZW5LR2dHMmR4NVQtenU2OVdnd0RJcVVlOE40VVBTS0x4X1phSkFqMlZCVlQ4dlBQYktFV0RqbjgxcVE5SG1DZmRyR0h3MXo1Z2NPbk12UnkwWE5jQnhVSDZUNmt0OHVGQXc?oc=5" target="_blank" rel="noopener noreferrer">Porto de Guangzhou ultrapassa 700 milhões de toneladas de carga em 2026</a>
+              <p class="news-desc">O Porto de Guangzhou, na China, superou a marca anual de 700 milhões de toneladas movimentadas em 2026.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Crusoé</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1tVERxV3JpQk9rSVpkVFVkaTU3TGkwSWVFMWV2LThYUndybUNsV3lFbUVwUXp3YURsaGIxOEF2OWVsWnZsV2daZDFZZHR5VHhkXzlrYmtCWkVaejZwbXZlSUx5cGpzZ3hkNEZjclJsd1lfN3g5VlhIZjhMaURYQQ?oc=5" target="_blank" rel="noopener noreferrer">Porto de Chancay no Peru liga América do Sul à Ásia e será ponta da ferrovia Transoceânica</a>
+              <p class="news-desc">Reportagem destaca o papel estratégico do Porto de Chancay, no Peru, na conexão marítima entre a América do Sul e a Ásia e como terminal projetado da ferrovia Transoceânica.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Rotas, Fretes & Cadeias Logísticas</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">The Media Line</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPY2J3NzRuRmdFaUpXUFp1RzJzbmFqcXEtbkNPMy1Jd2tsSXc3UTRGcGlmdDJiMlZ3RkFHX2xrUkdockdLMU5QUmlYZGhuSzI0TWdURk91MFVBMDNzenk1RWpSeUYxdWc0TGtjQmZKQ09adW1PQkpmWElyWks4Q0kxWjFlR21IVnZvOFU1bURjT2ZUT3lGbnhzNHVJMFkwX2E5aGJFbFhHMEFpaUhCd19CaXEtZGpLV2NSRVlRODZwMWc?oc=5" target="_blank" rel="noopener noreferrer">Coalizão liderada pela Arábia Saudita remove 26 supostas minas navais Houthi de rotas marítimas do Mar Vermelho</a>
+              <p class="news-desc">Forças da coalizão liderada pela Arábia Saudita removeram 26 supostas minas navais instaladas pelos Houthis em rotas comerciais de navegação no Mar Vermelho.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">gCaptain</span>
+              </div>
+              <a class="news-link" href="https://gcaptain.com/arctic-lng-tanker-heads-to-africa-for-unprecedented-cargo-transfer-hours-before-eu-ban/" target="_blank" rel="noopener noreferrer">Navio-tanque de GNL do Ártico segue para a África para transferência inédita de carga horas antes de proibição da UE</a>
+              <p class="news-desc">Um navio-tanque quebra-gelo russo de GNL prepara uma operação inédita de transferência de carga entre embarcações na costa do Marrocos poucas horas antes da entrada em vigor total da proibição de importação pela União Europeia.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">CNBC</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNd3lhUU4zLXg0dTdBLW1lRGFMOGp0T2dlRE0tOTA0UjdKSHJxcVZZNk16dU9kOXl3eFJvU3ZoVEpJTXlRaWFKWFQwVVEwYjVkV1NteXBNMzcwTFd5YjYtSDVITFRySDJSWG1VN0xoNi1RcUNlbU43Y0lxb3czcEVJeTdB0gGHAUFVX3lxTE1CMzJsa2E2Snp5dGlRc3RDQVN2LWRDX281WnRNRV9lNVBDN0dlaTJySXJQWU82YWNDMG51MF84X0lDQmFZaU1Yc1o5Rk9xUy1KWVpCT3BtSE1wb3ZVWVBOa0NweVVjbjNoOXpWSEJoay1KbUpuamNyUXNTNGt2M2wxMV80a3JfSQ?oc=5" target="_blank" rel="noopener noreferrer">O El Niño mais forte em décadas deve pressionar preços de frete marítimo e alimentos em 2027</a>
+              <p class="news-desc">Projeções indicam que o fenômeno climático El Niño mais intenso em décadas pressionará para cima os custos de transporte marítimo e os preços de alimentos ao longo de 2027.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">The Loadstar</span>
+              </div>
+              <a class="news-link" href="https://theloadstar.com/forwarders-warned-over-customs-liability-as-us-enforcement-bites/" target="_blank" rel="noopener noreferrer">Agentes de carga recebem alerta sobre responsabilidade aduaneira com endurecimento da fiscalização nos EUA</a>
+              <p class="news-desc">Diante do rigor na fiscalização alfandegária dos EUA, que resultou em acordo de US$ 24 milhões envolvendo a BMW, advogados alertam agentes de carga e despachantes a verificar de forma independente os dados de importadores e fabricantes.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">gCaptain</span>
+              </div>
+              <a class="news-link" href="https://gcaptain.com/chinas-lng-imports-set-for-eight-year-low-as-war-curbs-demand/" target="_blank" rel="noopener noreferrer">Importações de GNL da China caminham para mínima de oito anos com demanda contida pela guerra</a>
+              <p class="news-desc">Os volumes importados de gás natural liquefeito pela China devem cair ao menor nível em oito anos devido à alta de preços provocada pelo conflito entre Estados Unidos e Irã.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">gCaptain</span>
+              </div>
+              <a class="news-link" href="https://gcaptain.com/10-things-were-watching-in-maritime-heading-into-2027/" target="_blank" rel="noopener noreferrer">10 pontos de atenção no setor marítimo na entrada de 2027</a>
+              <p class="news-desc">Análise setorial elenca dez fatores críticos para a navegação global em 2027, refletindo os desdobramentos de longo prazo das tensões geopolíticas e do conflito com o Irã sobre o transporte marítimo.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Aeroportos</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Avi-Go</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1pZlNubnBDYUxnV1gwb25RdmVERXRKMmlBTnhNUExyZUxMUDhjcF96ZTd6ZVFva3Vxc1FEaXVVOFhJSEdtdjg0d19NRnhuQkhkMUpSbWhQVktENG81ZVNYVDYtZ2d0c2dXa1RHdk9FSXFvQlM4b1NXc0l2WHdWdw?oc=5" target="_blank" rel="noopener noreferrer">Perspectiva da aviação indiana em 2027: mudança de voos internacionais em Mumbai, privatização de 11 aeroportos e política de SAF</a>
+              <p class="news-desc">A agenda do setor aéreo da Índia para 2027 prevê a privatização de 11 aeroportos, transferência de operações internacionais em Mumbai e diretrizes para combustível sustentável de aviação (SAF).</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Projects Today</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE82b2dSR3RxVzNBMWI0SUNIVXg2RnNNeFJFRjJpbjl1azhpWjlpbUh4R2VacXJ5RkZmYkhuN0VxYk9waUF4d1ljZGZmbThtRVNON3p6dTVNQUNyRDRRdG9jTnRROXpCNU5FeUhibXlLVjY2akc1anE4Vkx3?oc=5" target="_blank" rel="noopener noreferrer">Expansão do aeroporto de Mysore é suspensa</a>
+              <p class="news-desc">O projeto de obras para ampliação do aeroporto de Mysore, na Índia, foi colocado em espera.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Ferrovias, Rodovias & Megaprojetos</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Projects Today</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMingFBVV95cUxNTHZWRVp6a3llS0NWMGU1THJYN3N5UnJ6aGZ1Q1lJcU1lMjVjR2EtMEZJTzUyalRyRnFMbzFndjRwci1idkJDUENUZ25XOVFfdDA4RDVCX0tSNFphU2c3NUd6UW42cC1Kalhvakl6d1VnNV8tRGpxZ3pFN2hWUzFkX3JFN0ZTZnBDNllSUFpFdEx4d0pkN3VNVm00bW9rQQ?oc=5" target="_blank" rel="noopener noreferrer">Governo aprova corredor ferroviário de alta velocidade em Kerala</a>
+              <p class="news-desc">Autoridades governamentais concederam aval para o projeto de implantação de um corredor de trem de alta velocidade no estado indiano de Kerala.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">BNamericas</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQcTIyQWFlTkNtWHdIcHR0em5vNVZjdXBIRXhzOVlQZjllYWRyd0Zkci1jb0NYUnAyckFsMTQ0MnQzSW00UG9COG15OHQ2Z0R1VUVhRXZKcFlBaGNYc0o4VVJMZTFvX3RaRGk1cWZMcTVOX20xbERINmhhNlkxcDVvNG9JSHRTZ0hQWGtjQ1gtWWctSC00R1VRTWdaVXlNWmN6bG5jX1ROcGpKT2lRMldmOHlR?oc=5" target="_blank" rel="noopener noreferrer">Metrô, aeroportos e portos: onde estarão os negócios na Colômbia em 2027</a>
+              <p class="news-desc">Panorama de infraestrutura aponta as principais oportunidades de projetos e contratos nos setores de metrô, aeroportos e portos na Colômbia em 2027.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="vertical-divida" class="theme-card theme-divida">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#C18C24"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 74 H76"/><path d="M33 74 V60"/><path d="M46 74 V52"/><path d="M59 74 V44"/>
+        <path d="M28 48 L44 34 L54 40 L72 24"/><path d="M62 24 H72 V34"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Instrumentos de Dívida & Mercado de Capitais</h2>
+          </div>
+          <span class="item-count-badge">4 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Debêntures & Leis 12.431 / 14.801</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Estadão</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxPSjEyLUhXd2VmX0NXcFNKaFJXcExKZ1IwVF83Mnp4U2JYaXJ6M1FWOEdzcjJZWl9TZDNqbjgtUXkzUGtiWkNqR2Z6TFFXVGt6SWFwbW5NdDBhNmVmdTU1ME9wY0lGSklzTG9sc2pQRzFPZXZ1YjNsSTB1MzU4ZlBtTHF3MlVFRWtoRUU0Y2FWOTBQRzFJX3NtRU9CLXY1a3BfS2E2Qy1rczhITFdxb1hZazBSSW1PdVByZXZENUlEUzV4bS1ma2pkS3ZneU8zTG5kUWdoSGFGVEN3Q3k5WTN2T29UWUc3OTZyU1libg?oc=5" target="_blank" rel="noopener noreferrer">Debêntures incentivadas movimentam R$ 43,8 bilhões em novembro, apesar da queda nas emissões</a>
+              <p class="news-desc">Os títulos de dívida incentivados voltados a infraestrutura movimentaram R$ 43,8 bilhões em novembro, mantendo alto volume financeiro mesmo diante de retração nas emissões primárias.</p>
+            </div>
+            </div>
+            
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Regulação CVM, ANBIMA & BNDES</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxPbzkwSVJFc3R5Wl9FdWJhSURXUU5BbEdVdk9MRk5VN1psa1hQLW9oMkNKYWJPSExITmVKblcwYTJLNU82Ulo2TEF1Z28wY291WVhwelAtTkJzY3REd3N3dWxIS0pQR1JCQUktcDlIWENHLU5GX1NBdmtjSGZkbXFYYnQzaVVoZ3FzSDM4V2c0bUcwdWxGdUNyT3RJMjRlQU91MFVRTVZPY3BqMmRld3NHdmpyT3QyaF80dDlwejFCMEtGazVta0NHLUZkMFNBV19XVHg5ZTZCRk9xajNuMUHSAewBQVVfeXFMT2I0YWtKSXVsLXlSRlA1Nno4Qm5tcW91SDk5MndCcUNCMFhpeXhCUVh4Ykd1ZnBsUUNMaGhMQ0JMTzVQck1OX085WEIxUDM5TVU0bWEzdzdHV1daOFZxbDVfM3cwZ2ZlSG0wU092c3hiQTBNSTF0Y0VONnN2ZllDWFVldkd0eHUwSEgwWEdpYzNTRlZFbXhVTlJtNU40LUdTQTFHOFdZYmhMbW5jWThLTlFDbENFelFfaUJWMVhxODhjT0FqUW5wY2h1TDY5dVdLbjVVNC1SM1FUUFZsVUl3UThKX1Q0eDJTVzJJRkE?oc=5" target="_blank" rel="noopener noreferrer">Na última sessão do ano, Accioly se despede e CVM começa 2027 com dois a menos na diretoria</a>
+              <p class="news-desc">Com o término do mandato do diretor João Accioly na última sessão do ano, o colegiado da Comissão de Valores Mobiliários inicia 2027 operando com dois cargos vagos na diretoria.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQM2ZRRTczY2tBOHpsWVI3T1FXbDV6YzNnTENVRnF1NzhRbmFNYVlFNXhYRjd5QUFvWnRjSEh5TWdRLS05c081T0REMDhjQ21vWmtJWWR4UGJFd3h6Wl9qcE1ZYUZxeEpwSGdzb1JraHdfNkhrX0FMby14eUNEWjEzd1NpWmpaWm1WQ3k5R05uYkNCODNEYmhIdDNhNEV2Ql8zM3Y2Q2xnbTVCNkU5ZC1BZk9mYm5GZl9TM3FrTmxBOUdHUdIB0AFBVV95cUxONDUwelBfY1M0Y081YmhSb1lLWDdrZTBNV1J1bDNEQWVNbGkzeVhNVE1OWHBCZDlEVnR1QTNaOHROdUpBUkR0dkNpNUdvNkVMVWtfajEtY1JMdEFXWXQyT1Q0YlZhSUZWVllnMjlIUnJYNURiNUlOSkhaWFBMb015VUJYeUg3bnJOdFB4di1kdEFINWZJWWtDdVdrZEJ5SDdiQU1hOU1BZzEyRmpEOUE2Z044VG16cFM1YVFhd0hHTkZQeGpZUnFLM0xhRk5leGlD?oc=5" target="_blank" rel="noopener noreferrer">BNDES Mais Inovação mantém financiamento com TR até 2030</a>
+              <p class="news-desc">O programa BNDES Mais Inovação teve mantida até 2030 a linha de financiamento referenciada na Taxa Referencial (TR).</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Mercado de Crédito Privado & Títulos Verdes</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Poder360</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOcVBqOVNSRGtMcUVzU3plTFV1YVhHVm1NdUZUUEVYek9vczBPbFJ1ZHhuSU50WXdLWXBqVm03MUlLS0NsRVZxb2FoMEVkbDNuQ29idXFBTzZtVS12N0pOeXBYV1YzLUQtdHozRW1aMV9mYV9uS2MxdXBTOUlxRXFuRXlTWlJXelZGQWRpR1BWWjlsY0dWZlR6SkNJa3pUY2NLb2c?oc=5" target="_blank" rel="noopener noreferrer">LCI e LCA passam a pagar IR de 5% em 2027; saiba o que muda</a>
+              <p class="news-desc">As Letras de Crédito Imobiliário (LCI) e do Agronegócio (LCA) passam a sofrer incidência de Imposto de Renda de 5% a partir de 2027, alterando a competitividade relativa dos títulos isentos de renda fixa.</p>
+            </div>
+            </div>
+            
+          </div>
+        </div>
+      </div></div><div class="masonry-col">
+      <div id="vertical-energia" class="theme-card theme-energia">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#5B4B8A"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="54,23 32,54 48,54 44,77 68,46 52,46"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Energia</h2>
+          </div>
+          <span class="item-count-badge">7 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Leilões, Concessões & Expansão (transmissão, distribuição, geração, baterias)</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Estadão</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQQkhMbjNUOXo2X05JdUpDOUVYMXpGY1pfQXNRVExhajJIN1p6bVpPdmdsV3lCWFh4TWVCZ2JSeDNJTXhUdXZMQldPX2x3MVctUk1UZDFsUGl0SUs4WDU4MWtlRWVpeFJjUWVLZ3hJUkRVdEMtWUR4OC0yQkhvR3NPbTdNaTc1LXY3amdmcm0yRnQyNXhhYnVGdDNaWmJfeldVOU4teW1KUDJyUHh4b1VqdnBhN3ZGbHBiaTJQNndidnFwYjBzUFpHNDhvWGfSAdIBQVVfeXFMTmZWS2xFUEN5OEluaGdWRUVEOXhpeHU0Z2RkNFZ2T1I5RGVtSDlEM3NpRXBjVFhmRjRPTi03NHFtMWlEZ1ZjNHEzLXRVTmRHVG1Ua3AwSk9LakVrVTVTbno0TnVxdWU2WDhEODFOOWQ0OENzelc3andOTks4NW55d1l1MEtHd0hoVHJEUDdORHByc3FqaUhPMzQtTVA3WENDRWtLLWZYRGlIeXJ4cmhUcHc4RzQ0WUFlRkhVUEhiclhOd1ZmVnlBOHRuNm9pTFNERlhB?oc=5" target="_blank" rel="noopener noreferrer">Governo renova concessão da Enel Ceará, mas futuro da empresa em SP segue em aberto após apagões</a>
+              <p class="news-desc">O governo federal renovou o contrato de concessão da distribuidora Enel no Ceará, enquanto a continuidade da concessão da empresa em São Paulo permanece indefinida após episódios de apagões.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Estadão</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQWkd0TlhqLUhUYTZjQWJPbWVsNGFWQ2JEUm1EcUV2SU1tYm1SbWRiN0h6YXdLLTB2N3hpOHFPQ3Bkb3BfNEwweGw4Z2tBMkJlVHlqaS1JQTdLUDN0b2ZiOE9rR01RbXRkMzVIRU9BY3o5R1RISWpnekVPX3VtRjRmQlNQWktHZWdsbzNnazkwSEtZTUt4NXMzXy1WTHZQcTZRQ2JGa09peWUtYkdQLUJoSHhsWUV4TXVaR2sxNWhR0gHDAUFVX3lxTE9lMlg0ODNidlZhUmg2dkp4RWR0bTV3dVUxWGZSU0VGMEQzUk5lSDZzbGozbTRBU3VzVVBLMU5SRDN6WWs0bVctTkJFMmJtVHlRRV91a29sWElqY3dlem9sZ3NiZ1lWSHFBd1N3M1MtTnFoUXFWT3pVTHVoazUwMTl6eFBtMnRhTVMyV3JHS2pUYmxoWm1YY2dGVEYzcW8ycjlCVDFUano4UjEyN0trTWM3dlhqNVVyeHZkT1Fzd1RidU9Lbw?oc=5" target="_blank" rel="noopener noreferrer">Leilões de transmissão de energia em 2027 podem atrair investimentos de R$ 50 bilhões</a>
+              <p class="news-desc">Os certames de linhas de transmissão de energia elétrica previstos para 2027 têm potencial para mobilizar R$ 50 bilhões em novos investimentos.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Petróleo, Gás & Combustíveis (ANP)</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Agência iNFRA</span>
+              </div>
+              <a class="news-link" href="https://agenciainfra.com/blog/governo-prorroga-desoneracao-da-gasolina-por-um-mes-com-beneficio-menor/?utm_source=rss&utm_medium=rss&utm_campaign=governo-prorroga-desoneracao-da-gasolina-por-um-mes-com-beneficio-menor" target="_blank" rel="noopener noreferrer">Governo prorroga desoneração da gasolina por um mês com benefício menor</a>
+              <p class="news-desc">Decreto publicado no Diário Oficial da União prorrogou até 31 de janeiro de 2027 a desoneração tributária sobre a gasolina, exceto a de aviação, ajustando as alíquotas para reduzir o benefício.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxObkJVZnREMVd5QlhobTVZcUp0amQzekxkYmtOb2luUU90R09FYkI1U1JaUWJNOW5ub29ERTdGSGhXbncwX2tWLVl4Q19tNEdEWjR5V0dsYjBsYzdmSXpGX0lObWFpMmowY3d1VUtHczV0N2ctZGdRZ0tSZHNyM3QzVE10NEFENG14NGROY2RSV0xpS1NIaENLUFllZUJmQ0h5M2M4RHZFTXpFcmFSSUE3elZFelJuaHZFT2dpV2FzSThBWjlaRF83LWNUaUhpUlBZaVRQTHZ0WlJRVjZHTFNPWi01OF9xZmFtWngw0gH6AUFVX3lxTFBiZmFuT3RCOXRSVTI5LUVFQVJxY1VtSDdxTWtWWjh0ODlXdjQ1X2tWNDJORDZldUdZX004TEtMSkhpQWRCRnMxRGJIVVVPblV1aEo4R19YYldEUHJWQXF3dHZIVGNLLXZIYy16aEMzd3NuUUR5Q25jVHdMSVJnSTVwcWx3SWo1b2R3SzdjdUZXTmpaeUpvOURGV25iTEN3RG1aSmx2LVNMUTRvR0ZVUGQ5Y2RVb1ZVYjdHOC1GcUhvemNrSTJHN2ZTdW1rb0FHTEp2ZVRZWDczeldXQW45TEk5N011N2wxVXMyX0NTQUN4NTVjeWlFRUtLSkE?oc=5" target="_blank" rel="noopener noreferrer">Petróleo dispara com Trump avaliando novos ataques ao Irã e Brent sobe 48% no ano</a>
+              <p class="news-desc">As cotações internacionais do petróleo avançaram diante da possibilidade de novos ataques dos Estados Unidos ao Irã, levando o barril tipo Brent a acumular alta de 48% no ano.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Regulação ANEEL, CCEE & Mercado Livre</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">O GLOBO</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQm54SlprcTlyMFRYRE1fM19zNVFHMk5NRFJtcWpHVWpOc0ZuSmJGVTBubUZrdlVKQjJhd01GSHpzb2hnZTVWck0zZ3JhbFFRRDAwcFlIM3FoV2V1U3BaX1E2NTRvZXhZcXJ1NWZxbUl6SkNPOWNFOXhZN2wyTUFENFJ0VGFvby1YcTlvYmhna08wbWF1RkNHNTlITTNSSzhSVWFITFlpdE9VMndkN3BmWUtaNjdrZm0x0gHHAUFVX3lxTFBVWUFKaEVQM0pZNDZTUXlGeWl5MlA0TXIzS3ZpX045ek0zU3VjdGcyWENsQlFjMmdBYndHQzRHSEFPa3BwMXQwTi1Uck15WE03bTc3Nm5zSzN2ZmI4Zk5WSFFoMU9JRGxKb1B4eFNSNEdvamg0NHlUbl80QThfVVp2bnY0S2ozaHVacExGZ0U1QmVxVmY5MGFYQlpjX1ptbFBNWFQxZTZ4bjhtSUZvQnR0TlF0QWItZFJSYzNFUlJZWGU2M1hpOXc?oc=5" target="_blank" rel="noopener noreferrer">Aneel fará fiscalização presencial na Light após apagões no Rio</a>
+              <p class="news-desc">A ANEEL determinou a realização de fiscalização presencial na distribuidora Light em resposta às interrupções de energia registradas no Rio de Janeiro.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxPdHdmSG5sSHQ2RGk0T2VjaVdMdG0tQVlabkg1WS0wZkNweDQzRUhGdTRuN2VlLWFkdVlTVWo4bGVZQll5MklLS2NRTndLazNUX1pUUHhjYVhIWGdaQ3JfajRmYmhKWExQWFhSQzM5a1BQTEFnQXEwRU5UTVB5eHpscjRzSmVjejRSSUxqXzhPNXhzeUpsYV9hWHlYSEp4VkpZdWwzTFJEN2NSbE9iZFlITE9UZ1R4QjZiYWdtdG1wVFdyVlFKbXFjdFcxdlR6ZkpJTl9hV3J2LWprUE93cU5ESlpmYk1CRGUwVXN2c9IB-wFBVV95cUxON005OGUxTFJWT2xXNXFBdGpOa2d2OEtraVFTVmdhZjFBSXM5VDlOcXRiT1NYcEh2SFR1VmNOUWd3eXV5YU1kTkM3QTY0T2hTM2NmUF9GMEp6b0RFZHREWTdtdHZUNlJhb253ako1emNCVF9KeHVqcVJveC15UWx2RkpESEpqUHEwUWxQUEhQaGpQeG5rTlc1SGhZdnJJVm0zcDdfZnlic18xUVRZMVVMbmZ6b0Q4ME1rWi1abGZueU5rMndEVmdmalRWX1FwMkdSeFo4SnlBNkRIOFh4aHVyb0hIMjJWRmJGdUlUcnI4TkRGWlkyOVM2QkNpUQ?oc=5" target="_blank" rel="noopener noreferrer">Senacon, Aneel e Procons cobram concessionárias do RJ e RS pelas interrupções no fornecimento de energia</a>
+              <p class="news-desc">Órgãos de defesa do consumidor e a ANEEL notificaram distribuidoras de energia do Rio de Janeiro e do Rio Grande do Sul cobrando providências pelas falhas no fornecimento.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Poder360</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPY1NRWFBVSVh4RGVrNlZSYldYUTZaZTFUSFRmWktmbEMxLU14OVk4dmozdGozZjd4YUtnc25IQlI0Z1F3ZTVlOXNCRWg5QVZwbE5pbmRSbVZ0UWlNZXRHdnlTRnFma3dmOFVZYjZPbEloTEtDOVFLQnN4Y3cwdmY1YU5qQ19mdTZOenI3dTRSQ3lqUHlsZGFOSDRsaW9DTjZoa1BsOW9MTQ?oc=5" target="_blank" rel="noopener noreferrer">ONS prepara sistema para conter excesso de geração de energia</a>
+              <p class="news-desc">O Operador Nacional do Sistema Elétrico prepara ferramenta operacional voltada ao controle do excesso de oferta de geração no sistema interligado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="vertical-seguros" class="theme-card theme-seguros">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#D2694A"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 22 L72 30 V50 C72 64 62 74 50 80 C38 74 28 64 28 50 V30 Z"/>
+        <path d="M40 50 L47 57 L61 43"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Seguros de Grandes Riscos</h2>
+          </div>
+          <span class="item-count-badge">2 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Regulação SUSEP, CNseg & Mercado Corporativo</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOZHlPdnFHUl8tUXcxSWhoSVZtWmV3VkFreUU2THJWM09Gck1naHdwOEJfZXB2RjdKZUs2X0h6RWRaclJmNVc5a19mSTNySHU2cXRjSGgzNVNsQWNhcTZZMlprRUhaNTZ1a2hoTGZXLVdCMi1pUkh3SEVIdzNHcFJwYkJwT1cxVU1IUTVZaXVyTHdXZEVfZmNaaTFfVjJjVHZZdzRNWXlLRGpCTFYtNnVWNzJnb0NqV2RfM2ZuN2tJNlRjS3JGQVg5d1VVcUprWldGd2Rzd194eGrSAecBQVVfeXFMTzlhMnVNSHN6Z0NpclNJZ1hZcE5nZ0tiOWJKS3ZISGkzYnpPWHBQVHZZempDUHlrRjdfMWlEdlJEVVJiM3JTUEtyaEFjV3Nqc1RPQjRKSkZJS1FLN1hPNVM3dmUteVdtNzByRlRaUWVyd2wyaElRWWFIcXc3RXBFUGM2Vk85UG9Fd25pYmFlcTktZTduUkFhMmJUcWQ2UlpQaGROZUI3dDlJQW9IR09mU1ZSSTB5Yk9DWk5jLWJRbEx5OHVJYl9HTnoybDZSLVBjektFRG1mTG5yNTlRMEhibml1eFoxRFZj?oc=5" target="_blank" rel="noopener noreferrer">De saída da Susep, Octaviani defende expansão do seguro e fortalecimento da fiscalização</a>
+              <p class="news-desc">Ao deixar o comando da SUSEP, Alessandro Octaviani destacou a agenda de expansão do mercado segurador e o reforço da supervisão e fiscalização regulatória da autarquia.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Sonho Seguro</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPTHhpQUx3VmlSVFdMZFdJaF9lTmw1X09xSV80OFFDaXBXQkNCVi05V1gwU2I1Vnd5NmRYSVZVcDl4U2daTGlqOGY5aDFHYVhhZU1mODB1dzRKLWxGTGMzbzAxdzU2RnVqUmlDalI5eURhY05zVGcxY0JKeC1SbjhsLXo5X1JyM05UNExQZEIxN2hXQnR6QU9wRDVhMDkzQWRRSnp4RWkwelYtX0IyZkI5QUR3?oc=5" target="_blank" rel="noopener noreferrer">Octaviani deixa a Susep com pacote regulatório e Universal Life pendente</a>
+              <p class="news-desc">Balanço do encerramento da gestão de Alessandro Octaviani na SUSEP aponta a entrega de pacote regulatório e a pendência na regulamentação do produto Universal Life.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="vertical-carbono" class="theme-card theme-carbono">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#2F8291"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28 72 C28 44 48 28 74 26 C74 52 58 70 28 72 Z"/><path d="M28 72 L58 42"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Mercado de Carbono & Transição Climática</h2>
+          </div>
+          <span class="item-count-badge">1 matéria</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">SBCE, Eco Invest & Financiamento Climático</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">JOTA</span>
+              </div>
+              <a class="news-link" href="https://www.jota.info/opiniao-e-analise/artigos/o-mercado-de-carbono-entre-a-politica-climatica-e-a-reforma-tributaria" target="_blank" rel="noopener noreferrer">O mercado de carbono entre a política climática e a reforma tributária</a>
+              <p class="news-desc">Análise discute a interação entre a política climática e a reforma tributária, examinando os caminhos jurídicos e fiscais para a desoneração dos créditos de carbono.</p>
+            </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div id="vertical-politica" class="theme-card theme-politica">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#6B2D46"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 70 H74"/><path d="M30 44 H70"/><path d="M28 44 L50 26 L72 44"/>
+        <path d="M36 44 V70"/><path d="M50 44 V70"/><path d="M64 44 V70"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Política & Articulação Institucional</h2>
+          </div>
+          <span class="item-count-badge">8 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Pauta Legislativa & Articulação Federal</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMlkxM09ycGxZNzZIQmFLVTROaTY1azJzX3UyaWRkQVE4Q2xwRi1faVNRZjVfanlvNDVsRzRLLTV5TlNHN0sxTkxlRDBuUDRlWTlhVEtzX2JZa0pYWm91YnEzWXdKOW5sbE1uaXNfbDBGWFFha0FaQ3BBZTZYaWRIZHRYVE53UkZiVmdwOVdBOF9pOEt4aFNSejJ6QWt4MVhzN2x4WVBsYk1sR21ZMG5NbE9PSldiNV92QjlqUEhNZVV3ZU9PUVlQd3RuN2psWF9penQ2MnU2Vy0tVFVKbEHSAewBQVVfeXFMTzRwRXFWRDFBREhZUGRhREhLOW1xeERHcWo4WFc0TkZpaUFyY25nZXpNeVlCa1UtcjRTWWM1VHpJTkJyMEtjLU03U1pKaTBkMUQ1eWhLZkFFdVh5UE1xWjVUVjFJdjFOelZ1ZzE2bU05OURERFhncl91NkxoSHd5VnpDak5wempzSGpWZENqblozSlljUEhBU3FsNjR2SG5LaHRsbmptN0FZemhabFIteEtHbnZqUUV6VWl6elp5U1AzV1lRVHFUVTkzaElxVExWNjFPZFBDODFxTFN0S3FiYVpmV0hlMi1LWlVZQ0w?oc=5" target="_blank" rel="noopener noreferrer">Após indicar ministros do Centrão, Lula diz que, se não votar com governo, aliança está 'rompida'</a>
+              <p class="news-desc">Após contemplar partidos do Centrão na reforma ministerial, o presidente Luiz Inácio Lula da Silva condicionou a manutenção da aliança política à fidelidade das bancadas nas votações do governo no Congresso.</p>
+            </div>
+            </div>
+            
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Congresso, Comissões & Lideranças</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Folha de S.Paulo</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxOeUJ6NmMzZG1sS3Z3cTg1dlRtV0M4OW1hYUR6enlpU3hSM2FIOFhoa2ZUTmZYQVdHd01fQzVuSnFOMmx6VkhhQmJyUmtUdzRGUTNiaDY4ekRXbnJldWNmQkIzaGl4S2pxNE1hTDU5dFQxYkdmTWRTN0lMcDhGMG9RX1Jmc2ZhTVA0MmJoRHFwVHRpdGNVWVRSczVIYkZ4RUVNU1R5c1dfQVlaVnRBS0o4bWxYM0lNODNrQ19vTWlUNm1xZ0t1QnJ2cHBZblpzUzk2aldsV1NXbTZ6WEowNWc?oc=5" target="_blank" rel="noopener noreferrer">Lula 4 distribui centrão de forma desigual no Orçamento, e siglas falam em rebelião no Congresso</a>
+              <p class="news-desc">A distribuição assimétrica de pastas com peso orçamentário entre partidos do Centrão no novo mandato gerou insatisfação e ameaças de rebelião parlamentar no Congresso.</p>
+            </div>
+            </div>
+            
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Esplanada, Ministérios & Estatais</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">JOTA</span>
+              </div>
+              <a class="news-link" href="https://www.jota.info/executivo/quem-e-gleisi-hoffmann-escolhida-por-lula-para-ministerio-do-desenvolvimento-social" target="_blank" rel="noopener noreferrer">Quem é Gleisi Hoffmann, escolhida por Lula para Ministério do Desenvolvimento Social</a>
+              <p class="news-desc">A deputada Gleisi Hoffmann retorna à Esplanada no novo mandato para comandar o Ministério do Desenvolvimento Social, pasta responsável pelo Bolsa Família.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">JOTA</span>
+              </div>
+              <a class="news-link" href="https://www.jota.info/executivo/quem-e-paulo-pimenta-novo-ministro-da-previdencia-do-lula-4" target="_blank" rel="noopener noreferrer">Quem é Paulo Pimenta, novo ministro da Previdência do Lula 4</a>
+              <p class="news-desc">O deputado e ex-ministro da Secom Paulo Pimenta assumirá o Ministério da Previdência Social no quarto mandato de Lula.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">JOTA Info</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNWjZ6OVNaNFRoZWNTN1NtcUlPdU55ZFllNXVRWXhtNUtjOFpLeFRqSHJwck1CM3R6QnNzbGxFWDhrV2VlQ280UHVrcXBFckJDYmdlMUNkR214SDN1d1pWQllzOGV2d2xEZ2dhWF9BdVhIaWo0ZnZuc0Z5QXg0YnUtUDZCQmY0Y0xkOV9uTDFYbjBmVU9EU1NjOEFRU2FMRVRyeHV0eWtnc0xvUlJDY3Y5Z3FtckFLZGpseDlQUDdJRQ?oc=5" target="_blank" rel="noopener noreferrer">Quem é Moses Rodrigues, deputado federal que irá assumir o Ministério do Turismo de Lula</a>
+              <p class="news-desc">O deputado federal Moses Rodrigues foi escolhido para assumir o comando do Ministério do Turismo na nova composição da Esplanada.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Estadão</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOZUtCcGpsRG56ZUlkNjZHM0VwbkdqMmVROGh6ZE9NWjE5ZVdpdy0wTnJLZXN6QU5NVHMtZzNPQXAxeGpfSHVMel9MVkdtSVk3Y0FORjdqemR2OFpSUmxIOTBPN2dWdGMtcDdmVDN4a1pvM25GbzVna0s3RTJGU1FXbE9GOGNYM1lxVVNDTVlmRUZUOUZGM2t4c1JMUnAybzdmcEs4ZmlYVjJuQVBFQVdoVGdKRTJWQdIBuwFBVV95cUxORVNCbjBFZ2FrZFVOQkJ6aUllQTRBc0hKNGN5TXpQQ3RuVlRYajEyMF9YV1ZzazRnZ0lyRnVMR0RaRjEtVVp6cXY2OHBpZk8xSUV2NXVhRmtDVzZtV3E3UmJWRU5wcTJuUktyTGhGSTFadldPWmtPSHE3XzBERUpLX3JjSlQ5RlROQlh3S1FSMVBSNkkxaktTX0tMYm5BUm81NV9lRXRPeDd3bEQ4N0hNVHEwMHVIYmdfcnFF?oc=5" target="_blank" rel="noopener noreferrer">Guilherme Campos deve ser o número 2 do Ministério da Agricultura</a>
+              <p class="news-desc">Guilherme Campos é cotado para assumir a secretaria-executiva do Ministério da Agricultura na nova gestão da pasta.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Poder360</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOENhLVFONXByVnh4b0dESzdXa2VMYkRUcWdEWGtqSEhpQWZFRTJ3c2Z4ZFBQTkczdktpQWdCWG5WYTlKQVZXTmFyZTFKRmdIaGZHX0FEc2xkZ2FiSmxmN3VDNE01aHpZYmpqYWFyX1VfaHRPdXlKMUlXMFhDVEhBMklWYmN4Nm93ZDdMd1dMaW5jU1NESUJYRTRtVEtLYkNWMHdZdFBZWDlYenM?oc=5" target="_blank" rel="noopener noreferrer">Alckmin formaliza escolha de Álvaro Duboc como nº 2 da Segurança</a>
+              <p class="news-desc">Geraldo Alckmin formalizou a indicação de Álvaro Duboc para ocupar o segundo posto na hierarquia da área de Segurança.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">O GLOBO</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxPOFFVcnRfY2kwOFJtd00xc1ZiXzNsTGRMYlZFQmhTNzMwZUpnUms2dmV1ZjRRQWNHY09qT3hLV2tyY01lV1ZKdGRPSDl1VXNnbEhYOVdZTmtMRVBSRXB5dzlMZW5zZEVWN2RIUzFhOHBWRkg0V2lLVndCaUk0b2EySkFzQUdONVNCeE93WFZidVVjeGZCU3dzZ3RDX0dqMjhJelZOWXhkeTIzQ1VLZXFtUVA5T1lHNnFTck82eC1sU3BzSVQ0VVFkQUdSQURqVGExQ2c2SE44c3diTUt2TE5qRUJoTkFCZ9IB9AFBVV95cUxQc2tqWnJ6c2U2NFVCeGRKaFo4cWdpbnlGWDRlQzJMUUJCMUtzSzAyaGM2RjJMcUpOR2xrQ004RmdxRTBpUVJaZUFwcTRKTERkS0xxQ2dIZWRzOXFhaXZQcTk4YmJyeWpMa0kzVHdOcVJLYm9BS3JQUXpDNDBSQ29NY2xldHRVQ2RRa2xmWmFZZmxXdEdVRzhUMzVrNGtWbmpIWHBrc1VYcWxsNDlhbFFmRDVscllmSmlyUXNHOTlUNWtubk1tUUg3aWltY0Nfb1VkTXU0Z2lLUk5XUUdVaVYzS25ETHNpZUl6Zl9DcDVTQ0lHd2pP?oc=5" target="_blank" rel="noopener noreferrer">Lula deixa aliados sem espaço na Esplanada e diz que quer aproveitar nomes em outras funções</a>
+              <p class="news-desc">Ao fechar a composição ministerial sem contemplar parte dos aliados, o presidente Lula sinalizou a intenção de alocar esses quadros em outros cargos da administração federal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="vertical-economia" class="theme-card theme-economia">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#2E6B4F"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 25 V75"/><path d="M62 36 C62 30 56 28 50 28 C42 28 38 32 38 37 C38 43 44 45 50 47 C57 49 63 52 63 58 C63 65 57 69 50 69 C43 69 38 66 37 61"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Economia & Política Fiscal/Tributária</h2>
+          </div>
+          <span class="item-count-badge">6 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Reforma Tributária & Regulação Fiscal</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">UOL</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMihgFBVV95cUxORTE2NFFreEpHWU5xa2RJcW9FLV83OFUyandIRklrdXJXbVlZTEE5NVNESHN4UHJaSW42UTAyMVBUOUs4OVYwX0NMS2hqTlhyTnNOb215T1hueWp6allDUmY0QkJuTE1nOTIzTmhjVlBVSExiZWNLLThIX3d6ZWtQRTloa3h5dw?oc=5" target="_blank" rel="noopener noreferrer">Mudanças na reforma tributária elevam alíquota a 28%, maior do mundo, diz Fazenda</a>
+              <p class="news-desc">Estimativa do Ministério da Fazenda aponta que as alterações introduzidas na reforma tributária elevam a alíquota padrão do novo imposto sobre consumo para 28%, patamar considerado o mais alto do mundo.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQbXVrejBYeFZSZTdlZlNKcDZJbmMzT2hnOWY3bng0RTh2c3JibTdVVThqWnRQVExoNVdwTkdMRWdqbklkNGxmM3lBLTZUbEFhZ1hhbTh2QlFxdzVEU3RxVDE4dGN4aVdOd1hMT0xMN2ZWOE04U0l2NWlBc2NibDAwc1FpcTBBSDNtWUpnSVB2VjdSOTV0M003ZFhOOVBENDlBNE41N0dIR0NkOEZfOGRYb0FoMDU5b0lrckJRY01n0gHMAUFVX3lxTFB1X2VmV3dHZEtpenB3eDhZNm9hS3lWejBzMmpWeHF5ZlRDZHUtUFUxR2Y1S2JzamU4eFhYUEo1aFlMOHloNHhwcEM3MG0zV3NWN1BZSVN4c3Z1dXVQQ0pJMjhnZURXVHBlaDRaVFJuMzhoamVoZ3Bnd3ExUXRDYUNJZzlIMGE0YTlKVkRGLUt3SzRTMjg0NnlZSVhoZ2tlRXlUc25lZlFxcndEblphOU5qRE5PWEZIX0pzMXZiVTc1cExTdl9zRWY5RWNpWQ?oc=5" target="_blank" rel="noopener noreferrer">Receita divulga cartilhas de orientação sobre reforma tributária</a>
+              <p class="news-desc">A Receita Federal publicou cartilhas técnicas de orientação aos contribuintes sobre a aplicação das novas regras da reforma tributária.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">O GLOBO</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxQT0dkUjZRazItbF94X2ZmWlF0a1JySFVqbF9BTXJyX3J2QVRUazhkQm11VGZadHp3WXJwLWFLaDlQVXZ2bUFmSXFDMENNaGRFSGZKOXpWUFF2Uk9VOHUzakYtbFVZa3VHeFZJTVFCcURiREdBRXF0cnFhQWJSQy02aTBvOE53T0Z5VnY5amFQZjF4X2pnQktISFlYblJCcS1reWVnZVNCcjBlLXpydFRaajZjSWk4d0ExUE1xZ1FzRlBPU1FNNVFrOXROZ9IB2gFBVV95cUxOMzRmWXZVbl93b1JLUm9PVURzRTdoUzUyenlJa1NFQm42YVVoZjNnSV8xY2trbWd6M2JQaEVFUjNiZXR2X2xqcjNuQWs4MVBuREV5eDJyWXM2dHBSM1FETEROUl93eWFhRUFtSkR1eUtPSlVOX1YxcHFjMHl0S0VmMDZUcktXSTc4TzdVOWczRFpqZEhnZHprWXJRRWNrQ2FlWkVLUmhkelRidE5oSjVpS2xBYmh5ZFBkZGY3elZ3YlZOV0R4YzVoOFZ3Q3FsOFlWd0k0S1pnOTRTZw?oc=5" target="_blank" rel="noopener noreferrer">Reforma Tributária: secretário da Receita esclarece as principais dúvidas</a>
+              <p class="news-desc">O secretário da Receita Federal apresentou esclarecimentos sobre os principais pontos operacionais e dúvidas da transição para o novo modelo da reforma tributária.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Política Monetária, Juros & Câmbio (BC / Copom)</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxNUnVjRWZKbFFxU2M2U0JqdlRQTm1tR0tWLUdFUVc5VGFybTFtWGZ2REdMbUp3dHRhSHVwZEhfVGRqckN2MXdVZzBUUm5TT3lqaGRGcUpwSHBvSmU0cWRBNUtKWk1CWWFiY28yekdMbjh3dV84LW9HdHp6YTdjWmhWTXVsRUpfOXc2NG5lRl9BMTJVTkRqQ2NVT29hYUxrUnVQT3pwTFJVS0h0WS1UX2JtcFFKN2dqQkhYbDE5VmtEX2d4U0Q4VmRtSGgwb2xfWGhJTERYYWNjZ0NjU0N50gHrAUFVX3lxTFBmUVpkakh6LVdCU091dkhKWDlVdnEyVjdpN0Jqd1d2UGV1aFJKaEsxOHYwOW1MVUE1UXRzMTdwdFRzQWh3OEltMmRXd2hibVZwT09YRW53ZGNXTmpjSmZCYVVqZzRaOWhfcDBzSElqdlg0czFicldOV1JZWm9KeGVpb3BDeDNKeVdWbGdrNEgyUHJINFE3V2ZxLVlHMTVaRnRBQXVhbmJ0WERjMUxIX2U5OXlGU2k0MWtOaTVRdDlSQlYzNmZGYTJ3SDBiS3dOQWdUSnFmSnJwSzVFaF9peXhNUk5yNW1RaFZqV1E?oc=5" target="_blank" rel="noopener noreferrer">Ata do Fed sinaliza necessidade de novas altas de juros diante de inflação persistente</a>
+              <p class="news-desc">A ata do banco central dos Estados Unidos (Federal Reserve) indicou a necessidade de novos aumentos nas taxas de juros norte-americanas para conter a inflação persistente, pressionando as condições financeiras globais.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQQnBDbER6RXJJUy1MMHdTNFJBcUF1ck9NYXZlYTZpLVk2TG02SkNHbmZRZlkzUEZCa0ZKQnF1Q2dwMUFBYVFXbHdqczQ2OVdDM2gzYUVURnU0UzBCdnpHbVQ5ZVNJMVY5Ti1tWTdPYUEyblNHdWZIVjlHSVhhcGs3R2ZWZENzX2xXOVBqMVhhYXlHSzNzakYtOGJCbW81WFQ1aVZOTXN2d3RJUGVsOU1zTl9heERma1NDS3JobzN6Nm8wZm5mWjlDSkkxTXBPZk0tWEd2M0RWLTdQRERPYWR30gHuAUFVX3lxTFBJTUVXSzk5NXdjZ0lraWd1bDdTQ0tXMDFiSFJHLUpUa2xNQk8xc2NYeUt1NFhmbVA3Umo3OUhLbkdJQ1lHVFluNHprUm94NG1BaVJycUV1OExjYTNMb2ZFTHhpSFQxVFI0R251NGh0a1V1UzA2bkFrN21xSUZ4aW5qMWxPUlIwblJPS1ZxT3VPbzY1ajJXVVZjbmZsWkNzMHprSFQ5ZnI3WndDTGpNVUhvV0M1NC1pU1hzdDJKaXlhRDk1aUhsNDJxR2x6SWk1N1U3M1VOYU9QUGh2enlpWTFpZzNJSW9ieWFEQ2dPM1E?oc=5" target="_blank" rel="noopener noreferrer">CMN reduz juros do Fundo Social para parte das famílias da Faixa 3 do Minha Casa, Minha Vida</a>
+              <p class="news-desc">O Conselho Monetário Nacional aprovou a redução das taxas de juros em financiamentos com recursos do Fundo Social destinados a parte das famílias da Faixa 3 do programa Minha Casa, Minha Vida.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Orçamento, Arcabouço Fiscal & Macro</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Estadão</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPelBHY0h2TW1qVS01NldGQnc3MFhmWS16cnpQeVZtbHpUazRONG5kdDFZclZfU0p2cGhRNDBETlFJNGZoRi1YbHpPVkVXVXZlc3V5MnNSdGhSa1ZoeWY1QXlwMHctSzVxR21KTGlIWlhsajZhd2FmN1pYY1lFS3NxcE9NM0MzMFNjTmdwUW9oellDNWIzMHlDc2tJUk5QSGktdzRubDFNQdIBrAFBVV95cUxQTTJGOGNHRDFycVhrVEhBaU9CYnh5Ymt1ZlljdjFTZlVpS0Vnb2pCQ2dIeV94UFVsY3EtVjNHNFFhX0tSODNIcWlRcHFHajZNMG9QYTZ0c3l3UzJnck1vMzh3UVFSdHpXVHZOM1J4Z0YwTy0tZ1Z4Ujg3WFJDNzhtbnRSZlhlNUxFa0RidzYzS0FfbWt6UVdBaDNjc2hFOURxcDRwaTNJdkkyNENr?oc=5" target="_blank" rel="noopener noreferrer">Governo de São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027</a>
+              <p class="news-desc">O governo do estado de São Paulo sancionou a lei orçamentária anual de 2027 com previsão total de R$ 411,2 bilhões.</p>
+            </div>
+            </div>
+            
+          </div>
+        </div>
+      </div></div></div>
+
+      <div id="vertical-tech" class="theme-card theme-tech">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="medallion-wrap"><svg viewBox="0 0 100 100" width="44" height="44">
+      <circle cx="50" cy="50" r="47" fill="#FFFBF3" stroke="#CDB892" stroke-width="2"/>
+      <circle cx="50" cy="50" r="41" fill="#3B4D6B"/>
+      <circle cx="50" cy="50" r="35.5" fill="none" stroke="#FFF8EC" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+      <g fill="none" stroke="#FFF8EC" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="45" cy="45" r="16"/><path d="M57 57 L73 73"/><path d="M37 48 L43 42 L48 46 L54 39"/>
+      </g>
+    </svg></div>
+            <h2 class="card-title">Tecnologia, IA & Gestão Aplicada</h2>
+          </div>
+          <span class="item-count-badge">13 matérias</span>
+        </div>
+        <div class="card-body">
+          
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Infraestrutura Digital, Energia & GovTech / FinTech</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Poder360</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOeFVJMURNNEVqMWVVS1lhNXh0ZEt1NGlWRjRsZklUMHh3bWR1SU1ZeEJYd1NGdlZQX3RsTUFqTFI4R3lOS2dyVGUxanlESEtBLTRlbTBCTWRJOXBCY0dLZ0JDV3JSVnZ1SE5oZzBnWEMwTEVfd0tOM2hLaGg0U0YwbC1ZelRWZG45SlJYUFptNXBET3hFQ1ZYZ09zUU9pdWQ1cTJzUjVfbEo3SWcwTWo1TXI0dw?oc=5" target="_blank" rel="noopener noreferrer">Incentivos de R$ 5 bi a data centers vencem em 2027 e devem ficar sem uso</a>
+              <p class="news-desc">Benefícios fiscais da ordem de R$ 5 bilhões voltados à instalação de data centers expiram em 2027 com perspectiva de não serem utilizados pelo setor.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPejU0c1lRSHJYaEZ2UnA4RlJTT0o2OGttc3pvby16UUNNV2NoVTlZNEdKNGVaVDA3cmUyMlRnX0dkamVURTJoVDBCSVkxcG9WRzktSFFLcDZ4dG1IbnJoblZOb0JybTNSblFaNFRqNERrc3F1Yy1iU3J1aTlsVmVzcWVuZ21iQUdGWnBvcUJERjhnczFEcXV3WndmOElQdzVYSU9lOWVTNUVNNmhDMm5FVmtvbmwzVEhJYmtCUkhpSklLUTRiUHZoSEpn0gHYAUFVX3lxTE5rUDhaanFFa2Z2OWRVVFB0WjJGQjlIQVY4WnZrUjZnTGtpeUpHUXFhR0xLRVZMbUkzSXB2UVJnRDc2aEN2S2MzekRUeFpDVGpnUW4yMzlHUmhxZTJUaUdfMjM2QjljMkhjTWo3NklST1c5VUc1ZVNXX2IwbGprazNDQkZLVF9mYTR0UXowaHI0bjFKN2pEVU5TRUlSN2ZPd2pJZUx6YnBpUFFQSDF3Rzd5OFhIX2V4clFBRENFbFM0RGptNWxsMzN6MUtMMnI1ZVZRMXpqVXlWeA?oc=5" target="_blank" rel="noopener noreferrer">BC divulga nova norma sobre open finance, que facilita adesão por empresas</a>
+              <p class="news-desc">O Banco Central editou nova regulamentação para o ecossistema de open finance com medidas que simplificam a adesão de pessoas jurídicas.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQSE1CYV9lQW1tVk5vaUdpdmp0RkkzeGdmRlVzdXl0X2pQek9yVmNXUU9qdGI3VTZvZ3ZoYkU0VlQwcmc5OHUzTXlGemJPZDBER0luck5YMEdCZTc2UlpIWkd5R3JRSEpxX0NXZjBPV185TXEzZkRDVEtzVzRnNjk1Mk9TWWtEdThWM0l3cWFoLVhsVkVIS1BWX0l2MjNlNUlMcENNUnQ3UVotdlE2dFEya19rVmXSAcMBQVVfeXFMTTNPN21fV3hYMDYzR0NRRnFxdGJrSXVvSFBBbFltRUlIT0ptVEl0Zm1KenR0T1NIZDZveGZTcm9GLW90X3k5eFNVR1ZjSTF0eEV6NXlWVzI5TnBzRkZDOXRydkJncWFmYk1RcEZEb3hwbk5jZklUSm5tQmJ1QzlLbzVJbGl6SVRZUXBSVGh4SWd4TVhrLWJFV3BfVEFNYjV3REpHYjZBak5La3lNR2R2WFlRcFNsVEV1b3Q4Q1BFbzQ2NUpn?oc=5" target="_blank" rel="noopener noreferrer">FT: Donos de data center pagam por apoio da população local</a>
+              <p class="news-desc">Operadores e desenvolvedores de data centers estão oferecendo compensações financeiras a moradores locais para obter apoio comunitário à aprovação de novos projetos.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">TradingView</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE9UTTBmS2xnUktJU2I1SnFxMmhGRDI2NmQ4Vl8wbjFsQXJUYXpWRDA0M3ZrNlo0ZE5raHpkZ0RFc2FtSDRaVWg5TUVMTlpYYktkc0VNQnNvWExROWlHdTJOSzhPOTYzY201NE5GNU5LS2hWT1djWFRF?oc=5" target="_blank" rel="noopener noreferrer">Xcel Energy assina contrato de fornecimento de energia para data center de IA com empresa de hiperescala e vai investir US$ 8 bilhões</a>
+              <p class="news-desc">A concessionária Xcel Energy firmou contrato de suprimento elétrico para um data center de inteligência artificial de hiperescala, associado a um plano de investimentos de US$ 8 bilhões.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Times Brasil | CNBC</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxQU2l5bEhyeWN1NW5hTXA1ZWp2VWZ1QWtsUE84d1ppWUJJY0E4S1lndTRBQzduS05NN1dtS1VBMzBfajM4OGFkN21OeExMWDBZbDRKaXN5Yy12WFNpUVJaUDBLQWt2TkNzeEg4MlllN3JwMk5zSU9xTU9WN084bUN0SjN1ZHFoTU9DTnpBeHlnY3NLOFJTdUpGSTJscnZLR0R5WDNhWmkyQ0hlM2VUQTNnNUVadi1MZ3ZKUjZYLTF0RnQ0Y2dhcUo0YzNGNA?oc=5" target="_blank" rel="noopener noreferrer">Brasil precisa definir futuro da energia nuclear e data centers</a>
+              <p class="news-desc">Debate setorial aponta a necessidade de definição regulatória e energética no Brasil sobre o papel da geração nuclear no atendimento à demanda de data centers.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Primeira Página</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQU18yREluTWM1QTQ3c0FzUEJoUUIzelhuN3BLME9WZWZBa2pOajY5TVJMZFFJT3F4eFJJakVhaWl4S3oxN0dlemZXWmtRYm1fZ01pRTFkaVpYcV9RZ0ZPNzBVdkFuOFMxdkwxeXRJYnIyWlFIczRmWUo4TTA0cHNzMGg5ZVI2MThNS2tBYURrRVlLTlVPajA2WnlWRjd2RkpIWUhWVE9XeG1BeFU?oc=5" target="_blank" rel="noopener noreferrer">Governo de Mato Grosso prevê automatizar tarefas com IA</a>
+              <p class="news-desc">A administração estadual de Mato Grosso planeja adotar ferramentas de inteligência artificial para automatizar rotinas administrativas no serviço público.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Segurança Cibernética & Infraestrutura Crítica</div>
+              
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">Valor Econômico</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPaU9yZTJXbENJbVZTa2R6Ymhsa0o5SGtkck9KcV9qcjhMQlFmWFZLR00zbmphR2lVSHlaLWtzTENyRUJEeDU3TklwVGFTV1MzZUt6eUpEaS1uRWpadnpBS2JrN3htbWpBeFlvclhrek10ZWwwVFJWQ2hwQ0xHRkQ0a1Y1WlJHc3VhZGZwSHFFb2Z6VlR2OU9ZemZjOTk3cXdVM1NMOFF2V0JQRGpIb29vQnRkcmNUSlotUEtLU0p3TUp5bURWMnlLbjktN0IyVmx4TW800gHiAUFVX3lxTE81aURUZTh3Y2p3TVVhcDZQYVViUDZmZ0ZIRE16ejE2ZmFESnFDZnphSTU3elFmMTZpQ3kwTnpTTm84VmlJY3UtTWROSDRyUE02eTFHRURyT19VR1c0ZGM2S0h1Tmd5QldNanYzelRUQzB2ckd0T0JaYjd2V3Bnbkl4TWJzOFJzT1Z0cnd1TUJ3cHlGTzZ1WWNuSWxVV1dYaVIxYWt1V1Q0ZV84Wjc0bm4wNGJDU3V5N0dpNXhFM1FfRnFKOXdSeldJU1A1NEhONVpodldOcVlfdDI2ODA3RUpzZWc?oc=5" target="_blank" rel="noopener noreferrer">MGI atualiza regras de privacidade e segurança da informação para órgãos federais</a>
+              <p class="news-desc">O Ministério da Gestão e da Inovação em Serviços Públicos atualizou as normas de privacidade e segurança da informação aplicáveis aos órgãos da administração federal.</p>
+            </div>
+            </div>
+            
+            <div class="news-item is-destaque">
+              <div class="news-meta">
+                <span class="source-tag">c-level.folha.uol.com.br</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPa3VfMWtSWXV0Nk9YclhaUUhOdWxWSk01UWo4MXJPZ1MyWjk4dkpnbVNreldmNHE1aC1lbEluUnVHZFZRSER4MlhzUWZpN1pQTkZJZ3F4OG5ENklpR1hya25hdTBrUG5pdXpnc1F2TUo3UjNGMW5ZOFRkcjRoNl9TWHNLWG5NbjE2cWtscUNJTDNHaGtNS1dTWWRCRmdCaFFwMzVSd1RqZnB4QjdTOFJOaUlESy1vemFoeldrSk1tSVh1bVAwaXE1TGFPMVk?oc=5" target="_blank" rel="noopener noreferrer">Bancos reforçam defesas cibernéticas em meio a onda de ataques de fim de ano</a>
+              <p class="news-desc">Instituições financeiras ampliaram suas barreiras de segurança cibernética diante da intensificação de tentativas de ataques no período de fim de ano.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">Estratégia & Tendências Globais (McKinsey / a16z / Mercado)</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Estadão</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOWVFTcWdFWE9Wa1cwTmVjNi1QZUFVWmJfbFlWWXhScWVSaFVrZzB4a3FVaWRaeWhYd05ZNXFWR0k2Vm84MUlrXzlRWDZyT1liczMzOGVnVGJqMk9FWUVkRG90Q2tHUF9oWGVQcXFhRDllNlQ2RWV1cFhkQkxXYmY2b3BteWw0eDZzdGZtSUdZWDZtdEttUTVpaHctY19XVVR3RkZ5a2drOVlvZXRGSEpCV0lR0gG3AUFVX3lxTE04S0UteFpDZno0QzNjN3lpUllLUTBJV2ZvVUVJNGIwa3RwOFBUWkFyNUp3dGlFVVBSYlpWaTlMMTNvRnZVVHM3VW5zRkw1S0xsa2JHelVjdVF4ZkZlTXhEWE5yMEZLWWpiOEllVFNldENMU2toOHNOWDUwb0N5WDJtLUluZmZFc1FIWElMSjl3QUpOVW1ENGdTcEJEMjdvcnNFSjRTQXRWcVlfSXZ2Vk1HeWpaVUxjSQ?oc=5" target="_blank" rel="noopener noreferrer">Altman, Musk e Zuckerberg prestarão depoimento sobre IA no Congresso dos EUA</a>
+              <p class="news-desc">Os executivos Sam Altman, Elon Musk e Mark Zuckerberg foram convocados para prestar depoimento sobre inteligência artificial perante o Congresso norte-americano.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">JOTA</span>
+              </div>
+              <a class="news-link" href="https://www.jota.info/opiniao-e-analise/artigos/economia-digital-o-maior-risco-e-ficar-para-tras" target="_blank" rel="noopener noreferrer">Economia digital: o maior risco é ficar para trás</a>
+              <p class="news-desc">Análise destaca que, ao concentrar o debate apenas nos riscos da inteligência artificial, o Brasil corre o risco de perder inserção nas cadeias globais de inovação.</p>
+            </div>
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">McKinsey & Company (Newsletter Gmail)</span>
+              </div>
+              <a class="news-link" href="https://www.mckinsey.com/featured-insights/year-in-review/year-in-conversations" target="_blank" rel="noopener noreferrer">O que será necessário para liderar nos próximos 100 anos?</a>
+              <p class="news-desc">Retrospectiva anual reúne conversas com executivos de empresas globais como United Airlines, Coca-Cola, FairPrice Group e Genentech sobre lições de liderança corporativa de longo prazo.</p>
+            </div>
+          </div>
+          <div class="subsection">
+            <div class="subsection-head-pair">
+              <div class="subsection-title">IA, Automação & Produtividade Executiva</div>
+              
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">JOTA</span>
+              </div>
+              <a class="news-link" href="https://www.jota.info/opiniao-e-analise/artigos/quem-vai-pagar-a-ia-dos-escritorios-juridicos-em-2027" target="_blank" rel="noopener noreferrer">Quem vai pagar a IA dos escritórios jurídicos em 2027</a>
+              <p class="news-desc">Com apenas 23% das bancas medindo o retorno sobre inteligência artificial, análise aponta que ganhos operacionais internos devem financiar a transição tecnológica dos escritórios jurídicos em 2027.</p>
+            </div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-meta">
+                <span class="source-tag">Estadão</span>
+              </div>
+              <a class="news-link" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNVTIxVUVITUJ3cXV2RlI5SUR1czZVSHY2eXBzb3RBaVp3UlpqUE9IUVJxVGoyeVBlTVc5NlRweklNUzFtR0xHU0NRb0RqRTktQm9HS0pmUzl6NTliZFBpVFFFOGRSSjFIZ1JLTHF5dTE3anMyRGpTMmlxTUVfNHRLdDlLb1F0RXRGbENEZUFuSkptQXNzVU5Pd3FLQi1wU3FRZ2g0UGtSRdIBrAFBVV95cUxQSjhyY0gzNi1KVHpyT0hFY1pKN1c3SUE2eWp6R2FwSjcyWXRaUFJ6R0xHTzhndnZIekNNdTVDbHQ2Y3NWUzVFXzlCS2hFMk1OamlYQUxQV09ObHNVcTUxd1FpejJhZk04UkZmd0R2d3ZvVTZOSWRmSmxfUEtPamh5eWZ5blg0VkphNFJCeFYzY0dBSEE5czZWd2lPMkdJblplbkRKcFdrNTd3dk1i?oc=5" target="_blank" rel="noopener noreferrer">Se a inteligência artificial sabia, a empresa sabia?</a>
+              <p class="news-desc">Artigo discute implicações de governança e responsabilização corporativa sobre informações processadas por sistemas de inteligência artificial nas empresas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <section id="atos-do-dia" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #1F3A5F;">
+      <div class="card-header">
+        <div class="card-header-left">
+          <h2 class="card-title">📜 Atos do dia — Diário Oficial da União (01/01/2027)</h2>
+        </div>
+        <span class="item-count-badge">0 atos</span>
+      </div>
+      <div class="card-body">
+        <div class="empty-note" style="padding:12px 16px;">Nenhum ato da lista no Diário Oficial de hoje.</div>
+      </div>
+    </section>
+    
+    <section id="congresso" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #6B2D46;">
+      <div class="card-header">
+        <div class="card-header-left">
+          <h2 class="card-title">🏛️ Congresso — Câmara e Senado (31/12/2026)</h2>
+        </div>
+        <span class="item-count-badge">0 itens</span>
+      </div>
+      <div class="card-body">
+        <div class="empty-note" style="padding:12px 16px;">Sem movimentação dos temas acompanhados na véspera.</div>
+      </div>
+    </section>
+    
+    <section id="agenda-proximos-dias" class="theme-card" style="margin:0 0 18px 0;border-top:4px solid #2F8291;">
+      <div class="card-header">
+        <div class="card-header-left">
+          <h2 class="card-title">🗓️ Agenda Institucional e Regulatória (01/01/2027 a 08/01/2027)</h2>
+        </div>
+        <span class="item-count-badge">1 evento</span>
+      </div>
+      <div class="card-body">
+        <div class="empty-note" style="padding:10px 14px;margin-bottom:12px;color:#8A5A12;background:#FFF4D6;border-radius:8px;border:1px solid #E6D3A0;">⚠️ Aviso de fonte: STF indisponível</div>
+            <div class="subsection" style="margin-bottom:12px;">
+              <div class="subsection-title">📅 08/01/2027 — Sexta-feira (1)</div>
+              
+              <div class="news-item" style="margin-bottom:10px;" data-agenda-id="GOVBR-ANTAQ-cf122a8e5890">
+                <div class="news-meta">
+                  <span class="source-tag">ANTAQ</span>
+                  <span style="font-size:11.5px;color:#5B5548;font-weight:600;">ANTAQ · Audiência / Sessão Pública</span> <span style="background:#D2694A;color:#FFF8EC;padding:1px 6px;border-radius:8px;font-size:10.5px;font-weight:700;letter-spacing:0.04em;">NOVO</span>
+                </div>
+                <a class="news-link" href="https://www.gov.br/antaq/pt-br/central-de-conteudos/noticias/2026/prazo-para-contribuicoes-sobre-inventarios-de-emissoes-de-gases-de-efeito-estufa-e-prorrogado-ate-8-de-janeiro" target="_blank" rel="noopener noreferrer">Prazo para contribuições sobre inventários de emissões de gases de efeito estufa é prorrogado até 8 de janeiro — Tomada de Subsídios SRG nº 07/2026 reúne sugestões para aprimorar a coleta de dados sobre gases de efeito estufa no setor…</a>
+                
+                
+              </div>
+            </div>
+      </div>
+    </section>
+
+    
+    <div class="participativo-strip">
+      <div class="participativo-summary" style="cursor:default;">
+        <span class="participativo-title">🏛️ <strong>Radar Integrado DECON/MPor:</strong> <span style="color:#8A5A12;background:#FFF4D6;padding:2px 8px;border-radius:6px;border:1px solid #E6D3A0;">⚠️ Brasil Participativo indisponível</span> • Estruturação/EVTEAs & Carteira de Leilões</span>
+        <div class="participativo-actions">
+          <a class="participativo-radar-link" href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html#estruturacao" target="_blank" rel="noopener noreferrer">📐 EVTEAs & Contratações ↗</a>
+          <a class="participativo-radar-link" href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html#leiloes" target="_blank" rel="noopener noreferrer">🔔 Leilões ↗</a>
+          <a class="participativo-radar-link" href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html#sfn" target="_blank" rel="noopener noreferrer">🛡️ SFN, Seguros & Capitais ↗</a>
+          <a class="participativo-radar-link" href="https://mdagavea.github.io/inteligencia-regulatoria/radar.html" target="_blank" rel="noopener noreferrer">Abrir Painel Completo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panorama Setorial DECON/MPOR: Terminal Portuário, Navio Porta-Contêineres, Hidrovia, Avião e Torre -->
+    <div class="scenic-footer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 810 1920 270" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#2a2010" flood-opacity=".22"/>
+          </filter>
+        </defs>
+        <!-- Terminal Portuário, Guindastes e Contêineres -->
+        <g transform="translate(0,18)">
+          <g filter="url(#sh)">
+            <rect x="0" y="972" width="560" height="22" fill="#CDB892"/>
+            <g stroke="#00000022" stroke-width="1">
+              <rect x="40" y="944" width="64" height="28" fill="#D2694A"/><rect x="104" y="944" width="64" height="28" fill="#2F8291"/><rect x="168" y="944" width="64" height="28" fill="#D9A23C"/>
+              <rect x="56" y="916" width="64" height="28" fill="#1F3A5F"/><rect x="120" y="916" width="64" height="28" fill="#D2694A"/>
+              <rect x="88" y="888" width="64" height="28" fill="#D9A23C"/>
+            </g>
+            <g transform="translate(37.5,148.5) scale(0.85)">
+              <g fill="#D2694A">
+                <rect x="300" y="880" width="9" height="92"/><rect x="362" y="880" width="9" height="92"/>
+                <rect x="292" y="876" width="88" height="10"/><rect x="250" y="858" width="250" height="8"/>
+                <polygon points="318,858 336,818 344,818 356,858"/>
+                <rect x="430" y="866" width="18" height="10" fill="#1F3A5F"/>
+              </g>
+              <g stroke="#D2694A" stroke-width="2"><line x1="340" y1="818" x2="498" y2="860"/><line x1="340" y1="818" x2="252" y2="860"/></g>
+              <g fill="#B85A3E" transform="translate(165,97.2) scale(0.9)">
+                <rect x="300" y="880" width="9" height="92"/><rect x="362" y="880" width="9" height="92"/>
+                <rect x="292" y="876" width="88" height="10"/><rect x="250" y="858" width="250" height="8"/>
+                <polygon points="318,858 336,818 344,818 356,858"/>
+              </g>
+            </g>
+          </g>
+          <!-- Navio Porta-Contêineres -->
+          <g filter="url(#sh)" transform="translate(0,-26)">
+            <rect x="600" y="958" width="44" height="20" fill="#D9A23C"/><rect x="644" y="958" width="44" height="20" fill="#2F8291"/><rect x="688" y="958" width="44" height="20" fill="#D2694A"/><rect x="732" y="958" width="44" height="20" fill="#E9DCC3"/>
+            <rect x="622" y="938" width="44" height="20" fill="#1F3A5F"/><rect x="666" y="938" width="44" height="20" fill="#D9A23C"/>
+            <rect x="790" y="930" width="26" height="48" fill="#F4EFE6"/><rect x="794" y="936" width="18" height="6" fill="#1F3A5F"/>
+            <polygon points="575,978 840,978 815,1012 595,1012" fill="#16304F"/>
+            <rect x="580" y="984" width="250" height="5" fill="#D2694A"/>
+          </g>
+          <!-- Aviação e Torre de Controle -->
+          <path d="M1060,1000 C1160,980 1250,930 1330,880" fill="none" stroke="#1F3A5F" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55"/>
+          <g transform="translate(1352,866) rotate(-28) scale(1.15)" fill="#1F3A5F" filter="url(#sh)">
+            <path d="M-34,0 C-34,-5 30,-6 36,-1 C38,1 36,4 30,4 L-30,5 C-33,5 -34,3 -34,0 Z"/>
+            <path d="M-4,-2 L-22,-26 L-13,-26 L14,-2 Z"/><path d="M-4,3 L-22,27 L-13,27 L14,3 Z" fill="#2F8291"/>
+            <path d="M-30,-1 L-38,-14 L-32,-14 L-22,-2 Z"/>
+          </g>
+          <g filter="url(#sh)">
+            <rect x="1530" y="890" width="24" height="88" fill="#E9DCC3"/>
+            <polygon points="1514,868 1570,868 1562,892 1522,892" fill="#1F3A5F"/>
+            <rect x="1520" y="874" width="44" height="8" fill="#A9CBD8"/>
+            <rect x="1538" y="852" width="8" height="16" fill="#1F3A5F"/>
+            <rect x="1380" y="972" width="540" height="12" fill="#CDB892"/>
+            <rect x="1580" y="944" width="110" height="28" fill="#F4EFE6"/><rect x="1580" y="944" width="110" height="7" fill="#2F8291"/>
+          </g>
+        </g>
+        <!-- Ondas Marítimas e Hidroviárias -->
+        <g transform="translate(0,40)">
+          <path d="M0,968 C160,940 320,995 480,968 S800,940 960,968 S1280,995 1440,968 S1760,940 1920,968 L1920,1080 L0,1080 Z" fill="#A9CBD8"/>
+          <path d="M0,1000 C200,978 380,1022 600,998 S980,975 1200,1000 S1600,1025 1920,996 L1920,1080 L0,1080 Z" fill="#3E8E9C"/>
+          <path d="M0,1035 C240,1015 420,1055 700,1035 S1100,1012 1400,1036 S1750,1052 1920,1030 L1920,1080 L0,1080 Z" fill="#1F3A5F"/>
+        </g>
+      </svg>
+    </div>
+    <div class="footer-caption">
+      DECON / MPOR • Curadoria Autônoma de Inteligência Regulatória, Financeira e Tecnológica • Portos, Aeroportos, Hidrovias, Seguros, Clima & Mercado de Capitais
+    </div>
+    <div class="aviso-piloto-rodape">Projeto piloto de inteligência regulatória, em fase de testes. Compilação automatizada de notícias e documentos de acesso público. Os resumos podem ser gerados com apoio de inteligência artificial e estão sujeitos a erros. Este conteúdo não representa posição ou opinião oficial do Ministério de Portos e Aeroportos (MPOR) nem de suas unidades e não substitui a consulta às fontes originais, indicadas em cada item.</div>
+  </div>
+</body>
+</html>
